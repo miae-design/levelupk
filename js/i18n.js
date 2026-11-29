@@ -198,7 +198,7 @@ window.I18N = {
       offer3Sub: "3月・1回限定",
       offerFree: "無料",
       offerTag45: "4・5月ご入学限定",
-      offerNote: "※ 入会金無料（通常3,000円・税込→0円）と教材費半額の特典は、2027年4月・5月にお申し込み・ご入学いただく方限定です。無料の体験レッスンは3月に1回限りで行い、日程はお申し込み後に公式LINEでご案内します。表示価格はすべて税込です。"
+      offerNote: "※ 入会金無料（通常3,000円・税込→0円）と教材費半額の特典は、2027年4月・5月にお申し込み・ご入学いただく方限定です。無料の体験レッスンは3月に1回限りで行い、日程はお申し込み後に公式LINEでご案内します。表示価格はすべて税込です。なお、教材はご兄弟・姉妹での共有はできません。お一人につき1冊ずつ必ずご購入ください。"
     },
     adult: {
       kicker: "大人クラス",
@@ -528,7 +528,7 @@ window.I18N = {
       offer3Sub: "March only, one time",
       offerFree: "Free",
       offerTag45: "April & May enrollment only",
-      offerNote: "※ The free enrollment fee (usually ¥3,000, tax included → ¥0) and half-price materials fee apply only to those who apply and enroll in April or May 2027. The free trial lesson is held once, in March, and the date is announced on our official LINE after you apply. All prices include tax."
+      offerNote: "※ The free enrollment fee (usually ¥3,000, tax included → ¥0) and half-price materials fee apply only to those who apply and enroll in April or May 2027. The free trial lesson is held once, in March, and the date is announced on our official LINE after you apply. All prices include tax. Textbooks cannot be shared between siblings; each student must purchase their own copy."
     },
     adult: {
       kicker: "Adult class",
@@ -858,7 +858,7 @@ window.I18N = {
       offer3Sub: "3월·1회 한정",
       offerFree: "무료",
       offerTag45: "4·5월 입학 한정",
-      offerNote: "※ 입회금 무료(정상 3,000엔·세금 포함→0엔)와 교재비 반값 혜택은 2027년 4월·5월에 신청·입학하시는 분께 한합니다. 무료 체험 레슨은 3월에 1회만 진행하며, 일정은 신청 후 공식 LINE으로 안내해 드립니다. 표시 가격은 모두 세금 포함입니다."
+      offerNote: "※ 입회금 무료(정상 3,000엔·세금 포함→0엔)와 교재비 반값 혜택은 2027년 4월·5월에 신청·입학하시는 분께 한합니다. 무료 체험 레슨은 3월에 1회만 진행하며, 일정은 신청 후 공식 LINE으로 안내해 드립니다. 표시 가격은 모두 세금 포함입니다. 또한 교재는 형제·자매가 함께 사용할 수 없으며, 수강생 1인당 1권씩 반드시 구매해 주셔야 합니다."
     },
     adult: {
       kicker: "어른 클래스",
