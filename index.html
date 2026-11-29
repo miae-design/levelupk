@@ -535,11 +535,16 @@
                 <col class="fee-col fee-col--one">
               </colgroup>
               <thead>
+                <tr class="fee-grp__row">
+                  <td colspan="2"></td>
+                  <th colspan="2" scope="colgroup" class="fee-grp__head"><span data-i18n="fees.groupSpan">3〜6名グループ</span></th>
+                  <td colspan="2"></td>
+                </tr>
                 <tr>
                   <th scope="col" data-i18n="fees.thClass">クラス</th>
                   <th scope="col" data-i18n="fees.thTime">時間</th>
-                  <th scope="col" data-i18n="fees.thPrice">通常月謝</th>
-                  <th scope="col" data-i18n="fees.thOff">割引後（最大）</th>
+                  <th scope="col" class="fee-grp__col fee-grp__col--start" data-i18n="fees.thPrice">通常月謝</th>
+                  <th scope="col" class="fee-grp__col fee-grp__col--end" data-i18n="fees.thOff">割引後（最大）</th>
                   <th scope="col"><span data-i18n="fees.thPair">2人ペア</span><span data-i18n="fees.thPairUnit">1人あたり月額</span></th>
                   <th scope="col"><span data-i18n="fees.thOne">1:1個人</span><span data-i18n="fees.thOneUnit">月額・月3回</span></th>
                 </tr>
@@ -548,32 +553,36 @@
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c1Name">幼児クラス</span><span class="fee-table__kr" data-i18n="fees.c1Kr">유아반</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c1Time">30分</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c1Off">2,000円</span></td>
+                  <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c1Off">2,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c1Pair">6,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c1One">8,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" data-i18n="fees.c2Kr">초등 저학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c2Time">45分</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c2Off">3,000円</span></td>
+                  <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c2Off">3,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c2Pair">7,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c2One">10,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" data-i18n="fees.c3Kr">초등 고학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c3Time">50分</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c3Off">3,500円</span></td>
+                  <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c3Off">3,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c3Pair">8,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c3One">11,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c4Time">60分</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c4Off">4,500円</span></td>
+                  <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c4Off">4,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c4Pair">9,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c4One">12,000円</span></td>
                 </tr>
@@ -612,7 +621,7 @@
                   <li><span data-i18n="fees.r1">イベントに参加</span><span class="fee-rule__off" data-i18n="fees.r1Off">各 −500円</span></li>
                   <li><span data-i18n="fees.r2">教会メンバーのご家族</span><span class="fee-rule__off" data-i18n="fees.r2Off">−1,000円</span></li>
                 </ul>
-                <p class="fee-note fee-note--panel" data-i18n="fees.eventNote">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービスです。参加したイベントの数だけ重なり、3つすべてに参加すると最大 −1,500円／月になります。</p>
+                <p class="fee-note fee-note--panel" data-i18n="fees.eventNote">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービスです。参加したイベントの数だけ重なり、3つすべてに参加すると最大 −1,500円／月になります。イベントへのご出席は毎月確認し、ご出席いただいた月の翌月の受講料に適用されます。</p>
               </div>
               <div class="fee-rules__group">
                 <p class="fee-rules__head"><span class="fee-rules__badge fee-rules__badge--plus">②</span><span data-i18n="fees.g2Title">①に加えて、重ねて適用できます</span></p>
