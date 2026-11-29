@@ -2138,15 +2138,16 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
 }
 .fee-table {
   width: 100%;
-  min-width: 640px;
+  min-width: 700px;
   border-collapse: collapse;
   table-layout: fixed;
 }
-.fee-col--class { width: 32%; }
-.fee-col--time { width: 12%; }
-.fee-col--price { width: 19%; }
-.fee-col--off { width: 18%; }
-.fee-col--pair { width: 19%; }
+.fee-col--class { width: 24%; }
+.fee-col--time { width: 10%; }
+.fee-col--price { width: 16%; }
+.fee-col--off { width: 17%; }
+.fee-col--pair { width: 16%; }
+.fee-col--one { width: 17%; }
 .fee-table thead th {
   padding: 11px 12px;
   background: #F2F8F1;
@@ -2166,6 +2167,7 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0;
+  white-space: normal;
   color: #6B7A8C;
 }
 .fee-table tbody th,
@@ -2203,6 +2205,7 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
 }
 .fee-table__price--off { color: #1F5C39; }
 .fee-table__price--pair { color: var(--navy); }
+.fee-table__price--one { color: #A9710A; }
 .fee-table__label { display: none; }
 
 .fee-note {

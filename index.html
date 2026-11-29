@@ -454,7 +454,7 @@
               <li data-i18n="fees.chip1">月謝制・月3回</li>
               <li data-i18n="fees.chip2">最大 −2,500円割引</li>
               <li data-i18n="fees.chip3">2人ペアあり</li>
-              <li data-i18n="fees.chip4">1:1もご相談</li>
+              <li data-i18n="fees.chip4">1:1個人あり</li>
               <li data-i18n="fees.chip5">すべて税込</li>
             </ul>
           </div>
@@ -509,13 +509,14 @@
 
           <div class="fee-table-wrap">
             <table class="fee-table">
-              <caption class="sr-only" data-i18n="fees.tableCaption">クラス別の受講料（通常月謝・割引後の金額・2人ペアの1人あたり月額）</caption>
+              <caption class="sr-only" data-i18n="fees.tableCaption">クラス別の受講料（通常月謝・割引後の金額・2人ペアの1人あたり月額・1:1個人の月額）</caption>
               <colgroup>
                 <col class="fee-col fee-col--class">
                 <col class="fee-col fee-col--time">
                 <col class="fee-col fee-col--price">
                 <col class="fee-col fee-col--off">
                 <col class="fee-col fee-col--pair">
+                <col class="fee-col fee-col--one">
               </colgroup>
               <thead>
                 <tr>
@@ -524,6 +525,7 @@
                   <th scope="col" data-i18n="fees.thPrice">通常月謝</th>
                   <th scope="col" data-i18n="fees.thOff">割引後（最大）</th>
                   <th scope="col"><span data-i18n="fees.thPair">2人ペア</span><span data-i18n="fees.thPairUnit">1人あたり月額</span></th>
+                  <th scope="col"><span data-i18n="fees.thOne">1:1個人</span><span data-i18n="fees.thOneUnit">月額・月3回</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -533,6 +535,7 @@
                   <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c1Off">2,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c1Pair">6,000円</span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c1One">8,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" data-i18n="fees.c2Kr">초등 저학년</span></th>
@@ -540,6 +543,7 @@
                   <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c2Off">3,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c2Pair">7,000円</span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c2One">10,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" data-i18n="fees.c3Kr">초등 고학년</span></th>
@@ -547,6 +551,7 @@
                   <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c3Off">3,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c3Pair">8,000円</span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c3One">11,000円</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
@@ -554,6 +559,7 @@
                   <td><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c4Off">4,500円</span></td>
                   <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c4Pair">9,000円</span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c4One">12,000円</span></td>
                 </tr>
               </tbody>
             </table>
@@ -618,7 +624,7 @@
               </span>
               <h3 data-i18n="fees.oneTitle">大人・1:1 個人レッスン</h3>
             </div>
-            <p data-i18n="fees.oneText">※ 1:1個人レッスンも別に募集することはなく、グループレッスンにお申し込みの方がお一人だけの場合に、1:1個人レッスンの料金が適用されます（料金は「個人・オンラインの料金」をご覧ください）。大人の方も、個別にご相談のうえでレッスン内容と時間を決めます。教室のクラスとは別に、オンライン・対面の個人レッスンもご用意しています。</p>
+            <p data-i18n="fees.oneText">※ 1:1個人レッスンも別に募集することはなく、グループレッスンにお申し込みの方がお一人だけの場合に、上の表の「1:1個人」の料金（お一人あたりの月額・月3回・税込）が適用されます。大人の方、および教室のクラスとは別にご希望いただくオンライン・対面の個人レッスンは、個別にご相談のうえで内容と時間を決め、料金をご案内します（下のボタンから「個人・オンラインの料金」もご覧いただけます）。</p>
             <p class="fee-note fee-note--panel" data-i18n="fees.oneDiscountNote">※ 1:1個人レッスンにも、上記の割引制度が同じように適用されます（最大 −2,500円）。</p>
             <a class="btn btn--navy" href="#online"><span data-i18n="fees.oneCta">個人・オンラインの料金を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </article>
