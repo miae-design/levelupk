@@ -961,6 +961,7 @@ var VOLUMES = [
   "11-kimchi": { f: "assets/photos/v11-kimchi.jpg", a: "Jeremy Keith", l: "CC BY 2.0", u: "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Kimchi-08.jpg" },
   "11-mandu": { f: "assets/photos/v11-mandu.jpg", a: "국립국어원", l: "CC BY-SA 2.0 kr", u: "https://commons.wikimedia.org/wiki/File:Jjinmandu_(steamed_dumplings).jpg" },
   "11-jeon": { f: "assets/photos/v11-jeon.jpg", a: "Richy!", l: "CC BY-SA 2.0", u: "https://commons.wikimedia.org/wiki/File:Korean_pancake-Samsaek_jeon-02.jpg" },
+  "11-buchimgae": { f: "assets/photos/v11-jeon.jpg", a: "Richy!", l: "CC BY-SA 2.0", u: "https://commons.wikimedia.org/wiki/File:Korean_pancake-Samsaek_jeon-02.jpg" },
   "11-miyeokguk": { f: "assets/photos/v11-miyeokguk.jpg", a: "karendotcom127", l: "CC BY 2.0", u: "https://commons.wikimedia.org/wiki/File:Korean_soup-Miyeokguk-01.jpg" },
   "11-japchae": { f: "assets/photos/v11-japchae.jpg", a: "The original uploader was Appleby at English Wikipedia.", l: "CC BY-SA 2.0", u: "https://commons.wikimedia.org/wiki/File:Korean_cuisine_japchae_2.jpg" },
   "11-samgyetang": { f: "assets/photos/v11-samgyetang.jpg", a: "wizdata", l: "CC0", u: "https://commons.wikimedia.org/wiki/File:Samgye-tang_2.jpg" },
@@ -1186,7 +1187,7 @@ var VOLUMES = [
 
   var AUDIO_EXTS = ["mp3", "m4a", "wav"];
   /* 音声ファイルを追加したら、この数字を上げてください（ブラウザに残った古い404を避けるため） */
-  var AUDIO_VER = "2";
+  var AUDIO_VER = "3";
   /* 写真を差し替えたら、この数字を上げてください（ブラウザに残った古い画像を避けるため） */
   var PHOTO_VER = "20";
   var LANG_KEY = "levelupk_cards_lang";
@@ -1230,6 +1231,13 @@ var VOLUMES = [
 
   /* ---------- 言葉を探す ---------- */
   /* 同じスラッグが複数の巻にあるとき（例：bae）は ?v=巻番号 で巻を指定できます。 */
+  /* EXTRA_VOLUMES は本の15語に入れない追加カード（例：リング単語帳の 부침개）。
+     音声は audio/vol{巻番号}/ → audio/cards/ の順に探します。 */
+  var EXTRA_VOLUMES = [
+    { id: 11, no: "第11巻", ja: "かんこくりょうり", ko: "한국 음식", en: "Korean Food",
+      words: [ { slug: "buchimgae", ko: "부침개", ja: "チヂミ", en: "Korean Pancake" } ] }
+  ];
+
   function findWord(slug, volId) {
     if (!slug) return null;
     var key = String(slug).toLowerCase();
@@ -1241,6 +1249,15 @@ var VOLUMES = [
         var hit = { volume: VOLUMES[v], index: i, word: words[i] };
         if (volId && VOLUMES[v].id === volId) return hit;
         if (!first) first = hit;
+      }
+    }
+    if (!first) {
+      for (var x = 0; x < EXTRA_VOLUMES.length; x++) {
+        var ew = EXTRA_VOLUMES[x].words;
+        for (var j = 0; j < ew.length; j++) {
+          if (ew[j].slug !== key) continue;
+          return { volume: EXTRA_VOLUMES[x], index: j, word: ew[j] };
+        }
       }
     }
     return first;
@@ -1258,6 +1275,11 @@ var VOLUMES = [
     for (var v = 0; v < VOLUMES.length; v++) {
       for (var i = 0; i < VOLUMES[v].words.length; i++) {
         if (VOLUMES[v].words[i].slug === slug) n++;
+      }
+    }
+    for (var x = 0; x < EXTRA_VOLUMES.length; x++) {
+      for (var j = 0; j < EXTRA_VOLUMES[x].words.length; j++) {
+        if (EXTRA_VOLUMES[x].words[j].slug === slug) n++;
       }
     }
     return n;
