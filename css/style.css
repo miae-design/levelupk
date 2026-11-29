@@ -2493,6 +2493,8 @@ html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
   line-height: 1.75;
   color: var(--muted);
 }
+html[lang="ja"] .fee-panel__lead { word-break: auto-phrase; line-break: strict; }
+html[lang="ko"] .fee-panel__lead { word-break: keep-all; overflow-wrap: break-word; }
 .fee-panel .btn { margin-top: auto; align-self: flex-start; }
 .fee-panel .chips { margin-top: 14px; }
 .fee-panel > p + .btn { margin-top: 16px; }
