@@ -29,7 +29,7 @@ window.I18N = {
       card1: { title: "教材・音声・動画", tag1: "Amazon発売中", tag2: "音声QR", tag3: "録画セット", cta: "見てみる" },
       card2: { title: "セボメ韓国語教室", tag1: "2027.4 郡山開講", tag2: "月3回", tag3: "少人数クラス", cta: "教室案内" },
       card3: { title: "オンラインレッスン", tag1: "個人", tag2: "グループ", tag3: "TOPIK対策", cta: "コース一覧" },
-      card4: { title: "李 美愛 先生", tag1: "韓国語教員資格2級", tag2: "指導歴10年+", cta: "プロフィール" }
+      card4: { title: "李 美愛 先生", tag1: "韓国語教員資格2級", tag2: "指導歴15年+", cta: "プロフィール" }
     },
     books: {
       kicker: "教材",
@@ -255,13 +255,13 @@ window.I18N = {
       title: "李 美愛",
       reading: "イ・ミエ ／ 이미애 ／ Lee Miae",
       lead: "韓国・ソウル出身。2008年に来日し、福島県に住んでいます。",
-      chip1: "韓国語教員資格2級", chip2: "指導歴10年+", chip3: "ソウル出身",
+      chip1: "韓国語教員資格2級", chip2: "指導歴15年+", chip3: "ソウル出身",
       bioTitle: "プロフィール",
       bio1: "韓国・ソウル出身",
       bio2: "2008年 来日・福島県在住",
       bio3: "サイバー韓国外国語大学 日本語学部 卒業",
       bio4: "韓国語教員資格 2級",
-      bio5: "2015年〜 福島民団・オンライン講座などで指導（郡山日韓友好会での指導実績あり）",
+      bio5: "2011年〜 個人レッスンおよび各種グループレッスン（日韓友好会、福島民団、でき韓オンライン、funSTEP）",
       bio6: "2027年4月 セボメ韓国語教室 開講予定",
       contactTitle: "お問合せ",
       contactText: "オンラインレッスンや教材についてのご質問は、メールでお送りください。（郡山教室はセボメ教室ページへ）",
@@ -310,7 +310,7 @@ window.I18N = {
       card1: { title: "Books, Audio & Video", tag1: "On Amazon", tag2: "Audio QR", tag3: "Video set", cta: "Explore" },
       card2: { title: "Sebome Korean Class", tag1: "Apr 2027 · Koriyama", tag2: "3× a month", tag3: "Small groups", cta: "Class info" },
       card3: { title: "Online Lessons", tag1: "1:1", tag2: "Group", tag3: "TOPIK prep", cta: "See courses" },
-      card4: { title: "Miae Lee", tag1: "Teacher cert. Lv.2", tag2: "10+ years", cta: "Profile" }
+      card4: { title: "Miae Lee", tag1: "Teacher cert. Lv.2", tag2: "15+ Years Teaching", cta: "Profile" }
     },
     books: {
       kicker: "Materials",
@@ -533,13 +533,13 @@ window.I18N = {
       title: "Miae Lee",
       reading: "이미애 ／ イ・ミエ ／ Lee Miae",
       lead: "Born in Seoul, Korea. Came to Japan in 2008 and lives in Fukushima.",
-      chip1: "Teacher cert. Lv.2", chip2: "10+ years", chip3: "Seoul",
+      chip1: "Teacher cert. Lv.2", chip2: "15+ Years Teaching", chip3: "Seoul",
       bioTitle: "Profile",
       bio1: "Born in Seoul, Korea",
       bio2: "Came to Japan in 2008; lives in Fukushima",
       bio3: "B.A., Department of Japanese, Cyber Hankuk University of Foreign Studies",
       bio4: "Korean Language Teacher Certificate, Level 2",
-      bio5: "Since 2015: Taught at 福島民団 (Fukushima Mindan), online lessons, and formerly at Koriyama Japan-Korea Friendship Association",
+      bio5: "Since 2011: Private lessons & various group lessons (Japan-Korea Friendship Association, Fukushima Mindan, DekiKan Online, funSTEP)",
       bio6: "Opening the Sebome Korean Class in April 2027",
       contactTitle: "Contact",
       contactText: "For questions about online lessons or materials, please write by email. (See Sebome page for Koriyama classes.)",
@@ -588,7 +588,7 @@ window.I18N = {
       card1: { title: "교재·음원·영상", tag1: "Amazon 판매 중", tag2: "음원 QR", tag3: "녹화 세트", cta: "살펴보기" },
       card2: { title: "새봄에 한국어 교실", tag1: "2027.4 고리야마", tag2: "월 3회", tag3: "소그룹", cta: "교실 안내" },
       card3: { title: "온라인 레슨", tag1: "개인", tag2: "그룹", tag3: "TOPIK 대비", cta: "과정 보기" },
-      card4: { title: "이미애 선생님", tag1: "한국어교원자격 2급", tag2: "지도 경력 10년+", cta: "프로필" }
+      card4: { title: "이미애 선생님", tag1: "한국어교원자격 2급", tag2: "지도 경력 15년+", cta: "프로필" }
     },
     books: {
       kicker: "교재",
@@ -811,13 +811,13 @@ window.I18N = {
       title: "이미애",
       reading: "李 美愛 ／ イ・ミエ ／ Lee Miae",
       lead: "한국 서울 출신. 2008년에 일본에 와서 후쿠시마현에 살고 있습니다.",
-      chip1: "한국어교원자격 2급", chip2: "지도 경력 10년+", chip3: "서울 출신",
+      chip1: "한국어교원자격 2급", chip2: "지도 경력 15년+", chip3: "서울 출신",
       bioTitle: "프로필",
       bio1: "한국 서울 출신",
       bio2: "2008년 일본으로·후쿠시마현 거주",
       bio3: "사이버한국외국어대학교 일본어학부 졸업",
       bio4: "한국어교원자격 2급",
-      bio5: "2015년~ 후쿠시마민단(福島民団)·온라인 강좌 지도 (구 고리야마 한일우호회 지도 경력)",
+      bio5: "2011년~ 개인레슨 및 각종 그룹레슨 (일한우호회, 후쿠시마 민단, でき韓온라인, 펀 스텝)",
       bio6: "2027년 4월 새봄에 한국어 교실 개강 예정",
       contactTitle: "문의",
       contactText: "온라인 수업이나 교재 문의는 이메일로 보내 주세요. (고리야마 교실은 새봄에 교실 페이지 참고)",
