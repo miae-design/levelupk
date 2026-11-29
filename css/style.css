@@ -1028,6 +1028,8 @@ button, input { font-family: inherit; }
 .venue__icon--park { background: #FDF1DE; color: #A35B18; }
 html[lang="ja"] .venue__text,
 html[lang="ja"] .venue__note { word-break: auto-phrase; }
+html[lang="ja"] .bio-card p,
+html[lang="ja"] .now-item__name { word-break: auto-phrase; }
 html[lang="ko"] .venue__text,
 html[lang="ko"] .venue__note { word-break: keep-all; overflow-wrap: break-word; }
 
