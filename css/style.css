@@ -1264,6 +1264,43 @@ html[lang="ko"] .venue__note { word-break: keep-all; overflow-wrap: break-word; 
 .steps p { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: #3F4F64; }
 .pay-card .btn { margin-top: 4px; }
 
+.pay-cash {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+}
+.pay-cash__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #E4F1E8;
+  color: var(--green);
+}
+.pay-cash__body { min-width: 0; }
+.pay-cash__title {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.pay-cash__body p:not(.pay-cash__title) {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+html[lang="ko"] .pay-cash__title,
+html[lang="ko"] .pay-cash__body p { word-break: keep-all; overflow-wrap: break-word; }
+
 /* ---------- Bio & contact ---------- */
 .bio-grid {
   display: grid;
@@ -2447,6 +2484,18 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   color: #A9710A;
 }
 html[lang="ko"] .fee-pay__label { word-break: keep-all; overflow-wrap: break-word; }
+.fee-pay__note {
+  margin: 9px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #F1F7EF;
+  border: 1px solid #D9E9D7;
+  color: #2C5B3D;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+html[lang="ko"] .fee-pay__note { word-break: keep-all; overflow-wrap: break-word; }
 
 html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
 

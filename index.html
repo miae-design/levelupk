@@ -234,7 +234,7 @@
           <div class="pay-head">
             <p class="pay-head__kicker" data-i18n="pay.kicker">お支払い</p>
             <h3 id="pay-title" data-i18n="pay.title">お支払い方法</h3>
-            <p data-i18n="pay.lead">教材・録画セットのお支払いに使えます。</p>
+            <p data-i18n="pay.lead">オンラインレッスン・動画講座（録画セット）のお支払いに限り、ご利用いただけます。対面レッスンは原則、現金でのお支払いとなります。</p>
           </div>
           <div class="pay-grid">
             <article class="pay-card">
@@ -247,7 +247,7 @@
                   <p class="pay-tags"><span>PayPay</span><span data-i18n="pay.cardTag">クレジットカード</span></p>
                 </div>
               </div>
-              <p data-i18n="pay.onlineText">スマートフォンから、その場でお支払いいただけます。</p>
+              <p data-i18n="pay.onlineText">オンラインレッスンと動画のご購入は、スマートフォンからその場でお支払いいただけます。</p>
               <div class="pay-online">
                 <div class="pay-qr" data-qr-box>
                   <span class="pay-qr__mark" aria-hidden="true">QR</span>
@@ -279,6 +279,16 @@
               <p class="small" data-i18n="pay.bankNote">口座番号はこのページには掲載していません。</p>
               <a class="btn btn--green" href="mailto:levelupk.ssem@gmail.com"><span data-i18n="pay.applyMail">メールで申し込む</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </article>
+          </div>
+
+          <div class="pay-cash">
+            <span class="pay-cash__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12h.01M18 12h.01"/></svg>
+            </span>
+            <div class="pay-cash__body">
+              <p class="pay-cash__title" data-i18n="pay.cashTitle">対面レッスンのお支払い</p>
+              <p data-i18n="pay.cashText">教室での対面レッスンは、原則として現金でお願いしています。グループ・2人ペアは3回分の前払い、1:1個人レッスンは毎回レッスン開始前にお支払いください。</p>
+            </div>
           </div>
         </section>
       </div>
@@ -612,6 +622,7 @@
               <li><span class="fee-pay__label" data-i18n="fees.payGroupLabel">グループレッスン・2人ペアレッスン</span><span class="fee-pay__value" data-i18n="fees.payGroupValue">3回分の料金を前払い</span></li>
               <li><span class="fee-pay__label" data-i18n="fees.payOneLabel">1:1個人レッスン</span><span class="fee-pay__value" data-i18n="fees.payOneValue">毎回、レッスン開始前にお支払い</span></li>
             </ul>
+            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンのお支払いは、原則として現金でお願いいたします。ホームページのオンライン決済は、オンラインレッスン・動画（録画セット）のご購入に限ります。</p>
           </div>
 
         </section>
@@ -854,6 +865,7 @@
               <li><span class="fee-pay__label" data-i18n="fees.payGroupLabel">グループレッスン・2人ペアレッスン</span><span class="fee-pay__value" data-i18n="fees.payGroupValue">3回分の料金を前払い</span></li>
               <li><span class="fee-pay__label" data-i18n="fees.payOneLabel">1:1個人レッスン</span><span class="fee-pay__value" data-i18n="fees.payOneValue">毎回、レッスン開始前にお支払い</span></li>
             </ul>
+            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンのお支払いは、原則として現金でお願いいたします。ホームページのオンライン決済は、オンラインレッスン・動画（録画セット）のご購入に限ります。</p>
           </div>
 
           <div class="adult-cond__notes">
@@ -1009,10 +1021,11 @@
             <div class="price-face">
               <span class="price-face__main" data-i18n="online.faceMain">オンラインレッスンの各料金 ＋500円</span>
             </div>
-            <p class="price-face__note" data-i18n="online.faceNote">場所により、お茶代などの実費を別途いただく場合があります。</p>
+            <p class="price-face__note" data-i18n="online.faceNote">場所により、お茶代などの実費を別途いただく場合があります。お支払いは原則、現金でお願いしています。</p>
           </div>
 
           <p class="fee-note fee-note--tax" data-i18n="online.priceTaxNote">※ 表示価格はすべて税込です。</p>
+          <p class="fee-note" data-i18n="online.payNote">※ オンラインレッスンのお支払いは、オンライン決済（準備中）またはお振込みで承ります。対面レッスンは原則、現金でのお支払いです。</p>
         </section>
 
         <div class="course-grid">

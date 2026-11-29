@@ -78,10 +78,12 @@ window.I18N = {
     pay: {
       kicker: "PAYMENT",
       title: "お支払い方法",
-      lead: "教材・録画セットのお支払いに使えます。",
+      lead: "オンラインレッスン・動画講座（録画セット）のお支払いに限り、ご利用いただけます。対面レッスンは原則、現金でのお支払いとなります。",
+      cashTitle: "対面レッスンのお支払い",
+      cashText: "教室での対面レッスンは、原則として現金でお願いしています。グループ・2人ペアは3回分の前払い、1:1個人レッスンは毎回レッスン開始前にお支払いください。",
       onlineTitle: "オンライン決済",
       cardTag: "クレジットカード",
-      onlineText: "スマートフォンから、その場でお支払いいただけます。",
+      onlineText: "オンラインレッスンと動画のご購入は、スマートフォンからその場でお支払いいただけます。",
       checkout: "決済ページへ",
       checkoutNote: "※ 決済リンクは準備中です。お急ぎの場合はメールでご連絡ください。",
       qrNote: "決済用QR（準備中）",
@@ -163,6 +165,7 @@ window.I18N = {
       payTitle: "お支払い方法",
       payGroupLabel: "グループレッスン・2人ペアレッスン", payGroupValue: "3回分の料金を前払い",
       payOneLabel: "1:1個人レッスン", payOneValue: "毎回、レッスン開始前にお支払い",
+      payCashNote: "※ 対面レッスンのお支払いは、原則として現金でお願いいたします。ホームページのオンライン決済は、オンラインレッスン・動画（録画セット）のご購入に限ります。",
       discountTitle: "割引制度",
       discountLead: "教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。ご参加いただいたイベントの数だけ割引が受けられ、クリスチャンでない方もお気軽にご参加ください。",
       g1Title: "3つの割引は、すべて重ねて適用できます",
@@ -257,6 +260,7 @@ window.I18N = {
       priceTitle: "レッスン料金",
       priceLead: "オンライン（Zoom・LINE）も対面も、内容と先生は同じです。表示価格はすべて税込です。",
       priceTaxNote: "※ 表示価格はすべて税込です。",
+      payNote: "※ オンラインレッスンのお支払いは、オンライン決済（準備中）またはお振込みで承ります。対面レッスンは原則、現金でのお支払いです。",
       priceOnlineTitle: "オンラインレッスン",
       priceAdultTitle: "オンライン（大人・一般）",
       adultTag1: "1:1", adultTag2: "友達割", adultTag3: "グループ",
@@ -294,7 +298,7 @@ window.I18N = {
       faceTitle: "対面レッスン",
       faceArea: "郡山近郊など",
       faceMain: "オンラインレッスンの各料金 ＋500円",
-      faceNote: "場所により、お茶代などの実費を別途いただく場合があります。"
+      faceNote: "場所により、お茶代などの実費を別途いただく場合があります。お支払いは原則、現金でお願いしています。"
     },
     profile: {
       kicker: "講師",
@@ -402,10 +406,12 @@ window.I18N = {
     pay: {
       kicker: "PAYMENT",
       title: "Payment methods",
-      lead: "For workbooks and the recorded lesson set.",
+      lead: "Available only for online lessons and video courses (the recorded lesson set). In-person lessons are paid in cash as a rule.",
+      cashTitle: "Paying for in-person lessons",
+      cashText: "In-person lessons are paid in cash as a rule: three sessions in advance for group and pair lessons, and before each lesson for 1:1 private lessons.",
       onlineTitle: "Online payment",
       cardTag: "Credit card",
-      onlineText: "Pay in a moment, right from your phone.",
+      onlineText: "For online lessons and video purchases, you can pay on the spot from your phone.",
       checkout: "Go to Checkout",
       checkoutNote: "※ The checkout link is being set up. Please contact us by email if urgent.",
       qrNote: "Payment QR (coming soon)",
@@ -487,6 +493,7 @@ window.I18N = {
       payTitle: "How to pay",
       payGroupLabel: "Group & pair lessons", payGroupValue: "3 sessions paid in advance",
       payOneLabel: "1:1 private lessons", payOneValue: "Each session, before the lesson starts",
+      payCashNote: "※ In-person lessons are paid in cash as a rule. Online payment on this website is available only for online lessons and video purchases (the recorded lesson set).",
       discountTitle: "Discounts",
       discountLead: "As a token of appreciation to the church for kindly letting us use the classroom space, we offer discounts for church events and church member families. You receive a discount for each event you attend, and everyone is welcome, whether you are Christian or not.",
       g1Title: "All three discounts can be combined",
@@ -581,6 +588,7 @@ window.I18N = {
       priceTitle: "Lesson fees",
       priceLead: "Online (Zoom or LINE) and in person — same content, same teacher. All prices include tax.",
       priceTaxNote: "※ All prices include tax.",
+      payNote: "※ Online lessons can be paid by online payment (coming soon) or bank transfer. In-person lessons are paid in cash as a rule.",
       priceOnlineTitle: "Online lessons",
       priceAdultTitle: "Online (adults)",
       adultTag1: "1:1", adultTag2: "Friends discount", adultTag3: "Group",
@@ -618,7 +626,7 @@ window.I18N = {
       faceTitle: "In-person lesson",
       faceArea: "Koriyama area and nearby",
       faceMain: "Online fee for each lesson + ¥500",
-      faceNote: "Depending on the venue, actual costs such as a drink charge may be added."
+      faceNote: "Depending on the venue, actual costs such as a drink charge may be added. Payment is in cash as a rule."
     },
     profile: {
       kicker: "Instructor",
@@ -726,10 +734,12 @@ window.I18N = {
     pay: {
       kicker: "PAYMENT",
       title: "결제 방법",
-      lead: "교재와 녹화 세트 결제에 사용할 수 있습니다.",
+      lead: "온라인 레슨과 동영상 강좌(녹화 세트) 결제에 한해 이용할 수 있습니다. 대면 레슨은 원칙적으로 현금으로 결제합니다.",
+      cashTitle: "대면 레슨 결제",
+      cashText: "교실 대면 레슨은 원칙적으로 현금으로 결제합니다. 그룹·2인 페어는 3회분 선불, 1:1 개인 레슨은 매회 레슨 시작 전에 결제해 주세요.",
       onlineTitle: "온라인 결제",
       cardTag: "신용카드",
-      onlineText: "스마트폰에서 바로 결제할 수 있습니다.",
+      onlineText: "온라인 레슨과 동영상 구매는 스마트폰에서 바로 결제할 수 있습니다.",
       checkout: "결제 페이지로",
       checkoutNote: "※ 결제 링크는 준비 중입니다. 급하시면 이메일로 연락해 주세요.",
       qrNote: "결제용 QR (준비 중)",
@@ -811,6 +821,7 @@ window.I18N = {
       payTitle: "수강료 납부 방법",
       payGroupLabel: "그룹 레슨·2인 페어 레슨", payGroupValue: "3회 요금 선불",
       payOneLabel: "1:1 개인 레슨", payOneValue: "매회 레슨 시작 전 지불",
+      payCashNote: "※ 대면 레슨은 원칙적으로 현금으로 결제해 주세요. 홈페이지 온라인 결제는 온라인 레슨과 동영상(녹화 세트) 구매에 한합니다.",
       discountTitle: "할인 제도",
       discountLead: "교실 장소를 빌려주시는 교회에 대한 감사의 뜻으로, 교회 이벤트 참여 및 교회 멤버 가족 할인 제도를 마련했습니다. 참여하신 이벤트 수만큼 할인이 적용되며, 크리스천이 아니셔도 편하게 참여해 주세요.",
       g1Title: "세 가지 할인 모두 중복 적용됩니다",
@@ -905,6 +916,7 @@ window.I18N = {
       priceTitle: "레슨 요금",
       priceLead: "온라인(Zoom·LINE)도 대면도 내용과 선생님은 같습니다. 표시 가격은 모두 세금 포함입니다.",
       priceTaxNote: "※ 표시 가격은 모두 세금 포함입니다.",
+      payNote: "※ 온라인 레슨은 온라인 결제(준비 중) 또는 계좌 이체로 결제할 수 있습니다. 대면 레슨은 원칙적으로 현금 결제입니다.",
       priceOnlineTitle: "온라인 레슨",
       priceAdultTitle: "온라인 (성인·일반)",
       adultTag1: "1:1", adultTag2: "친구 할인", adultTag3: "그룹",
@@ -942,7 +954,7 @@ window.I18N = {
       faceTitle: "대면 레슨",
       faceArea: "고리야마 근교 등",
       faceMain: "온라인 레슨 각 요금 ＋500엔",
-      faceNote: "장소에 따라 차 값 등 실비가 별도로 들 수 있습니다."
+      faceNote: "장소에 따라 차 값 등 실비가 별도로 들 수 있습니다. 결제는 원칙적으로 현금입니다."
     },
     profile: {
       kicker: "강사",
