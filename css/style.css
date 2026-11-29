@@ -2359,6 +2359,7 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   color: #A9710A;
 }
 html[lang="ko"] .fee-pay__label { word-break: keep-all; overflow-wrap: break-word; }
+html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
 
 .fee-panels {
   display: grid;
