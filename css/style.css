@@ -2411,6 +2411,71 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   color: #A9710A;
 }
 html[lang="ko"] .fee-pay__label { word-break: keep-all; overflow-wrap: break-word; }
+
+.fee-heat {
+  margin-top: 14px;
+  padding: 15px 17px;
+  border-radius: 14px;
+  background: #F2F7FC;
+  border: 1px solid #D6E5F3;
+}
+.fee-heat__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px;
+}
+.fee-heat__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  background: #DCEAF7;
+  color: #1F5C93;
+}
+.fee-heat__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.fee-heat__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 9px;
+}
+.fee-heat__period,
+.fee-heat__price {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.55;
+}
+.fee-heat__period {
+  background: #fff;
+  border: 1px solid #CFE1F1;
+  color: #1F5C93;
+}
+.fee-heat__price {
+  background: #1F5C93;
+  color: #fff;
+}
+.fee-heat__text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+html[lang="ko"] .fee-heat__text,
+html[lang="ko"] .fee-heat__period,
+html[lang="ko"] .fee-heat__price { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
 
 .fee-panels {
