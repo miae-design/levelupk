@@ -843,6 +843,7 @@ button, input { font-family: inherit; }
   color: var(--body);
 }
 .fcard .btn { margin-top: auto; }
+.fcard:not(:has(.amz)) .btn { margin-top: 14px; }
 .fcard .chips { margin: 0 0 4px; }
 .fcard__actions {
   display: flex;
