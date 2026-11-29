@@ -946,6 +946,24 @@ button, input { font-family: inherit; }
 }
 .venue strong { font-size: 15px; font-weight: 800; color: var(--navy); }
 
+/* 駐車場のご案内（会場カードの下に並べる） */
+.venue__body { min-width: 0; }
+.venue--park { align-items: flex-start; margin-top: 8px; }
+.venue--park .venue__icon { margin-top: 1px; }
+.venue__text { display: block; font-size: 14.5px; line-height: 1.6; }
+.venue__note {
+  margin: 4px 0 0;
+  font-size: 12.2px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.venue__icon--park { background: #FDF1DE; color: #A35B18; }
+html[lang="ja"] .venue__text,
+html[lang="ja"] .venue__note { word-break: auto-phrase; }
+html[lang="ko"] .venue__text,
+html[lang="ko"] .venue__note { word-break: keep-all; overflow-wrap: break-word; }
+
 /* ---------- LINE card ---------- */
 .line-card {
   display: flex;
@@ -2437,6 +2455,19 @@ html[lang="ko"] .fee-note--panel { word-break: keep-all; overflow-wrap: break-wo
   font-weight: 700;
   line-height: 1.55;
   color: var(--muted);
+}
+.offer-card__tag {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 5px 0 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #E8F4E4;
+  color: #2F6B47;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.75;
 }
 .offer__note {
   margin: 12px 0 0;
