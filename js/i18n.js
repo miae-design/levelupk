@@ -170,7 +170,7 @@ window.I18N = {
       g1Title: "3つの割引は、すべて重ねて適用できます",
       r1: "イベントに参加", r1Off: "各 −500円",
       r2: "教会メンバーのご家族", r2Off: "−1,000円",
-      eventNote: "※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービスです。参加したイベントの数だけ重なり、3つすべてに参加すると最大 −1,500円／月になります。イベントへのご出席は毎月確認し、ご出席いただいた月の翌月の受講料に適用されます。",
+      eventNote: "※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービス（子ども礼拝）です。参加したイベントの数だけ重なり、3つすべてに参加すると最大 −1,500円／月になります。イベントへのご出席は毎月確認し、ご出席いただいた月の翌月の受講料に適用されます。",
       r4: "ご家族で同時に受講", r4Off: "−1,000円",
       totalLabel: "最大割引", totalValue: "−3,500円",
       discountScopeBadge: "すべてのレッスンに共通",
@@ -239,6 +239,8 @@ window.I18N = {
       condOnlineText: "教会を通じてセボメ韓国語教室のご案内を受けた方に限り、割引制度（最大 −3,500円）が適用されます。",
       condOutsideTitle: "教会以外の場所でのレッスン",
       condOutsideText: "カフェ・ファミリーレストランなど教会以外の場所で行う場合は、飲み物・お食事代が各自別途かかり、割引は適用されません。",
+      condEventTitle: "イベント割引の対象",
+      condEventNote: "大人クラスのイベント割引（各 −500円・最大 −1,500円／月）は、お子様が教会のイベント（ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービス〈子ども礼拝〉）にご出席された場合、またはご本人がイベントのお手伝い（掃除・キッチンなど）にご参加された場合に適用されます。小さなお子様がいらっしゃらない方は、イベントのお手伝いに加え、教会の礼拝や大人向けの集まりへのご参加も対象となります。",
       condDiscountNote: "※ 対象の割引は、教会イベントへのご参加（各 −500円・最大 −1,500円）、教会メンバーのご家族 −1,000円、ご家族で同時に受講 −1,000円です。詳しくは受講料のご案内をご覧ください。"
     },
     online: {
@@ -496,7 +498,7 @@ window.I18N = {
       g1Title: "All three discounts can be combined",
       r1: "Join a church event", r1Off: "−¥500 each",
       r2: "Family of a church member", r2Off: "−¥1,000",
-      eventNote: "※ The events are Dream Kids Party, Dripper Sunday and Joy Kids Service. The discount stacks for each event you attend — up to −¥1,500 a month with all three. Event attendance is checked monthly, and the discount is applied to the following month's tuition.",
+      eventNote: "※ The events are Dream Kids Party, Dripper Sunday and Joy Kids Service (Children's Service). The discount stacks for each event you attend — up to −¥1,500 a month with all three. Event attendance is checked monthly, and the discount is applied to the following month's tuition.",
       r4: "Family members studying at the same time", r4Off: "−¥1,000",
       totalLabel: "Maximum discount", totalValue: "−¥3,500",
       discountScopeBadge: "Same for every lesson",
@@ -565,6 +567,8 @@ window.I18N = {
       condOnlineText: "The discount system (up to ¥3,500 off) applies only to those who were introduced to the Sebome Korean Class through the church.",
       condOutsideTitle: "Lessons outside the church",
       condOutsideText: "For lessons at a café, family restaurant or any other place outside the church, each person pays for their own drinks and food, and no discount applies.",
+      condEventTitle: "Who the event discount applies to",
+      condEventNote: "For adult classes, the event discount (¥500 each, up to ¥1,500 a month) applies when your child attends the church events (Dream Kids Party, Dripper Sunday, Joy Kids Service [Children's Service]) or when you volunteer at an event (cleaning, kitchen, etc.). If you do not have young children, attending the church's adult worship services or gatherings also qualifies, in addition to event volunteering.",
       condDiscountNote: "※ The discounts are: joining church events (¥500 each, up to ¥1,500), family of a church member (−¥1,000), and family studying at the same time (−¥1,000). See the class fees page for details."
     },
     online: {
@@ -822,7 +826,7 @@ window.I18N = {
       g1Title: "세 가지 할인 모두 중복 적용됩니다",
       r1: "교회 이벤트 참가", r1Off: "1개당 −500엔",
       r2: "교회 멤버 가족", r2Off: "−1,000엔",
-      eventNote: "※ 대상 이벤트는 드림키즈파티·드리퍼 선데이·조이 키즈 서비스입니다. 참가한 이벤트 수만큼 겹쳐서 적용되며, 3개 모두 참가하면 월 최대 −1,500엔입니다. 이벤트 출석은 매월 확인하며, 출석한 달의 다음 달 수강료에 적용됩니다.",
+      eventNote: "※ 대상 이벤트는 드림키즈파티·드리퍼 선데이·조이 키즈 서비스(어린이 예배)입니다. 참가한 이벤트 수만큼 겹쳐서 적용되며, 3개 모두 참가하면 월 최대 −1,500엔입니다. 이벤트 출석은 매월 확인하며, 출석한 달의 다음 달 수강료에 적용됩니다.",
       r4: "가족 동시 수강", r4Off: "−1,000엔",
       totalLabel: "최대 할인", totalValue: "−3,500엔",
       discountScopeBadge: "모든 레슨에 공통",
@@ -891,6 +895,8 @@ window.I18N = {
       condOnlineText: "교회를 통해 새봄에 한국어 교실 안내를 받은 분에만 할인 제도(최대 −3,500엔)가 적용됩니다.",
       condOutsideTitle: "교회 외 장소 레슨",
       condOutsideText: "카페·패밀리레스토랑 등 교회 외의 장소에서 할 경우 각자 본인 음료·식사 비용이 추가로 들며, 할인은 적용되지 않습니다.",
+      condEventTitle: "이벤트 할인 대상",
+      condEventNote: "어른 클래스의 이벤트 할인(각 −500엔·최대 −1,500엔/월)은 자녀가 교회 이벤트(드림키즈파티·드리퍼 선데이·조이 키즈 서비스〈어린이 예배〉)에 참석하거나, 본인이 이벤트 봉사(청소·주방 등)에 참여한 경우에 적용됩니다. 어린 자녀가 없는 분은 이벤트 봉사에 더해 교회의 성인 예배나 모임 참석도 대상이 됩니다.",
       condDiscountNote: "※ 할인은 교회 이벤트 참가(1개당 −500엔·최대 −1,500엔), 교회 멤버 가족 −1,000엔, 가족 동시 수강 −1,000엔입니다. 자세한 내용은 수강료 안내를 봐 주세요."
     },
     online: {

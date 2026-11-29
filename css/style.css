@@ -2813,6 +2813,7 @@ html[lang="ko"] .offer-card__sub { word-break: keep-all; overflow-wrap: break-wo
   background: #FFFCF6;
 }
 .adult-cond__item--warn { background: #FFF6F1; border-color: #F2DFD3; }
+.adult-cond__item--wide { margin-top: 12px; background: #F8FBF4; border-color: #DEEBD6; }
 .adult-cond__label {
   margin: 0 0 4px;
   font-size: 13px;
