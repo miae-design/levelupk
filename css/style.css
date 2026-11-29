@@ -1479,7 +1479,7 @@ html[lang="ko"] .bio-card p { word-break: keep-all; overflow-wrap: anywhere; }
 
 .classes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 14px;
 }
@@ -1500,7 +1500,6 @@ html[lang="ko"] .bio-card p { word-break: keep-all; overflow-wrap: anywhere; }
 }
 .class-card--kids { --dot: #E8613C; }
 .class-card--junior { --dot: #2F7D4A; }
-.class-card--adult { --dot: #C98A12; }
 .class-card h4 {
   margin: 0 0 4px;
   font-size: 1.02rem;
@@ -1535,6 +1534,18 @@ html[lang="ko"] .bio-card p { word-break: keep-all; overflow-wrap: anywhere; }
   border-radius: 10px;
 }
 .classes + .small { margin-top: 16px !important; }
+.adult-note {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #F1F7EF;
+  border: 1px solid #D9E9D7;
+  color: #2C5B3D;
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.75;
+}
+html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
 
 .line-block {
   display: flex;
