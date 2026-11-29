@@ -1028,6 +1028,40 @@ button, input { font-family: inherit; }
   color: var(--muted);
 }
 .venue__icon--park { background: #FDF1DE; color: #A35B18; }
+
+/* 駐車場案内図 */
+.parking-map {
+  margin: 12px auto 0;
+  max-width: 720px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.parking-map__link {
+  display: block;
+  line-height: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.parking-map__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.parking-map__cap {
+  margin: 0;
+  padding: 11px 16px 13px;
+  border-top: 1px solid var(--line);
+  background: #FCFBF7;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+html[lang="ja"] .parking-map__cap { word-break: auto-phrase; }
+html[lang="ko"] .parking-map__cap { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ja"] .venue__text,
 html[lang="ja"] .venue__note { word-break: auto-phrase; }
 html[lang="ja"] .bio-card p,
