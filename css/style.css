@@ -2754,6 +2754,86 @@ html[lang="ko"] .offer-card__sub { word-break: keep-all; overflow-wrap: break-wo
   .offer-card__value { font-size: 1.45rem; }
 }
 
+/* ---------- Adult class fees (church & online) ---------- */
+.fee-cta-row2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.fee-cta-row2 .btn { margin-top: 0; }
+
+.price-opt--off { background: #EFF8F1; border-color: #CFE6D4; }
+.price-opt--off .price-opt__label { color: #2F6B47; }
+.price-opt--off .price-opt__value { color: #1F5C39; }
+.price-opt--off .price-opt__unit { color: #2F6B47; }
+
+.adult-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.adult-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: #fff;
+  background: var(--green);
+}
+.adult-badge--soft {
+  color: #1F5C39;
+  background: #E4F1E8;
+  border: 1px solid #CFE6D4;
+}
+
+.adult-call {
+  margin-top: 14px;
+  padding: 14px 17px;
+  border-radius: 14px;
+  border: 1px solid #D5E9D9;
+  background: linear-gradient(135deg, #EFF8F1, #FBFDFA 80%);
+}
+.adult-call__title { margin: 0; font-size: 14.5px; font-weight: 900; color: #1F5C39; }
+.adult-call__text { margin: 4px 0 0; font-size: 13px; line-height: 1.75; color: #3F4F64; }
+
+.adult-cond { margin-top: 16px; }
+.adult-cond__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.adult-cond__item {
+  padding: 14px 16px;
+  border: 1px solid #ECE6D9;
+  border-radius: 14px;
+  background: #FFFCF6;
+}
+.adult-cond__item--warn { background: #FFF6F1; border-color: #F2DFD3; }
+.adult-cond__label {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.adult-cond__item p:last-child { margin: 0; font-size: 13px; line-height: 1.8; color: #3F4F64; }
+.adult-cond__notes { margin-top: 12px; }
+html[lang="ko"] .adult-call__text,
+html[lang="ko"] .adult-cond__item p,
+html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-word; }
+
+@media (max-width: 900px) {
+  .adult-cond__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .fee-cta-row2 .btn { flex: 1 1 100%; }
+  .adult-badge { font-size: 12px; }
+  .adult-badges { gap: 6px; margin-bottom: 12px; }
+  .adult-call { padding: 13px 15px; }
+}
+
 /* =========================================================
    Responsive
    ========================================================= */
