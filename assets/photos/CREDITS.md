@@ -22,6 +22,7 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 第9巻（すうじ）の 영·공 は、2026-11-26 に、数字の「0」の上下が切れていた Wikimedia Commons の写真（0 zero (12041421074).jpg）から、백・천・만 と同じ体裁で当教室が作った画像（白地に大きな「0」、800×600）に差し替えました。
 第25巻（かぞく）の 언니 は、2026-11-26 に、弟に見える子との写真から、女の子どうしの姉妹に見える写真（ラオスの女の子2人、Basile Morin・CC BY-SA 4.0）に差し替えました。누나 も同じ日に、男の子のほうが大きかった写真から、女の子のほうが大きく男の子が小さい写真（MacGraceSmez・CC BY-SA 4.0）に差し替えました。この2語と 오빠・형・동생 の あわせて5語すべてに、どちらが 언니・오빠・누나・형・동생 かが一目で分かるように、白フチ付きのコーラル色の矢印を、対象の子を隠さない位置に描き足しています（CC BY-SAの写真は改変したことをライセンス欄に明記）。
 第25巻（かぞく）は 2026-11-26 に、15語の構成を 엄마·아빠／할머니·할아버지／외할머니·외할아버지／언니／오빠／누나／형／동생／아기／이모·외삼촌／고모·삼촌／사촌·외사촌／친척／친가／외가 に変えました。このうち 8語（엄마·아빠、할머니·할아버지、외할머니·외할아버지、이모·외삼촌、고모·삼촌、사촌·외사촌、친가、외가）は写真も新しくしました。엄마·아빠 は 両親と赤ちゃんの写真、할머니・할아버지 と 외할머니・외할아버지 は 別の 老夫婦の 写真（たがいに まちがえないように、別の 老夫婦の 写真にしました）、이모·외삼촌 と 고모·삼촌 は 家族の 集まりの 写真に 白フチ付きの コーラル色の 矢印を 2本ずつ 描き足し、사촌·외사촌 は 同年代の 子どもたち、친가・외가 は 祖父母から 子どもまで 集まった 大家族の 写真です。
+第20巻（びょういん・くすり）の 한의원・이비인후과、第21巻（しょくぎょう）の 배우、第23巻（ようちえん・ぶんぐ）の 화장실 は、2026-11-29 に 写真を 追加しました（これらの 4語は、これまでの 병원・약국・제빵사·유치원 と 入れかわりに 追加された ことばです。한의원 は ソウル・キョンドン市場（韓方薬材の 市場）の 薬材店、이비인후과 は 耳鼻咽喉科で 耳を 診察している ようす、배우 は ローマの グローブ座の 舞台に 立つ 女優、화장실 は 仁川国際空港の トイレ（「화장실」の 案内表示つき）の 写真です）。
 
 | 巻 | ファイル | ことば | 元のファイル | 作者 | ライセンス | 出典 |
 |---|---|---|---|---|---|---|
@@ -298,6 +299,8 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 | 第19巻 かでん | v19-kamera.jpg | 카메라（カメラ） | Canon PowerShot A590 IS.jpg | Joe Ravi | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Canon_PowerShot_A590_IS.jpg) |
 | 第19巻 かでん | v19-ieopon.jpg | 이어폰（イヤホン） | Earphones BW 2011-12-10 15-49-08.JPG | Berthold Werner | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Earphones_BW_2011-12-10_15-49-08.JPG) |
 | 第19巻 かでん | v19-rimokeon.jpg | 리모컨（リモコン） | Television remote control - unbranded-4028.jpg | Raimond Spekking | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Television_remote_control_-_unbranded-4028.jpg) |
+| 第20巻 びょういん・くすり | v20-hanuiwon.jpg | 한의원（かんぽういいん） | Korea-Seoul-Gyeongdong Market-03.jpg | Gaël Chardon | CC BY-SA 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Korea-Seoul-Gyeongdong_Market-03.jpg) |
+| 第20巻 びょういん・くすり | v20-ibiinhugwa.jpg | 이비인후과（じびいんこうか） | Лор (10).JPG | NIck Koloskov | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D1%80_(10).JPG) |
 | 第20巻 びょういん・くすり | v20-byeongwon.jpg | 병원（びょういん） | 公立雲南総合病院.JPG | （Boowytakuya） | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:%E5%85%AC%E7%AB%8B%E9%9B%B2%E5%8D%97%E7%B7%8F%E5%90%88%E7%97%85%E9%99%A2.JPG) |
 | 第20巻 びょういん・くすり | v20-yakguk.jpg | 약국（やっきょく） | Generic medicines with the yellow G stripe on pharmacy shelves, São Paulo.jpg | Wilfredor | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves,_S%C3%A3o_Paulo.jpg) |
 | 第20巻 びょういん・くすり | v20-naeka.jpg | 내과（ないか） | Doctor examines patient.jpg | National Cancer Institute (NIH) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Doctor_examines_patient.jpg) |
@@ -320,6 +323,7 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 | 第21巻 しょくぎょう | v21-gyeongchalgwan.jpg | 경찰관（けいさつかん） | Officer Justin Hare.jpg | New Mexico State Police | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Officer_Justin_Hare.jpg) |
 | 第21巻 しょくぎょう | v21-sobanggwan.jpg | 소방관（しょうぼうし） | The Woman Firefighter Yellow Helmet (49998645921).jpg | Pedro Ribeiro Simões from Lisboa, Portugal | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:The_Woman_Firefighter_Yellow_Helmet_(49998645921).jpg) |
 | 第21巻 しょくぎょう | v21-yorisa.jpg | 요리사（コックさん） | Flickr - Official U.S. Navy Imagery - Sailors cook dinner.jpg | Nick C. Scott (U.S. Navy) | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Sailors_cook_dinner.jpg) |
+| 第21巻 しょくぎょう | v21-baeu.jpg | 배우（はいゆう） | Actresses on the stage of the Globe Theatre in Rome.jpg | Albarubescens | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Actresses_on_the_stage_of_the_Globe_Theatre_in_Rome.jpg) |
 | 第21巻 しょくぎょう | v21-jeppangsa.jpg | 제빵사（パンやさん） | Bakers at work, 2013.jpg | Jarkko Laine | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Bakers_at_work,_2013.jpg) |
 | 第21巻 しょくぎょう | v21-gasu.jpg | 가수（かしゅ） | DSC 7919 A singer performs on stage at the Central Pattaya Beach Food Festival holding a microphone and delivering a song under the event lights.jpg | PattayaPatrol | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:DSC_7919_A_singer_performs_on_stage_at_the_Central_Pattaya_Beach_Food_Festival_holding_a_microphone_and_delivering_a_song_under_the_event_lights.jpg) |
 | 第21巻 しょくぎょう | v21-undongseonsu.jpg | 운동선수（スポーツせんしゅ） | Umut Cakmak athletics training 2025.jpg | UMUT ÇAKMAKK | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Umut_Cakmak_athletics_training_2025.jpg) |
@@ -343,6 +347,7 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 | 第22巻 やさい | v22-beoseot.jpg | 버섯（きのこ） | Boletus edulis 2026 G1.jpg | George Chernilevsky | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Boletus_edulis_2026_G1.jpg) |
 | 第22巻 やさい | v22-sigeumchi.jpg | 시금치（ほうれんそう） | Spinach leaves.jpg | Nillerdk | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg) |
 | 第22巻 やさい | v22-beurokolli.jpg | 브로콜리（ブロッコリー） | Broccoli spoilage day 03 (2026-11-12) - 02.jpg | Brassica Observer | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Broccoli_spoilage_day_03_(2026-11-12)_-_02.jpg) |
+| 第23巻 ようちえん・ぶんぐ | v23-hwajangsil.jpg | 화장실（トイレ） | Incheon International Airport toilet.jpg | 사랑 | Public domain（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_toilet.jpg) |
 | 第23巻 ようちえん・ぶんぐ | v23-yuchiwon.jpg | 유치원（ようちえん） | Children in kindergarten school playing.jpg | Walton LaVonda, U.S. Fish and Wildlife Service | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Children_in_kindergarten_school_playing.jpg) |
 | 第23巻 ようちえん・ぶんぐ | v23-gyosil.jpg | 교실（きょうしつ） | 3A 665.jpg | Escuela16de17 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:3A_665.jpg) |
 | 第23巻 ようちえん・ぶんぐ | v23-chilpan.jpg | 칠판（こくばん） | 一個時刻入面葵循物理堂嘅黑板.png | Pingdo | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:%E4%B8%80%E5%80%8B%E6%99%82%E5%88%BB%E5%85%A5%E9%9D%A2%E8%91%B5%E5%BE%AA%E7%89%A9%E7%90%86%E5%A0%82%E5%98%85%E9%BB%91%E6%9D%BF.png) |
