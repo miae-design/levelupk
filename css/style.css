@@ -690,14 +690,16 @@ button, input { font-family: inherit; }
   -webkit-backdrop-filter: blur(4px);
 }
 
-/* セボメ教室ヒーロー：새봄에 公式シンボルロゴ（白い円形の台座で縁取り） */
+/* セボメ教室ヒーロー：새봄에 公式シンボルロゴ（白い角丸スクエアの台座で縁取り） */
 .dhero__icon.dhero__icon--brand {
-  border-radius: 50%;
-  background: #fff;
-  border-color: rgba(255, 255, 255, .9);
-  box-shadow: 0 2px 10px rgba(10, 40, 25, .18);
-  padding: 4px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 3px 12px rgba(10, 40, 25, .22);
+  padding: 7px;
   box-sizing: border-box;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .dhero__icon--brand img {
   display: block;
@@ -3012,6 +3014,7 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
   .dhero--compact { padding-bottom: 44px; }
   .dhero__content { gap: 14px; align-items: flex-start; }
   .dhero__icon { border-radius: 16px; }
+  .dhero__icon.dhero__icon--brand { border-radius: 15px; padding: 6px; }
   .dhero__title { font-size: 1.6rem; }
   .dhero__lead { font-size: 14px; }
   .dhero__actions .btn { flex: 1 1 100%; }
@@ -3029,6 +3032,7 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
   .fact { padding: 13px 14px; }
   .fact__value { font-size: .94rem; }
   .dhero__icon { width: 50px; height: 50px; }
+  .dhero__icon.dhero__icon--brand { border-radius: 13px; padding: 5px; }
 }
 
 /* iOS/Android で入力時にズームしないよう 16px 以上を維持 */
