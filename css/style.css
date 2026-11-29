@@ -894,11 +894,11 @@ button, input { font-family: inherit; }
   transition: border-color .18s ease, color .18s ease, background .18s ease;
 }
 .amz__link::after {
-  content: "↗";
+  content: "";
   flex: none;
-  font-size: 13px;
-  font-weight: 900;
-  color: #B8431F;
+  width: 12px;
+  height: 12px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8431F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-8.5 8.5'/%3E%3Cpath d='M18 14.5V19a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V7.5A1.5 1.5 0 015 6h4.5'/%3E%3C/svg%3E");
 }
 .amz__link:hover { border-color: var(--coral); background: #FFF8F4; color: var(--coral-dark); }
 .chips--soft li {
