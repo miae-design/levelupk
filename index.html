@@ -6,6 +6,30 @@
 <title>Level Up K with MiAe Ssem｜韓国語教室・オンライン・オリジナル教材</title>
 <meta name="description" content="福島県郡山市の韓国語教室「セボメ韓国語教室」とオンラインレッスン、Amazonで販売中のオリジナル教材・音声を紹介する Level Up K with MiAe Ssem の公式サイトです。">
 <meta name="theme-color" content="#0E2B52">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQSEK3SPGJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DQSEK3SPGJ');
+/* GA4: ハッシュルーティング（#sebome など）の画面移動もページビューとして送る。
+   初回表示は gtag('config') が送るので、hashchange のときだけ送る（二重送信しない）。 */
+(function () {
+  if (typeof gtag !== 'function') return;
+  var sent = location.pathname + location.hash;
+  window.addEventListener('hashchange', function () {
+    var path = location.pathname + location.hash;
+    if (path === sent) return;
+    sent = path;
+    gtag('event', 'page_view', {
+      page_location: location.href,
+      page_path: path,
+      page_title: document.title
+    });
+  });
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Level Up K with MiAe Ssem">
 <meta property="og:description" content="韓国語が、もっと楽しくなる。教室・オンライン・オリジナル教材&動画">
