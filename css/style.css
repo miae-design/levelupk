@@ -1005,6 +1005,19 @@ button, input { font-family: inherit; }
   display: grid;
   place-items: center;
   flex: 0 0 auto;
+  overflow: hidden;
+}
+/* 会場：教会の外観写真をアイコン枠いっぱいに敷く */
+.venue__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.venue__icon--photo {
+  background: #DCE9F4;
+}
+.venue__icon--photo img {
+  object-fit: cover;
 }
 .venue__label {
   display: block;
@@ -1028,6 +1041,16 @@ button, input { font-family: inherit; }
   color: var(--muted);
 }
 .venue__icon--park { background: #FDF1DE; color: #A35B18; }
+/* 駐車場：教会の公式ロゴ（透過PNG）がつぶれないように余白をとって収める */
+.venue__icon--logo {
+  background: #fff;
+  border: 1px solid #E1EEE4;
+}
+.venue__icon--logo img {
+  object-fit: contain;
+  padding: 3px;
+  box-sizing: border-box;
+}
 
 /* 駐車場案内図 */
 .parking-map {
