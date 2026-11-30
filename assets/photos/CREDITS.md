@@ -393,5 +393,15 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 | 第25巻 かぞく | v25-chincheok.jpg | 친척（しんせき） | Family Photo 3 Generations.jpg | Calabriafamilywines | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Family_Photo_3_Generations.jpg) |
 | 第25巻 かぞく | v25-chinga.jpg | 친가（ちちかたのかぞく） | Whole Korean family around the table | -Jérôme- | CC BY 2.0 | [Flickr](https://www.flickr.com/photos/76474448@N00/10089610655) |
 | 第25巻 かぞく | v25-oega.jpg | 외가（ははかたのかぞく） | Dutch family bbq.jpg | Adrem68 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Dutch_family_bbq.jpg) |
+## 2026-12-01 追加 — 第7巻 새 낱말 `들판`・`노을`
+
+第7巻（そら・じめん・うみ）の ことばが `하늘`・`바다` から `들판`・`노을` に かわり、
+その 2語の 実物写真を 追加しました（800×600・4:3に トリミング）。
+
+| 巻 | ファイル | ことば | 元のファイル | 作者 | ライセンス | 出典 |
+|---|---|---|---|---|---|---|
+| 第7巻 そら・じめん・うみ | v7-deulpan.jpg | 들판（のはら） | Wanju county (autumn rice field ready for harvesting near Gui Lake)..JPG | Shamus7792003 | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Wanju_county_(autumn_rice_field_ready_for_harvesting_near_Gui_Lake)..JPG) |
+| 第7巻 そら・じめん・うみ | v7-noeul.jpg | 노을（ゆうやけ） | Korea-Gyeongju-Sunset. on rice.jpg | Andrew Bell | CC BY 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Sunset._on_rice.jpg) |
+
 ※ 写真はすべて原典のライセンスに従って利用しています。CC BY-SA の写真は同ライセンスの下で
 再配布されます。差し替え・削除のときは `cards.html` の `PHOTOS` とこの表を更新してください。

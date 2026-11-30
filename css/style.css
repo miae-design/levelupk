@@ -829,6 +829,7 @@ button, input { font-family: inherit; }
 }
 .fcard__icon--coral { background: #FDECE6; color: var(--coral); }
 .fcard__icon--gold { background: #FBF0D8; color: #A9710A; }
+.fcard__icon--mint { background: #E4F2EA; color: #2F6A52; }
 .fcard h3 {
   margin: 0 0 8px;
   font-size: 1.05rem;
