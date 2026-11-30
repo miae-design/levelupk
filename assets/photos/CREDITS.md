@@ -403,5 +403,23 @@ CC BY / CC BY-SA の写真は、カードの下に「写真：作者 ／ Wikimed
 | 第7巻 そら・じめん・うみ | v7-deulpan.jpg | 들판（のはら） | Wanju county (autumn rice field ready for harvesting near Gui Lake)..JPG | Shamus7792003 | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Wanju_county_(autumn_rice_field_ready_for_harvesting_near_Gui_Lake)..JPG) |
 | 第7巻 そら・じめん・うみ | v7-noeul.jpg | 노을（ゆうやけ） | Korea-Gyeongju-Sunset. on rice.jpg | Andrew Bell | CC BY 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Korea-Gyeongju-Sunset._on_rice.jpg) |
 
+## 2026-12-01 追加 — 450장 ことばカードの 새 낱말 사진
+
+450장 링 단어카드에 맞춰 새로 들어간 낱말·분리 낱말의 실물 사진입니다(800×600·4:3にトリミング).
+
+| 巻 | ファイル | ことば | 元のファイル | 作者 | ライセンス | 出典 |
+|---|---|---|---|---|---|---|
+| 第2巻 しょくぶつ | v2-sagyejeol.jpg | 사계절（しき） | Schildau Maulbeerbaum Collage.jpg | Radler59 | CC BY-SA 3.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Schildau_Maulbeerbaum_Collage.jpg) |
+| 第7巻 そら・じめん・うみ | v7-gyegok.jpg | 계곡（たにがわ） | Mountain stream among boulders and spruces, Retezat Mountains (IMG 4371).jpg | Tomasz Chralowicz | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Mountain_stream_among_boulders_and_spruces,_Retezat_Mountains_(IMG_4371).jpg) |
+| 第13巻 ふく・かばん・くつ | v13-ot.jpg | 옷（ふく） | Kledingruil kledingrek.jpg | Little Green Dress | CC BY 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Kledingruil_kledingrek.jpg) |
+| 第13巻 ふく・かばん・くつ | v13-sinbal.jpg | 신발（くつ） | 小学校入学式の下駄箱 (5601542183).jpg | 克年 三沢 from 山形市, 日本 | CC BY 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A5%E5%AD%A6%E5%BC%8F%E3%81%AE%E4%B8%8B%E9%A7%84%E7%AE%B1_(5601542183).jpg) |
+| 第13巻 ふく・かばん・くつ | v13-janggap.jpg | 장갑（てぶくろ） | Mittens (USA.), 19th century (CH 18497947).jpg | Unknown artist | Public domain（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Mittens_(USA.),_19th_century_(CH_18497947).jpg) |
+| 第13巻 ふく・かばん・くつ | v13-mokdori.jpg | 목도리（マフラー） | Knit cap and loop scarf set.jpg | Tobias ToMar Maier | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Knit_cap_and_loop_scarf_set.jpg) |
+| 第13巻 ふく・かばん・くつ | v13-seullipeo.jpg | 슬리퍼（スリッパ） | 2023 Kapcie.jpg | Jacek Halicki | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:2023_Kapcie.jpg) |
+| 第17巻 うちゅう | v17-taeyang.jpg | 태양（たいよう） | Bright Shades Of Sky Ans Sparkling Sun , Aligarh.jpg | Khanahmedsam | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Bright_Shades_Of_Sky_Ans_Sparkling_Sun_,_Aligarh.jpg) |
+| 第23巻 ようちえん・ぶんぐ | v23-hagyongpum.jpg | 학용품（がくようひん） | School Supplies.jpg | TheUltimateGrass | CC0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:School_Supplies.jpg) |
+| 第24巻 おもちゃ・ゆうぐ | v24-jangnangam.jpg | 장난감（おもちゃ） | Colorful collection of building blocks with a yellow clock amidst scattered toys on a table.jpg | Shixart1985 | CC BY 2.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Colorful_collection_of_building_blocks_with_a_yellow_clock_amidst_scattered_toys_on_a_table.jpg) |
+| 第24巻 おもちゃ・ゆうぐ | v24-norigigu.jpg | 놀이기구（ゆうぐ） | Colorful Playground Equipment in the Park.jpg | PAULIX04 | CC BY-SA 4.0（トリミング） | [Commons](https://commons.wikimedia.org/wiki/File:Colorful_Playground_Equipment_in_the_Park.jpg) |
+
 ※ 写真はすべて原典のライセンスに従って利用しています。CC BY-SA の写真は同ライセンスの下で
 再配布されます。差し替え・削除のときは `cards.html` の `PHOTOS` とこの表を更新してください。
