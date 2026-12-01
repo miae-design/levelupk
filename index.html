@@ -12,23 +12,10 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-DQSEK3SPGJ');
-/* GA4: ハッシュルーティング（#sebome など）の画面移動もページビューとして送る。
-   初回表示は gtag('config') が送るので、hashchange のときだけ送る（二重送信しない）。 */
-(function () {
-  if (typeof gtag !== 'function') return;
-  var sent = location.pathname + location.hash;
-  window.addEventListener('hashchange', function () {
-    var path = location.pathname + location.hash;
-    if (path === sent) return;
-    sent = path;
-    gtag('event', 'page_view', {
-      page_location: location.href,
-      page_path: path,
-      page_title: document.title
-    });
-  });
-})();
+/* GA4: セクション別（#sebome / #sebome-fees / #online など）の page_view は
+   js/app.js の trackView() が画面名・タイトル付きで送る。
+   ここで自動送信すると「/」の page_view が重複するので止めておく。 */
+gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 </script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Level Up K with MiAe Ssem">

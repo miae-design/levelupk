@@ -124,10 +124,60 @@
       }
     }
     initialRoute = false;
+
+    trackView(target);
   }
 
   function route(focusHeading) {
     showView(currentView(), focusHeading);
+  }
+
+  /* ---------- analytics (GA4) ---------- */
+  /* 画面（#sebome / #sebome-fees / #sebome-adult / #online / #books / #audio / #profile）ごとに
+     page_view を送る。GA4 は初期表示の page_location から #より後ろを落とすため、
+     page_location と page_title を画面名つきで上書きして「セクション別」に見られるようにする。
+     同じ画面が連続で来たときは送らない（重複発火の防止）。 */
+  var GA_MEASUREMENT_ID = "G-DQSEK3SPGJ";
+  var BRAND = "Level Up K with MiAe Ssem";
+  var VIEW_TITLE_KEYS = {
+    home: "meta.title",
+    books: "books.title",
+    audio: "audio.title",
+    sebome: "sebome.title",
+    "sebome-fees": "fees.title",
+    "sebome-adult": "adult.title",
+    online: "online.title",
+    profile: "profile.title"
+  };
+  var lastTrackedView = null;
+  var lastTrackedAt = 0;
+
+  function viewTitle(view) {
+    var label = t(VIEW_TITLE_KEYS[view] || "meta.title");
+    if (view === "home") return label || document.title;
+    return (label ? label + "｜" : "") + BRAND;
+  }
+
+  function trackView(view) {
+    if (typeof window.gtag !== "function") return;
+
+    /* #main のような画面ではないアンカーはページビューに数えない */
+    var hash = (location.hash || "").replace("#", "");
+    if (hash && VIEWS.indexOf(hash) === -1) return;
+
+    var now = Date.now();
+    if (view === lastTrackedView && now - lastTrackedAt < 1500) return;
+    lastTrackedView = view;
+    lastTrackedAt = now;
+
+    var path = location.pathname + (view === "home" ? "" : "#" + view);
+    window.gtag("event", "page_view", {
+      send_to: GA_MEASUREMENT_ID,
+      page_location: location.origin + path,
+      page_title: viewTitle(view),
+      section: view,
+      language: lang
+    });
   }
 
   /* ---------- splash ---------- */
