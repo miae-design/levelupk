@@ -155,6 +155,7 @@
   };
   var lastTrackedView = null;
   var lastTrackedAt = 0;
+  var firstRoute = true;
 
   /* page_title は表示言語に関係なく日本語で固定する（同じセクションが言語ごとに
      別の行へ分かれないようにするため）。表示言語は language パラメータで送る。 */
@@ -171,6 +172,12 @@
     /* #main のような画面ではないアンカーはページビューに数えない */
     var hash = (location.hash || "").replace("#", "");
     if (hash && VIEWS.indexOf(hash) === -1) return;
+
+    /* 初回の home は gtag の自動 page_view（ページロード計測）が「/」で数えるので重ねて送らない */
+    if (firstRoute) {
+      firstRoute = false;
+      if (view === "home") return;
+    }
 
     var now = Date.now();
     if (view === lastTrackedView && now - lastTrackedAt < 1500) return;
