@@ -183,7 +183,8 @@
       page_location: location.origin + path,
       page_title: viewTitle(view),
       section: view,
-      language: lang
+      /* GA4 の予約パラメータ「language」は送れないため content_language にする */
+      content_language: lang
     });
   }
 
