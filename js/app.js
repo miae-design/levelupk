@@ -170,7 +170,7 @@
     lastTrackedView = view;
     lastTrackedAt = now;
 
-    var path = location.pathname + (view === "home" ? "" : "#" + view);
+    var path = location.pathname + (location.search || "") + (view === "home" ? "" : "#" + view);
     window.gtag("event", "page_view", {
       send_to: GA_MEASUREMENT_ID,
       page_location: location.origin + path,
