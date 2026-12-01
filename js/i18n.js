@@ -66,17 +66,13 @@ window.I18N = {
       placeholder: "パスワードを入力",
       button: "開く",
       error: "パスワードが違います。書籍の記載をご確認ください。",
-      hintLabel: "サンプル用パスワード",
-      hint: "sebome2027",
-      hintNote: "※ これはサンプルです。公開前に GUIDE_KO.md の手順で必ず変更してください。",
       unlockedTitle: "音声を選んでください",
       unlockedLead: "書籍の課番号に合わせて、聴きたい音声を選んでください。",
       sample: "サンプル",
       ready: "準備中",
       playLabel: "再生",
       pauseLabel: "一時停止",
-      privacy: "このページでは、氏名・メールアドレスなどの個人情報を入力・収集しません。",
-      audioNote: "音声ファイルは audio フォルダに入っています。ファイルを置くと、この画面ですぐ再生できます。"
+      privacy: "このページでは、氏名・メールアドレスなどの個人情報を入力・収集しません。"
     },
 
 
@@ -403,17 +399,13 @@ window.I18N = {
       placeholder: "Enter password",
       button: "Open",
       error: "That password is not correct. Please check your book.",
-      hintLabel: "Sample password",
-      hint: "sebome2027",
-      hintNote: "※ This is a sample. Before publishing, change it by following GUIDE_KO.md.",
       unlockedTitle: "Choose a track",
       unlockedLead: "Pick the audio that matches the lesson number in your book.",
       sample: "Sample",
       ready: "Coming soon",
       playLabel: "Play",
       pauseLabel: "Pause",
-      privacy: "This page does not ask for or collect any personal information, such as your name or email address.",
-      audioNote: "Audio files live in the audio folder. Add a file and it plays here right away."
+      privacy: "This page does not ask for or collect any personal information, such as your name or email address."
     },
     pay: {
       kicker: "PAYMENT",
@@ -737,17 +729,13 @@ window.I18N = {
       placeholder: "비밀번호 입력",
       button: "열기",
       error: "비밀번호가 다릅니다. 책에 적힌 내용을 확인해 주세요.",
-      hintLabel: "샘플용 비밀번호",
-      hint: "sebome2027",
-      hintNote: "※ 샘플입니다. 공개 전에 GUIDE_KO.md 순서대로 꼭 변경해 주세요.",
       unlockedTitle: "음원을 선택해 주세요",
       unlockedLead: "책의 과 번호에 맞춰 듣고 싶은 음원을 골라 주세요.",
       sample: "샘플",
       ready: "준비 중",
       playLabel: "재생",
       pauseLabel: "일시정지",
-      privacy: "이 페이지에서는 이름·이메일 등 개인정보를 입력받거나 수집하지 않습니다.",
-      audioNote: "음원 파일은 audio 폴더에 있습니다. 파일을 넣으면 이 화면에서 바로 재생됩니다."
+      privacy: "이 페이지에서는 이름·이메일 등 개인정보를 입력받거나 수집하지 않습니다."
     },
     pay: {
       kicker: "PAYMENT",

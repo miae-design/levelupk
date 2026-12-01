@@ -1,15 +1,14 @@
 /* =========================================================
    Level Up K with MiAe Ssem — app.js
    ---------------------------------------------------------
-   ★ KDP 음원 비밀번호는 아래 CONFIG.audioPassword 에서 바꿉니다.
-   ★ 음원 파일은 audio 폴더에 넣고, CONFIG.tracks 에 파일 이름을 적습니다.
+   ★ 음원 비밀번호는 아래 CONFIG.audioPassword 에서 관리합니다.
    ========================================================= */
 (function () {
   "use strict";
 
   var CONFIG = {
-    audioPassword: "sebome2027",
-    /* 결제: Stripe/STORES 결제 링크와 QR 이미지 (GUIDE_KO.md 8장 참고) */
+    audioPassword: "levelupk2027",
+    /* 결제: Stripe/STORES 결제 링크와 QR 이미지 */
     checkoutUrl: "",   /* 예: "https://buy.stripe.com/xxxx" 또는 STORES 상품 URL */
     checkoutQr: "",    /* 예: "assets/payment-qr.png" */
     tracks: [
@@ -30,7 +29,7 @@
 
   var LANG_KEY = "levelupk_lang";
   var SPLASH_KEY = "levelupk_splash_seen";
-  var AUDIO_KEY = "levelupk_audio_ok";
+  var AUDIO_KEY = "levelupk_audio_ok_2027";
   var VIEWS = ["home", "books", "audio", "sebome", "sebome-fees", "sebome-adult", "online", "profile"];
 
   var lang = "ja";
@@ -252,12 +251,10 @@
 
   function unlockAudio(animate) {
     var gate = $("#audio-gate");
-    var hint = $(".hint");
     var panel = $("#audio-player");
     if (!panel) return;
 
     if (gate) gate.setAttribute("hidden", "");
-    if (hint) hint.setAttribute("hidden", "");
     panel.removeAttribute("hidden");
     safeSet(window.sessionStorage, AUDIO_KEY, "1");
 
