@@ -37,11 +37,15 @@
   var currentTrack = -1;
 
   /* ---------- helpers ---------- */
-  function t(key) {
-    var dict = (window.I18N && window.I18N[lang]) || {};
+  function lookup(dict, key) {
     return key.split(".").reduce(function (obj, part) {
       return obj && obj[part] !== undefined ? obj[part] : undefined;
-    }, dict);
+    }, dict || {});
+  }
+
+  function t(key) {
+    var dict = (window.I18N && window.I18N[lang]) || {};
+    return lookup(dict, key);
   }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -152,8 +156,11 @@
   var lastTrackedView = null;
   var lastTrackedAt = 0;
 
+  /* page_title は表示言語に関係なく日本語で固定する（同じセクションが言語ごとに
+     別の行へ分かれないようにするため）。表示言語は language パラメータで送る。 */
   function viewTitle(view) {
-    var label = t(VIEW_TITLE_KEYS[view] || "meta.title");
+    var ja = (window.I18N && window.I18N.ja) || {};
+    var label = lookup(ja, VIEW_TITLE_KEYS[view] || "meta.title");
     if (view === "home") return label || document.title;
     return (label ? label + "｜" : "") + BRAND;
   }
