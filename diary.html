@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다이어리 Vol.1 音声｜Level Up K with MiAe Ssem</title>
-<meta name="description" content="手帳「Level Up K Diary Vol.1（1月〜6月・96ページ）」のQRコードから開く音声ページです。月のことば・週のことば・病院や薬局のひとことを、韓国語と日本語の意味で確認できます。">
+<meta name="description" content="手帳「Level Up K Diary Vol.1（1月〜6月・96ページ）」のQRコードから開く音声ページです。月のことば・週のことば・病院や薬局のひとこと・単語帳を、韓国語と日本語（英語版は英語）の意味で確認できます。">
 <meta name="theme-color" content="#0E2B52">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQSEK3SPGJ"></script>
@@ -17,7 +17,7 @@ gtag('config', 'G-DQSEK3SPGJ');
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="다이어리 Vol.1 音声｜Level Up K with MiAe Ssem">
-<meta property="og:description" content="手帳のQRコードから、そのページの韓国語の音声を。韓国語と日本語の意味つき。">
+<meta property="og:description" content="手帳のQRコードから、そのページの韓国語の音声を。韓国語と意味つき。">
 <meta property="og:image" content="assets/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png" type="image/png">
@@ -26,7 +26,7 @@ gtag('config', 'G-DQSEK3SPGJ');
 <link rel="stylesheet" href="css/diary.css">
 </head>
 <body class="diary-page">
-<a class="skip-link" href="#diary-main">メインコンテンツへ</a>
+<a class="skip-link" href="#diary-main" data-i18n="skip">メインコンテンツへ</a>
 
 <!-- ============ Header ============ -->
 <header class="site-header">
@@ -38,8 +38,12 @@ gtag('config', 'G-DQSEK3SPGJ');
     <div class="dhead">
       <a class="dhead__link" href="index.html">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
-        <span>教室サイトへ</span>
+        <span data-i18n="headerHome">教室サイトへ</span>
       </a>
+      <div class="lang" role="group" aria-label="表示する言語" data-i18n-aria="langAria">
+        <button type="button" class="lang__btn is-active" data-lang="ja" aria-pressed="true">JP</button>
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -50,12 +54,9 @@ gtag('config', 'G-DQSEK3SPGJ');
     <!-- ============ Hero ============ -->
     <section class="dhero">
       <div class="dhero__inner">
-        <p class="dhero__kicker">手帳の音声 ／ 다이어리 음성</p>
-        <h1 class="dhero__title">
-          다이어리 Vol.1 音声
-          <span>1月〜6月・96ページの手帳「Level Up K Diary」</span>
-        </h1>
-        <p class="dhero__lead">
+        <p class="dhero__kicker" data-i18n="kicker">手帳の音声 ／ 다이어리 음성</p>
+        <h1 class="dhero__title" data-i18n-html="title">다이어리 Vol.1 音声<span>1月〜6月・96ページの手帳「Level Up K Diary」</span></h1>
+        <p class="dhero__lead" data-i18n-html="lead">
           手帳のページにある QR コードを読み取ると、そのページの韓国語の音声が聞けます。
           画面には<strong>韓国語と日本語の意味</strong>を出しています。韓国語の下にカナの読みはつけていません。
         </p>
@@ -67,7 +68,7 @@ gtag('config', 'G-DQSEK3SPGJ');
       <div class="dcard__top">
         <span class="dtag" id="d-tag">手帳の基本ことば</span>
         <span class="dpage" id="d-page">p.3</span>
-        <span class="dnow" id="d-now" hidden>表示中</span>
+        <span class="dnow" id="d-now" hidden data-i18n="now">表示中</span>
       </div>
 
       <p class="dkr" id="d-kr" lang="ko">수첩 기본 단어 38개</p>
@@ -77,7 +78,7 @@ gtag('config', 'G-DQSEK3SPGJ');
       <ol class="dmed" id="d-med" hidden></ol>
 
       <div class="dja" id="d-ja-box">
-        <p class="dja__label">日本語の意味</p>
+        <p class="dja__label" data-i18n="meaningLabel">日本語の意味</p>
         <p class="dja__text" id="d-ja">手帳の基本ことば 38語</p>
       </div>
 
@@ -87,7 +88,7 @@ gtag('config', 'G-DQSEK3SPGJ');
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4.5-3.6v12.2L7 14.5H4z"/><path d="M15.5 9a4.2 4.2 0 010 6M18.5 6.4a8 8 0 010 11.2"/></svg>
           </span>
           <div>
-            <h2 id="daudio-title">音声で聞く ／ 듣기</h2>
+            <h2 id="daudio-title" data-i18n="audioTitle">音声で聞く ／ 듣기</h2>
             <p class="daudio__caption" id="d-audio-caption">手帳の基本ことばの音声</p>
           </div>
         </div>
@@ -99,7 +100,7 @@ gtag('config', 'G-DQSEK3SPGJ');
           </button>
           <div class="dplayer__body">
             <audio class="dplayer__audio" id="d-audio" controls preload="none"></audio>
-            <p class="dplayer__hint">大きな音で聞くときは、端末の音量にご注意ください。</p>
+            <p class="dplayer__hint" data-i18n="playHint">大きな音で聞くときは、端末の音量にご注意ください。</p>
           </div>
         </div>
 
@@ -108,22 +109,22 @@ gtag('config', 'G-DQSEK3SPGJ');
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2h.01"/></svg>
           </span>
           <p id="d-pending-text">
-            音声準備中（まもなく公開）
-            <span>음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。</span>
+            <span class="dtip" data-i18n="pendingTitle">音声準備中（まもなく公開）</span>
+            <span class="dsub" data-i18n="pendingSub">음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。</span>
           </p>
         </div>
       </section>
     </article>
 
     <!-- ============ Prev / next ============ -->
-    <nav class="dnav" aria-label="ことばを移動する">
+    <nav class="dnav" aria-label="ことばを移動する" data-i18n-aria="navAria">
       <button class="dnav__btn" id="d-prev" type="button">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        <span>まえ</span>
+        <span data-i18n="prev">まえ</span>
       </button>
-      <p class="dnav__hint" id="d-hint" aria-live="polite">1 / 34</p>
+      <p class="dnav__hint" id="d-hint" aria-live="polite">1 / 36</p>
       <button class="dnav__btn" id="d-next" type="button">
-        <span>つぎ</span>
+        <span data-i18n="next">つぎ</span>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </nav>
@@ -131,16 +132,17 @@ gtag('config', 'G-DQSEK3SPGJ');
     <!-- ============ List ============ -->
     <section class="dlist" id="dlist" aria-labelledby="dlist-title">
       <div class="dlist__head">
-        <h2 id="dlist-title">一覧から選ぶ <span lang="ko">／ 목록에서 고르기</span></h2>
-        <p>全部で 34 のことば。手帳のページ番号と同じ並びです。</p>
+        <h2 id="dlist-title" data-i18n-html="listTitle">一覧から選ぶ <span lang="ko">／ 목록에서 고르기</span></h2>
+        <p data-i18n="listSub">全部で 36 のことば。手帳のページ番号と同じ並びです。</p>
       </div>
 
-      <div class="dtabs" role="group" aria-label="種類で絞り込む">
-        <button class="dtab" type="button" data-kind="all" aria-pressed="true">すべて<span>34</span></button>
-        <button class="dtab" type="button" data-kind="basic" aria-pressed="false">基本単語<span>1</span></button>
-        <button class="dtab" type="button" data-kind="month" aria-pressed="false">月のことば<span>6</span></button>
-        <button class="dtab" type="button" data-kind="week" aria-pressed="false">週のことば<span>26</span></button>
-        <button class="dtab" type="button" data-kind="med" aria-pressed="false">病院・薬局<span>1</span></button>
+      <div class="dtabs" role="group" aria-label="種類で絞り込む" data-i18n-aria="tabsAria">
+        <button class="dtab" type="button" data-kind="all" aria-pressed="true"><b data-i18n="tabAll">すべて</b><span data-count="all">36</span></button>
+        <button class="dtab" type="button" data-kind="basic" aria-pressed="false"><b data-i18n="tabBasic">基本単語</b><span data-count="basic">1</span></button>
+        <button class="dtab" type="button" data-kind="month" aria-pressed="false"><b data-i18n="tabMonth">月のことば</b><span data-count="month">6</span></button>
+        <button class="dtab" type="button" data-kind="week" aria-pressed="false"><b data-i18n="tabWeek">週のことば</b><span data-count="week">26</span></button>
+        <button class="dtab" type="button" data-kind="med" aria-pressed="false"><b data-i18n="tabMed">病院・薬局</b><span data-count="med">1</span></button>
+        <button class="dtab" type="button" data-kind="sched" aria-pressed="false"><b data-i18n="tabSched">単語帳</b><span data-count="sched">2</span></button>
       </div>
 
       <div class="dgroups" id="dgroups"></div>
@@ -148,17 +150,17 @@ gtag('config', 'G-DQSEK3SPGJ');
 
     <!-- ============ How to ============ -->
     <section class="dhowto">
-      <h2>つかいかた</h2>
+      <h2 data-i18n="howtoTitle">つかいかた</h2>
       <ul>
-        <li>手帳の QR コードを読み取ると、このページがそのページのことばで開きます。</li>
-        <li>「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。</li>
-        <li>韓国語の下にカナの読みはつけていません。まず音を聞いて、声に出してまねしてみましょう。</li>
+        <li data-i18n="howto1">手帳の QR コードを読み取ると、このページがそのページのことばで開きます。</li>
+        <li data-i18n="howto2">「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。</li>
+        <li data-i18n="howto3">韓国語の下にカナの読みはつけていません。まず音を聞いて、声に出してまねしてみましょう。</li>
       </ul>
     </section>
 
     <div class="dnext">
-      <a class="btn btn--navy" href="index.html">教室サイトへ戻る</a>
-      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com">お問い合わせ</a>
+      <a class="btn btn--navy" href="index.html" data-i18n="back">教室サイトへ戻る</a>
+      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com" data-i18n="contact">お問い合わせ</a>
     </div>
 
   </div>
@@ -168,10 +170,10 @@ gtag('config', 'G-DQSEK3SPGJ');
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
       <img src="assets/icon.png" alt="" width="256" height="256" loading="lazy">
-      <p><strong>Level Up K</strong> with MiAe Ssem<br><span>教室・オンライン・オリジナル教材</span></p>
+      <p><strong>Level Up K</strong> with MiAe Ssem<br><span data-i18n="footerSub">教室・オンライン・オリジナル教材</span></p>
     </div>
     <div class="site-footer__links">
-      <a href="index.html">ホーム</a>
+      <a href="index.html" data-i18n="footerHome">ホーム</a>
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
     </div>
     <p class="site-footer__rights">© 2026 Level Up K with MiAe Ssem</p>
@@ -180,557 +182,1284 @@ gtag('config', 'G-DQSEK3SPGJ');
 
 <script>
 /* =========================================================
-   手帳 다이어리 Vol.1 の音声データ（34件）
+   手帳 다이어리 Vol.1 の音声データ（36件）
+   basic01 1 + m01-m06 6 + w01-w26 26 + med01 1 + sched01/02 2
    ---------------------------------------------------------
    ★ 文を直すときは、work/kdp_diary_96p/recording_script.md を直して
      work/kdp_diary_96p/build_diary_page.py で作り直してください。
+   ★ ?lang=en で画面と意味が英語になります（既定は日本語）。
    ★ 音声は audio/diary/{id}.mp3 を置くだけで再生できます。
    ========================================================= */
 var AUDIO_DIR = "audio/diary/";
-var BASIC_NOTE_KR = "1월~12월, 월~일 요일, 메모・할 일・날씨・기분처럼 수첩에 자주 쓰는 기본 단어를 한 번에 들을 수 있어요.";
-var BASIC_NOTE_JA = "1月〜12月、月〜日の曜日、メモ・やること・天気・気分など、基本のことばをまとめて聞けます。";
-var WORD_GROUPS = [
-  {
+var ITEMS = [
+ {
+  "id": "basic01",
+  "kind": "basic",
+  "page": 3,
+  "label": "手帳の基本ことば 38語",
+  "labelEn": "Everyday words (38)",
+  "tab": "基本単語",
+  "tabEn": "Basics",
+  "chip": "基本単語 38語",
+  "chipEn": "Basics 38",
+  "kr": "수첩 기본 단어 38개",
+  "ja": "1月〜12月、月〜日の曜日、メモ・やること・天気・気分など、基本のことばをまとめて聞けます。",
+  "en": "Months, weekdays and the words you use most in a planner — all of them in one audio file.",
+  "blocks": [
+   {
     "jp": "月",
     "kr": "달",
+    "en": "Months",
     "words": [
-      {
-        "kr": "1월",
-        "ja": "1月"
-      },
-      {
-        "kr": "2월",
-        "ja": "2月"
-      },
-      {
-        "kr": "3월",
-        "ja": "3月"
-      },
-      {
-        "kr": "4월",
-        "ja": "4月"
-      },
-      {
-        "kr": "5월",
-        "ja": "5月"
-      },
-      {
-        "kr": "6월 (유월)",
-        "ja": "6月"
-      },
-      {
-        "kr": "7월",
-        "ja": "7月"
-      },
-      {
-        "kr": "8월",
-        "ja": "8月"
-      },
-      {
-        "kr": "9월",
-        "ja": "9月"
-      },
-      {
-        "kr": "10월 (시월)",
-        "ja": "10月"
-      },
-      {
-        "kr": "11월",
-        "ja": "11月"
-      },
-      {
-        "kr": "12월",
-        "ja": "12月"
-      }
+     {
+      "kr": "1월",
+      "ja": "1月",
+      "en": "January"
+     },
+     {
+      "kr": "2월",
+      "ja": "2月",
+      "en": "February"
+     },
+     {
+      "kr": "3월",
+      "ja": "3月",
+      "en": "March"
+     },
+     {
+      "kr": "4월",
+      "ja": "4月",
+      "en": "April"
+     },
+     {
+      "kr": "5월",
+      "ja": "5月",
+      "en": "May"
+     },
+     {
+      "kr": "6월 (유월)",
+      "ja": "6月",
+      "en": "June"
+     },
+     {
+      "kr": "7월",
+      "ja": "7月",
+      "en": "July"
+     },
+     {
+      "kr": "8월",
+      "ja": "8月",
+      "en": "August"
+     },
+     {
+      "kr": "9월",
+      "ja": "9月",
+      "en": "September"
+     },
+     {
+      "kr": "10월 (시월)",
+      "ja": "10月",
+      "en": "October"
+     },
+     {
+      "kr": "11월",
+      "ja": "11月",
+      "en": "November"
+     },
+     {
+      "kr": "12월",
+      "ja": "12月",
+      "en": "December"
+     }
     ]
-  },
-  {
+   },
+   {
     "jp": "曜日",
     "kr": "요일",
+    "en": "Weekdays",
     "words": [
-      {
-        "kr": "월요일",
-        "ja": "月曜日"
-      },
-      {
-        "kr": "화요일",
-        "ja": "火曜日"
-      },
-      {
-        "kr": "수요일",
-        "ja": "水曜日"
-      },
-      {
-        "kr": "목요일",
-        "ja": "木曜日"
-      },
-      {
-        "kr": "금요일",
-        "ja": "金曜日"
-      },
-      {
-        "kr": "토요일",
-        "ja": "土曜日"
-      },
-      {
-        "kr": "일요일",
-        "ja": "日曜日"
-      }
+     {
+      "kr": "월요일",
+      "ja": "月曜日",
+      "en": "Monday"
+     },
+     {
+      "kr": "화요일",
+      "ja": "火曜日",
+      "en": "Tuesday"
+     },
+     {
+      "kr": "수요일",
+      "ja": "水曜日",
+      "en": "Wednesday"
+     },
+     {
+      "kr": "목요일",
+      "ja": "木曜日",
+      "en": "Thursday"
+     },
+     {
+      "kr": "금요일",
+      "ja": "金曜日",
+      "en": "Friday"
+     },
+     {
+      "kr": "토요일",
+      "ja": "土曜日",
+      "en": "Saturday"
+     },
+     {
+      "kr": "일요일",
+      "ja": "日曜日",
+      "en": "Sunday"
+     }
     ]
-  },
-  {
+   },
+   {
     "jp": "手帳の項目",
     "kr": "수첩 항목",
+    "en": "Planner items",
     "words": [
-      {
-        "kr": "메모",
-        "ja": "メモ"
-      },
-      {
-        "kr": "할 일",
-        "ja": "やること"
-      },
-      {
-        "kr": "오늘의 목표",
-        "ja": "今日の目標"
-      },
-      {
-        "kr": "이번 달 목표",
-        "ja": "今月の目標"
-      },
-      {
-        "kr": "약속",
-        "ja": "約束"
-      },
-      {
-        "kr": "생일",
-        "ja": "誕生日"
-      }
+     {
+      "kr": "메모",
+      "ja": "メモ",
+      "en": "memo"
+     },
+     {
+      "kr": "할 일",
+      "ja": "やること",
+      "en": "to-do"
+     },
+     {
+      "kr": "오늘의 목표",
+      "ja": "今日の目標",
+      "en": "today's goal"
+     },
+     {
+      "kr": "이번 달 목표",
+      "ja": "今月の目標",
+      "en": "this month's goal"
+     },
+     {
+      "kr": "약속",
+      "ja": "約束",
+      "en": "appointment"
+     },
+     {
+      "kr": "생일",
+      "ja": "誕生日",
+      "en": "birthday"
+     }
     ]
-  },
-  {
+   },
+   {
     "jp": "天気",
     "kr": "날씨",
+    "en": "Weather",
     "words": [
-      {
-        "kr": "날씨",
-        "ja": "天気"
-      },
-      {
-        "kr": "맑음",
-        "ja": "晴れ"
-      },
-      {
-        "kr": "흐림",
-        "ja": "くもり"
-      },
-      {
-        "kr": "비",
-        "ja": "雨"
-      },
-      {
-        "kr": "눈",
-        "ja": "雪"
-      }
+     {
+      "kr": "날씨",
+      "ja": "天気",
+      "en": "weather"
+     },
+     {
+      "kr": "맑음",
+      "ja": "晴れ",
+      "en": "sunny"
+     },
+     {
+      "kr": "흐림",
+      "ja": "くもり",
+      "en": "cloudy"
+     },
+     {
+      "kr": "비",
+      "ja": "雨",
+      "en": "rain"
+     },
+     {
+      "kr": "눈",
+      "ja": "雪",
+      "en": "snow"
+     }
     ]
-  },
-  {
+   },
+   {
     "jp": "気分",
     "kr": "기분",
+    "en": "Mood",
     "words": [
-      {
-        "kr": "기분",
-        "ja": "気分"
-      },
-      {
-        "kr": "행복",
-        "ja": "幸せ"
-      },
-      {
-        "kr": "보통",
-        "ja": "ふつう"
-      },
-      {
-        "kr": "피곤",
-        "ja": "つかれた"
-      }
+     {
+      "kr": "기분",
+      "ja": "気分",
+      "en": "mood"
+     },
+     {
+      "kr": "행복",
+      "ja": "幸せ",
+      "en": "happy"
+     },
+     {
+      "kr": "보통",
+      "ja": "ふつう",
+      "en": "so-so"
+     },
+     {
+      "kr": "피곤",
+      "ja": "つかれた",
+      "en": "tired"
+     }
     ]
-  },
-  {
+   },
+   {
     "jp": "健康",
     "kr": "건강",
+    "en": "Health",
     "words": [
-      {
-        "kr": "병원",
-        "ja": "病院"
-      },
-      {
-        "kr": "약국",
-        "ja": "薬局"
-      },
-      {
-        "kr": "처방약",
-        "ja": "処方薬"
-      },
-      {
-        "kr": "체온",
-        "ja": "体温"
-      }
+     {
+      "kr": "병원",
+      "ja": "病院",
+      "en": "clinic, hospital"
+     },
+     {
+      "kr": "약국",
+      "ja": "薬局",
+      "en": "pharmacy"
+     },
+     {
+      "kr": "처방약",
+      "ja": "処方薬",
+      "en": "prescription medicine"
+     },
+     {
+      "kr": "체온",
+      "ja": "体温",
+      "en": "body temperature"
+     }
     ]
-  }
-];
-var ITEMS = [
-  {
-    "id": "basic01",
-    "kind": "basic",
-    "page": 3,
-    "label": "手帳の基本ことば 38語",
-    "tab": "基本単語",
-    "kr": "수첩 기본 단어 38개"
-  },
-  {
-    "id": "m01",
-    "kind": "month",
-    "no": 1,
-    "page": 5,
-    "kr": "새해 복 많이 받으세요.",
-    "ja": "あけましておめでとうございます。",
-    "label": "1月のことば",
-    "tab": "1月"
-  },
-  {
-    "id": "m02",
-    "kind": "month",
-    "no": 2,
-    "page": 7,
-    "kr": "봄이 곧 올 거예요.",
-    "ja": "もうすぐ春が来ますよ。",
-    "label": "2月のことば",
-    "tab": "2月"
-  },
-  {
-    "id": "m03",
-    "kind": "month",
-    "no": 3,
-    "page": 9,
-    "kr": "새 학기가 시작됐어요.",
-    "ja": "新学期が始まりました。",
-    "label": "3月のことば",
-    "tab": "3月"
-  },
-  {
-    "id": "m04",
-    "kind": "month",
-    "no": 4,
-    "page": 11,
-    "kr": "벚꽃이 참 예뻐요.",
-    "ja": "桜がとてもきれいです。",
-    "label": "4月のことば",
-    "tab": "4月"
-  },
-  {
-    "id": "m05",
-    "kind": "month",
-    "no": 5,
-    "page": 13,
-    "kr": "가족과 행복한 시간 보내세요.",
-    "ja": "家族と幸せな時間を過ごしてください。",
-    "label": "5月のことば",
-    "tab": "5月"
-  },
-  {
-    "id": "m06",
-    "kind": "month",
-    "no": 6,
-    "page": 15,
-    "kr": "장마철이라 비가 자주 와요.",
-    "ja": "梅雨で雨がよく降ります。",
-    "label": "6月のことば",
-    "tab": "6月"
-  },
-  {
-    "id": "w01",
-    "kind": "week",
-    "no": 1,
-    "page": 16,
-    "kr": "새로운 한 해. 새로운 시작. 잘될 거야!",
-    "ja": "新しい一年。新しい始まり。きっとうまくいく！",
-    "label": "第1週のことば",
-    "tab": "1週"
-  },
-  {
-    "id": "w02",
-    "kind": "week",
-    "no": 2,
-    "page": 18,
-    "kr": "오늘도 좋은 하루 보내세요.",
-    "ja": "今日も良い一日を過ごしてください。",
-    "label": "第2週のことば",
-    "tab": "2週"
-  },
-  {
-    "id": "w03",
-    "kind": "week",
-    "no": 3,
-    "page": 20,
-    "kr": "천천히 해도 괜찮아요.",
-    "ja": "ゆっくりやっても大丈夫ですよ。",
-    "label": "第3週のことば",
-    "tab": "3週"
-  },
-  {
-    "id": "w04",
-    "kind": "week",
-    "no": 4,
-    "page": 22,
-    "kr": "맛있는 걸 먹으면 기분이 좋아져요.",
-    "ja": "おいしいものを食べると気分が良くなります。",
-    "label": "第4週のことば",
-    "tab": "4週"
-  },
-  {
-    "id": "w05",
-    "kind": "week",
-    "no": 5,
-    "page": 24,
-    "kr": "궁금한 게 있으면 언제든 물어보세요.",
-    "ja": "知りたいことがあればいつでも聞いてください。",
-    "label": "第5週のことば",
-    "tab": "5週"
-  },
-  {
-    "id": "w06",
-    "kind": "week",
-    "no": 6,
-    "page": 26,
-    "kr": "주말에 뭐 할 거예요?",
-    "ja": "週末は何をしますか？",
-    "label": "第6週のことば",
-    "tab": "6週"
-  },
-  {
-    "id": "w07",
-    "kind": "week",
-    "no": 7,
-    "page": 28,
-    "kr": "저는 커피보다 차를 더 좋아해요.",
-    "ja": "私はコーヒーよりお茶のほうが好きです。",
-    "label": "第7週のことば",
-    "tab": "7週"
-  },
-  {
-    "id": "w08",
-    "kind": "week",
-    "no": 8,
-    "page": 30,
-    "kr": "길 잃어버렸을 때 지나가는 사람한테 물어보세요.",
-    "ja": "道に迷ったときは、通りがかりの人に聞いてみてください。",
-    "label": "第8週のことば",
-    "tab": "8週"
-  },
-  {
-    "id": "w09",
-    "kind": "week",
-    "no": 9,
-    "page": 32,
-    "kr": "오늘은 날씨가 정말 좋네요.",
-    "ja": "今日は本当にいい天気ですね。",
-    "label": "第9週のことば",
-    "tab": "9週"
-  },
-  {
-    "id": "w10",
-    "kind": "week",
-    "no": 10,
-    "page": 34,
-    "kr": "같이 점심 먹을래요?",
-    "ja": "一緒にお昼を食べませんか？",
-    "label": "第10週のことば",
-    "tab": "10週"
-  },
-  {
-    "id": "w11",
-    "kind": "week",
-    "no": 11,
-    "page": 36,
-    "kr": "조금만 더 힘내세요. 제가 응원할게요!",
-    "ja": "もう少し頑張ってください。私が応援します！",
-    "label": "第11週のことば",
-    "tab": "11週"
-  },
-  {
-    "id": "w12",
-    "kind": "week",
-    "no": 12,
-    "page": 38,
-    "kr": "이번 주도 수고 많았어요.",
-    "ja": "今週もお疲れさまでした。",
-    "label": "第12週のことば",
-    "tab": "12週"
-  },
-  {
-    "id": "w13",
-    "kind": "week",
-    "no": 13,
-    "page": 40,
-    "kr": "봄이라서 마음이 들떠요.",
-    "ja": "春なので心が浮かれます。",
-    "label": "第13週のことば",
-    "tab": "13週"
-  },
-  {
-    "id": "w14",
-    "kind": "week",
-    "no": 14,
-    "page": 42,
-    "kr": "새로운 걸 배우는 건 정말 즐거워요.",
-    "ja": "新しいことを学ぶのは本当に楽しいです。",
-    "label": "第14週のことば",
-    "tab": "14週"
-  },
-  {
-    "id": "w15",
-    "kind": "week",
-    "no": 15,
-    "page": 44,
-    "kr": "사진 좀 찍어 주시겠어요?",
-    "ja": "写真を撮っていただけますか？",
-    "label": "第15週のことば",
-    "tab": "15週"
-  },
-  {
-    "id": "w16",
-    "kind": "week",
-    "no": 16,
-    "page": 46,
-    "kr": "오늘은 일찍 자려고 해요.",
-    "ja": "今日は早く寝ようと思います。",
-    "label": "第16週のことば",
-    "tab": "16週"
-  },
-  {
-    "id": "w17",
-    "kind": "week",
-    "no": 17,
-    "page": 48,
-    "kr": "비가 오니까 우산을 꼭 챙기세요.",
-    "ja": "雨が降るので傘を必ず持って行ってください。",
-    "label": "第17週のことば",
-    "tab": "17週"
-  },
-  {
-    "id": "w18",
-    "kind": "week",
-    "no": 18,
-    "page": 50,
-    "kr": "가까운 데서 만나는 게 어때요?",
-    "ja": "近いところで会うのはどうですか？",
-    "label": "第18週のことば",
-    "tab": "18週"
-  },
-  {
-    "id": "w19",
-    "kind": "week",
-    "no": 19,
-    "page": 52,
-    "kr": "이거 얼마예요? 조금만 깎아 주세요.",
-    "ja": "これはいくらですか？少し安くしてください。",
-    "label": "第19週のことば",
-    "tab": "19週"
-  },
-  {
-    "id": "w20",
-    "kind": "week",
-    "no": 20,
-    "page": 54,
-    "kr": "꽃이 피니까 기분이 좋아요.",
-    "ja": "花が咲いたので気分がいいです。",
-    "label": "第20週のことば",
-    "tab": "20週"
-  },
-  {
-    "id": "w21",
-    "kind": "week",
-    "no": 21,
-    "page": 56,
-    "kr": "언제 시간이 괜찮으세요?",
-    "ja": "いつなら時間が大丈夫ですか？",
-    "label": "第21週のことば",
-    "tab": "21週"
-  },
-  {
-    "id": "w22",
-    "kind": "week",
-    "no": 22,
-    "page": 58,
-    "kr": "잘 먹겠습니다. 맛있게 드세요.",
-    "ja": "いただきます。おいしく召し上がってください。",
-    "label": "第22週のことば",
-    "tab": "22週"
-  },
-  {
-    "id": "w23",
-    "kind": "week",
-    "no": 23,
-    "page": 60,
-    "kr": "오늘 하루도 정말 고마웠어요.",
-    "ja": "今日一日も本当にありがとうございました。",
-    "label": "第23週のことば",
-    "tab": "23週"
-  },
-  {
-    "id": "w24",
-    "kind": "week",
-    "no": 24,
-    "page": 62,
-    "kr": "다음에 또 만나요!",
-    "ja": "また今度会いましょう！",
-    "label": "第24週のことば",
-    "tab": "24週"
-  },
-  {
-    "id": "w25",
-    "kind": "week",
-    "no": 25,
-    "page": 64,
-    "kr": "더위 조심하시고 물을 많이 드세요.",
-    "ja": "暑さに気をつけて、水をたくさん飲んでください。",
-    "label": "第25週のことば",
-    "tab": "25週"
-  },
-  {
-    "id": "w26",
-    "kind": "week",
-    "no": 26,
-    "page": 66,
-    "kr": "여름이 왔어요. 시원한 거 마실까요?",
-    "ja": "夏が来ました。冷たいものを飲みましょうか？",
-    "label": "第26週のことば",
-    "tab": "26週"
-  },
-  {
-    "id": "med01",
-    "kind": "med",
-    "page": 69,
-    "label": "病院・薬局で使うひとこと",
-    "tab": "病院",
-    "kr": "감기에 걸렸어요 / 열이 나요 / 식후 30분",
-    "med": [
-      {
-        "kr": "감기에 걸렸어요",
-        "ja": "風邪をひきました"
-      },
-      {
-        "kr": "열이 나요",
-        "ja": "熱があります"
-      },
-      {
-        "kr": "식후 30분",
-        "ja": "食後30分"
-      }
+   }
+  ]
+ },
+ {
+  "id": "m01",
+  "kind": "month",
+  "no": 1,
+  "page": 5,
+  "label": "1月のことば",
+  "labelEn": "January phrase",
+  "tab": "1月",
+  "tabEn": "Jan",
+  "chip": "1月",
+  "chipEn": "Jan",
+  "kr": "새해 복 많이 받으세요.",
+  "ja": "あけましておめでとうございます。",
+  "en": "Happy New Year!"
+ },
+ {
+  "id": "m02",
+  "kind": "month",
+  "no": 2,
+  "page": 7,
+  "label": "2月のことば",
+  "labelEn": "February phrase",
+  "tab": "2月",
+  "tabEn": "Feb",
+  "chip": "2月",
+  "chipEn": "Feb",
+  "kr": "봄이 곧 올 거예요.",
+  "ja": "もうすぐ春が来ますよ。",
+  "en": "Spring will be here soon."
+ },
+ {
+  "id": "m03",
+  "kind": "month",
+  "no": 3,
+  "page": 9,
+  "label": "3月のことば",
+  "labelEn": "March phrase",
+  "tab": "3月",
+  "tabEn": "Mar",
+  "chip": "3月",
+  "chipEn": "Mar",
+  "kr": "새 학기가 시작됐어요.",
+  "ja": "新学期が始まりました。",
+  "en": "The new school year has begun."
+ },
+ {
+  "id": "m04",
+  "kind": "month",
+  "no": 4,
+  "page": 11,
+  "label": "4月のことば",
+  "labelEn": "April phrase",
+  "tab": "4月",
+  "tabEn": "Apr",
+  "chip": "4月",
+  "chipEn": "Apr",
+  "kr": "벚꽃이 참 예뻐요.",
+  "ja": "桜がとてもきれいです。",
+  "en": "The cherry blossoms are lovely."
+ },
+ {
+  "id": "m05",
+  "kind": "month",
+  "no": 5,
+  "page": 13,
+  "label": "5月のことば",
+  "labelEn": "May phrase",
+  "tab": "5月",
+  "tabEn": "May",
+  "chip": "5月",
+  "chipEn": "May",
+  "kr": "가족과 행복한 시간 보내세요.",
+  "ja": "家族と幸せな時間を過ごしてください。",
+  "en": "Have a happy time with your family."
+ },
+ {
+  "id": "m06",
+  "kind": "month",
+  "no": 6,
+  "page": 15,
+  "label": "6月のことば",
+  "labelEn": "June phrase",
+  "tab": "6月",
+  "tabEn": "Jun",
+  "chip": "6月",
+  "chipEn": "Jun",
+  "kr": "장마철이라 비가 자주 와요.",
+  "ja": "梅雨で雨がよく降ります。",
+  "en": "It is the rainy season, so it rains often."
+ },
+ {
+  "id": "w01",
+  "kind": "week",
+  "no": 1,
+  "page": 16,
+  "label": "第1週のことば",
+  "labelEn": "Week 1 phrase",
+  "tab": "1週",
+  "tabEn": "W1",
+  "chip": "1週",
+  "chipEn": "W1",
+  "kr": "새로운 한 해. 새로운 시작. 잘될 거야!",
+  "ja": "新しい一年。新しい始まり。きっとうまくいく！",
+  "en": "A new year. A new start. It will go well!"
+ },
+ {
+  "id": "w02",
+  "kind": "week",
+  "no": 2,
+  "page": 18,
+  "label": "第2週のことば",
+  "labelEn": "Week 2 phrase",
+  "tab": "2週",
+  "tabEn": "W2",
+  "chip": "2週",
+  "chipEn": "W2",
+  "kr": "오늘도 좋은 하루 보내세요.",
+  "ja": "今日も良い一日を過ごしてください。",
+  "en": "Have a good day today, too."
+ },
+ {
+  "id": "w03",
+  "kind": "week",
+  "no": 3,
+  "page": 20,
+  "label": "第3週のことば",
+  "labelEn": "Week 3 phrase",
+  "tab": "3週",
+  "tabEn": "W3",
+  "chip": "3週",
+  "chipEn": "W3",
+  "kr": "천천히 해도 괜찮아요.",
+  "ja": "ゆっくりやっても大丈夫ですよ。",
+  "en": "It is okay to take it slow."
+ },
+ {
+  "id": "w04",
+  "kind": "week",
+  "no": 4,
+  "page": 22,
+  "label": "第4週のことば",
+  "labelEn": "Week 4 phrase",
+  "tab": "4週",
+  "tabEn": "W4",
+  "chip": "4週",
+  "chipEn": "W4",
+  "kr": "맛있는 걸 먹으면 기분이 좋아져요.",
+  "ja": "おいしいものを食べると気分が良くなります。",
+  "en": "Eating something delicious lifts your mood."
+ },
+ {
+  "id": "w05",
+  "kind": "week",
+  "no": 5,
+  "page": 24,
+  "label": "第5週のことば",
+  "labelEn": "Week 5 phrase",
+  "tab": "5週",
+  "tabEn": "W5",
+  "chip": "5週",
+  "chipEn": "W5",
+  "kr": "궁금한 게 있으면 언제든 물어보세요.",
+  "ja": "知りたいことがあればいつでも聞いてください。",
+  "en": "If you wonder about anything, ask anytime."
+ },
+ {
+  "id": "w06",
+  "kind": "week",
+  "no": 6,
+  "page": 26,
+  "label": "第6週のことば",
+  "labelEn": "Week 6 phrase",
+  "tab": "6週",
+  "tabEn": "W6",
+  "chip": "6週",
+  "chipEn": "W6",
+  "kr": "주말에 뭐 할 거예요?",
+  "ja": "週末は何をしますか？",
+  "en": "What are you doing this weekend?"
+ },
+ {
+  "id": "w07",
+  "kind": "week",
+  "no": 7,
+  "page": 28,
+  "label": "第7週のことば",
+  "labelEn": "Week 7 phrase",
+  "tab": "7週",
+  "tabEn": "W7",
+  "chip": "7週",
+  "chipEn": "W7",
+  "kr": "저는 커피보다 차를 더 좋아해요.",
+  "ja": "私はコーヒーよりお茶のほうが好きです。",
+  "en": "I like tea more than coffee."
+ },
+ {
+  "id": "w08",
+  "kind": "week",
+  "no": 8,
+  "page": 30,
+  "label": "第8週のことば",
+  "labelEn": "Week 8 phrase",
+  "tab": "8週",
+  "tabEn": "W8",
+  "chip": "8週",
+  "chipEn": "W8",
+  "kr": "길 잃어버렸을 때 지나가는 사람한테 물어보세요.",
+  "ja": "道に迷ったときは、通りがかりの人に聞いてみてください。",
+  "en": "If you get lost, ask someone passing by."
+ },
+ {
+  "id": "w09",
+  "kind": "week",
+  "no": 9,
+  "page": 32,
+  "label": "第9週のことば",
+  "labelEn": "Week 9 phrase",
+  "tab": "9週",
+  "tabEn": "W9",
+  "chip": "9週",
+  "chipEn": "W9",
+  "kr": "오늘은 날씨가 정말 좋네요.",
+  "ja": "今日は本当にいい天気ですね。",
+  "en": "The weather is really nice today."
+ },
+ {
+  "id": "w10",
+  "kind": "week",
+  "no": 10,
+  "page": 34,
+  "label": "第10週のことば",
+  "labelEn": "Week 10 phrase",
+  "tab": "10週",
+  "tabEn": "W10",
+  "chip": "10週",
+  "chipEn": "W10",
+  "kr": "같이 점심 먹을래요?",
+  "ja": "一緒にお昼を食べませんか？",
+  "en": "Shall we have lunch together?"
+ },
+ {
+  "id": "w11",
+  "kind": "week",
+  "no": 11,
+  "page": 36,
+  "label": "第11週のことば",
+  "labelEn": "Week 11 phrase",
+  "tab": "11週",
+  "tabEn": "W11",
+  "chip": "11週",
+  "chipEn": "W11",
+  "kr": "조금만 더 힘내세요. 제가 응원할게요!",
+  "ja": "もう少し頑張ってください。私が応援します！",
+  "en": "Hold on a little longer. I am cheering for you!"
+ },
+ {
+  "id": "w12",
+  "kind": "week",
+  "no": 12,
+  "page": 38,
+  "label": "第12週のことば",
+  "labelEn": "Week 12 phrase",
+  "tab": "12週",
+  "tabEn": "W12",
+  "chip": "12週",
+  "chipEn": "W12",
+  "kr": "이번 주도 수고 많았어요.",
+  "ja": "今週もお疲れさまでした。",
+  "en": "You worked hard this week, too."
+ },
+ {
+  "id": "w13",
+  "kind": "week",
+  "no": 13,
+  "page": 40,
+  "label": "第13週のことば",
+  "labelEn": "Week 13 phrase",
+  "tab": "13週",
+  "tabEn": "W13",
+  "chip": "13週",
+  "chipEn": "W13",
+  "kr": "봄이라서 마음이 들떠요.",
+  "ja": "春なので心が浮かれます。",
+  "en": "Spring has me feeling lighthearted."
+ },
+ {
+  "id": "w14",
+  "kind": "week",
+  "no": 14,
+  "page": 42,
+  "label": "第14週のことば",
+  "labelEn": "Week 14 phrase",
+  "tab": "14週",
+  "tabEn": "W14",
+  "chip": "14週",
+  "chipEn": "W14",
+  "kr": "새로운 걸 배우는 건 정말 즐거워요.",
+  "ja": "新しいことを学ぶのは本当に楽しいです。",
+  "en": "Learning something new is really fun."
+ },
+ {
+  "id": "w15",
+  "kind": "week",
+  "no": 15,
+  "page": 44,
+  "label": "第15週のことば",
+  "labelEn": "Week 15 phrase",
+  "tab": "15週",
+  "tabEn": "W15",
+  "chip": "15週",
+  "chipEn": "W15",
+  "kr": "사진 좀 찍어 주시겠어요?",
+  "ja": "写真を撮っていただけますか？",
+  "en": "Could you take a photo for me?"
+ },
+ {
+  "id": "w16",
+  "kind": "week",
+  "no": 16,
+  "page": 46,
+  "label": "第16週のことば",
+  "labelEn": "Week 16 phrase",
+  "tab": "16週",
+  "tabEn": "W16",
+  "chip": "16週",
+  "chipEn": "W16",
+  "kr": "오늘은 일찍 자려고 해요.",
+  "ja": "今日は早く寝ようと思います。",
+  "en": "I am going to bed early tonight."
+ },
+ {
+  "id": "w17",
+  "kind": "week",
+  "no": 17,
+  "page": 48,
+  "label": "第17週のことば",
+  "labelEn": "Week 17 phrase",
+  "tab": "17週",
+  "tabEn": "W17",
+  "chip": "17週",
+  "chipEn": "W17",
+  "kr": "비가 오니까 우산을 꼭 챙기세요.",
+  "ja": "雨が降るので傘を必ず持って行ってください。",
+  "en": "It is raining, so be sure to take an umbrella."
+ },
+ {
+  "id": "w18",
+  "kind": "week",
+  "no": 18,
+  "page": 50,
+  "label": "第18週のことば",
+  "labelEn": "Week 18 phrase",
+  "tab": "18週",
+  "tabEn": "W18",
+  "chip": "18週",
+  "chipEn": "W18",
+  "kr": "가까운 데서 만나는 게 어때요?",
+  "ja": "近いところで会うのはどうですか？",
+  "en": "How about meeting somewhere closer?"
+ },
+ {
+  "id": "w19",
+  "kind": "week",
+  "no": 19,
+  "page": 52,
+  "label": "第19週のことば",
+  "labelEn": "Week 19 phrase",
+  "tab": "19週",
+  "tabEn": "W19",
+  "chip": "19週",
+  "chipEn": "W19",
+  "kr": "이거 얼마예요? 조금만 깎아 주세요.",
+  "ja": "これはいくらですか？少し安くしてください。",
+  "en": "How much is this? Could you take a little off?"
+ },
+ {
+  "id": "w20",
+  "kind": "week",
+  "no": 20,
+  "page": 54,
+  "label": "第20週のことば",
+  "labelEn": "Week 20 phrase",
+  "tab": "20週",
+  "tabEn": "W20",
+  "chip": "20週",
+  "chipEn": "W20",
+  "kr": "꽃이 피니까 기분이 좋아요.",
+  "ja": "花が咲いたので気分がいいです。",
+  "en": "The flowers are out, and I feel happy."
+ },
+ {
+  "id": "w21",
+  "kind": "week",
+  "no": 21,
+  "page": 56,
+  "label": "第21週のことば",
+  "labelEn": "Week 21 phrase",
+  "tab": "21週",
+  "tabEn": "W21",
+  "chip": "21週",
+  "chipEn": "W21",
+  "kr": "언제 시간이 괜찮으세요?",
+  "ja": "いつなら時間が大丈夫ですか？",
+  "en": "When is a good time for you?"
+ },
+ {
+  "id": "w22",
+  "kind": "week",
+  "no": 22,
+  "page": 58,
+  "label": "第22週のことば",
+  "labelEn": "Week 22 phrase",
+  "tab": "22週",
+  "tabEn": "W22",
+  "chip": "22週",
+  "chipEn": "W22",
+  "kr": "잘 먹겠습니다. 맛있게 드세요.",
+  "ja": "いただきます。おいしく召し上がってください。",
+  "en": "Thank you for the meal. Please enjoy it."
+ },
+ {
+  "id": "w23",
+  "kind": "week",
+  "no": 23,
+  "page": 60,
+  "label": "第23週のことば",
+  "labelEn": "Week 23 phrase",
+  "tab": "23週",
+  "tabEn": "W23",
+  "chip": "23週",
+  "chipEn": "W23",
+  "kr": "오늘 하루도 정말 고마웠어요.",
+  "ja": "今日一日も本当にありがとうございました。",
+  "en": "Thank you for today — I am really grateful."
+ },
+ {
+  "id": "w24",
+  "kind": "week",
+  "no": 24,
+  "page": 62,
+  "label": "第24週のことば",
+  "labelEn": "Week 24 phrase",
+  "tab": "24週",
+  "tabEn": "W24",
+  "chip": "24週",
+  "chipEn": "W24",
+  "kr": "다음에 또 만나요!",
+  "ja": "また今度会いましょう！",
+  "en": "See you again next time!"
+ },
+ {
+  "id": "w25",
+  "kind": "week",
+  "no": 25,
+  "page": 64,
+  "label": "第25週のことば",
+  "labelEn": "Week 25 phrase",
+  "tab": "25週",
+  "tabEn": "W25",
+  "chip": "25週",
+  "chipEn": "W25",
+  "kr": "더위 조심하시고 물을 많이 드세요.",
+  "ja": "暑さに気をつけて、水をたくさん飲んでください。",
+  "en": "Take care in the heat and drink plenty of water."
+ },
+ {
+  "id": "w26",
+  "kind": "week",
+  "no": 26,
+  "page": 66,
+  "label": "第26週のことば",
+  "labelEn": "Week 26 phrase",
+  "tab": "26週",
+  "tabEn": "W26",
+  "chip": "26週",
+  "chipEn": "W26",
+  "kr": "여름이 왔어요. 시원한 거 마실까요?",
+  "ja": "夏が来ました。冷たいものを飲みましょうか？",
+  "en": "Summer is here. Shall we have something cold?"
+ },
+ {
+  "id": "med01",
+  "kind": "med",
+  "page": 69,
+  "label": "病院・薬局で使うひとこと",
+  "labelEn": "At the clinic & pharmacy",
+  "tab": "病院・薬局",
+  "tabEn": "Clinic",
+  "chip": "病院・薬局",
+  "chipEn": "Clinic",
+  "kr": "감기에 걸렸어요 / 열이 나요 / 식후 30분",
+  "med": [
+   {
+    "kr": "감기에 걸렸어요",
+    "ja": "風邪をひきました",
+    "en": "I caught a cold."
+   },
+   {
+    "kr": "열이 나요",
+    "ja": "熱があります",
+    "en": "I have a fever."
+   },
+   {
+    "kr": "식후 30분",
+    "ja": "食後30分",
+    "en": "30 minutes after meals."
+   }
+  ]
+ },
+ {
+  "id": "sched01",
+  "kind": "sched",
+  "page": 94,
+  "label": "予定の単語 32語",
+  "labelEn": "Schedule & appointment words (32)",
+  "tab": "予定単語",
+  "tabEn": "Schedule",
+  "chip": "予定 32語",
+  "chipEn": "Schedule 32",
+  "kr": "일정 단어 32개",
+  "ja": "病院・薬局、約束・集まり、休日・祝日、移動・場所の単語 32語です。",
+  "en": "Words for clinics, appointments, holidays and getting around.",
+  "blocks": [
+   {
+    "jp": "病院・薬局",
+    "kr": "병원・약국",
+    "en": "Clinic & pharmacy",
+    "words": [
+     {
+      "kr": "병원",
+      "ja": "病院",
+      "en": "clinic, hospital"
+     },
+     {
+      "kr": "약국",
+      "ja": "薬局",
+      "en": "pharmacy"
+     },
+     {
+      "kr": "예약",
+      "ja": "予約",
+      "en": "booking"
+     },
+     {
+      "kr": "진찰",
+      "ja": "診察",
+      "en": "examination"
+     },
+     {
+      "kr": "치과",
+      "ja": "歯科",
+      "en": "dentist"
+     },
+     {
+      "kr": "검진",
+      "ja": "健診",
+      "en": "health check-up"
+     },
+     {
+      "kr": "예방접종",
+      "ja": "予防接種",
+      "en": "vaccination"
+     },
+     {
+      "kr": "입원",
+      "ja": "入院",
+      "en": "admission"
+     }
     ]
-  }
+   },
+   {
+    "jp": "約束・集まり",
+    "kr": "약속・모임",
+    "en": "Appointments & gatherings",
+    "words": [
+     {
+      "kr": "약속",
+      "ja": "約束",
+      "en": "appointment"
+     },
+     {
+      "kr": "만나다",
+      "ja": "会う",
+      "en": "to meet"
+     },
+     {
+      "kr": "회의",
+      "ja": "会議",
+      "en": "meeting"
+     },
+     {
+      "kr": "생일",
+      "ja": "誕生日",
+      "en": "birthday"
+     },
+     {
+      "kr": "초대",
+      "ja": "招待",
+      "en": "invitation"
+     },
+     {
+      "kr": "파티",
+      "ja": "パーティー",
+      "en": "party"
+     },
+     {
+      "kr": "전화",
+      "ja": "電話",
+      "en": "phone call"
+     },
+     {
+      "kr": "함께",
+      "ja": "一緒に",
+      "en": "together"
+     }
+    ]
+   },
+   {
+    "jp": "休日・祝日",
+    "kr": "휴일・명절",
+    "en": "Holidays & festivals",
+    "words": [
+     {
+      "kr": "휴일",
+      "ja": "休日",
+      "en": "day off"
+     },
+     {
+      "kr": "연휴",
+      "ja": "連休",
+      "en": "long weekend"
+     },
+     {
+      "kr": "설날",
+      "ja": "旧正月",
+      "en": "Lunar New Year"
+     },
+     {
+      "kr": "추석",
+      "ja": "秋夕",
+      "en": "Chuseok"
+     },
+     {
+      "kr": "어린이날",
+      "ja": "こどもの日",
+      "en": "Children’s Day"
+     },
+     {
+      "kr": "여행",
+      "ja": "旅行",
+      "en": "trip"
+     },
+     {
+      "kr": "행사",
+      "ja": "行事",
+      "en": "event"
+     },
+     {
+      "kr": "기념일",
+      "ja": "記念日",
+      "en": "anniversary"
+     }
+    ]
+   },
+   {
+    "jp": "移動・場所",
+    "kr": "이동・장소",
+    "en": "Getting around & places",
+    "words": [
+     {
+      "kr": "지하철",
+      "ja": "地下鉄",
+      "en": "subway"
+     },
+     {
+      "kr": "버스",
+      "ja": "バス",
+      "en": "bus"
+     },
+     {
+      "kr": "기차",
+      "ja": "電車",
+      "en": "train"
+     },
+     {
+      "kr": "공항",
+      "ja": "空港",
+      "en": "airport"
+     },
+     {
+      "kr": "역",
+      "ja": "駅",
+      "en": "station"
+     },
+     {
+      "kr": "학교",
+      "ja": "学校",
+      "en": "school"
+     },
+     {
+      "kr": "회사",
+      "ja": "会社",
+      "en": "company, office"
+     },
+     {
+      "kr": "집",
+      "ja": "家",
+      "en": "home"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sched02",
+  "kind": "sched",
+  "page": 95,
+  "label": "生活の単語 32語",
+  "labelEn": "Everyday life words (32)",
+  "tab": "生活単語",
+  "tabEn": "Daily life",
+  "chip": "生活 32語",
+  "chipEn": "Daily 32",
+  "kr": "생활 단어 32개",
+  "ja": "天気・季節、気分・体調、勉強・授業、買い物・生活の単語 32語です。",
+  "en": "Words for weather, mood, study and shopping.",
+  "blocks": [
+   {
+    "jp": "天気・季節",
+    "kr": "날씨・계절",
+    "en": "Weather & seasons",
+    "words": [
+     {
+      "kr": "날씨",
+      "ja": "天気",
+      "en": "weather"
+     },
+     {
+      "kr": "맑음",
+      "ja": "晴れ",
+      "en": "sunny"
+     },
+     {
+      "kr": "흐림",
+      "ja": "くもり",
+      "en": "cloudy"
+     },
+     {
+      "kr": "비",
+      "ja": "雨",
+      "en": "rain"
+     },
+     {
+      "kr": "눈",
+      "ja": "雪",
+      "en": "snow"
+     },
+     {
+      "kr": "바람",
+      "ja": "風",
+      "en": "wind"
+     },
+     {
+      "kr": "더위",
+      "ja": "暑さ",
+      "en": "heat"
+     },
+     {
+      "kr": "추위",
+      "ja": "寒さ",
+      "en": "cold"
+     }
+    ]
+   },
+   {
+    "jp": "気分・体調",
+    "kr": "기분・컨디션",
+    "en": "Mood & how you feel",
+    "words": [
+     {
+      "kr": "기분",
+      "ja": "気分",
+      "en": "mood"
+     },
+     {
+      "kr": "행복",
+      "ja": "幸せ",
+      "en": "happy"
+     },
+     {
+      "kr": "피곤",
+      "ja": "疲れ",
+      "en": "tired"
+     },
+     {
+      "kr": "아프다",
+      "ja": "具合が悪い",
+      "en": "to be sick"
+     },
+     {
+      "kr": "괜찮다",
+      "ja": "大丈夫",
+      "en": "to be okay"
+     },
+     {
+      "kr": "걱정",
+      "ja": "心配",
+      "en": "worry"
+     },
+     {
+      "kr": "기대",
+      "ja": "楽しみ",
+      "en": "looking forward to"
+     },
+     {
+      "kr": "쉬다",
+      "ja": "休む",
+      "en": "to rest"
+     }
+    ]
+   },
+   {
+    "jp": "勉強・授業",
+    "kr": "공부・수업",
+    "en": "Study & class",
+    "words": [
+     {
+      "kr": "공부",
+      "ja": "勉強",
+      "en": "study"
+     },
+     {
+      "kr": "시험",
+      "ja": "試験",
+      "en": "exam"
+     },
+     {
+      "kr": "숙제",
+      "ja": "宿題",
+      "en": "homework"
+     },
+     {
+      "kr": "수업",
+      "ja": "授業",
+      "en": "class"
+     },
+     {
+      "kr": "학원",
+      "ja": "塾",
+      "en": "academy"
+     },
+     {
+      "kr": "발표",
+      "ja": "発表",
+      "en": "presentation"
+     },
+     {
+      "kr": "복습",
+      "ja": "復習",
+      "en": "review"
+     },
+     {
+      "kr": "단어",
+      "ja": "単語",
+      "en": "word"
+     }
+    ]
+   },
+   {
+    "jp": "買い物・生活",
+    "kr": "쇼핑・생활",
+    "en": "Shopping & daily life",
+    "words": [
+     {
+      "kr": "쇼핑",
+      "ja": "買い物",
+      "en": "shopping"
+     },
+     {
+      "kr": "시장",
+      "ja": "市場",
+      "en": "market"
+     },
+     {
+      "kr": "값",
+      "ja": "値段",
+      "en": "price"
+     },
+     {
+      "kr": "할인",
+      "ja": "割引",
+      "en": "discount"
+     },
+     {
+      "kr": "카드",
+      "ja": "カード",
+      "en": "card"
+     },
+     {
+      "kr": "영수증",
+      "ja": "レシート",
+      "en": "receipt"
+     },
+     {
+      "kr": "은행",
+      "ja": "銀行",
+      "en": "bank"
+     },
+     {
+      "kr": "우체국",
+      "ja": "郵便局",
+      "en": "post office"
+     }
+    ]
+   }
+  ]
+ }
 ];
+var UI = {
+ "ja": {
+  "baseTitle": "다이어리 Vol.1 音声｜Level Up K with MiAe Ssem",
+  "skip": "メインコンテンツへ",
+  "headerHome": "教室サイトへ",
+  "langAria": "表示する言語",
+  "kicker": "手帳の音声 ／ 다이어리 음성",
+  "title": "다이어리 Vol.1 音声\u003cspan\u003e1月〜6月・96ページの手帳「Level Up K Diary」\u003c/span\u003e",
+  "lead": "手帳のページにある QR コードを読み取ると、そのページの韓国語の音声が聞けます。画面には\u003cstrong\u003e韓国語と日本語の意味\u003c/strong\u003eを出しています。韓国語の下にカナの読みはつけていません。",
+  "now": "表示中",
+  "meaningLabel": "日本語の意味",
+  "audioTitle": "音声で聞く ／ 듣기",
+  "captionSuffix": "の音声",
+  "playHint": "大きな音で聞くときは、端末の音量にご注意ください。",
+  "pendingTitle": "音声準備中（まもなく公開）",
+  "pendingSub": "음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。",
+  "navAria": "ことばを移動する",
+  "prev": "まえ",
+  "next": "つぎ",
+  "listTitle": "一覧から選ぶ \u003cspan lang=\"ko\"\u003e／ 목록에서 고르기\u003c/span\u003e",
+  "listSub": "全部で 36 のことば。手帳のページ番号と同じ並びです。",
+  "tabsAria": "種類で絞り込む",
+  "tabAll": "すべて",
+  "tabBasic": "基本単語",
+  "tabMonth": "月のことば",
+  "tabWeek": "週のことば",
+  "tabMed": "病院・薬局",
+  "tabSched": "単語帳",
+  "groupBasic": "手帳の基本ことば",
+  "groupMonth": "月のことば（1月〜6月）",
+  "groupWeek": "週のことば（1週〜26週）",
+  "groupMed": "病院・薬局のことば",
+  "groupSched": "まとめて聞く単語帳（p.94〜p.95）",
+  "countSuffix": "件",
+  "howtoTitle": "つかいかた",
+  "howto1": "手帳の QR コードを読み取ると、このページがそのページのことばで開きます。",
+  "howto2": "「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。",
+  "howto3": "韓国語の下にカナの読みはつけていません。まず音を聞いて、声に出してまねしてみましょう。",
+  "back": "教室サイトへ戻る",
+  "contact": "お問い合わせ",
+  "footerHome": "ホーム",
+  "footerSub": "教室・オンライン・オリジナル教材",
+  "play": "再生",
+  "pause": "一時停止",
+  "shortBasic": "基本単語",
+  "shortMonth": "月のことば",
+  "shortWeek": "週のことば",
+  "shortMed": "病院・薬局",
+  "shortSched": "単語帳",
+  "titleSuffix": "다이어리 Vol.1 音声"
+ },
+ "en": {
+  "baseTitle": "Level Up K Diary Vol.1 — audio｜Level Up K with MiAe Ssem",
+  "skip": "Skip to main content",
+  "headerHome": "Class site",
+  "langAria": "Display language",
+  "kicker": "AUDIO FOR YOUR DIARY ／ 다이어리 음성",
+  "title": "Level Up K Diary Vol.1 — audio\u003cspan\u003eJanuary to June · 96 pages · Undated\u003c/span\u003e",
+  "lead": "Scan the QR code on a diary page and you will hear the Korean for that page. The screen shows the \u003cstrong\u003eKorean with its English meaning\u003c/strong\u003e. No reading aid is printed under the Korean, so listen first and say it aloud.",
+  "now": "Showing",
+  "meaningLabel": "English meaning",
+  "audioTitle": "Listen",
+  "captionSuffix": " audio",
+  "playHint": "Take care with your device volume when you listen at a high level.",
+  "pendingTitle": "Audio coming soon",
+  "pendingSub": "음성 준비 중 — the recording will be added here once the teacher has recorded it.",
+  "navAria": "Move between phrases",
+  "prev": "Prev",
+  "next": "Next",
+  "listTitle": "Choose from the list",
+  "listSub": "36 items in all — in the same order as the diary pages.",
+  "tabsAria": "Filter by type",
+  "tabAll": "All",
+  "tabBasic": "Basics",
+  "tabMonth": "Months",
+  "tabWeek": "Weeks",
+  "tabMed": "Clinic",
+  "tabSched": "Word lists",
+  "groupBasic": "Everyday words",
+  "groupMonth": "Month phrases (Jan–Jun)",
+  "groupWeek": "Week phrases (W1–W26)",
+  "groupMed": "Clinic & pharmacy",
+  "groupSched": "Word lists to listen to together (p.94–p.95)",
+  "countSuffix": "",
+  "howtoTitle": "How to use",
+  "howto1": "Scan the QR code in the diary and this page opens at that page's words.",
+  "howto2": "“Audio coming soon” means the teacher's recording is not in yet — please check back.",
+  "howto3": "No reading aid is printed under the Korean. Listen first, then imitate it aloud.",
+  "back": "Back to class site",
+  "contact": "Contact",
+  "footerHome": "Home",
+  "footerSub": "Class · Online · Original materials",
+  "play": "Play",
+  "pause": "Pause",
+  "shortBasic": "Basics",
+  "shortMonth": "Month phrases",
+  "shortWeek": "Week phrases",
+  "shortMed": "Clinic & pharmacy",
+  "shortSched": "Word lists",
+  "titleSuffix": "Level Up K Diary Vol.1 audio"
+ }
+};
 
 (function () {
   "use strict";
@@ -743,8 +1472,17 @@ var ITEMS = [
   var playerBox = document.getElementById("dplayer");
   var playBtn = document.getElementById("d-play");
   var pendingBox = document.getElementById("d-pending");
+  var state = { lang: langFromUrl(), filter: "all" };
 
   function $(id) { return document.getElementById(id); }
+  function T(key) { return UI[state.lang][key]; }
+  function isEn() { return state.lang === "en"; }
+
+  function langFromUrl() {
+    var raw = null;
+    try { raw = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    return String(raw || "").toLowerCase() === "en" ? "en" : "ja";
+  }
 
   function itemById(id) {
     for (var i = 0; i < ORDER.length; i++) {
@@ -766,9 +1504,55 @@ var ITEMS = [
   }
 
   function setUrl(id) {
-    var next = "?id=" + id;
-    if (location.search === next) return;
-    try { history.replaceState(null, "", location.pathname + next); } catch (e) {}
+    var params;
+    try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+    var next;
+    if (params) {
+      params.set("id", id);
+      if (isEn()) params.set("lang", "en"); else params.delete("lang");
+      next = location.pathname + "?" + params.toString();
+    } else {
+      next = location.pathname + "?id=" + id + (isEn() ? "&lang=en" : "");
+    }
+    if (location.pathname + location.search === next) return;
+    try { history.replaceState(null, "", next); } catch (e) {}
+  }
+
+  /* ---------- 言語 ---------- */
+  function applyI18n() {
+    document.documentElement.lang = isEn() ? "en" : "ja";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      var v = UI[state.lang][el.getAttribute("data-i18n")];
+      if (typeof v === "string") el.textContent = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
+      var v = UI[state.lang][el.getAttribute("data-i18n-html")];
+      if (typeof v === "string") el.innerHTML = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      var v = UI[state.lang][el.getAttribute("data-i18n-aria")];
+      if (typeof v === "string") el.setAttribute("aria-label", v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lang__btn"), function (btn) {
+      var on = btn.getAttribute("data-lang") === state.lang;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.title = T("baseTitle");
+    setPlayLabel(audioEl.paused);
+  }
+
+  function setPlayLabel(paused) {
+    playBtn.setAttribute("aria-label", paused ? T("play") : T("pause"));
+  }
+
+  function setLang(lang) {
+    lang = (lang === "en") ? "en" : "ja";
+    if (lang === state.lang) return;
+    state.lang = lang;
+    applyI18n();
+    renderList(state.filter);
+    select(ORDER[current].id, false);
   }
 
   /* ---------- audio probe ---------- */
@@ -800,7 +1584,7 @@ var ITEMS = [
     playerBox.hidden = true;
     pendingBox.hidden = false;
     playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
+    setPlayLabel(true);
     try {
       audioEl.pause();
       audioEl.removeAttribute("src");
@@ -822,15 +1606,15 @@ var ITEMS = [
   }
 
   /* ---------- render ---------- */
-  function renderWords() {
+  function renderBlocks(item) {
     var box = $("d-words");
     box.innerHTML = "";
-    WORD_GROUPS.forEach(function (g) {
+    item.blocks.forEach(function (g) {
       var sec = document.createElement("section");
       sec.className = "dwords__group";
       var h = document.createElement("h3");
       h.className = "dwords__head";
-      h.textContent = g.jp;
+      h.textContent = isEn() ? g.en : g.jp;
       var kr = document.createElement("span");
       kr.lang = "ko";
       kr.textContent = g.kr;
@@ -844,11 +1628,11 @@ var ITEMS = [
         k.className = "dw-kr";
         k.lang = "ko";
         k.textContent = w.kr;
-        var j = document.createElement("span");
-        j.className = "dw-ja";
-        j.textContent = w.ja;
+        var m = document.createElement("span");
+        m.className = "dw-ja";
+        m.textContent = isEn() ? w.en : w.ja;
         li.appendChild(k);
-        li.appendChild(j);
+        li.appendChild(m);
         ul.appendChild(li);
       });
       sec.appendChild(ul);
@@ -870,27 +1654,46 @@ var ITEMS = [
       kr.className = "dmed__kr";
       kr.lang = "ko";
       kr.textContent = m.kr;
-      var ja = document.createElement("p");
-      ja.className = "dmed__ja";
-      ja.textContent = m.ja;
+      var mean = document.createElement("p");
+      mean.className = "dmed__ja";
+      mean.textContent = isEn() ? m.en : m.ja;
       body.appendChild(kr);
-      body.appendChild(ja);
+      body.appendChild(mean);
       li.appendChild(no);
       li.appendChild(body);
       box.appendChild(li);
     });
   }
 
+  function itemLabel(item) { return isEn() ? item.labelEn : item.label; }
+  function itemChip(item) { return isEn() ? item.chipEn : item.chip; }
+  function itemTab(item) { return isEn() ? item.tabEn : item.tab; }
+
   function docTitle(item) {
-    if (item.kind === "basic") return "手帳の基本ことば 38語｜다이어리 Vol.1 音声";
-    if (item.kind === "med") return "病院・薬局のひとこと｜다이어리 Vol.1 音声";
-    return item.label + "「" + item.kr + "」｜다이어리 Vol.1 音声";
+    if (item.blocks || item.med) return itemLabel(item) + "｜" + T("titleSuffix");
+    return itemLabel(item) + "「" + item.kr + "」｜" + T("titleSuffix");
+  }
+
+  function groupHead(kind) {
+    switch (kind) {
+      case "basic": return T("groupBasic");
+      case "month": return T("groupMonth");
+      case "week": return T("groupWeek");
+      case "med": return T("groupMed");
+      default: return T("groupSched");
+    }
+  }
+
+  function countText(n) {
+    return isEn() ? (n + (n === 1 ? " item" : " items")) : (n + T("countSuffix"));
   }
 
   function renderList(kind) {
+    state.filter = kind;
     var box = $("dgroups");
     box.innerHTML = "";
-    var kinds = (kind === "all") ? ["basic", "month", "week", "med"] : [kind];
+    var KINDS = ["basic", "month", "week", "med", "sched"];
+    var kinds = (kind === "all") ? KINDS : [kind];
     kinds.forEach(function (k) {
       var list = ORDER.filter(function (x) { return x.kind === k; });
       if (!list.length) return;
@@ -898,12 +1701,9 @@ var ITEMS = [
       sec.className = "dgroup";
       var h = document.createElement("h3");
       h.className = "dgroup__head";
-      h.textContent = (k === "basic") ? "手帳の基本ことば"
-        : (k === "month") ? "月のことば（1月〜6月）"
-        : (k === "week") ? "週のことば（1週〜26週）"
-        : "病院・薬局のひとこと";
+      h.textContent = groupHead(k);
       var count = document.createElement("span");
-      count.textContent = list.length + "件";
+      count.textContent = countText(list.length);
       h.appendChild(count);
       sec.appendChild(h);
 
@@ -912,14 +1712,11 @@ var ITEMS = [
       list.forEach(function (item) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "dchip" + (item.kind === "basic" || item.kind === "med" ? " dchip--wide" : "");
+        b.className = "dchip" + (item.kind === "week" || item.kind === "month" ? "" : " dchip--wide");
         b.setAttribute("data-id", item.id);
         var no = document.createElement("span");
         no.className = "dchip__no";
-        no.textContent = (item.kind === "basic") ? "基本単語 38語"
-          : (item.kind === "month") ? item.no + "月"
-          : (item.kind === "week") ? item.no + "週"
-          : "病院・薬局";
+        no.textContent = itemChip(item);
         var meta = document.createElement("span");
         meta.className = "dchip__meta";
         meta.textContent = "p." + item.page;
@@ -933,7 +1730,20 @@ var ITEMS = [
       sec.appendChild(grid);
       box.appendChild(sec);
     });
+    syncTabs();
     syncList();
+  }
+
+  function syncTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (t) {
+      var kind = t.getAttribute("data-kind");
+      t.setAttribute("aria-pressed", kind === state.filter ? "true" : "false");
+      var slot = t.querySelector("[data-count]");
+      if (slot) {
+        slot.textContent = (kind === "all") ? ORDER.length
+          : ORDER.filter(function (x) { return x.kind === kind; }).length;
+      }
+    });
   }
 
   function syncList() {
@@ -949,10 +1759,10 @@ var ITEMS = [
     current = idx;
     var item = ORDER[idx];
 
-    $("d-tag").textContent = item.label;
+    $("d-tag").textContent = itemLabel(item);
     $("d-page").textContent = "p." + item.page;
     $("d-now").hidden = false;
-    $("d-audio-caption").textContent = item.label + "の音声";
+    $("d-audio-caption").textContent = itemLabel(item) + T("captionSuffix");
 
     var kr = $("d-kr");
     var words = $("d-words");
@@ -964,30 +1774,32 @@ var ITEMS = [
     med.hidden = true;
     jaBox.hidden = false;
 
-    if (item.kind === "basic") {
+    if (item.blocks) {
       kr.hidden = false;
       kr.textContent = item.kr;
       words.hidden = false;
-      $("d-ja").textContent = BASIC_NOTE_JA;
-    } else if (item.kind === "med") {
+      renderBlocks(item);
+      $("d-ja").textContent = isEn() ? item.en : item.ja;
+    } else if (item.med) {
       med.hidden = false;
       renderMed(item);
       jaBox.hidden = true;
     } else {
       kr.hidden = false;
       kr.textContent = item.kr;
-      $("d-ja").textContent = item.ja;
+      $("d-ja").textContent = isEn() ? item.en : item.ja;
     }
 
     document.title = docTitle(item);
     setUrl(item.id);
-    $("d-hint").textContent = (idx + 1) + " / " + ORDER.length + " ・ " + labelShort(item);
+    $("d-hint").textContent = (idx + 1) + " / " + ORDER.length + " ・ " + (isEn() ? item.tabEn : shortLabel(item));
     $("d-prev").disabled = idx === 0;
     $("d-next").disabled = idx === ORDER.length - 1;
 
     resetPlayer();
     loadAudio(item.id);
     syncList();
+    syncTabs();
 
     if (scroll) {
       var card = $("dcard");
@@ -999,11 +1811,14 @@ var ITEMS = [
     }
   }
 
-  function labelShort(item) {
-    if (item.kind === "basic") return "基本単語";
-    if (item.kind === "month") return item.no + "月";
-    if (item.kind === "week") return item.no + "週";
-    return "病院・薬局";
+  function shortLabel(item) {
+    switch (item.kind) {
+      case "basic": return T("shortBasic");
+      case "month": return item.no + "月";
+      case "week": return item.no + "週";
+      case "med": return T("shortMed");
+      default: return T("shortSched");
+    }
   }
 
   function step(delta) {
@@ -1024,15 +1839,15 @@ var ITEMS = [
   });
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
-    playBtn.setAttribute("aria-label", "一時停止");
+    setPlayLabel(false);
   });
   audioEl.addEventListener("pause", function () {
     playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
+    setPlayLabel(true);
   });
   audioEl.addEventListener("ended", function () {
     playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
+    setPlayLabel(true);
     audioEl.currentTime = 0;
   });
   audioEl.addEventListener("error", function () {
@@ -1044,10 +1859,13 @@ var ITEMS = [
 
   Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (tab) {
     tab.addEventListener("click", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (t) {
-        t.setAttribute("aria-pressed", t === tab ? "true" : "false");
-      });
       renderList(tab.getAttribute("data-kind"));
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".lang__btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      setLang(btn.getAttribute("data-lang"));
     });
   });
 
@@ -1058,7 +1876,7 @@ var ITEMS = [
   });
 
   /* ---------- boot ---------- */
-  renderWords();
+  applyI18n();
   renderList("all");
   select(idFromUrl() || ORDER[0].id, false);
 })();

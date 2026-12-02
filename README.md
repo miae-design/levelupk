@@ -12,7 +12,7 @@
 ```
 index.html            トップページ（教材・教室・オンライン・プロフィール）
 verse.html            1月〜12月の聖句ページ（月切り替え・音声）
-diary.html            手帳「다이어리 Vol.1」のQR音声ページ（34件・音声）
+diary.html            手帳「다이어리 Vol.1」のQR音声ページ（36件・音声／日本語・英語）
 cards.html            KDP絵本の「ことばカード」（25巻・375語・音声／タイトル・よくできました）
 css/style.css         サイト全体のデザイン
 css/verse.css         聖句ページ用の追加デザイン
@@ -25,7 +25,7 @@ assets/photos/         ことばカードの実写真（360点・第5巻の15語
 assets/fonts/         ことばカード用ハングル書体（サブセット）
 images/               教室ページの写真（Crowdpic・出典は images/CREDITS.md）
 audio/                音声ファイル
-audio/diary/          手帳「다이어리 Vol.1」の34件の音声（basic01・m01〜m06・w01〜w26・med01）
+audio/diary/          手帳「다이어리 Vol.1」の36件の音声（basic01・m01〜m06・w01〜w26・med01・sched01・sched02）
 audio/vol2/           第2巻のことば・タイトル・よくできました（bom.mp3 など）
 audio/vol3/           第3巻のことば・タイトル・よくできました
 audio/cards/          巻をまたいで使う音声の置き場（今は空）
@@ -87,11 +87,14 @@ audio/diary/basic01.mp3  → p.3 手帳の基本ことば 38語
 audio/diary/m01.mp3      → 1月のことば（m02〜m06 も同じ）
 audio/diary/w08.mp3      → 第8週のことば（w01〜w26）
 audio/diary/med01.mp3    → p.69 病院・薬局のひとこと
+audio/diary/sched01.mp3  → p.94 予定の単語 32語（病院・約束・休日・移動）
+audio/diary/sched02.mp3  → p.95 生活の単語 32語（天気・気分・勉強・買い物）
 ```
 
 - スクリプトで `audio/diary/{id}.mp3` を探し、無いときは「音声準備中（まもなく公開）／ 음성 준비 중 (곧 공개됩니다)」を表示します（文と意味はそのまま読めます）。
-- 34件をすべて置くと、本の QR（`diary.html?id=…`）が全部鳴るようになります。
-- 文を直すときは大本表 `recording_script.md` を直し、`python3 work/kdp_diary_96p/build_diary_page.py` で `diary.html` を作り直します（データはページ内の `ITEMS` と `WORD_GROUPS` に入ります）。
+- 36件をすべて置くと、本の QR（`diary.html?id=…`）が全部鳴るようになります。
+- 英語版の本の QR は `diary.html?id=…&lang=en` です。`lang=en` を付けると画面の文言と意味が英語になります（既定は日本語）。右上の JP / EN でも切り替えられます。
+- 文を直すときは大本表 `recording_script.md` を直し、`python3 work/kdp_diary_96p/build_diary_page.py` で `diary.html` を作り直します（データはページ内の `ITEMS`、画面文言は `UI` に入ります。英語の意味は `work/kdp_diary_96p_en/content_en.py` から読みます）。
 - ページは `noindex, nofollow`、`index.html` からのリンクなし（本の QR 専用）。
 
 ## 公開について
@@ -101,6 +104,7 @@ audio/diary/med01.mp3    → p.69 病院・薬局のひとこと
 - サイト: https://miae-design.github.io/levelupk/
 - 聖句ページ: https://miae-design.github.io/levelupk/verse.html?m=1 （出席カードのQR専用。サイト内にリンクを置かず、`noindex` を設定）
 - 手帳の音声ページ: https://miae-design.github.io/levelupk/diary.html?id=basic01 （本の QR 専用・`noindex`）
+- 英語版の手帳の音声ページ: https://miae-design.github.io/levelupk/diary.html?id=basic01&lang=en
 
 `main` が原稿、`gh-pages` が公開用です。更新したら両方に push します。
 
