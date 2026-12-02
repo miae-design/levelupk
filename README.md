@@ -12,9 +12,11 @@
 ```
 index.html            トップページ（教材・教室・オンライン・プロフィール）
 verse.html            1月〜12月の聖句ページ（月切り替え・音声）
+diary.html            手帳「다이어리 Vol.1」のQR音声ページ（34件・音声）
 cards.html            KDP絵本の「ことばカード」（25巻・375語・音声／タイトル・よくできました）
 css/style.css         サイト全体のデザイン
 css/verse.css         聖句ページ用の追加デザイン
+css/diary.css         手帳ページ用の追加デザイン
 css/cards.css         ことばカード用の追加デザイン
 js/i18n.js            日本語／英語／韓国語の文章
 js/app.js             画面切り替え・音声プレーヤー・パスワード
@@ -23,6 +25,7 @@ assets/photos/         ことばカードの実写真（360点・第5巻の15語
 assets/fonts/         ことばカード用ハングル書体（サブセット）
 images/               教室ページの写真（Crowdpic・出典は images/CREDITS.md）
 audio/                音声ファイル
+audio/diary/          手帳「다이어리 Vol.1」の34件の音声（basic01・m01〜m06・w01〜w26・med01）
 audio/vol2/           第2巻のことば・タイトル・よくできました（bom.mp3 など）
 audio/vol3/           第3巻のことば・タイトル・よくできました
 audio/cards/          巻をまたいで使う音声の置き場（今は空）
@@ -75,12 +78,29 @@ audio/verse_12.mp3  → 12月
 - 聖句の文章は `verse.html` の `VERSES` の中だけを書き換えてください。
 - 聖書の引用は、韓国語＝개역개정、日本語＝口語訳です（礼拝出席カードと同じ）。
 
+## 手帳（다이어리 Vol.1）の音声を入れる（先生向け）
+
+`audio/diary/` フォルダに、録音大本表（`work/kdp_diary_96p/recording_script.md`）の ID と同じ名前で置くだけで、`diary.html` に再生ボタンが出ます。
+
+```
+audio/diary/basic01.mp3  → p.3 手帳の基本ことば 38語
+audio/diary/m01.mp3      → 1月のことば（m02〜m06 も同じ）
+audio/diary/w08.mp3      → 第8週のことば（w01〜w26）
+audio/diary/med01.mp3    → p.69 病院・薬局のひとこと
+```
+
+- スクリプトで `audio/diary/{id}.mp3` を探し、無いときは「音声準備中（まもなく公開）／ 음성 준비 중 (곧 공개됩니다)」を表示します（文と意味はそのまま読めます）。
+- 34件をすべて置くと、本の QR（`diary.html?id=…`）が全部鳴るようになります。
+- 文を直すときは大本表 `recording_script.md` を直し、`python3 work/kdp_diary_96p/build_diary_page.py` で `diary.html` を作り直します（データはページ内の `ITEMS` と `WORD_GROUPS` に入ります）。
+- ページは `noindex, nofollow`、`index.html` からのリンクなし（本の QR 専用）。
+
 ## 公開について
 
 このリポジトリは GitHub Pages で公開しています（公開ブランチは `gh-pages`、ルート）。
 
 - サイト: https://miae-design.github.io/levelupk/
 - 聖句ページ: https://miae-design.github.io/levelupk/verse.html?m=1 （出席カードのQR専用。サイト内にリンクを置かず、`noindex` を設定）
+- 手帳の音声ページ: https://miae-design.github.io/levelupk/diary.html?id=basic01 （本の QR 専用・`noindex`）
 
 `main` が原稿、`gh-pages` が公開用です。更新したら両方に push します。
 
