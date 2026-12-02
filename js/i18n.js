@@ -326,7 +326,9 @@ window.I18N = {
       nowTag: "韓国語を指導中",
       nowName1: "funSTEP 韓国語（対面グループレッスン）",
       nowName2: "福島民団（対面グループレッスン）",
-      nowNote: "福島民団やオンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。"
+      nowTag3: "コラボ・教材監修",
+      nowName3: "サークル工房とっぽぎ（オンライン韓国語イベント講座・教材監修）",
+      nowNote: "福島民団やオンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンラインの韓国語イベント講座や教材の監修でご一緒しています。"
     },
     footer: {
       brandLine: "教室・オンライン・オリジナル教材",
@@ -656,7 +658,9 @@ window.I18N = {
       nowTag: "Teaching now",
       nowName1: "funSTEP Korean (In-person group lessons)",
       nowName2: "Fukushima Mindan (In-person group lessons)",
-      nowNote: "Alongside teaching at 福島民団 (Fukushima Mindan) and online lessons, I currently teach Korean at funSTEP 韓国語."
+      nowTag3: "Collaboration",
+      nowName3: "サークル工房とっぽぎ (Online Korean event courses & material supervision)",
+      nowNote: "Alongside teaching at 福島民団 (Fukushima Mindan) and online lessons, I currently teach Korean at funSTEP 韓国語. I also collaborate with サークル工房とっぽぎ on online Korean event courses and the supervision of teaching materials."
     },
     footer: {
       brandLine: "Classes · Online · Original materials",
@@ -986,7 +990,9 @@ window.I18N = {
       nowTag: "지도 중",
       nowName1: "funSTEP 한국어 (대면 그룹 레슨)",
       nowName2: "후쿠시마 민단 (대면 그룹 레슨)",
-      nowNote: "후쿠시마민단(福島民団)과 온라인 강좌 지도에 더해, 현재는 funSTEP 韓国語에서도 한국어를 가르치고 있습니다."
+      nowTag3: "협업·교재 감수",
+      nowName3: "サークル工房とっぽぎ (온라인 한국어 이벤트 강좌·교재 감수)",
+      nowNote: "후쿠시마민단(福島民団)과 온라인 강좌 지도에 더해, 현재는 funSTEP 韓国語에서도 한국어를 가르치고 있습니다. サークル工房とっぽぎ와는 온라인 한국어 이벤트 강좌와 교재 감수로 함께하고 있습니다."
     },
     footer: {
       brandLine: "교실 · 온라인 · 오리지널 교재",
