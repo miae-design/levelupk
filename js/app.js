@@ -504,8 +504,11 @@
 
   /* ---------- boot ---------- */
   function boot() {
+    var langParam = null;
+    try { langParam = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (langParam && ["ja", "en", "ko"].indexOf(langParam) === -1) langParam = null;
     var saved = safeGet(window.localStorage, LANG_KEY);
-    applyLang(saved || "ja", { silent: true });
+    applyLang(langParam || saved || "ja", { silent: Boolean(langParam) });
 
     $$(".lang__btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
