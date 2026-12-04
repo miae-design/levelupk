@@ -790,7 +790,7 @@ button, input { font-family: inherit; }
 .btn--outline:hover { background: rgba(255, 255, 255, .2); }
 .btn--line { background: #06884A; color: #fff; box-shadow: 0 10px 22px rgba(6, 136, 74, .3); }
 .btn--line:hover { background: #056F3C; }
-.btn--kakao { background: #FEE500; color: #3C1E1E; box-shadow: 0 10px 22px rgba(254, 229, 0, .35); }
+.btn--kakao { background: #FEE500; color: #3C1E1E; box-shadow: 0 8px 18px rgba(120, 100, 0, .18); }
 .btn--kakao:hover { background: #F2DA00; }
 .btn--soft {
   padding: 9px 17px;
