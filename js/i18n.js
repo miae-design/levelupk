@@ -14,6 +14,13 @@ window.I18N = {
     },
     common: {
       back: "トップへ戻る",
+      lineTitle: "Level Up K 公式LINE",
+      lineText: "教材やオンラインレッスンのことなど、LINEでお気軽にご相談ください。",
+      lineId: "@256venqk",
+      lineCta: "LINEで相談する",
+      lineQrAlt: "Level Up K 公式LINE @256venqk のQRコード",
+      kakaoTitle: "カカオトーク公式チャンネル",
+      kakaoCta: "カカオトークを追加",
       brandNote: "Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。"
     },
     notice: {
@@ -316,9 +323,10 @@ window.I18N = {
       bio5: "2011年〜 個人レッスンおよび各種グループレッスン（日韓友好会、福島民団、でき韓オンライン、funSTEP）",
       bio6: "2027年4月 セボメ韓国語教室 開講予定",
       contactTitle: "お問合せ",
-      contactText: "オンラインレッスンや教材についてのご質問は、メールでお送りください。（郡山教室はセボメ教室ページへ）",
+      contactText: "オンラインレッスンや教材についてのご質問は、メールまたはLINEでお送りください。（郡山教室はセボメ教室ページへ）",
       emailLabel: "メール",
       lineLabel: "LINE公式",
+      kakaoLabel: "カカオトーク",
       ctaMail: "メールで連絡",
       ctaSebome: "セボメ教室案内",
       nowKicker: "現在の指導",
@@ -349,6 +357,13 @@ window.I18N = {
     },
     common: {
       back: "Back to top",
+      lineTitle: "Level Up K on LINE",
+      lineText: "Ask us on LINE about our books, online lessons and anything else.",
+      lineId: "@256venqk",
+      lineCta: "Ask on LINE",
+      lineQrAlt: "QR code for the Level Up K LINE account @256venqk",
+      kakaoTitle: "KakaoTalk channel",
+      kakaoCta: "Add us on KakaoTalk",
       brandNote: "Ssem (쌤) is a casual abbreviation of “seonsaengnim” (teacher) in Korean—an affectionate nickname students often use for teachers they feel close to."
     },
     notice: {
@@ -648,9 +663,10 @@ window.I18N = {
       bio5: "Since 2011: Private lessons & various group lessons (Japan-Korea Friendship Association, Fukushima Mindan, DekiKan Online, funSTEP)",
       bio6: "Opening the Sebome Korean Class in April 2027",
       contactTitle: "Contact",
-      contactText: "For questions about online lessons or materials, please write by email. (See Sebome page for Koriyama classes.)",
+      contactText: "For questions about online lessons or materials, please write by email or LINE. (See Sebome page for Koriyama classes.)",
       emailLabel: "Email",
       lineLabel: "LINE",
+      kakaoLabel: "KakaoTalk",
       ctaMail: "Email us",
       ctaSebome: "Sebome Class",
       nowKicker: "Currently teaching",
@@ -681,6 +697,13 @@ window.I18N = {
     },
     common: {
       back: "처음으로",
+      lineTitle: "Level Up K 공식 LINE",
+      lineText: "교재나 온라인 레슨에 대해 LINE으로 편하게 문의해 주세요.",
+      lineId: "@256venqk",
+      lineCta: "LINE으로 상담하기",
+      lineQrAlt: "Level Up K 공식 LINE @256venqk QR 코드",
+      kakaoTitle: "카카오톡 공식 채널",
+      kakaoCta: "카카오톡 채널 추가",
       brandNote: "Ssem(쌤)은 '선생님'의 줄임말로, 학생들이 친근하게 느끼는 선생님께 자주 쓰는 다정한 호칭입니다."
     },
     notice: {
@@ -980,9 +1003,10 @@ window.I18N = {
       bio5: "2011년~ 개인레슨 및 각종 그룹레슨 (일한우호회, 후쿠시마 민단, でき韓온라인, 펀 스텝)",
       bio6: "2027년 4월 새봄에 한국어 교실 개강 예정",
       contactTitle: "문의",
-      contactText: "온라인 수업이나 교재 문의는 이메일로 보내 주세요. (고리야마 교실은 새봄에 교실 페이지 참고)",
+      contactText: "온라인 수업이나 교재 문의는 이메일이나 LINE으로 보내 주세요. (고리야마 교실은 새봄에 교실 페이지 참고)",
       emailLabel: "이메일",
       lineLabel: "LINE 공식",
+      kakaoLabel: "카카오톡 공식",
       ctaMail: "이메일로 연락",
       ctaSebome: "새봄에 교실 안내",
       nowKicker: "현재 지도 중",

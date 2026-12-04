@@ -790,6 +790,8 @@ button, input { font-family: inherit; }
 .btn--outline:hover { background: rgba(255, 255, 255, .2); }
 .btn--line { background: #06884A; color: #fff; box-shadow: 0 10px 22px rgba(6, 136, 74, .3); }
 .btn--line:hover { background: #056F3C; }
+.btn--kakao { background: #FEE500; color: #3C1E1E; box-shadow: 0 10px 22px rgba(254, 229, 0, .35); }
+.btn--kakao:hover { background: #F2DA00; }
 .btn--soft {
   padding: 9px 17px;
   border: 1.5px solid #B9D8B6;
@@ -1128,6 +1130,13 @@ html[lang="ko"] .venue__note { word-break: keep-all; overflow-wrap: break-word; 
   letter-spacing: .02em;
 }
 .line-card__qr { flex: 0 0 auto; display: block; }
+.line-card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* KakaoTalk links are shown only on the Korean (KR) screen. */
+.ko-only { display: none !important; }
+html[lang="ko"] .btn.ko-only { display: inline-flex !important; }
+html[lang="ko"] .contact.ko-only { display: block !important; }
+html[lang="ko"] .site-footer__links .ko-only { display: block !important; }
 .line-card__qr img {
   width: 140px;
   height: 140px;
