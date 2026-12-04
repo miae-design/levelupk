@@ -94,6 +94,7 @@ audio/diary/sched02.mp3  → p.95 生活の単語 32語（天気・気分・勉�
 - スクリプトで `audio/diary/{id}.mp3` を探し、無いときは「音声準備中（まもなく公開）／ 음성 준비 중 (곧 공개됩니다)」を表示します（文と意味はそのまま読めます）。
 - 36件をすべて置くと、本の QR（`diary.html?id=…`）が全部鳴るようになります。
 - 英語版の本の QR は `diary.html?id=…&lang=en` です。`lang=en` を付けると画面の文言と意味が英語になります（既定は日本語）。右上の JP / EN でも切り替えられます。
+- 2026-12-05: 一覧（36件）と「まえ／つぎ」を外しました。QR 1枚で、そのページのことば1件だけが開きます（画面から他の 35 件へは移れません）。`?id=` で直接開く形はこれまでどおりです。
 - 文を直すときは大本表 `recording_script.md` を直し、`python3 work/kdp_diary_96p/build_diary_page.py` で `diary.html` を作り直します（データはページ内の `ITEMS`、画面文言は `UI` に入ります。英語の意味は `work/kdp_diary_96p_en/content_en.py` から読みます）。
 - ページは `noindex, nofollow`、`index.html` からのリンクなし（本の QR 専用）。
 

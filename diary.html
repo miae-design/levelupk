@@ -116,37 +116,8 @@ gtag('config', 'G-DQSEK3SPGJ');
       </section>
     </article>
 
-    <!-- ============ Prev / next ============ -->
-    <nav class="dnav" aria-label="ことばを移動する" data-i18n-aria="navAria">
-      <button class="dnav__btn" id="d-prev" type="button">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-        <span data-i18n="prev">まえ</span>
-      </button>
-      <p class="dnav__hint" id="d-hint" aria-live="polite">1 / 36</p>
-      <button class="dnav__btn" id="d-next" type="button">
-        <span data-i18n="next">つぎ</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </nav>
-
-    <!-- ============ List ============ -->
-    <section class="dlist" id="dlist" aria-labelledby="dlist-title">
-      <div class="dlist__head">
-        <h2 id="dlist-title" data-i18n-html="listTitle">一覧から選ぶ <span lang="ko">／ 목록에서 고르기</span></h2>
-        <p data-i18n="listSub">全部で 36 のことば。手帳のページ番号と同じ並びです。</p>
-      </div>
-
-      <div class="dtabs" role="group" aria-label="種類で絞り込む" data-i18n-aria="tabsAria">
-        <button class="dtab" type="button" data-kind="all" aria-pressed="true"><b data-i18n="tabAll">すべて</b><span data-count="all">36</span></button>
-        <button class="dtab" type="button" data-kind="basic" aria-pressed="false"><b data-i18n="tabBasic">基本単語</b><span data-count="basic">1</span></button>
-        <button class="dtab" type="button" data-kind="month" aria-pressed="false"><b data-i18n="tabMonth">月のことば</b><span data-count="month">6</span></button>
-        <button class="dtab" type="button" data-kind="week" aria-pressed="false"><b data-i18n="tabWeek">週のことば</b><span data-count="week">26</span></button>
-        <button class="dtab" type="button" data-kind="med" aria-pressed="false"><b data-i18n="tabMed">病院・薬局</b><span data-count="med">1</span></button>
-        <button class="dtab" type="button" data-kind="sched" aria-pressed="false"><b data-i18n="tabSched">単語帳</b><span data-count="sched">2</span></button>
-      </div>
-
-      <div class="dgroups" id="dgroups"></div>
-    </section>
+    <!-- 一覧（36件）と まえ／つぎ は 2026-12-05 に削除。
+         QR 1枚 = そのページのことば 1件だけを表示し、画面から他の 35 件へは移れないようにする。 -->
 
     <!-- ============ How to ============ -->
     <section class="dhowto">
@@ -189,6 +160,7 @@ gtag('config', 'G-DQSEK3SPGJ');
      work/kdp_diary_96p/build_diary_page.py で作り直してください。
    ★ ?lang=en で画面と意味が英語になります（既定は日本語）。
    ★ 音声は audio/diary/{id}.mp3 を置くだけで再生できます。
+   ★ 一覧のページと「まえ／つぎ」はありません（QR 1枚 = 1件だけを表示）。
    ========================================================= */
 var AUDIO_DIR = "audio/diary/";
 var ITEMS = [
@@ -1384,24 +1356,6 @@ var UI = {
   "playHint": "大きな音で聞くときは、端末の音量にご注意ください。",
   "pendingTitle": "音声準備中（まもなく公開）",
   "pendingSub": "음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。",
-  "navAria": "ことばを移動する",
-  "prev": "まえ",
-  "next": "つぎ",
-  "listTitle": "一覧から選ぶ \u003cspan lang=\"ko\"\u003e／ 목록에서 고르기\u003c/span\u003e",
-  "listSub": "全部で 36 のことば。手帳のページ番号と同じ並びです。",
-  "tabsAria": "種類で絞り込む",
-  "tabAll": "すべて",
-  "tabBasic": "基本単語",
-  "tabMonth": "月のことば",
-  "tabWeek": "週のことば",
-  "tabMed": "病院・薬局",
-  "tabSched": "単語帳",
-  "groupBasic": "手帳の基本ことば",
-  "groupMonth": "月のことば（1月〜6月）",
-  "groupWeek": "週のことば（1週〜26週）",
-  "groupMed": "病院・薬局のことば",
-  "groupSched": "まとめて聞く単語帳（p.94〜p.95）",
-  "countSuffix": "件",
   "howtoTitle": "つかいかた",
   "howto1": "手帳の QR コードを読み取ると、このページがそのページのことばで開きます。",
   "howto2": "「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。",
@@ -1412,11 +1366,6 @@ var UI = {
   "footerSub": "教室・オンライン・オリジナル教材",
   "play": "再生",
   "pause": "一時停止",
-  "shortBasic": "基本単語",
-  "shortMonth": "月のことば",
-  "shortWeek": "週のことば",
-  "shortMed": "病院・薬局",
-  "shortSched": "単語帳",
   "titleSuffix": "다이어리 Vol.1 音声"
  },
  "en": {
@@ -1434,24 +1383,6 @@ var UI = {
   "playHint": "Take care with your device volume when you listen at a high level.",
   "pendingTitle": "Audio coming soon",
   "pendingSub": "음성 준비 중 — the recording will be added here once the teacher has recorded it.",
-  "navAria": "Move between phrases",
-  "prev": "Prev",
-  "next": "Next",
-  "listTitle": "Choose from the list",
-  "listSub": "36 items in all — in the same order as the diary pages.",
-  "tabsAria": "Filter by type",
-  "tabAll": "All",
-  "tabBasic": "Basics",
-  "tabMonth": "Months",
-  "tabWeek": "Weeks",
-  "tabMed": "Clinic",
-  "tabSched": "Word lists",
-  "groupBasic": "Everyday words",
-  "groupMonth": "Month phrases (Jan–Jun)",
-  "groupWeek": "Week phrases (W1–W26)",
-  "groupMed": "Clinic & pharmacy",
-  "groupSched": "Word lists to listen to together (p.94–p.95)",
-  "countSuffix": "",
   "howtoTitle": "How to use",
   "howto1": "Scan the QR code in the diary and this page opens at that page's words.",
   "howto2": "“Audio coming soon” means the teacher's recording is not in yet — please check back.",
@@ -1462,11 +1393,6 @@ var UI = {
   "footerSub": "Class · Online · Original materials",
   "play": "Play",
   "pause": "Pause",
-  "shortBasic": "Basics",
-  "shortMonth": "Month phrases",
-  "shortWeek": "Week phrases",
-  "shortMed": "Clinic & pharmacy",
-  "shortSched": "Word lists",
   "titleSuffix": "Level Up K Diary Vol.1 audio"
  }
 };
@@ -1482,7 +1408,7 @@ var UI = {
   var playerBox = document.getElementById("dplayer");
   var playBtn = document.getElementById("d-play");
   var pendingBox = document.getElementById("d-pending");
-  var state = { lang: langFromUrl(), filter: "all" };
+  var state = { lang: langFromUrl() };
 
   function $(id) { return document.getElementById(id); }
   function T(key) { return UI[state.lang][key]; }
@@ -1561,8 +1487,7 @@ var UI = {
     if (lang === state.lang) return;
     state.lang = lang;
     applyI18n();
-    renderList(state.filter);
-    select(ORDER[current].id, false);
+    select(ORDER[current].id);
   }
 
   /* ---------- audio probe ---------- */
@@ -1676,94 +1601,13 @@ var UI = {
   }
 
   function itemLabel(item) { return isEn() ? item.labelEn : item.label; }
-  function itemChip(item) { return isEn() ? item.chipEn : item.chip; }
-  function itemTab(item) { return isEn() ? item.tabEn : item.tab; }
 
   function docTitle(item) {
     if (item.blocks || item.med) return itemLabel(item) + "｜" + T("titleSuffix");
     return itemLabel(item) + "「" + item.kr + "」｜" + T("titleSuffix");
   }
 
-  function groupHead(kind) {
-    switch (kind) {
-      case "basic": return T("groupBasic");
-      case "month": return T("groupMonth");
-      case "week": return T("groupWeek");
-      case "med": return T("groupMed");
-      default: return T("groupSched");
-    }
-  }
-
-  function countText(n) {
-    return isEn() ? (n + (n === 1 ? " item" : " items")) : (n + T("countSuffix"));
-  }
-
-  function renderList(kind) {
-    state.filter = kind;
-    var box = $("dgroups");
-    box.innerHTML = "";
-    var KINDS = ["basic", "month", "week", "med", "sched"];
-    var kinds = (kind === "all") ? KINDS : [kind];
-    kinds.forEach(function (k) {
-      var list = ORDER.filter(function (x) { return x.kind === k; });
-      if (!list.length) return;
-      var sec = document.createElement("section");
-      sec.className = "dgroup";
-      var h = document.createElement("h3");
-      h.className = "dgroup__head";
-      h.textContent = groupHead(k);
-      var count = document.createElement("span");
-      count.textContent = countText(list.length);
-      h.appendChild(count);
-      sec.appendChild(h);
-
-      var grid = document.createElement("div");
-      grid.className = "dgroup__grid";
-      list.forEach(function (item) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "dchip" + (item.kind === "week" || item.kind === "month" ? "" : " dchip--wide");
-        b.setAttribute("data-id", item.id);
-        var no = document.createElement("span");
-        no.className = "dchip__no";
-        no.textContent = itemChip(item);
-        var meta = document.createElement("span");
-        meta.className = "dchip__meta";
-        meta.textContent = "p." + item.page;
-        b.appendChild(no);
-        b.appendChild(meta);
-        b.addEventListener("click", function () {
-          select(item.id, true);
-        });
-        grid.appendChild(b);
-      });
-      sec.appendChild(grid);
-      box.appendChild(sec);
-    });
-    syncTabs();
-    syncList();
-  }
-
-  function syncTabs() {
-    Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (t) {
-      var kind = t.getAttribute("data-kind");
-      t.setAttribute("aria-pressed", kind === state.filter ? "true" : "false");
-      var slot = t.querySelector("[data-count]");
-      if (slot) {
-        slot.textContent = (kind === "all") ? ORDER.length
-          : ORDER.filter(function (x) { return x.kind === kind; }).length;
-      }
-    });
-  }
-
-  function syncList() {
-    var id = ORDER[current].id;
-    Array.prototype.forEach.call(document.querySelectorAll(".dchip"), function (b) {
-      b.setAttribute("aria-current", b.getAttribute("data-id") === id ? "true" : "false");
-    });
-  }
-
-  function select(id, scroll) {
+  function select(id) {
     var idx = itemById(id);
     if (idx < 0) idx = 0;
     current = idx;
@@ -1802,39 +1646,9 @@ var UI = {
 
     document.title = docTitle(item);
     setUrl(item.id);
-    $("d-hint").textContent = (idx + 1) + " / " + ORDER.length + " ・ " + (isEn() ? item.tabEn : shortLabel(item));
-    $("d-prev").disabled = idx === 0;
-    $("d-next").disabled = idx === ORDER.length - 1;
 
     resetPlayer();
     loadAudio(item.id);
-    syncList();
-    syncTabs();
-
-    if (scroll) {
-      var card = $("dcard");
-      var top = card.getBoundingClientRect().top + window.pageYOffset - 78;
-      window.scrollTo({ top: top, behavior: "smooth" });
-      card.classList.remove("is-flash");
-      void card.offsetWidth;
-      card.classList.add("is-flash");
-    }
-  }
-
-  function shortLabel(item) {
-    switch (item.kind) {
-      case "basic": return T("shortBasic");
-      case "month": return item.no + "月";
-      case "week": return item.no + "週";
-      case "med": return T("shortMed");
-      default: return T("shortSched");
-    }
-  }
-
-  function step(delta) {
-    var next = current + delta;
-    if (next < 0 || next >= ORDER.length) return;
-    select(ORDER[next].id, true);
   }
 
   /* ---------- events ---------- */
@@ -1864,31 +1678,15 @@ var UI = {
     if (audioEl.getAttribute("src")) resetPlayer();
   });
 
-  $("d-prev").addEventListener("click", function () { step(-1); });
-  $("d-next").addEventListener("click", function () { step(1); });
-
-  Array.prototype.forEach.call(document.querySelectorAll(".dtab"), function (tab) {
-    tab.addEventListener("click", function () {
-      renderList(tab.getAttribute("data-kind"));
-    });
-  });
-
   Array.prototype.forEach.call(document.querySelectorAll(".lang__btn"), function (btn) {
     btn.addEventListener("click", function () {
       setLang(btn.getAttribute("data-lang"));
     });
   });
 
-  document.addEventListener("keydown", function (event) {
-    if (event.target && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-    if (event.key === "ArrowLeft") step(-1);
-    else if (event.key === "ArrowRight") step(1);
-  });
-
   /* ---------- boot ---------- */
   applyI18n();
-  renderList("all");
-  select(idFromUrl() || ORDER[0].id, false);
+  select(idFromUrl() || ORDER[0].id);
 })();
 </script>
 </body>
