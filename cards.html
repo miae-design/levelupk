@@ -341,9 +341,9 @@ var VOLUMES = [
     ja: "そら・じめん・うみ",
     ko: "하늘 · 땅 · 바다",
     en: "Sky, Land & Sea",
-    bookKo: "땅",
-    bookJa: "じめん",
-    bookEn: "Land",
+    bookKo: "하늘·땅·바다",
+    bookJa: "そら・じめん・うみ",
+    bookEn: "Sky, Land & Sea",
     words: [
       { slug: "san",               ko: "산",             ja: "やま",             en: "mountain" },
       { slug: "gang",              ko: "강",             ja: "かわ",             en: "river" },
@@ -596,7 +596,7 @@ var VOLUMES = [
       { slug: "parasaurollopuseu", ko: "파라사우롤로푸스",   ja: "パラサウロロフス",     en: "Parasaurolophus" },
       { slug: "dipeullodokuseu", ko: "디플로도쿠스",       ja: "ディプロドクス",       en: "Diplodocus" },
       { slug: "beurontosauruseu", ko: "브론토사우루스",   ja: "ブロントサウルス",     en: "Brontosaurus" },
-      { slug: "gongnyongal",    ko: "공룡알",             ja: "たまご",               en: "Dinosaur Egg" }
+      { slug: "gongnyongal",    ko: "공룡알",             ja: "きょうりゅうの たまご", en: "Dinosaur Egg" }
     ]
   },
   {
@@ -809,12 +809,12 @@ var VOLUMES = [
       { slug: "appa",              ko: "아빠",           ja: "おとうさん",       en: "Dad" },
       { slug: "halmeoni",          ko: "할머니",         ja: "おばあちゃん",     en: "Grandma" },
       { slug: "harabeoji",         ko: "할아버지",       ja: "おじいちゃん",     en: "Grandpa" },
-      { slug: "oehalmeoni",        ko: "외할머니",       ja: "ははかたの おばあちゃん",  en: "Maternal Grandma" },
-      { slug: "oeharabeoji",       ko: "외할아버지",     ja: "ははかたの おじいちゃん",  en: "Maternal Grandpa" },
-      { slug: "imo",               ko: "이모",           ja: "おばさん（ははかた）",  en: "Aunt (maternal)" },
-      { slug: "oesamchon",         ko: "외삼촌",         ja: "おじさん（ははかた）",  en: "Uncle (maternal)" },
-      { slug: "gomo",              ko: "고모",           ja: "おばさん（ちちかた）",  en: "Aunt (paternal)" },
-      { slug: "samchon",           ko: "삼촌",           ja: "おじさん（ちちかた）",  en: "Uncle (paternal)" },
+      { slug: "oehalmeoni",        ko: "외할머니",       ja: "母方の おばあちゃん",  en: "Maternal Grandma" },
+      { slug: "oeharabeoji",       ko: "외할아버지",     ja: "母方の おじいちゃん",  en: "Maternal Grandpa" },
+      { slug: "imo",               ko: "이모",           ja: "母方の おばさん",      en: "Aunt (maternal)" },
+      { slug: "oesamchon",         ko: "외삼촌",         ja: "母方の おじさん",      en: "Uncle (maternal)" },
+      { slug: "gomo",              ko: "고모",           ja: "父方の おばさん",      en: "Aunt (paternal)" },
+      { slug: "samchon",           ko: "삼촌",           ja: "父方の おじさん",      en: "Uncle (paternal)" },
       { slug: "sachon",            ko: "사촌",           ja: "いとこ",           en: "Cousin" },
       { slug: "oesachon",          ko: "외사촌",         ja: "いとこ（ははかた）",  en: "Cousin (maternal)" },
       { slug: "eonni",             ko: "언니",           ja: "おねえちゃん",     en: "Older Sister" },
@@ -1697,7 +1697,8 @@ var VOLUMES = [
       badgeKo: "잘했어요",
       main: { ja: "よくできました！", en: "Well done!" },
       sub: { ja: "Well done!", en: "よくできました！" },
-      note: "15この ことばを ぜんぶ いえたね！／ 15개 낱말을 모두 말했어요!",
+      note: vol.words.length + "この ことばを ぜんぶ いえたね！／ "
+            + vol.words.length + "개 낱말을 모두 말했어요!",
       hint: vol.no + " おわり"
     };
   }
