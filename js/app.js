@@ -85,6 +85,12 @@
       if (typeof value === "string") el.setAttribute("alt", value);
     });
 
+    /* 言語ごとに差し替える画像（表紙など）: data-src-ja / data-src-en / data-src-ko */
+    $$("[data-src-ja], [data-src-en], [data-src-ko]").forEach(function (el) {
+      var src = el.getAttribute("data-src-" + lang) || el.getAttribute("data-src-ja");
+      if (src && el.getAttribute("src") !== src) el.setAttribute("src", src);
+    });
+
     if (dict.meta) {
       document.title = dict.meta.title;
       var desc = $('meta[name="description"]');
