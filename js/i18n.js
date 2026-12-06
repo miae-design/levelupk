@@ -100,7 +100,7 @@ window.I18N = {
       dyF3Title: "6か月の目標と月の振り返り",
       dyF3Body: "半年の目標を3つ書き、毎月振り返るページ。観た韓国ドラマ・映画、読んだ本を★5つで記録するログも入っています。",
       dyF4Title: "予定に使える単語帳66語",
-      dyF4Body: "病院・約束・休日・移動・天気など8グループ。予定表に書くときの「-기」の使い方（오후 1시 친구 만나기＝午後1時に友達に会う）も載っています。"
+      dyF4Body: "病院・約束・休日・移動・天気など8グループ。予定表に書くときの「‑기」の使い方（오후 1시 친구 만나기＝午後1時に友達に会う）も載っています。"
     },
     audio: {
       kicker: "音声ポータル",
@@ -480,7 +480,7 @@ window.I18N = {
       dyF3Title: "Six-month goals and monthly reviews",
       dyF3Body: "Three goals for the half year and a short review each month, with a star-rated log of the K-dramas, films and books you finish.",
       dyF4Title: "66 words for your calendar",
-      dyF4Body: "Hospital, meetups, holidays, getting around, weather and more in eight groups, with the -기 form for plans (오후 1시 친구 만나기 — meet a friend at 1 p.m.)."
+      dyF4Body: "Hospital, meetups, holidays, getting around, weather and more in eight groups, with the ‑기 form for plans (오후 1시 친구 만나기 — meet a friend at 1 p.m.)."
     },
     audio: {
       kicker: "Audio portal",
@@ -857,7 +857,7 @@ window.I18N = {
       dyF3Title: "6개월 목표와 월별 돌아보기",
       dyF3Body: "반년 목표 3가지와 매달 돌아보는 페이지. 본 한국 드라마·영화와 읽은 책을 별 5개로 남기는 기록도 있습니다.",
       dyF4Title: "일정에 쓰는 단어장 66어",
-      dyF4Body: "병원·약속·휴일·이동·날씨 등 8묶음. 일정에 쓸 때의 「-기」 활용(오후 1시 친구 만나기)도 함께 실었습니다."
+      dyF4Body: "병원·약속·휴일·이동·날씨 등 8묶음. 일정에 쓸 때의 「‑기」 활용(오후 1시 친구 만나기)도 함께 실었습니다."
     },
     audio: {
       kicker: "음원 포털",
