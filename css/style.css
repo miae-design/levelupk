@@ -989,6 +989,7 @@ button, input { font-family: inherit; }
   font-size: 14.5px;
   line-height: 1.85;
   color: var(--body);
+  white-space: pre-line;
 }
 .diary__chips { margin: 14px 0 0; }
 .diary__buy {
