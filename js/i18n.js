@@ -446,7 +446,7 @@ window.I18N = {
       b3Note: "※ Price and sales details are being arranged.",
       dyBadge: "New release · In stock on Amazon",
       dyTitle: "Korean Learning Diary Vol.1",
-      dySub: "A little Korean, every day · 매일 조금씩, 한국어가 머무는 하루",
+      dySub: "A little Korean, every day.",
       dyLead: "A study diary built by a working Korean teacher with fifteen years in the classroom — from the places students get stuck and the small things that keep them going. Korean comes first and English sits underneath, so Korean meets your eyes every time you open it.",
       dyChip1: "A5 · 96 pages",
       dyChip2: "Undated · Jan–Jun",
