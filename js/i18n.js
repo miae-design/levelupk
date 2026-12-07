@@ -844,7 +844,7 @@ window.I18N = {
       dyStoresLabel: "STORES 특별가 · 일본어판",
       dyStoresPrice: "¥1,200 (세금 포함)",
       dyStoresSub: "일본 내 무료배송 · 신용카드·PayPay 등 결제 가능",
-      dyStoresNotice: "※ 출시 기념 특별가 (12월 31일까지 · 일본 국내 판매 한정) / 연말 주문은 2027년 1월 중 도착 예정입니다. 한국 구매 문의는 levelupk.ssem@gmail.com으로 연락해 주세요.",
+      dyStoresNotice: "※ 출시 기념 특별가 (12월 31일까지 · 일본 국내 판매 한정) / 연말 주문은 2027년 1월 중 도착 예정입니다. 한국 구매(택배비 포함 15,000원 · 아마존 해외 직구 약 25,000원대 대비 할인)는 levelupk.ssem@gmail.com으로 개별 문의해 주세요.",
       dyBuyNote: "※ 가격은 2026년 12월 기준입니다. 최신 가격과 재고는 각 판매 페이지에서 확인해 주세요.",
       dyCoverAlt: "한국어 학습 다이어리 Vol.1 표지",
       dyCoverCap: "A5 · 96쪽 · 1~6월",
