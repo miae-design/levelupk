@@ -2501,6 +2501,7 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   height: 30px;
   flex: 0 0 auto;
   border-radius: 7px;
+  border: 1px solid #E7DFD2;
   background: #fff;
   display: grid;
   place-items: center;
