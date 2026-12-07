@@ -1010,6 +1010,19 @@ button, input { font-family: inherit; }
 .diary__btn--stores { grid-column: 1 / -1; }
 /* STORES 特別価格は日本語版・日本国内発送のみのため、英語（EN）画面では表示しない */
 html[lang="en"] .diary__btn--stores { display: none; }
+/* STORES 発売記念特価の注意書きも、日本語版・日本国内向けのため英語（EN）画面では表示しない */
+.diary__stores-notice {
+  margin: 12px 0 0;
+  padding: 9px 13px;
+  border: 1px solid #CFE4C9;
+  border-radius: 12px;
+  background: #F1F8EF;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: #2C5C39;
+}
+html[lang="en"] .diary__stores-notice { display: none; }
 .diary__btn-lang {
   font-size: 11.5px;
   font-weight: 800;
