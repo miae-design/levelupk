@@ -2495,6 +2495,24 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   box-shadow: 0 0 0 4px #E4F1E8;
   flex: 0 0 auto;
 }
+/* 協力先・教室のロゴを小さなアイコンとして添える */
+.now-item__logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.now-item__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.now-item__logo--circle { border-radius: 50%; }
 .now-item__name { font-size: 15px; font-weight: 900; color: var(--navy); }
 .now-item__tag {
   margin-left: auto;
