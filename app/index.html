@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Level Up K with MiAe Ssem｜韓国語が、もっと楽しくなる。</title>
+<meta name="description" content="セボメ韓国語教室・オンラインレッスン・オリジナル教材・1分レベルテスト・旅の韓国語12課スタジオをひとつにした Level Up K with MiAe Ssem のアプリ。">
+<meta name="theme-color" content="#C4431F">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Level Up K">
+<meta name="application-name" content="Level Up K">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Level Up K with MiAe Ssem">
+<meta property="og:title" content="Level Up K with MiAe Ssem｜韓国語が、もっと楽しくなる。">
+<meta property="og:description" content="教室・オンライン・教材・レベルテスト・旅の韓国語12課をひとつにしたアプリ。">
+<meta property="og:image" content="https://miae-design.github.io/levelupk/app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<a class="skip" href="#main" data-en="Skip to content">メインコンテンツへ</a>
+
+<div class="app">
+
+  <!-- ============ アプリバー ============ -->
+  <header class="appbar">
+    <button type="button" class="appbar__back" aria-label="戻る" data-en-aria="Back" hidden>&#8592;</button>
+    <a class="appbar__brand" href="#/home">
+      <img src="assets/icon-192.png" alt="" width="30" height="30">
+      <span>Level Up K<em>with MiAe Ssem</em></span>
+    </a>
+    <div class="appbar__title" hidden></div>
+
+    <div class="lang" role="group" aria-label="Language / 言語">
+      <button type="button" data-lang="ja" aria-pressed="true">JA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <div class="toollang" id="toollang-test" role="group" aria-label="テストの言語 / Test language" hidden>
+      <button type="button" data-for="level-test" data-tool-lang="ja" aria-pressed="true">JP</button>
+      <button type="button" data-for="level-test" data-tool-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-for="level-test" data-tool-lang="ko" aria-pressed="false">KR</button>
+    </div>
+    <div class="toollang" id="toollang-travel" role="group" aria-label="Language / 言語" hidden>
+      <button type="button" data-for="travel" data-tool-lang="ja" aria-pressed="true">JP</button>
+      <button type="button" data-for="travel" data-tool-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================================
+         ホーム
+         =================================================================== -->
+    <section class="route is-active" data-route="home" aria-label="ホーム">
+      <div class="page">
+
+        <div class="hero">
+          <span class="hero__kicker">LEVEL UP K with MiAe Ssem</span>
+          <h1 class="hero__title" data-en="Level Up Your Korean">韓国語が、<span class="nw">もっと楽しくなる。</span></h1>
+          <p class="hero__lead" data-en="Classes · Online lessons · Original books &amp; video">教室・オンライン・オリジナル教材&amp;動画</p>
+          <ul class="hero__chips">
+            <li data-en="Teacher cert. Lv.2">韓国語教員資格2級</li>
+            <li data-en="15+ years teaching">指導歴15年+</li>
+            <li data-en="From Seoul">ソウル出身</li>
+          </ul>
+          <p class="hero__note" data-en="Ssem (쌤) is a casual abbreviation of “seonsaengnim” (teacher) in Korean — an affectionate nickname students often use for teachers they feel close to.">Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。</p>
+          <div class="hero__cta">
+            <a class="btn btn--light" href="#/level-test" data-en="1-minute level test">1分レベルテスト</a>
+            <a class="btn btn--light" href="#/classroom" data-en="Sebome Class">セボメ教室</a>
+          </div>
+        </div>
+
+        <div class="quick" role="list">
+          <a class="quick__item" role="listitem" href="#/level-test">
+            <span class="quick__ico" aria-hidden="true">🧭</span>
+            <span class="quick__name" data-en="1-minute level test">1分レベルテスト</span>
+            <span class="quick__tags"><span data-en="8 questions">8問</span><span data-en="Adults · Kids">大人・キッズ</span></span>
+          </a>
+          <a class="quick__item" role="listitem" href="#/travel">
+            <span class="quick__ico" aria-hidden="true">🎧</span>
+            <span class="quick__name" data-en="Travel Korean · 12 lessons">旅の韓国語 12課</span>
+            <span class="quick__tags"><span data-en="Audio">音声</span><span data-en="72 quizzes">クイズ72問</span></span>
+          </a>
+          <a class="quick__item" role="listitem" href="#/classroom">
+            <span class="quick__ico" aria-hidden="true">🏫</span>
+            <span class="quick__name" data-en="Sebome Korean Class">セボメ韓国語教室</span>
+            <span class="quick__tags"><span data-en="Apr 2027">2027.4</span><span data-en="Koriyama">郡山</span></span>
+          </a>
+          <a class="quick__item" role="listitem" href="#/classroom?to=online">
+            <span class="quick__ico" aria-hidden="true">💻</span>
+            <span class="quick__name" data-en="Online lessons">オンラインレッスン</span>
+            <span class="quick__tags"><span data-en="1:1">1:1</span><span data-en="TOPIK">TOPIK</span></span>
+          </a>
+        </div>
+
+        <!-- インストール -->
+        <div class="card" id="installCard" style="margin-top:14px">
+          <div class="card__top">
+            <span class="card__icon card__icon--navy" aria-hidden="true">📲</span>
+            <div>
+              <h2 class="card__title" data-en="Put it on your home screen">ホーム画面に追加</h2>
+              <p class="card__sub" data-en="Once added, it opens full screen — and the pages and audio you have opened work offline.">追加すると全画面で開きます。一度開いたページと音声は、オフラインでも使えます。</p>
+            </div>
+          </div>
+          <div class="card__cta">
+            <button type="button" class="btn btn--block" id="installBtn">ホーム画面への追加方法</button>
+          </div>
+        </div>
+
+        <p class="banner banner--off" id="offlineBanner" hidden data-en="You are offline. Pages and audio you have opened once are still available.">オフラインです。一度開いたページと音声はそのまま使えます。</p>
+
+        <!-- プロフィール -->
+        <div class="section" id="profile">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Instructor">講師</span>
+            <h2 class="sect-title" data-en="Miae Lee">李 美愛</h2>
+          </div>
+          <div class="card">
+            <div class="profile">
+              <img class="profile__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300" data-en-aria="Miae Lee">
+              <div>
+                <p class="profile__name" data-en="Miae Lee">李 美愛</p>
+                <p class="profile__reading" lang="ko">이미애 ／ イ・ミエ ／ Lee Miae</p>
+                <div class="profile__chips">
+                  <span class="tag tag--green" data-en="Teacher cert. Lv.2">韓国語教員資格2級</span>
+                  <span class="tag" data-en="15+ years">指導歴15年+</span>
+                </div>
+              </div>
+            </div>
+            <p class="card__body" data-en="Born in Seoul, Korea. Came to Japan in 2008 and lives in Fukushima.">韓国・ソウル出身。2008年に来日し、福島県に住んでいます。</p>
+            <div class="timeline">
+              <div class="timeline__row"><span class="timeline__n">01</span><span class="timeline__t" data-en="Born in Seoul, Korea">韓国・ソウル出身</span></div>
+              <div class="timeline__row"><span class="timeline__n">02</span><span class="timeline__t" data-en="Came to Japan in 2008; lives in Fukushima">2008年 来日・福島県在住</span></div>
+              <div class="timeline__row"><span class="timeline__n">03</span><span class="timeline__t" data-en="B.A., Department of Japanese, Cyber Hankuk University of Foreign Studies">サイバー韓国外国語大学 日本語学部 卒業</span></div>
+              <div class="timeline__row"><span class="timeline__n">04</span><span class="timeline__t" data-en="Korean Language Teacher Certificate, Level 2">韓国語教員資格 2級</span></div>
+              <div class="timeline__row"><span class="timeline__n">05</span><span class="timeline__t" data-en="Since 2011: private lessons and group lessons (Japan-Korea Friendship Association, Fukushima Mindan, DekiKan Online, funSTEP)">2011年〜 個人レッスンおよび各種グループレッスン（日韓友好会、福島民団、でき韓オンライン、funSTEP）</span></div>
+              <div class="timeline__row"><span class="timeline__n">06</span><span class="timeline__t" data-en="Opening the Sebome Korean Class in April 2027">2027年4月 セボメ韓国語教室 開講予定</span></div>
+            </div>
+            <p class="price-note" data-en="Now teaching at funSTEP Korean, Fukushima Mindan, and online — and working with サークル工房とっぽぎ on online classes and textbook supervision.">いまは funSTEP 韓国語、福島民団、オンラインレッスンで教えながら、サークル工房とっぽぎ のオンライン講座と教材監修を担当しています。</p>
+            <div class="card__cta">
+              <a class="btn btn--ghost btn--sm" href="mailto:levelupk.ssem@gmail.com" data-en="Email us">メールで連絡</a>
+              <a class="btn btn--green btn--sm" href="#/contact" data-en="Contact">お問合せ</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <p class="foot__brand">Level Up K with MiAe Ssem</p>
+          <p data-en="Classes · Online · Original materials">教室・オンライン・オリジナル教材</p>
+          <p data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
+          <p class="foot__ver" id="appVersion">v1.0.5</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         学習
+         =================================================================== -->
+    <section class="route" data-route="study" aria-label="学習">
+      <div class="page">
+        <div class="sect-head">
+          <span class="sect-kicker">Study hub</span>
+          <h1 class="sect-title" data-en="Study">学習</h1>
+          <p class="sect-lead" data-en="Start with a level check, then travel Korean by scene, and the audio that comes with the books.">レベルチェックから、旅の会話、教材の音声まで。すきなところから始められます。</p>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">🧭</span>
+            <div>
+              <h2 class="card__title" data-en="1-minute Korean level test">1分でわかる韓国語レベルテスト</h2>
+              <p class="card__sub" data-en="8 questions · adults or kids · Japanese / English / Korean">8つの質問に答えるだけ。大人向け・キッズ向けの2コース。</p>
+            </div>
+          </div>
+          <div class="card__tags">
+            <span class="tag tag--coral" data-en="8 questions">全8問</span>
+            <span class="tag" data-en="Adults &amp; kids">大人・キッズ</span>
+            <span class="tag" data-en="JP / EN / KR">JP・EN・KR</span>
+            <span class="tag" data-en="4 levels">4段階</span>
+          </div>
+          <p class="card__body" data-en="Answer eight questions and see where your Korean is now. At the end you get a suggested next step — a class, an online lesson or the books.">8問に答えると、いまのレベルと、次に進む道（教室・オンライン・教材）をやさしく案内します。アプリの中でそのまま開きます。</p>
+          <div class="card__cta">
+            <a class="btn btn--block" href="#/level-test" data-en="Start the level test">レベルテストを開く</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--green" aria-hidden="true">🎧</span>
+            <div>
+              <h2 class="card__title" data-en="Travel Korean Conversation Studio">旅の韓国語会話スタジオ</h2>
+              <p class="card__sub" data-en="12 scenes from the airport to the pharmacy — native audio, pronunciation hints, conversation and quizzes.">空港から薬局まで、旅でそのまま使える12の場面。ネイティブ音声・発音ヒント・会話・クイズ。</p>
+            </div>
+          </div>
+          <div class="card__tags">
+            <span class="tag tag--green" data-en="12 lessons">全12課</span>
+            <span class="tag" data-en="72 quizzes">クイズ72問</span>
+            <span class="tag" data-en="0.8× slow">0.8倍再生</span>
+            <span class="tag" data-en="1–2 free">1〜2課 無料</span>
+          </div>
+          <p class="card__body" data-en="Lessons 1–2 (airport, transport) are free to try. Lessons 3–12 unlock for buyers. The entrance code is given to you by your teacher.">1〜2課（空港・交通）は無料で試せます。3〜12課は購入者限定です。入場コードは先生からお渡ししています。</p>
+          <div class="card__cta">
+            <a class="btn btn--green btn--block" href="#/travel" data-en="Open the studio">スタジオを開く</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--gold" aria-hidden="true">🔊</span>
+            <div>
+              <h2 class="card__title" data-en="Book audio portal">教材・書籍 音声ポータル</h2>
+              <p class="card__sub" data-en="Enter the password printed in your book to hear each lesson's audio.">書籍に記載のパスワードを入れると、各課の音声が聴けます。</p>
+            </div>
+          </div>
+          <p class="card__body" data-en="The audio for the workbooks and the diary is on the website's audio portal. Your name and email are never collected there.">ワークブックとダイアリーの音声は、ホームページの音声ポータルにあります。氏名・メールアドレスなどの入力はありません。</p>
+          <div class="card__cta">
+            <a class="btn btn--ghost btn--block" href="https://miae-design.github.io/levelupk/#audio" data-ext data-en="Open the audio portal">音声ポータルを開く</a>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Coming soon">準備中</span>
+            <h2 class="sect-title" data-en="Courses in the works">これから出るコース</h2>
+            <p class="sect-lead" data-en="Tell us which one you want first — we will email you when it opens.">どれから始めたいか、メールで教えてください。できあがったらお知らせします。</p>
+          </div>
+          <div class="card card--flat">
+            <div class="list">
+              <div class="list__row"><span class="list__num">1</span><span><b data-en="Everyday conversation">日常会話</b> <span data-en="— the Korean you use the day after you land.">— 到着の翌日から使う韓国語。</span></span></div>
+              <div class="list__row"><span class="list__num">2</span><span><b data-en="Business Korean">ビジネス韓国語</b> <span data-en="— email, meetings, polite forms.">— メール・会議・敬語。</span></span></div>
+              <div class="list__row"><span class="list__num">3</span><span><b data-en="Textbook curriculum">教材カリキュラム連動</b> <span data-en="— study along with the workbooks, lesson by lesson.">— ワークブックと1課ずつ並べて学ぶ。</span></span></div>
+            </div>
+            <div class="card__cta">
+              <a class="btn btn--ghost btn--sm" href="mailto:levelupk.ssem@gmail.com?subject=New%20course%20notification" data-en="Get notified by email">メールでお知らせを受け取る</a>
+            </div>
+          </div>
+          <p class="price-note" data-en="Your quiz progress and streaks stay on your device (in the browser's local storage).">クイズの進み具合は、この端末の中（ブラウザの保存領域）に記録されます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         教室
+         =================================================================== -->
+    <section class="route" data-route="classroom" aria-label="教室">
+      <div class="page">
+
+        <div class="hero hero--green hero--photo">
+          <img src="assets/hanok.jpg" alt="韓国の春、梅の花と瓦屋根" width="800" height="533" data-en-aria="White plum blossoms against the tiled roof of a traditional Korean hanok" loading="lazy">
+          <div class="hero__body">
+            <span class="hero__kicker">새봄에 한국어 교실</span>
+            <h1 class="hero__title" data-en="Sebome Korean Class">セボメ韓国語教室</h1>
+            <p class="hero__lead" data-en="Opening in April 2027 in Koriyama, Fukushima. Three lessons a month, five to six students per class.">2027年4月、福島県郡山市に開きます。月3回・1クラス5〜6名の少人数制です。</p>
+            <ul class="hero__chips">
+              <li data-en="Apr 2027">2027.4 開講</li>
+              <li data-en="3× a month">月3回</li>
+              <li data-en="5–6 students">1クラス5〜6名</li>
+              <li data-en="Koriyama">郡山市</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subnav" role="group" aria-label="ページ内メニュー">
+          <button type="button" data-scroll="sebome-info" data-en="About">教室案内</button>
+          <button type="button" data-scroll="access" data-en="Access &amp; parking">アクセス・駐車場</button>
+          <button type="button" data-scroll="sebome-offer" data-en="Opening benefits">オープン特典</button>
+          <button type="button" data-scroll="sebome-fees" data-en="Fees">受講料</button>
+          <button type="button" data-scroll="calc" data-en="Calculator">割引計算</button>
+          <button type="button" data-scroll="adult" data-en="Adult class">大人クラス</button>
+          <button type="button" data-scroll="online" data-en="Online">オンライン</button>
+        </div>
+
+        <!-- 教室案内 -->
+        <div class="section" id="sebome-info">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="About the class">教室案内</span>
+            <h2 class="sect-title" data-en="Koriyama Grace Garden Chapel">郡山グレースガーデンチャペル</h2>
+          </div>
+          <div class="card">
+            <div class="list">
+              <div class="list__row"><span><b data-en="Opens">開講</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="April 2027">2027年4月</span></div>
+              <div class="list__row"><span><b data-en="Venue">会場</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="Koriyama, Fukushima">福島県郡山市</span></div>
+              <div class="list__row"><span><b data-en="Frequency">回数</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="3 times a month">月3回</span></div>
+              <div class="list__row"><span><b data-en="Class size">定員</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="5–6 students">1クラス5〜6名</span></div>
+              <div class="list__row"><span><b data-en="For">対象</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy);text-align:right" data-en="Preschool &amp; elementary / middle &amp; high school / adults">幼児・小学生／中高生／大人</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title" data-en="Two classes">2つのクラス</h3>
+            <div class="list">
+              <div class="list__row" style="display:block">
+                <b lang="ko">아이좋아 키즈 클래스</b> <span class="tag tag--green" data-en="Preschool &amp; elementary">幼児・小学生</span>
+                <p style="margin-top:5px" data-en="Songs, picture books and movement games help children get to know Hangul letters and sounds. Songs, dance and games are also supported by a Korean-Japanese bilingual junior high assistant.">歌や絵本、からだを動かす遊びを交えながら、ハングルの文字と音に親しみます。歌やダンス・ゲームは、日韓バイリンガルの中学生アシスタントもサポートします。</p>
+              </div>
+              <div class="list__row" style="display:block">
+                <b lang="ko">키우미 주니어 클래스</b> <span class="tag" data-en="Middle &amp; high school">中高生</span>
+                <p style="margin-top:5px" data-en="Grammar and conversation together, building skills for school and beyond.">学校や将来につながる力を、文法と会話の両方から育てます。</p>
+              </div>
+            </div>
+            <p class="price-note" data-en="For adults, days and times are decided after consultation. Adult online lessons are available separately.">※ 大人の方は、ご相談のうえ曜日と時間を決定します。大人のオンラインレッスンは別にご用意しています。</p>
+          </div>
+        </div>
+
+        <!-- アクセス・駐車場（새봄에 교실＝教会での対面レッスン専用。オンラインには出さない） -->
+        <div class="section" id="access">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Sebome class · in person at the church">새봄에 교실（教会での対面）</span>
+            <h2 class="sect-title" data-en="Parking &amp; where to go">駐車場と会場</h2>
+            <p class="sect-lead" data-en="Please use Lot ② (former Komachi Sushi) across the road from the church, or Lot ③ (the gravel lot further along the lane beside ②). Please do not park beside the church building (①).">お車は ②旧小町寿司の駐車場、または ③砂利駐車場（②の道を奥へ）をご利用ください。教会の建物の横（①）には駐車しないでください。</p>
+          </div>
+          <a class="media-link" href="https://miae-design.github.io/levelupk/assets/parking-map.png" data-ext aria-label="駐車場案内図を拡大する" data-en-aria="Open the parking map in full size">
+            <img src="assets/parking-map.png" alt="駐車場案内図" width="1400" height="1280" data-en-aria="Parking guide map" loading="lazy">
+          </a>
+          <p class="price-note" data-en="※ Tap the map to enlarge. ※ We cannot take responsibility for accidents or trouble in the parking lot.">※ 地図をタップすると拡大できます。※ 駐車場内での事故・トラブル等については責任を負いかねます。</p>
+          <p class="price-note" data-en="※ This is for the Sebome classroom only, held at the chapel we rent in Koriyama. Online lessons are by video call, so there is no venue or parking.">※ 教会をお借りして行う새봄에 교실（郡山）の対面レッスン専用のご案内です。オンラインレッスンはビデオ通話のため、会場・駐車場はありません。</p>
+
+          <div class="card" style="margin-top:12px">
+            <div class="card__top">
+              <span class="card__icon card__icon--green" aria-hidden="true">🏛️</span>
+              <div>
+                <h3 class="card__title" data-en="Koriyama Grace Garden Chapel">郡山グレースガーデンチャペル</h3>
+                <p class="card__sub" data-en="Koriyama, Fukushima">福島県郡山市</p>
+              </div>
+            </div>
+            <div class="card__cta">
+              <a class="btn btn--green btn--block" href="https://line.me/R/ti/p/@155sxowo" data-ext data-en="Ask the class on LINE">教室LINEで聞く</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- オープン特典 -->
+        <div class="section" id="sebome-offer">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="April &amp; May enrollment">4・5月ご入学限定</span>
+            <h2 class="sect-title" data-en="Three opening benefits">3つのオープン特典</h2>
+            <p class="sect-lead" data-en="For everyone who enrolls in April or May 2027, the enrollment fee is free and the materials fee is half price. The March trial lesson is free too.">4月・5月にご入学いただく方へ、入会金が無料、教材費が半額になります。3月の体験レッスン（1回）も無料です。</p>
+          </div>
+          <div class="offer">
+            <div class="offer__item">
+              <span class="offer__n">1</span>
+              <span><span class="offer__label" data-en="Enrollment fee">入会金</span><span class="offer__sub" data-en="Usually ¥3,000 (tax incl.) →">通常 3,000円（税込）→</span></span>
+              <span class="offer__value" data-en="Free">無料</span>
+            </div>
+            <div class="offer__item">
+              <span class="offer__n">2</span>
+              <span><span class="offer__label" data-en="Materials fee">教材費</span><span class="offer__sub" data-en="All classes">全クラス</span></span>
+              <span class="offer__value" data-en="Half price">半額</span>
+            </div>
+            <div class="offer__item">
+              <span class="offer__n">3</span>
+              <span><span class="offer__label" data-en="Trial lesson">体験レッスン</span><span class="offer__sub" data-en="March · one time">3月・1回限定</span></span>
+              <span class="offer__value" data-en="Free">無料</span>
+            </div>
+          </div>
+          <p class="price-note" data-en="※ The free enrollment fee and half-price materials fee apply only to those who apply and enroll in April or May 2027. The free trial lesson is held once, in March, and the date is announced on our official LINE after you apply. Prices include tax. Textbooks cannot be shared between siblings; each student buys their own copy.">※ 入会金無料（通常3,000円・税込→0円）と教材費半額の特典は、2027年4月・5月にお申し込み・ご入学いただく方限定です。無料の体験レッスンは3月に1回限りで行い、日程はお申し込み後に公式LINEでご案内します。教材はご兄弟・姉妹での共有はできません。お一人につき1冊ずつご購入ください。</p>
+        </div>
+
+        <!-- 受講料 -->
+        <div class="section" id="sebome-fees">
+          <div class="sect-head">
+            <span class="sect-kicker">Fees</span>
+            <h2 class="sect-title" data-en="Fees by class">クラス別 受講料</h2>
+            <p class="sect-lead" data-en="All amounts include tax and are per person, per month (three lessons).">すべて税込・お一人様あたりの月額（月3回）です。</p>
+          </div>
+
+          <div class="price-list">
+            <div class="price-row">
+              <div class="price-row__head">
+                <span class="price-row__name"><span data-en="Preschool">幼児クラス</span> <small lang="ko">유아반</small></span>
+                <span class="price-row__time" data-en="30 min">30分</span>
+              </div>
+              <div class="price-grid">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常月謝</span><span class="price-cell__value">¥4,500</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥1,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (per person)">2人ペア</span><span class="price-cell__value">¥6,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private">1:1個人</span><span class="price-cell__value">¥8,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head">
+                <span class="price-row__name"><span data-en="Elementary (lower)">小学校下学年</span> <small lang="ko">초등 저학년</small></span>
+                <span class="price-row__time" data-en="45 min">45分</span>
+              </div>
+              <div class="price-grid">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常月謝</span><span class="price-cell__value">¥5,500</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥2,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (per person)">2人ペア</span><span class="price-cell__value">¥7,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private">1:1個人</span><span class="price-cell__value">¥10,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head">
+                <span class="price-row__name"><span data-en="Elementary (upper)">小学校上学年</span> <small lang="ko">초등 고학년</small></span>
+                <span class="price-row__time" data-en="50 min">50分</span>
+              </div>
+              <div class="price-grid">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常月謝</span><span class="price-cell__value">¥6,000</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥2,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (per person)">2人ペア</span><span class="price-cell__value">¥8,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private">1:1個人</span><span class="price-cell__value">¥11,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head">
+                <span class="price-row__name"><span data-en="Middle &amp; high (Kiumi)">中高生クラス（キウミ）</span> <small lang="ko">중고등부（키우미）</small></span>
+                <span class="price-row__time" data-en="60 min">60分</span>
+              </div>
+              <div class="price-grid">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常月謝</span><span class="price-cell__value">¥7,000</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥3,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (per person)">2人ペア</span><span class="price-cell__value">¥9,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private">1:1個人</span><span class="price-cell__value">¥12,000</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="price-note" data-en="※ All prices include tax. ※ “Max discount” is all three discounts combined: −¥1,500 for attending all three events, −¥1,000 for family of a church member, and −¥1,000 for family studying at the same time.">※ 表示価格はすべて税込です。「割引後（最大）」は、イベント3つすべてのご参加 −1,500円・教会メンバーのご家族 −1,000円・ご家族同時受講 −1,000円をすべて重ねた金額です。例）幼児クラス：イベント1つ −500円 → 4,000円／3つすべて −1,500円 → 3,000円／さらに家族割引で最大 −3,500円 → 1,000円。</p>
+
+          <h3 class="card__title" style="margin-top:18px" data-en="Discounts">割引制度</h3>
+          <div class="card" style="margin-top:8px">
+            <p class="card__body" style="margin-top:0" data-en="As a token of appreciation to the church for letting us use the classroom space, we offer discounts for church events and church member families. You receive a discount for each event you attend, and everyone is welcome, whether Christian or not.">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。ご参加いただいたイベントの数だけ割引が受けられ、クリスチャンでない方もお気軽にご参加ください。</p>
+            <div class="list">
+              <div class="list__row"><span class="list__num">1</span><span><b data-en="Join a church event">イベントに参加</b> <span data-en="−¥500 each · up to 3">各 −500円・最大3つ</span></span></div>
+              <div class="list__row"><span class="list__num">2</span><span><b data-en="Family of a church member">教会メンバーのご家族</b> <span data-en="−¥1,000">−1,000円</span></span></div>
+              <div class="list__row"><span class="list__num">3</span><span><b data-en="Family studying together">ご家族で同時に受講</b> <span data-en="−¥1,000">−1,000円</span></span></div>
+            </div>
+            <p class="price-note" data-en="※ The events are Dream Kids Party, Dripper Sunday and Joy Kids Service (Children’s Service). The discount stacks for each event — up to −¥1,500 a month with all three. Attendance is checked monthly and applied to the following month. Applies to pair and 1:1 lessons too (up to −¥3,500).">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデー・ジョイキッズサービス（子ども礼拝）です。参加したイベントの数だけ重なり、3つすべてで最大 −1,500円／月。出席は毎月確認し、翌月の受講料に適用されます。2人ペア・1:1個人にも同じように適用されます（最大 −3,500円）。</p>
+          </div>
+
+          <details class="acc" style="margin-top:10px">
+            <summary data-en="Pair lessons &amp; 1:1 private">2人ペアレッスンと1:1個人レッスン</summary>
+            <div class="acc__body">
+              <p data-en="We do not recruit pair lessons separately. When two people — family or friends — enroll in a group lesson together, the pair fee in the table above (per person, per month) applies. If only one person enrolls, the 1:1 private fee applies.">ペアレッスンを別に募集することはありません。グループレッスンにお申し込みの方が、ご家族やお友だちとお二人そろえば、上の表の「2人ペア」の料金（お一人あたりの月額）が適用されます。お一人だけの場合は、1:1個人レッスンの料金が適用されます。</p>
+              <p style="margin-top:8px" data-en="1:1 private lessons are not recruited separately either. For adults, and for private lessons arranged separately from the classes, we decide content and times by consultation and quote the fee.">1:1個人レッスンも別に募集はせず、グループレッスンにお申し込みの方がお一人だけの場合に適用されます。大人の方、および教室のクラスとは別にご希望の個人レッスンは、個別にご相談のうえ内容と時間を決め、料金をご案内します。</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary data-en="How to pay">お支払い方法</summary>
+            <div class="acc__body">
+              <p data-en="Group and pair lessons: three sessions paid in advance. 1:1 private: each session, before the lesson starts. In-person lessons are paid in cash as a rule.">グループレッスン・2人ペアレッスンは3回分の料金を前払い。1:1個人レッスンは毎回、レッスン開始前にお支払いください。対面レッスンのお支払いは、原則として現金でお願いいたします。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 割引計算機 -->
+        <div class="section" id="calc">
+          <div class="sect-head">
+            <span class="sect-kicker">Calculator</span>
+            <h2 class="sect-title" data-en="Monthly fee calculator">月謝シミュレーター</h2>
+            <p class="sect-lead" data-en="Choose a class, a lesson type and your discounts to see the monthly fee.">クラス・レッスンの形・割引を選ぶと、月額がすぐにわかります。</p>
+          </div>
+          <div class="calc">
+            <div class="calc__field" style="margin-top:0">
+              <span class="calc__label" data-en="Class">クラス</span>
+              <div class="seg" role="group" aria-label="Class">
+                <button type="button" data-calc-course="youji" aria-pressed="true" data-en="Preschool">幼児</button>
+                <button type="button" data-calc-course="sho1" aria-pressed="false" data-en="Elem. lower">小・下</button>
+                <button type="button" data-calc-course="sho2" aria-pressed="false" data-en="Elem. upper">小・上</button>
+                <button type="button" data-calc-course="chu" aria-pressed="false" data-en="Middle/high">中高</button>
+                <button type="button" data-calc-course="adultFace" aria-pressed="false" data-en="Adult (church)">大人・教会</button>
+                <button type="button" data-calc-course="adultOnline" aria-pressed="false" data-en="Adult (online)">大人・オンライン</button>
+              </div>
+            </div>
+            <div class="calc__field">
+              <span class="calc__label" data-en="Lesson type">レッスンの形</span>
+              <div class="seg" role="group" aria-label="Lesson type">
+                <button type="button" data-calc-plan="group" aria-pressed="true" data-en="Group">グループ</button>
+                <button type="button" data-calc-plan="pair" aria-pressed="false" data-en="Pair">2人ペア</button>
+                <button type="button" data-calc-plan="one" aria-pressed="false" data-en="1:1">1:1個人</button>
+              </div>
+            </div>
+            <div class="calc__field">
+              <span class="calc__label" data-en="Church events attended">参加した教会イベント</span>
+              <div class="seg" role="group" aria-label="Church events attended">
+                <button type="button" data-calc-event="0" aria-pressed="true" data-en="0">0</button>
+                <button type="button" data-calc-event="1" aria-pressed="false" data-en="1 (−¥500)">1（−500円）</button>
+                <button type="button" data-calc-event="2" aria-pressed="false" data-en="2 (−¥1,000)">2（−1,000円）</button>
+                <button type="button" data-calc-event="3" aria-pressed="false" data-en="3 (−¥1,500)">3（−1,500円）</button>
+              </div>
+            </div>
+            <div class="calc__field">
+              <span class="calc__label" data-en="Other discounts">そのほかの割引</span>
+              <div class="calc__checks">
+                <label class="check"><input type="checkbox" id="calcChurch"><span data-en="Family of a church member −¥1,000">教会メンバーのご家族 −1,000円</span></label>
+                <label class="check"><input type="checkbox" id="calcFamily"><span data-en="Family studying together −¥1,000">ご家族で同時に受講 −1,000円</span></label>
+              </div>
+            </div>
+            <div class="calc__out" id="calcOut">
+              <div>
+                <span class="calc__out-label" data-en="Monthly fee">月額（税込）</span>
+                <div class="calc__price" id="calcPrice">¥4,500 <small>／月</small></div>
+                <div class="calc__was" id="calcWas">通常 ¥4,500（税込）</div>
+              </div>
+              <div class="calc__off" id="calcOff">割引なし</div>
+            </div>
+            <p class="calc__note" id="calcNote">※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,500円）。</p>
+          </div>
+        </div>
+
+        <!-- 大人クラス -->
+        <div class="section" id="adult">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Adult · 75 min × 3">大人クラス</span>
+            <h2 class="sect-title" data-en="Adult fees (church &amp; online)">大人クラス（教会・オンライン）受講料</h2>
+            <p class="sect-lead" data-en="75 minutes, three lessons a month, tax included — per person, per month. Days and times are decided together.">75分・月3回・税込。表示はお一人様あたりの月額です。曜日と時間はご相談のうえ決めます。</p>
+          </div>
+
+          <h3 class="card__title" data-en="In person at the church (Haeon Class)">教会での対面クラス（ヘオン クラス）</h3>
+          <div class="price-list" style="margin-top:8px">
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Group (3–6)">3〜6名グループ</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥8,000</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥4,500</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Pair (per person)">2人ペア（1人あたり）</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥10,000</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥6,500</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="1:1 private">1:1個人</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥14,000</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥10,500</span></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="card__title" style="margin-top:16px" data-en="Haeon Online Class">ヘオン オンラインクラス</h3>
+          <p class="price-note" data-en="Video call (Zoom · LINE) · ¥500 a month less than in person.">ビデオ通話（Zoom・LINE）・対面より月500円お得です。</p>
+          <div class="price-list" style="margin-top:8px">
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Group (3–6)">3〜6名グループ</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥7,500</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥4,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Pair (per person)">2人ペア（1人あたり）</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥9,500</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥6,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="1:1 private">1:1個人</span><span class="price-row__time" data-en="75 min">75分</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥13,500</span></div>
+                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥10,000</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="price-note" data-en="※ Discount conditions: for in-person lessons only when the lesson is at the church; for online lessons only for those introduced through the church. Lessons at cafés or other venues take no discount and each person pays their own drinks.">※ 割引は、対面は教会（郡山グレースガーデンチャペル）でのレッスンに限り、オンラインは教会を通じてご案内を受けた方に限り適用されます。カフェなど教会以外の場所では割引はなく、飲み物・お食事代は各自別途です。</p>
+        </div>
+
+        <!-- オンライン -->
+        <div class="section" id="online">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Online">オンライン</span>
+            <h2 class="sect-title" data-en="Online lessons <span class='sect-title__note'>(Not introduced through the church)</span>">オンラインレッスン<span class="sect-title__note">（教会を通じてご案内を受けていない場合）</span></h2>
+            <p class="sect-lead" data-en="Korean lessons by video call, from anywhere. Times are set on Japan Standard Time (JST).">ビデオ通話で、どこからでも。日本時間（JST）を基準に時間を決めます。</p>
+          </div>
+
+          <div class="list">
+            <div class="list__row"><span class="list__num">1</span><span><b data-en="1:1 private lesson">1:1 個人レッスン</b> <span data-en="— content and pace built around your goal and level.">— 目的とレベルに合わせて内容と進み方を組みます。</span></span></div>
+            <div class="list__row"><span class="list__num">2</span><span><b data-en="Small group">少人数グループ</b> <span data-en="— with family or friends, with plenty of speaking.">— 家族や友だちと一緒に。会話の練習をたっぷりと。</span></span></div>
+            <div class="list__row"><span class="list__num">3</span><span><b data-en="TOPIK &amp; Hangul Proficiency">TOPIK・ハングル能力検定対策</b> <span data-en="— past papers and weak points.">— 過去問と弱点の補強を中心に。</span></span></div>
+            <div class="list__row"><span class="list__num">4</span><span><b data-en="Kids &amp; teens">キッズ・中高生</b> <span data-en="— starting from a short session.">— 子どものペースに合わせて、短い時間から。</span></span></div>
+          </div>
+
+          <h3 class="card__title" style="margin-top:16px" data-en="Online (adults)">オンライン（大人・一般）</h3>
+          <div class="price-list" style="margin-top:8px">
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Private lesson">個人レッスン</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="30 min">30分</span><span class="price-cell__value">¥3,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="60 min">60分</span><span class="price-cell__value">¥4,500</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Friends discount (60 min)">友達割レッスン（60分）</span><span class="price-row__time" data-en="per person">1人あたり</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Up to 3 people">3名まで</span><span class="price-cell__value">¥3,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="4 or more">4名以上</span><span class="price-cell__value">¥3,000</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Group, 5 or more">5名以上グループ</span><span class="price-row__time" data-en="monthly">月額</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="4 lessons a month">月4回</span><span class="price-cell__value">¥12,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="5 lessons a month">月5回</span><span class="price-cell__value">¥15,000</span></div>
+              </div>
+              <p class="price-note" data-en="The number of lessons varies between four and five a month.">回数は月によって4回・5回と変わります。</p>
+            </div>
+          </div>
+
+          <h3 class="card__title" style="margin-top:16px" data-en="Online (kids &amp; teens)">オンライン（幼児・小学生・中高生）</h3>
+          <div class="price-list" style="margin-top:8px">
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Preschool (30 min)">幼児（30分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥2,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Small (2–4)">少人数（2〜4名）</span><span class="price-cell__value">¥2,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="5 or more">5名以上</span><span class="price-cell__value">¥1,800</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Elementary (45 min)">小学生（45分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥3,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Small (2–4)">少人数（2〜4名）</span><span class="price-cell__value">¥2,500</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Junior &amp; senior high (60 min)">中高生（60分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥4,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Small (≤3)">少人数（3名まで）</span><span class="price-cell__value">¥3,000</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="4 or more">4名以上</span><span class="price-cell__value">¥2,500</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="price-note" data-en="※ Kids &amp; teens fees are per person, per lesson. ※ In-person lessons in Koriyama and nearby are the online fee +¥500 per lesson (a drink charge may be added). Payment is cash as a rule.">※ 幼児・小学生・中高生の料金は、すべて1人あたり・1回ごとの料金です。※ 郡山近郊などの対面レッスンは、オンラインの各料金＋500円です（場所によりお茶代などの実費を別途いただく場合があります）。</p>
+        </div>
+
+        <div class="section">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Contact">お問合せ</span>
+            <h2 class="sect-title" data-en="Ask about a trial lesson">体験レッスンのご相談</h2>
+            <p class="sect-lead" data-en="The timetable, trial lessons and anything else — on the class LINE or by email.">時間割や体験レッスンなどの詳細は、LINE公式アカウントまたはメールでお問い合わせください。</p>
+          </div>
+          <div class="card">
+            <div class="list">
+              <div class="list__row"><span class="list__num">1</span><span><b>セボメ韓国語教室 LINE</b> <span lang="ko">@155sxowo</span></span></div>
+              <div class="list__row"><span class="list__num">2</span><span><b>Level Up K LINE</b> <span lang="ko">@256venqk</span></span></div>
+              <div class="list__row"><span class="list__num">3</span><span><b data-en="Email">メール</b> <span>levelupk.ssem@gmail.com</span></span></div>
+            </div>
+            <div class="card__cta">
+              <a class="btn btn--green btn--block" href="https://line.me/R/ti/p/@155sxowo" data-ext data-en="Add the class on LINE">教室LINEを友だち追加</a>
+              <a class="btn btn--ghost btn--block" href="mailto:levelupk.ssem@gmail.com?subject=Trial%20lesson" data-en="Ask by email">メールで問い合わせる</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         教材
+         =================================================================== -->
+    <section class="route" data-route="books" aria-label="教材">
+      <div class="page">
+        <div class="sect-head">
+          <span class="sect-kicker">Materials</span>
+          <h1 class="sect-title" data-en="Books, audio &amp; video">教材・音声・動画</h1>
+          <p class="sect-lead" data-en="Books, audio and recorded lessons — three ways to keep going on your own.">本・音声・録画の3つで、ひとりでも続けられる教材です。</p>
+        </div>
+
+        <!-- ダイアリー -->
+        <div class="card" id="diary-vol1">
+          <div class="card__top">
+            <span class="card__icon card__icon--coral" aria-hidden="true">📔</span>
+            <div>
+              <h2 class="card__title" data-en="Korean Learning Diary Vol.1">韓国語学習ダイアリー Vol.1</h2>
+              <p class="card__sub" lang="ko">매일 조금씩, 한국어가 머무는 하루</p>
+            </div>
+          </div>
+          <div class="card__tags">
+            <span class="tag tag--coral" data-en="New release · in stock">発売中</span>
+            <span class="tag" data-en="A5 · 96 pages">A5・96ページ</span>
+            <span class="tag" data-en="Undated · Jan–Jun">1〜6月 万年型</span>
+            <span class="tag" data-en="36 QR audio">QR音声36本</span>
+            <span class="tag" data-en="No kana / romaji">カナ・ローマ字なし</span>
+          </div>
+          <figure class="cover">
+            <img src="assets/diary-cover.jpg" alt="韓国語学習ダイアリー Vol.1 の表紙" width="800" height="1136" data-en-aria="Cover of Korean Learning Diary Vol.1" loading="lazy">
+            <figcaption>A5判・96ページ・1月〜6月</figcaption>
+          </figure>
+          <p class="card__body" data-en="A diary made by a working Korean teacher of fifteen years, in the hope that the parts students find hard can be worked through a little more enjoyably. Every Korean word carries its meaning in Japanese and English, so a line a day is an easy place to start.">現役15年の韓国語講師が、学習者のみなさんが難しいと感じるところも少しでも楽しく解きほぐせたらという思いで作ったダイアリーです。韓国語の単語には日本語／英語で意味を添えてあります。開くたびに韓国語が目に入るので、1日1行から気軽に始められます。</p>
+          <div class="card__cta" style="flex-direction:column;align-items:stretch">
+            <a class="btn btn--green btn--buy" href="https://levelupkwithmiaessem.stores.jp/items/6b1567a29d587210547ad0a7" data-ext>
+              <span class="btn__label"><span data-en="STORES special price">STORES 特別価格</span><small data-en="Japanese edition · free shipping in Japan">日本語版・国内送料無料</small></span>
+              <span class="btn__price">¥1,200<span data-en=" (tax incl.)">（税込）</span></span>
+            </a>
+            <a class="btn btn--buy" href="https://www.amazon.co.jp/dp/B0HTZZVTWC" data-ext>
+              <span class="btn__label" data-en="Japanese edition · Amazon.co.jp">日本語版 ／ Amazon.co.jp</span>
+              <span class="btn__price">¥1,485<span data-en=" (tax incl.)">（税込）</span></span>
+            </a>
+            <a class="btn btn--navy btn--buy" href="https://www.amazon.com/dp/B0HV17JTDW" data-ext>
+              <span class="btn__label" data-en="English edition · Amazon.com">英語版 ／ Amazon.com</span>
+              <span class="btn__price">$9.99</span>
+            </a>
+          </div>
+          <p class="price-note" data-en="※ Launch price, until 31 December (Japan only). Orders at the year end are expected to arrive in January 2027. For orders from Korea, write to levelupk.ssem@gmail.com. Prices as of December 2026 — check each page for the current price and stock.">※ 発売記念特別価格（12月31日まで・日本国内限定）／年末のご注文は2027年1月中のお届け予定です。韓国からのご購入希望は levelupk.ssem@gmail.com までお問い合わせください。※ 価格は2026年12月時点のものです。</p>
+        </div>
+
+        <div class="section">
+          <div class="sect-head">
+            <h2 class="sect-title" data-en="The strengths of this diary">このダイアリーの強み</h2>
+          </div>
+          <details class="acc" open>
+            <summary><span data-en="1. Made by a working teacher of fifteen years">1. 現役15年の講師が制作</span></summary>
+            <div class="acc__body" data-en="A working teacher who has taught Korean in Koriyama, Fukushima since 2011 (Korean Language Teacher, Grade 2) gathered what students get stuck on, and what makes them enjoy carrying on, straight from the classroom.">2011年から福島県郡山市で韓国語を教えてきた現役講師（韓国語教員資格2級）が、学習者がどこでつまずき、何があれば楽しく続けられるのかを、教室の経験そのままに形にしました。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="2. No kana readings — practise the real sound">2. 発音の練習をじゃまするカナ表記は思い切って省きました</span></summary>
+            <div class="acc__body" data-en="Write a word in kana or romaji and the sounds of Japanese pull you away from what it really sounds like. So, to practise the actual sound, scan the QR code on each page and hear a native mother and daughter read the line twice (36 tracks in all), then say it back. Children find a child’s voice familiar, so it works from children to adults.">読み方をカナやローマ字で書いてしまうと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音が身についてしまいます。実際の発音のまま練習できるように、ページごとのQRコードから、ネイティブの母娘が2回ずつ読んだ音声（全36本）を聞いて、そのまま口に出します。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="3. Undated — start any day">3. いつでも始められる万年型</span></summary>
+            <div class="acc__body" data-en="Six months, January to June. The year is blank and you write the dates and days, so the day you start is day one — and a skipped week is no problem.">1月〜6月の6か月分。年は空欄、日付と曜日は書き込み式なので、思い立った日が1日目になります。途中で少し空いても大丈夫です。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="4. Doubles as a health record">4. お薬手帳としても使える</span></summary>
+            <div class="acc__body" data-en="Six pages of Health &amp; Medical Notes: basics, allergies, visits, prescriptions and a daily dose check, plus the Korean you need at a clinic — made to be pages you can actually use at a pharmacy in Japan.">日本語メインのお薬手帳ページを6ページ。基本情報・アレルギー・通院の記録・処方薬・服用チェックに加えて、病院で使う韓国語のひとことも入っています。実際に日本の薬局で使えるページとして作りました。</div>
+          </details>
+        </div>
+
+        <div class="section">
+          <div class="sect-head">
+            <h2 class="sect-title" data-en="Four features we packed in">「こんなのがほしかった」4つの機能</h2>
+          </div>
+          <details class="acc">
+            <summary><span data-en="01. Weekly habit &amp; study tracker">01. 週ごとの習慣・学習トラッカー</span></summary>
+            <div class="acc__body" data-en="Listen to the QR, write one line, take your meds, keep a habit of your own — checked off each week.">QRを聞く・1行書く・薬やサプリ・自分で決めた習慣を、毎週のページでチェック。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="02. Colour bands on the page edges">02. 角の月別カラー帯</span></summary>
+            <div class="acc__body" data-en="Pretty colour bands down the edge of the book, one for each month from January to June — the month is there at a glance, closed or open.">本の角に、1月から6月までの月ごとに色分けしたカラー帯。閉じたままでも、開いた瞬間でも、いまが何月かがひと目で分かります。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="03. Six-month goals &amp; monthly reviews">03. 6か月の目標と月の振り返り</span></summary>
+            <div class="acc__body" data-en="Three goals for the half year and a short review each month, plus a star-rated log of the K-dramas, films and books you finish.">半年の目標を3つ書き、毎月振り返るページ。観た韓国ドラマ・映画、読んだ本を★5つで記録するログも入っています。</div>
+          </details>
+          <details class="acc">
+            <summary><span data-en="04. 66 words for planning your days">04. 予定づくりに使える66語の単語帳</span></summary>
+            <div class="acc__body" data-en="Hospital, meetups, holidays, getting around, weather and more in eight groups, with the ‑기 form for plans (오후 1시 친구 만나기 — meet a friend at 1 p.m.).">病院・約束・休日・移動・天気など8グループ。予定表に書くときの「‑기」の使い方（오후 1시 친구 만나기＝午後1時に友達に会う）も載っています。</div>
+          </details>
+          <div class="figure">
+            <img src="assets/diary-spread.jpg" alt="週間ページと習慣チェックの見本" width="720" height="511" data-en-aria="Weekly page and habit check" loading="lazy">
+            <figcaption data-en="Weekly page and habit check">週間ページと習慣チェック</figcaption>
+          </div>
+        </div>
+
+        <!-- ワークブック -->
+        <div class="section" id="workbooks">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="On Amazon">Amazon</span>
+            <h2 class="sect-title" data-en="Workbooks available now">販売中のワークブック</h2>
+            <p class="sect-lead" data-en="Five level-based series from preschoolers to adults, with explanations in Japanese and audio QR codes. In the kids’ word books each QR plays the word twice — an adult voice, then a child’s.">幼児から大人まで、レベル別に5つのシリーズ。日本語の説明と発音を聞ける音声QRつきで、ひとりでも進められます。</p>
+          </div>
+          <div class="card">
+            <div class="list">
+              <div class="list__row"><span class="list__num">1</span><a href="https://www.amazon.co.jp/dp/B0HT7HYNDV" data-ext style="color:var(--navy);font-weight:800;text-decoration:none" data-en="Vol.1 Animals 1 (Japanese edition) ↗">第1巻 どうぶつ1（日本語版）↗</a></div>
+              <div class="list__row"><span class="list__num">2</span><a href="https://www.amazon.co.jp/dp/B0HT7QCMGZ" data-ext style="color:var(--navy);font-weight:800;text-decoration:none" data-en="Vol.1 Animals 1 (English edition) ↗">第1巻 どうぶつ1（英語版）↗</a></div>
+              <div class="list__row"><span class="list__num">3</span><a href="https://www.amazon.co.jp/dp/B0HT3WWM89" data-ext style="color:var(--navy);font-weight:800;text-decoration:none" data-en="Vol.3 Vehicles (Japanese edition) ↗">第3巻 のりもの（日本語版）↗</a></div>
+              <div class="list__row"><span class="list__num">4</span><a href="https://www.amazon.co.jp/dp/B0HT3ZGKF5" data-ext style="color:var(--navy);font-weight:800;text-decoration:none" data-en="Vol.3 Vehicles (English edition) ↗">第3巻 のりもの（英語版）↗</a></div>
+            </div>
+            <div class="card__cta">
+              <a class="btn btn--ghost btn--sm" href="https://www.amazon.com/author/levelupk" data-ext data-en="Amazon author page">Amazon 著者ページ</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 単語カード -->
+        <div class="section" id="wordcards">
+          <div class="card">
+            <div class="card__top">
+              <span class="card__icon card__icon--gold" aria-hidden="true">🃏</span>
+              <div>
+                <h2 class="card__title" data-en="450 word cards (ring-bound)">ことばカード 450まい</h2>
+                <p class="card__sub" data-en="Every word from Word Books 1–25, plus greetings and phrases — 450 cards in all.">1〜25巻のことばに、あいさつ・表現と追加のことばまで入れて全450まい。</p>
+              </div>
+            </div>
+            <div class="card__tags">
+              <span class="tag" data-en="450 cards">全450まい</span>
+              <span class="tag" data-en="18 greetings">あいさつ18</span>
+              <span class="tag" data-en="Audio QR">音声QR</span>
+            </div>
+            <p class="card__body" data-en="Cut them out, join them on a ring, and scan any card’s QR code to hear it. Japanese and English editions.">切り取ってリングにとじる単語カードで、1まいずつQRから音が聞けます。日本語版・英語版。</p>
+            <div class="card__cta">
+              <a class="btn btn--ghost btn--block" href="https://miae-design.github.io/levelupk/cards.html" data-ext data-en="See the word cards">ことばカードを見る</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 録画セット -->
+        <div class="section" id="video">
+          <div class="card">
+            <div class="card__top">
+              <span class="card__icon card__icon--navy" aria-hidden="true">🎬</span>
+              <div>
+                <h2 class="card__title" data-en="Recorded lessons + PDF set (coming soon)">録画レッスン＋PDFセット（準備中）</h2>
+                <p class="card__sub" data-en="Three months (nine lessons) per volume, recorded with the teacher’s explanations.">3ヶ月（9回分）ずつ全4巻を、先生の解説つきで。本で学んだことを何度でも復習できます。</p>
+              </div>
+            </div>
+            <p class="price-note" data-en="※ Price and sales details are being arranged.">※ 価格・販売方法は調整中です。</p>
+            <div class="card__cta">
+              <a class="btn btn--ghost btn--block" href="mailto:levelupk.ssem@gmail.com?subject=Recorded%20lessons" data-en="Ask to be notified">発売のお知らせを受け取る</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 支払い -->
+        <div class="section">
+          <div class="sect-head">
+            <span class="sect-kicker" data-en="Payment">お支払い</span>
+            <h2 class="sect-title" data-en="Payment methods">お支払い方法</h2>
+            <p class="sect-lead" data-en="Available only for online lessons and video courses. In-person lessons are paid in cash as a rule.">オンラインレッスン・動画講座（録画セット）のお支払いに限り、ご利用いただけます。対面レッスンは原則、現金でのお支払いとなります。</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title" data-en="Online payment">オンライン決済</h3>
+            <p class="card__sub" data-en="PayPay · credit card">PayPay・クレジットカード</p>
+            <p class="card__body" data-en="For online lessons and video purchases you can pay on the spot from your phone. The checkout link is being set up — write to us if it is urgent.">オンラインレッスンと動画のご購入は、スマートフォンからその場でお支払いいただけます。決済リンクは準備中です。お急ぎの場合はメールでご連絡ください。</p>
+            <div class="card__tags"><span class="tag tag--gold" data-en="Coming soon">準備中</span></div>
+          </div>
+          <div class="card">
+            <h3 class="card__title" data-en="Japan Post Bank transfer">ゆうちょ銀行 振込</h3>
+            <p class="card__body" data-en="We will send you the transfer details after you apply. Any bank transfer fees are the customer’s responsibility. Account numbers are not published here.">お申し込み後、振込先をご案内いたします。なお、お振込手数料はお客様のご負担にてお願いいたします。口座番号はこのページには掲載していません。</p>
+            <div class="list">
+              <div class="list__row"><span class="list__num">1</span><span data-en="Apply by email">メールでお申し込み</span></div>
+              <div class="list__row"><span class="list__num">2</span><span data-en="We send the transfer details">振込先をお送りします</span></div>
+              <div class="list__row"><span class="list__num">3</span><span data-en="Access granted once payment is confirmed">入金確認後、視聴をご案内</span></div>
+            </div>
+          </div>
+          <p class="price-note" data-en="In-person lessons: group and pair lessons are paid three sessions in advance; 1:1 private lessons before each lesson.">対面レッスン：グループ・2人ペアは3回分の前払い、1:1個人レッスンは毎回レッスン開始前にお支払いください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         お問合せ
+         =================================================================== -->
+    <section class="route" data-route="contact" aria-label="お問合せ">
+      <div class="page">
+        <div class="sect-head">
+          <span class="sect-kicker">Contact</span>
+          <h1 class="sect-title" data-en="Contact">お問合せ</h1>
+          <p class="sect-lead" data-en="Four ways to reach us — pick the one that fits your question.">用途ごとに窓口を分けています。いちばん合う窓口からどうぞ。</p>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--green" aria-hidden="true">💬</span>
+            <div>
+              <h2 class="card__title" data-en="Sebome Korean Class on LINE">セボメ韓国語教室 LINE</h2>
+              <p class="card__sub" data-en="Koriyama class · trial lessons · timetable">郡山の教室・体験レッスン・時間割</p>
+            </div>
+          </div>
+          <p class="card__body" lang="ko">@155sxowo</p>
+          <div class="card__cta">
+            <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@155sxowo" data-ext data-en="Add the class on LINE">教室LINEを友だち追加</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--gold" aria-hidden="true">📚</span>
+            <div>
+              <h2 class="card__title" data-en="Level Up K on LINE">Level Up K 公式LINE</h2>
+              <p class="card__sub" data-en="Online lessons · books · feedback on your writing">オンライン・教材・添削のこと</p>
+            </div>
+          </div>
+          <p class="card__body" lang="ko">@256venqk</p>
+          <div class="card__cta">
+            <a class="btn btn--line btn--block" href="https://line.me/R/ti/p/@256venqk" data-ext data-en="Ask on LINE">LINEで相談する</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--navy" aria-hidden="true">✉️</span>
+            <div>
+              <h2 class="card__title" data-en="Email">メール</h2>
+              <p class="card__sub" data-en="Orders · invoices · anything longer">ご注文・請求・長めのご相談</p>
+            </div>
+          </div>
+          <p class="card__body">levelupk.ssem@gmail.com</p>
+          <div class="card__cta">
+            <a class="btn btn--navy btn--block" href="mailto:levelupk.ssem@gmail.com" data-en="Write an email">メールを書く</a>
+            <button type="button" class="btn btn--ghost" data-copy="levelupk.ssem@gmail.com" data-en="Copy address">アドレスをコピー</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__top">
+            <span class="card__icon card__icon--gold" aria-hidden="true">💛</span>
+            <div>
+              <h2 class="card__title" data-en="KakaoTalk channel">カカオトーク公式チャンネル</h2>
+              <p class="card__sub" data-en="For Korean speakers · Level Up K · levelupk">韓国語の方へ・Level Up K・levelupk</p>
+            </div>
+          </div>
+          <div class="card__cta">
+            <a class="btn btn--kakao btn--block" href="http://pf.kakao.com/_DAxoeX" data-ext data-en="Add on KakaoTalk">カカオトークで追加</a>
+          </div>
+        </div>
+
+        <div class="banner" style="margin-top:16px" data-en="We usually reply within a few days. For a trial lesson in March, the date is announced on the class LINE.">通常は数日以内にお返事します。3月の無料体験レッスンの日程は、教室LINEでご案内します。</div>
+
+        <div class="card card--flat" style="margin-top:12px">
+          <p class="card__body" style="margin-top:0" data-en="This app does not ask for your name or email address anywhere. Quiz progress is kept only on your device. LINE and email are handled by their own services.">このアプリでは、氏名・メールアドレスなどの個人情報を入力・収集しません。クイズの進み具合は端末の中だけに保存されます。LINE・メールは各サービスの上でやり取りします。</p>
+        </div>
+
+        <div class="foot">
+          <p class="foot__brand">Level Up K with MiAe Ssem</p>
+          <p><a href="https://miae-design.github.io/levelupk/" data-ext data-en="Website">ホームページ</a></p>
+          <p data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ツール：1分レベルテスト
+         =================================================================== -->
+    <section class="route route--tool" data-route="level-test" aria-label="1分レベルテスト">
+      <div class="tool" style="position:relative">
+        <div class="tool__loading"><span class="spinner" aria-hidden="true"></span><span data-en="Loading the level test…">レベルテストを読み込み中…</span></div>
+        <iframe class="tool__frame" data-src="level-test.html" data-tool="level-test" title="1分でわかる韓国語レベルテスト" data-en-title="1-minute Korean level test"></iframe>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ツール：旅の韓国語スタジオ
+         =================================================================== -->
+    <section class="route route--tool" data-route="travel" aria-label="旅の韓国語会話スタジオ">
+      <div class="tool" style="position:relative">
+        <div class="tool__loading"><span class="spinner" aria-hidden="true"></span><span data-en="Loading the studio…">スタジオを読み込み中…</span></div>
+        <iframe class="tool__frame" data-src="travel-studio/index.html" data-tool="travel" title="旅の韓国語会話スタジオ" data-en-title="Travel Korean Conversation Studio"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ タブバー ============ -->
+  <nav class="tabbar" aria-label="メインメニュー" data-en-aria="Main menu">
+    <button type="button" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+      <span data-en="Home">ホーム</span>
+    </button>
+    <button type="button" data-tab="study">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="2.5" y="13" width="4" height="7" rx="1.6"/><rect x="17.5" y="13" width="4" height="7" rx="1.6"/></svg>
+      <span data-en="Study">学習</span>
+    </button>
+    <button type="button" data-tab="classroom">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9l7-4 7 4v11"/><path d="M9.5 20v-5h5v5"/></svg>
+      <span data-en="Classroom">教室</span>
+    </button>
+    <button type="button" data-tab="books">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2 2 0 016 3.5h4v17H6a2 2 0 00-2 2z"/><path d="M20 5.5a2 2 0 00-2-2h-4v17h4a2 2 0 012 2z"/></svg>
+      <span data-en="Books">教材</span>
+    </button>
+    <button type="button" data-tab="contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 01-7.5 7.5H8l-4 3v-4.2A7.5 7.5 0 018.5 4h4.5a7.5 7.5 0 017.5 7.5z"/></svg>
+      <span data-en="Contact">問合せ</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ============ トースト ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ インストール方法シート ============ -->
+<div class="sheet" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle" aria-hidden="true">
+  <div class="sheet__panel">
+    <div class="sheet__head">
+      <h2 class="sheet__title" id="installSheetTitle" data-en="Add to your home screen">ホーム画面に追加する</h2>
+      <button type="button" class="sheet__close" data-sheet-close aria-label="閉じる" data-en-aria="Close">×</button>
+    </div>
+    <p class="card__sub" data-en="Once added, the app opens full screen and the pages and audio you opened once stay available offline.">追加すると全画面で開き、一度開いたページと音声はオフラインでも使えます。</p>
+
+    <h3 class="card__title" style="margin-top:14px" data-en="iPhone / iPad (Safari)">iPhone・iPad（Safari）</h3>
+    <ul class="steps">
+      <li><span class="list__num">1</span><span data-en="Open this page in Safari.">Safari でこのページを開きます。</span></li>
+      <li><span class="list__num">2</span><span data-en="Tap the Share button at the bottom (the square with an arrow).">画面下の共有ボタン（四角に矢印）をタップ。</span></li>
+      <li><span class="list__num">3</span><span data-en="Choose “Add to Home Screen”, then Add.">「ホーム画面に追加」→「追加」をタップ。</span></li>
+    </ul>
+
+    <h3 class="card__title" style="margin-top:14px" data-en="Android (Chrome)">Android（Chrome）</h3>
+    <ul class="steps">
+      <li><span class="list__num">1</span><span data-en="Open this page in Chrome.">Chrome でこのページを開きます。</span></li>
+      <li><span class="list__num">2</span><span data-en="Tap the ⋮ menu at the top right.">右上の ⋮ メニューをタップ。</span></li>
+      <li><span class="list__num">3</span><span data-en="Choose “Install app” (or “Add to Home screen”).">「アプリをインストール」（または「ホーム画面に追加」）を選びます。</span></li>
+    </ul>
+
+    <button type="button" class="btn btn--block" style="margin-top:16px" data-sheet-close data-en="Got it">わかりました</button>
+  </div>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

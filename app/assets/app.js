@@ -1,0 +1,544 @@
+/* =========================================================
+   Level Up K with MiAe Ssem — 統合 PWA アプリ (app.js)
+   ・5タブ + ツール（レベルテスト / 旅の韓国語スタジオ）
+   ・JP / EN 表示切替、インストール導線、割引計算、SW 登録
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var APP_VERSION = "1.0.5";
+  var STORE_KEY = "luk-app-lang";
+
+  /* ---------------- ルート定義 ---------------- */
+  var ROUTES = {
+    home: { tab: "home", title: { ja: "ホーム", en: "Home" } },
+    study: { tab: "study", title: { ja: "学習", en: "Study" } },
+    classroom: { tab: "classroom", title: { ja: "教室", en: "Classroom" } },
+    books: { tab: "books", title: { ja: "教材", en: "Books" } },
+    contact: { tab: "contact", title: { ja: "お問合せ", en: "Contact" } },
+    "level-test": { tab: "study", tool: "level-test", title: { ja: "1分レベルテスト", en: "1-minute level test" } },
+    travel: { tab: "study", tool: "travel", title: { ja: "旅の韓国語 12課", en: "Travel Korean · 12" } }
+  };
+
+  /* 旧サイトのアンカー → アプリ内ルート */
+  var LEGACY = {
+    home: "home", top: "home", main: "home",
+    sebome: "classroom", "sebome-fees": "classroom", online: "classroom",
+    profile: "home", books: "books", audio: "study", wordcards: "books",
+    "diary-vol1": "books", contact: "contact", study: "study", classroom: "classroom"
+  };
+
+  var state = { lang: "ja", route: "home", toolLang: { "level-test": null, travel: null } };
+  var els = {};
+  var deferredPrompt = null;
+
+  /* ---------------- 小道具 ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function store(key, val) {
+    try {
+      if (val === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, val);
+    } catch (e) { /* 保存できない環境では何もしない */ }
+    return null;
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove("is-on"); }, 2400);
+  }
+
+  /* ---------------- 言語 ---------------- */
+  function detectLang() {
+    var saved = store(STORE_KEY);
+    if (saved === "ja" || saved === "en") return saved;
+    var nav = (navigator.language || "ja").toLowerCase();
+    return nav.indexOf("ja") === 0 ? "ja" : (nav.indexOf("ko") === 0 ? "ja" : "en");
+  }
+
+  function snapshotJa() {
+    $$("[data-en]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja")) el.setAttribute("data-ja", el.innerHTML);
+    });
+    $$("[data-en-aria]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja-aria")) el.setAttribute("data-ja-aria", el.getAttribute("aria-label") || "");
+    });
+    $$("[data-en-title]").forEach(function (el) {
+      if (!el.hasAttribute("data-ja-title")) el.setAttribute("data-ja-title", el.getAttribute("title") || "");
+    });
+  }
+
+  function applyLang(lang, opts) {
+    var en = lang === "en";
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    $$("[data-en]").forEach(function (el) {
+      var ja = el.getAttribute("data-ja");
+      el.innerHTML = en ? el.getAttribute("data-en") : (ja === null ? el.innerHTML : ja);
+    });
+    $$("[data-en-aria]").forEach(function (el) {
+      var v = en ? el.getAttribute("data-en-aria") : el.getAttribute("data-ja-aria");
+      if (v) el.setAttribute("aria-label", v);
+    });
+    $$("[data-en-title]").forEach(function (el) {
+      var v = en ? el.getAttribute("data-en-title") : el.getAttribute("data-ja-title");
+      if (v) el.setAttribute("title", v);
+    });
+    if (els.title) els.title.textContent = en
+      ? "Level Up K with MiAe Ssem | Korean, made more fun"
+      : "Level Up K with MiAe Ssem｜韓国語が、もっと楽しくなる。";
+    if (els.desc) els.desc.setAttribute("content", en
+      ? "Level Up K with MiAe Ssem: the Sebome Korean Class in Koriyama, online lessons, original books, a 1-minute level test and a 12-lesson travel Korean studio — in one app."
+      : "セボメ韓国語教室・オンラインレッスン・オリジナル教材・1分レベルテスト・旅の韓国語12課スタジオをひとつにした Level Up K with MiAe Ssem のアプリ。");
+    $$(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    store(STORE_KEY, lang);
+    /* アプリの言語を変えたら、両ツールもその言語に合わせる */
+    state.toolLang = { "level-test": null, travel: null };
+    $$(".toollang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-tool-lang") === lang ? "true" : "false");
+    });
+    if (!opts || !opts.skipTool) syncToolLang();
+    renderTitle();
+    if (els.installBtn) refreshInstallUI();
+    renderCalc();
+  }
+
+  /* ---------------- ルート ---------------- */
+  function parseHash() {
+    var raw = (location.hash || "").replace(/^#\/?/, "");
+    if (!raw) return "home";
+    var clean = raw.split("?")[0].replace(/\/$/, "");
+    if (ROUTES[clean]) return clean;
+    if (LEGACY[clean]) return LEGACY[clean];
+    return "home";
+  }
+
+  function navigate(route, opts) {
+    if (!ROUTES[route]) route = "home";
+    var hash = "#/" + route;
+    if (opts && opts.replace) {
+      history.replaceState(null, "", hash);
+      render(route);
+    } else if (location.hash === hash) {
+      render(route);
+    } else {
+      location.hash = hash;
+    }
+  }
+
+  function renderTitle() {
+    if (!els.appbarTitle) return;
+    var r = ROUTES[state.route];
+    els.appbarTitle.textContent = r ? r.title[state.lang] : "";
+  }
+
+  var loadedTools = {};
+
+  function ensureTool(route) {
+    var r = ROUTES[route];
+    if (!r || !r.tool) return;
+    var sec = els.routes[route];
+    var frame = $("iframe", sec);
+    if (!frame) return;
+    if (!frame.getAttribute("src") && !frame.getAttribute("srcdoc")) {
+      var embed = frame.getAttribute("data-embed");
+      if (embed && window.LUK_EMBEDS && window.LUK_EMBEDS[r.tool]) {
+        /* 単体プレビュー：HTML をそのまま埋め込む */
+        frame.setAttribute("srcdoc", window.LUK_EMBEDS[r.tool]);
+      } else {
+        var src = frame.getAttribute("data-src");
+        if (src) frame.setAttribute("src", src);
+      }
+    }
+    loadedTools[r.tool] = true;
+    var loading = $(".tool__loading", sec);
+    if (loading && frame.getAttribute("data-loaded") === "1") loading.hidden = true;
+  }
+
+  function render(route) {
+    if (!ROUTES[route]) route = "home";
+    state.route = route;
+    var r = ROUTES[route];
+    Object.keys(els.routes).forEach(function (k) {
+      els.routes[k].classList.toggle("is-active", k === route);
+    });
+
+    var isTool = !!r.tool;
+    document.body.classList.toggle("is-tool", isTool);
+    if (els.appbarBrand) els.appbarBrand.hidden = isTool;
+    if (els.appbarBack) els.appbarBack.hidden = !isTool;
+    if (els.appbarTitle) els.appbarTitle.hidden = !isTool;
+    if (els.lang) els.lang.hidden = isTool;
+    if (els.toolLangTest) els.toolLangTest.hidden = r.tool !== "level-test";
+    if (els.toolLangTravel) els.toolLangTravel.hidden = r.tool !== "travel";
+
+    $$(".tabbar button").forEach(function (b) {
+      if (b.getAttribute("data-tab") === r.tab) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+
+    renderTitle();
+    if (isTool) ensureTool(route);
+    if (els.main) els.main.scrollTop = 0;
+    if (!isTool) pauseTools(route);
+
+    /* #/classroom?to=online のような指定で、その節まで移動する */
+    var jump = /[?&]to=([\w-]+)/.exec(location.hash || "");
+    if (jump && !isTool) {
+      var el = document.getElementById(jump[1]);
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+  }
+
+  function pauseTools(exceptRoute) {
+    Object.keys(els.routes).forEach(function (k) {
+      var r = ROUTES[k];
+      if (!r.tool || k === exceptRoute) return;
+      var frame = $("iframe", els.routes[k]);
+      if (!frame) return;
+      try {
+        var doc = frame.contentDocument;
+        if (!doc) return;
+        $$("audio", doc).forEach(function (a) { if (!a.paused) a.pause(); });
+      } catch (e) { /* クロスオリジン時は何もしない */ }
+    });
+  }
+
+  /* ---------------- ツール言語の同期 ---------------- */
+  function syncToolLang() {
+    Object.keys(ROUTES).forEach(function (k) {
+      var r = ROUTES[k];
+      if (!r.tool) return;
+      var frame = $("iframe", els.routes[k]);
+      if (!frame || !frame.getAttribute("src")) return;
+      var lang = state.toolLang[r.tool] || state.lang;
+      setToolLang(r.tool, lang);
+    });
+  }
+
+  function setToolLang(tool, lang) {
+    state.toolLang[tool] = lang;
+    $$(".toollang button").forEach(function (b) {
+      if (b.getAttribute("data-for") === tool) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-tool-lang") === lang ? "true" : "false");
+      }
+    });
+    var route = tool === "travel" ? "travel" : "level-test";
+    var frame = $("iframe", els.routes[route]);
+    if (!frame) return;
+    var selector = '.lang__btn[data-lang="' + lang + '"], .lang-btn[data-lang="' + lang + '"]';
+    try {
+      var doc = frame.contentDocument;
+      var btn = doc && doc.querySelector(selector);
+      if (btn) {
+        btn.click();
+        return;
+      }
+    } catch (e) { /* クロスオリジン時は postMessage で依頼 */ }
+    try {
+      frame.contentWindow.postMessage({ type: "luk-setlang", lang: lang }, "*");
+    } catch (e) { /* noop */ }
+  }
+
+  /* ---------------- 教材の音声ポータル等リンク ---------------- */
+  function openExternal(url) {
+    var w = window.open(url, "_blank", "noopener");
+    if (!w) location.href = url;
+  }
+
+  /* ---------------- 割引計算 ---------------- */
+  var CALC = {
+    youji: { group: 4500, pair: 6000, one: 8000 },
+    sho1: { group: 5500, pair: 7000, one: 10000 },
+    sho2: { group: 6000, pair: 8000, one: 11000 },
+    chu: { group: 7000, pair: 9000, one: 12000 },
+    adultFace: { group: 8000, pair: 10000, one: 14000 },
+    adultOnline: { group: 7500, pair: 9500, one: 13500 }
+  };
+  var calcState = { course: "youji", plan: "group", events: 0, church: false, family: false };
+
+  function yen(n) { return "¥" + n.toLocaleString("en-US"); }
+
+  function renderCalc() {
+    if (!els.calcOut) return;
+    var row = CALC[calcState.course];
+    var base = row[calcState.plan];
+    var raw = calcState.events * 500 + (calcState.church ? 1000 : 0) + (calcState.family ? 1000 : 0);
+    var off = Math.min(3500, raw);
+    var price = Math.max(0, base - off);
+    els.calcPrice.innerHTML = yen(price) + ' <small data-x="unit">' +
+      (state.lang === "en" ? "/ month" : "／月") + "</small>";
+    els.calcWas.textContent = state.lang === "en"
+      ? "Standard " + yen(base) + " (tax incl.)"
+      : "通常 " + yen(base) + "（税込）";
+    els.calcOff.textContent = off > 0
+      ? (state.lang === "en" ? "−" + yen(off).slice(1) + " off" : "−" + yen(off).slice(1) + " 割引")
+      : (state.lang === "en" ? "No discount" : "割引なし");
+    if (els.calcNote) {
+      els.calcNote.textContent = calcState.course === "adultOnline"
+        ? (state.lang === "en"
+          ? "※ For online lessons the discount applies only to those introduced through the church. · 75 min × 3 a month"
+          : "※ オンラインは教会を通じてご案内を受けた方に限り適用されます。75分・月3回。")
+        : (state.lang === "en"
+          ? "※ Group, pair and 1:1 all receive the same discount (up to ¥3,500)."
+          : "※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,500円）。");
+    }
+  }
+
+  /* ---------------- インストール ---------------- */
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function refreshInstallUI() {
+    var installed = isStandalone();
+    if (els.installCard) els.installCard.hidden = installed;
+    if (els.installBtn) els.installBtn.textContent = deferredPrompt
+      ? (state.lang === "en" ? "Install this app" : "このアプリをインストール")
+      : (state.lang === "en" ? "How to add to your home screen" : "ホーム画面への追加方法");
+  }
+  function openInstallSheet() {
+    if (!els.sheet) return;
+    els.sheet.classList.add("is-open");
+    els.sheet.setAttribute("aria-hidden", "false");
+    var first = $(".sheet__close", els.sheet);
+    if (first) first.focus();
+  }
+  function closeSheet() {
+    if (!els.sheet) return;
+    els.sheet.classList.remove("is-open");
+    els.sheet.setAttribute("aria-hidden", "true");
+  }
+
+  /* ---------------- 初期化 ---------------- */
+  function init() {
+    els.main = $("#main");
+    els.appbarBrand = $(".appbar__brand");
+    els.appbarBack = $(".appbar__back");
+    els.appbarTitle = $(".appbar__title");
+    els.lang = $(".lang");
+    els.toolLangTest = $('#toollang-test');
+    els.toolLangTravel = $('#toollang-travel');
+    els.toast = $("#toast");
+    els.sheet = $("#installSheet");
+    els.installCard = $("#installCard");
+    els.installBtn = $("#installBtn");
+    els.title = document.querySelector("title");
+    els.desc = $('meta[name="description"]');
+    els.calcOut = $("#calcOut");
+    els.calcPrice = $("#calcPrice");
+    els.calcWas = $("#calcWas");
+    els.calcOff = $("#calcOff");
+    els.calcNote = $("#calcNote");
+
+    els.routes = {};
+    $$(".route").forEach(function (sec) { els.routes[sec.getAttribute("data-route")] = sec; });
+
+    snapshotJa();
+    state.lang = detectLang();
+    applyLang(state.lang, { skipTool: true });
+
+    render(parseHash());
+
+    /* タブ */
+    $$(".tabbar button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        navigate(b.getAttribute("data-tab"));
+      });
+    });
+
+    /* 戻る */
+    if (els.appbarBack) {
+      els.appbarBack.addEventListener("click", function () {
+        if (history.length > 1) history.back();
+        else navigate("study");
+      });
+    }
+
+    /* 言語 */
+    $$(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+    });
+    $$(".toollang button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var tool = b.getAttribute("data-for");
+        var lang = b.getAttribute("data-tool-lang");
+        state.toolLang[tool] = lang;
+        $$(".toollang button").forEach(function (x) {
+          if (x.getAttribute("data-for") === tool) {
+            x.setAttribute("aria-pressed", x.getAttribute("data-tool-lang") === lang ? "true" : "false");
+          }
+        });
+        setToolLang(tool, lang);
+      });
+    });
+
+    /* ハッシュ */
+    window.addEventListener("hashchange", function () { render(parseHash()); });
+
+    /* iframe ロード */
+    $$("iframe.tool__frame").forEach(function (frame) {
+      frame.addEventListener("load", function () {
+        var started = frame.getAttribute("src") || frame.getAttribute("srcdoc");
+        if (!started || started === "about:blank") return;
+        frame.setAttribute("data-loaded", "1");
+        var sec = frame.closest(".route");
+        var loading = sec && $(".tool__loading", sec);
+        if (loading) loading.hidden = true;
+        var tool = frame.getAttribute("data-tool");
+        if (tool) setToolLang(tool, state.toolLang[tool] || state.lang);
+      });
+    });
+
+    /* 子フレームからのメッセージ */
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (!d || typeof d !== "object") return;
+      if (d.type === "luk-navigate" && typeof d.hash === "string") {
+        var clean = d.hash.replace(/^#\/?/, "").split("?")[0];
+        navigate(ROUTES[clean] ? clean : (LEGACY[clean] || "home"));
+      } else if (d.type === "luk-ready") {
+        if (d.tool) setToolLang(d.tool, state.toolLang[d.tool] || state.lang);
+      }
+    });
+
+    /* ページ内スクロール（サブナビ） */
+    $$("[data-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = document.getElementById(b.getAttribute("data-scroll"));
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    /* コピー */
+    $$("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = b.getAttribute("data-copy");
+        var done = function () {
+          toast(state.lang === "en" ? "Copied: " + text : "コピーしました：" + text);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { toast(text); });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (err) { toast(text); }
+          document.body.removeChild(ta);
+        }
+      });
+    });
+
+    /* 計算機 */
+    $$("[data-calc-course]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        calcState.course = b.getAttribute("data-calc-course");
+        $$("[data-calc-course]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderCalc();
+      });
+    });
+    $$("[data-calc-plan]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        calcState.plan = b.getAttribute("data-calc-plan");
+        $$("[data-calc-plan]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderCalc();
+      });
+    });
+    $$("[data-calc-event]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        calcState.events = parseInt(b.getAttribute("data-calc-event"), 10) || 0;
+        $$("[data-calc-event]").forEach(function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderCalc();
+      });
+    });
+    if ($("#calcChurch")) $("#calcChurch").addEventListener("change", function (e) {
+      calcState.church = e.target.checked; renderCalc();
+    });
+    if ($("#calcFamily")) $("#calcFamily").addEventListener("change", function (e) {
+      calcState.family = e.target.checked; renderCalc();
+    });
+    renderCalc();
+
+    /* インストール */
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      refreshInstallUI();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      refreshInstallUI();
+      toast(state.lang === "en" ? "Added to your home screen." : "ホーム画面に追加しました。");
+    });
+    if (els.installBtn) {
+      els.installBtn.addEventListener("click", function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; refreshInstallUI(); });
+        } else {
+          openInstallSheet();
+        }
+      });
+    }
+    if (els.sheet) {
+      els.sheet.addEventListener("click", function (e) {
+        if (e.target === els.sheet || e.target.closest("[data-sheet-close]")) closeSheet();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && els.sheet.classList.contains("is-open")) closeSheet();
+      });
+    }
+    if (isIOS()) {
+      var ios = $("#installIos");
+      if (ios) ios.hidden = false;
+    }
+    refreshInstallUI();
+
+    /* オンライン / オフライン */
+    var setOnline = function () {
+      if (!els.offlineBanner) return;
+      els.offlineBanner.hidden = navigator.onLine;
+    };
+    els.offlineBanner = $("#offlineBanner");
+    window.addEventListener("online", setOnline);
+    window.addEventListener("offline", setOnline);
+    setOnline();
+
+    /* Service Worker */
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () { /* noop */ });
+      });
+    }
+
+    var ver = $("#appVersion");
+    if (ver) ver.textContent = "v" + APP_VERSION;
+
+    /* 外部リンクは新しいタブで */
+    $$('a[data-ext]').forEach(function (a) {
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
