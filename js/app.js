@@ -11,19 +11,23 @@
     /* 결제: Stripe/STORES 결제 링크와 QR 이미지 */
     checkoutUrl: "",   /* 예: "https://buy.stripe.com/xxxx" 또는 STORES 상품 URL */
     checkoutQr: "",    /* 예: "assets/payment-qr.png" */
+    /* 2026-12-11 修正：
+       - 実在する音声だけを再生対象にする（lesson01〜03.mp3 は 404 だった）
+       - 未公開の課は comingSoon:true にして、リクエストを出さずに「準備中」と表示する
+       - 制作用の「（プレーヤーの動作確認用）」というラベルを外す */
     tracks: [
       {
         src: "audio/sample.wav",
         sample: true,
         title: {
-          ja: "サンプル音声（プレーヤーの動作確認用）",
-          en: "Sample audio (to test the player)",
-          ko: "샘플 음원 (재생 확인용)"
+          ja: "サンプル音声",
+          en: "Sample audio",
+          ko: "샘플 음원"
         }
       },
-      { src: "audio/lesson01.mp3", title: { ja: "第1課", en: "Lesson 1", ko: "제1과" } },
-      { src: "audio/lesson02.mp3", title: { ja: "第2課", en: "Lesson 2", ko: "제2과" } },
-      { src: "audio/lesson03.mp3", title: { ja: "第3課", en: "Lesson 3", ko: "제3과" } }
+      { comingSoon: true, title: { ja: "第1課（準備中）", en: "Lesson 1 (coming soon)", ko: "제1과 (준비 중)" } },
+      { comingSoon: true, title: { ja: "第2課（準備中）", en: "Lesson 2 (coming soon)", ko: "제2과 (준비 중)" } },
+      { comingSoon: true, title: { ja: "第3課（準備中）", en: "Lesson 3 (coming soon)", ko: "제3과 (준비 중)" } }
     ]
   };
 
@@ -122,9 +126,9 @@
       view.classList.toggle("is-active", view.getAttribute("data-view") === target);
     });
 
-    if (!initialRoute) {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
+    /* 2026-12-11：初回に #home などで開いたとき、ブラウザのアンカー移動が
+       固定ヘッダーの下にヒーローを隠していたため、初回も先頭へ戻す。 */
+    window.scrollTo({ top: 0, behavior: "auto" });
 
     if (focusHeading) {
       var heading = $('#' + target + ' h2[tabindex="-1"], #' + target + ' h1');
@@ -291,6 +295,12 @@
       btn.className = "track__play";
       btn.setAttribute("aria-label", t("audio.playLabel"));
       btn.innerHTML = iconPlay();
+      if (track.comingSoon) {
+        li.dataset.state = "error";
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        li.classList.add("is-soon");
+      }
 
       var main = document.createElement("div");
       main.className = "track__main";
@@ -319,7 +329,7 @@
       meta.className = "track__meta";
       var time = document.createElement("span");
       time.className = "track__time";
-      time.textContent = "0:00";
+      time.textContent = track.comingSoon ? "" : "0:00";
       var state = document.createElement("span");
       state.className = "track__state";
       meta.appendChild(time);
@@ -330,7 +340,9 @@
       li.appendChild(meta);
       list.appendChild(li);
 
-      btn.addEventListener("click", function () { toggleTrack(index); });
+      if (!track.comingSoon) {
+        btn.addEventListener("click", function () { toggleTrack(index); });
+      }
       player.rows.push({ li: li, btn: btn, name: titleText, badge: badge || null, fill: fill, time: time, state: state });
     });
 
@@ -344,7 +356,11 @@
       if (!row) return;
       row.name.textContent = track.title[lang] || track.title.ja;
       if (row.badge) row.badge.textContent = t("audio.sample") || "Sample";
-      if (row.li.dataset.state === "error") row.state.textContent = t("audio.ready") || "Coming soon";
+      if (track.comingSoon) {
+        row.state.textContent = t("audio.ready") || "Coming soon";
+      } else if (row.li.dataset.state === "error") {
+        row.state.textContent = t("audio.ready") || "Coming soon";
+      }
       row.btn.setAttribute("aria-label", t("audio.playLabel") || "Play");
     });
   }
@@ -481,6 +497,14 @@
   function initCheckout() {
     var link = $("#checkout-link");
     var box = document.querySelector("[data-qr-box]");
+    var online = document.querySelector(".pay-online");
+
+    if (!CONFIG.checkoutUrl && !CONFIG.checkoutQr) {
+      /* 2026-12-11：決済リンク未設定のあいだは、押しても何も起きない
+         ボタンと「準備中」QR を画面から外す（メール申込に一本化）。 */
+      if (online) online.setAttribute("hidden", "");
+      return;
+    }
 
     if (box && CONFIG.checkoutQr) {
       var img = document.createElement("img");
@@ -491,20 +515,10 @@
       box.classList.add("has-img");
     }
 
-    if (!link) return;
-    if (CONFIG.checkoutUrl) {
+    if (link && CONFIG.checkoutUrl) {
       link.setAttribute("href", CONFIG.checkoutUrl);
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener");
-    } else {
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-        var note = link.parentNode.querySelector(".small");
-        if (note) {
-          note.classList.add("is-on");
-          window.setTimeout(function () { note.classList.remove("is-on"); }, 2200);
-        }
-      });
     }
   }
 

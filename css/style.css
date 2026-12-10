@@ -3416,3 +3416,274 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   2026-12-11 追加・修正（10専門家チェックの指摘対応）
+   ========================================================= */
+
+/* --- P0: モバイルで diary の強みカードが右で切れる --- */
+.diary__s-title,
+.diary__s-body { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .diary__strengths { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- P0: 360px で受講料ページが横にはみ出す --- */
+@media (max-width: 900px) {
+  .fee-panels { grid-template-columns: minmax(0, 1fr); }
+}
+.fee-panel { min-width: 0; }
+.fee-rules__total { flex-wrap: wrap; }
+.fee-rules__total strong { white-space: nowrap; }
+.fee-scope { min-width: 0; }
+.fee-scope span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* --- P0: ヘッダーのブランド名が消える（360/390px） --- */
+.brand { flex: 0 1 auto; }
+.brand__text { min-width: 0; }
+@media (max-width: 640px) {
+  /* ヘッダーは「ロゴ＋ブランド名＋言語」に絞る。
+     旅の韓国語スタジオはホームの教材カード／教材ページから開けます。 */
+  .hdr-travel { display: none; }
+  .site-header__inner { gap: 10px; }
+  .brand__text { font-size: 14.5px; }
+}
+
+/* --- 言語ボタン：タッチ領域 44px 以上（iOS 推奨） --- */
+.lang__btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 420px) {
+  .lang__btn { padding: 7px 8px; }
+}
+
+/* --- フッターの著作権表示：コントラスト 4.5:1 以上 --- */
+.site-footer__rights { color: rgba(255, 255, 255, .66); }
+
+/* --- 2×2 カード：本文を伸ばして CTA を下端に揃える --- */
+.card { align-items: stretch; }
+.card__icon,
+.card__photo { align-self: start; }
+.card__body { height: 100%; }
+.card__cta { margin-top: auto; }
+.card__tags { margin-bottom: 16px; }
+
+/* --- Hero：信頼要素とテキストリンク --- */
+.hero__trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.hero__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .9);
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hero__trust li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F2B36B;
+  flex: 0 0 auto;
+}
+.hero__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.hero__more:hover { color: #fff; }
+
+/* --- はじめの一歩（学習の入口） --- */
+.start {
+  margin: 6px 0 10px;
+  padding: clamp(18px, 3vw, 26px);
+  background: #FFFCF6;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.start__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--coral);
+}
+.start__title {
+  margin: 0;
+  font-size: clamp(1.22rem, 2.4vw, 1.5rem);
+  font-weight: 900;
+  color: var(--navy);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.start__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.start__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.start__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .05);
+  min-width: 0;
+}
+.start__no {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+.start__step h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.start__step p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.start__step .btn {
+  margin-top: auto;
+  justify-content: center;
+  width: 100%;
+  font-size: 13.5px;
+  padding: 11px 14px;
+  white-space: normal;
+  text-align: center;
+}
+.start__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 14px 0 0;
+}
+.start__app-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.start__app-note { font-size: 12px; color: var(--muted); }
+html[lang="ko"] .start__step p,
+html[lang="ko"] .start__lead { word-break: keep-all; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .start__steps { grid-template-columns: 1fr; }
+}
+
+/* --- 初月の費用（受講料） --- */
+.fee-first {
+  margin-top: 14px;
+  padding: 13px 15px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 14px;
+}
+.fee-first__title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.fee-first__text {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.8;
+  color: #33465E;
+}
+html[lang="ko"] .fee-first__text { word-break: keep-all; overflow-wrap: break-word; }
+
+/* --- お知らせバー：準備中（黄）→ 販売中を含むお知らせ（緑） --- */
+.notice-bar {
+  background: linear-gradient(135deg, #EEF7F0 0%, #E3F1E7 60%, #D8EBDD 100%);
+  border-bottom: 1px solid #BBDCC5;
+}
+.notice-bar__icon {
+  background: linear-gradient(135deg, #3F8C5C 0%, #2F7D4A 100%);
+  box-shadow: 0 6px 14px rgba(47, 125, 74, .26);
+}
+.notice-bar__label { background: #2F7D4A; }
+.notice-bar__title { color: #17492D; }
+.notice-bar__sub { color: #3C6B4E; }
+
+/* --- 韓国語の副题は韓国語画面では重複するので隠す --- */
+html[lang="ko"] .class-card__kr,
+html[lang="ko"] .fee-table__kr { display: none; }
+
+/* --- 音声ポータル：未公開トラック --- */
+.track.is-soon { opacity: .72; background: #FAF8F3; }
+.track.is-soon .track__play { background: #C3CBD6; cursor: default; }
+.track.is-soon .track__play:hover { background: #C3CBD6; transform: none; }
+
+/* --- 狭い画面ではボタンのラベルを折り返す（はみ出し防止） --- */
+@media (max-width: 420px) {
+  .btn { white-space: normal; text-align: center; }
+  .fee-cta .btn,
+  .fee-cta-row2 .btn { line-height: 1.35; }
+}
+
+/* --- お知らせバー：アイコンと文を横並びに（390pxで間延びしないように） --- */
+.notice-bar__inner { align-items: flex-start; gap: 10px; }
+.notice-bar__body { flex: 1 1 auto; min-width: 0; }
+.notice-bar__icon { margin-top: 1px; }
+@media (max-width: 760px) {
+  .notice-bar__inner { flex-wrap: nowrap; align-items: flex-start; }
+  .notice-bar__body { gap: 1px 8px; }
+  .notice-bar__title { font-size: 13px; line-height: 1.45; }
+  .notice-bar__sub { font-size: 11.3px; line-height: 1.55; }
+}
+
+/* --- アンカー移動時に固定ヘッダーが内容を隠さないように --- */
+:target { scroll-margin-top: 78px; }

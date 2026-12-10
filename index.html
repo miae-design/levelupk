@@ -18,14 +18,26 @@ gtag('js', new Date());
 gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 </script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Level Up K with MiAe Ssem">
+<meta property="og:title" content="Level Up K with MiAe Ssem｜韓国語教室・オンライン・オリジナル教材">
 <meta property="og:description" content="韓国語が、もっと楽しくなる。教室・オンライン・オリジナル教材&動画">
-<meta property="og:image" content="assets/logo.png">
+<meta property="og:url" content="https://miae-design.github.io/levelupk/">
+<meta property="og:site_name" content="Level Up K with MiAe Ssem">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://miae-design.github.io/levelupk/assets/og-home-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Level Up K with MiAe Ssem ロゴ">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Level Up K with MiAe Ssem｜韓国語教室・オンライン・オリジナル教材">
+<meta name="twitter:description" content="韓国語が、もっと楽しくなる。教室・オンライン・オリジナル教材&動画">
+<meta name="twitter:image" content="https://miae-design.github.io/levelupk/assets/og-home-1200x630.png">
+<link rel="canonical" href="https://miae-design.github.io/levelupk/">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261211">
+<link rel="stylesheet" href="css/style.css?v=20261211a">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -49,12 +61,15 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   }
   .hdr-travel:hover { background: #FFF3EE; }
   @media (max-width: 640px) {
-    .hdr-travel { font-size: 12px; padding: 7px 11px; margin-right: 6px; }
+    /* 2026-12-11：360/390px でブランド名が潰れるため、ヘッダーでは非表示に。
+       旅の韓国語スタジオはホームの教材カード／教材ページから開けます。 */
+    .hdr-travel { display: none; }
+    .brand__text { overflow: visible; }
   }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">メインコンテンツへ</a>
+<a class="skip-link" href="#main" data-i18n="common.skip">メインコンテンツへ</a>
 
 <!-- ============ Splash ============ -->
 <div id="splash" class="splash" role="presentation">
@@ -99,12 +114,12 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   <aside class="notice-bar" aria-labelledby="notice-title">
     <div class="wrap notice-bar__inner">
       <span class="notice-bar__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.4M12 7.6h.01"/></svg>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.6 14.6h.01M12 14.6h.01M15.4 14.6h.01M8.6 17.6h.01M12 17.6h.01"/></svg>
       </span>
       <div class="notice-bar__body">
         <p class="notice-bar__label" data-i18n="notice.label">お知らせ</p>
-        <p class="notice-bar__title" id="notice-title" data-i18n="notice.title">ただいまホームページ準備中です</p>
-        <p class="notice-bar__sub" data-i18n="notice.sub">2027年4月 開講予定 ／ 教室案内・教材・音声を少しずつ公開していきます。</p>
+        <p class="notice-bar__title" id="notice-title" data-i18n="notice.title">2027年4月 開講準備中 ／ オンライン教材は販売中</p>
+        <p class="notice-bar__sub" data-i18n="notice.sub">郡山の教室は2027年4月の開校へ向けて準備中です。旅の韓国語会話スタジオ・韓国語学習ダイアリーなど、オンライン教材は今すぐご利用いただけます。</p>
       </div>
     </div>
   </aside>
@@ -115,16 +130,25 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__badge">
-          <img src="assets/logo.png" alt="Level Up K with MiAe Ssem ロゴ" width="700" height="700">
+          <img src="assets/logo.png" alt="Level Up K with MiAe Ssem ロゴ" width="700" height="700" fetchpriority="high">
         </div>
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" data-i18n="home.heroTitle">韓国語が、もっと楽しくなる。</h1>
           <p class="hero__sub" data-i18n="home.heroSub">教室・オンライン・オリジナル教材&amp;動画</p>
           <p class="hero__note" data-i18n="common.brandNote">Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。</p>
+          <ul class="hero__trust">
+            <li data-i18n="home.trust1">2011年から郡山で15年</li>
+            <li data-i18n="home.trust2">韓国語教員資格2級</li>
+            <li data-i18n="home.trust3">著書『韓国語学習ダイアリー』Amazon販売中</li>
+          </ul>
           <div class="hero__cta">
-            <a class="btn btn--ghost" href="#profile">
+            <a class="btn btn--coral" href="app/level-test.html">
+              <span data-i18n="home.ctaTest">1分レベルチェック</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#sebome">
               <span data-i18n="home.ctaContact">体験・お問合せ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </a>
+            <a class="hero__more" href="#sebome-fees"><span data-i18n="home.ctaFees">受講料を見る</span></a>
           </div>
         </div>
       </section>
@@ -176,7 +200,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </a>
 
         <a class="card card--gold card--photo" href="#profile">
-          <img class="card__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300" loading="lazy">
+          <img class="card__photo" src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy">
           <span class="card__body">
             <span class="card__title" data-i18n="home.card4.title">李 美愛 先生</span>
             <span class="card__tags">
@@ -187,6 +211,39 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </a>
 
       </div>
+
+      <!-- ============ Start here ============ -->
+      <section class="start" aria-labelledby="start-title">
+        <div class="start__head">
+          <p class="start__kicker" data-i18n="start.kicker">はじめの一歩</p>
+          <h2 class="start__title" id="start-title" data-i18n="start.title">今日から始められます</h2>
+          <p class="start__lead" data-i18n="start.lead">レベルを知る → 体験する → 続ける。この順番でどうぞ。</p>
+        </div>
+        <ol class="start__steps">
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">1</span>
+            <h3 data-i18n="start.s1Title">1分レベルチェック</h3>
+            <p data-i18n="start.s1Text">いくつかの質問に答えるだけ。登録なしで、いまの韓国語のレベルがわかります。</p>
+            <a class="btn btn--coral" href="app/level-test.html"><span data-i18n="start.s1Cta">レベルテストを始める</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">2</span>
+            <h3 data-i18n="start.s2Title">無料体験・相談</h3>
+            <p data-i18n="start.s2Text">教室は2027年4月開校。3月の無料体験レッスンも、教室・オンラインのご相談もLINEでどうぞ。</p>
+            <a class="btn btn--green" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="start.s2Cta">教室LINEで相談</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">3</span>
+            <h3 data-i18n="start.s3Title">教材で自分のペースに</h3>
+            <p data-i18n="start.s3Text">韓国語学習ダイアリーと旅の韓国語会話スタジオは、今日からお使いいただけます。</p>
+            <a class="btn btn--navy" href="#books"><span data-i18n="start.s3Cta">教材を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </li>
+        </ol>
+        <p class="start__app">
+          <a class="start__app-link" href="app/"><span data-i18n="start.appCta">学習アプリを開く</span></a>
+          <span class="start__app-note" data-i18n="start.appNote">レベルテスト・教材・教室情報をひとつにまとめたアプリです。</span>
+        </p>
+      </section>
     </div>
   </section>
 
@@ -462,17 +519,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                   <p class="pay-tags"><span>PayPay</span><span data-i18n="pay.cardTag">クレジットカード</span></p>
                 </div>
               </div>
-              <p data-i18n="pay.onlineText">オンラインレッスンと動画のご購入は、スマートフォンからその場でお支払いいただけます。</p>
-              <div class="pay-online">
-                <div class="pay-qr" data-qr-box>
-                  <span class="pay-qr__mark" aria-hidden="true">QR</span>
-                  <span class="pay-qr__text" data-i18n="pay.qrShort">準備中</span>
-                </div>
-                <div class="pay-online__cta">
-                  <a class="btn btn--coral" id="checkout-link" href="#"><span data-i18n="pay.checkout">決済ページへ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-                  <p class="small" data-i18n="pay.checkoutNote">※ 決済リンクは準備中です。お急ぎの場合はメールでご連絡ください。</p>
-                </div>
-              </div>
+              <p data-i18n="pay.onlineText">オンラインレッスン・動画講座のお支払いは、お申し込み後にメールまたはLINEでご案内します。</p>
+              <a class="btn btn--coral" href="mailto:levelupk.ssem@gmail.com?subject=Level%20Up%20K%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AE%E3%81%94%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF"><span data-i18n="pay.applyMail">メールで申し込む</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </article>
 
             <article class="pay-card">
@@ -636,7 +684,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="class-card class-card--kids">
               <span class="class-card__dot" aria-hidden="true"></span>
               <h4 data-i18n="sebome.c1Name">アイジョア キッズクラス</h4>
-              <p class="class-card__kr" data-i18n="sebome.c1Kr">아이좋아 키즈 클래스</p>
+              <p class="class-card__kr" lang="ko" data-i18n="sebome.c1Kr">아이좋아 키즈 클래스</p>
               <p class="class-card__target" data-i18n="sebome.c1Target">幼児クラス・小学校下学年・小学校上学年</p>
               <p data-i18n="sebome.c1Text">歌や絵本、からだを動かす遊びを交えながら、ハングルの文字と音に親しみます。</p>
               <p class="class-card__support" data-i18n="sebome.c1Support">歌やダンス・ゲームは、日韓バイリンガルの中学生アシスタントもサポートします。</p>
@@ -644,7 +692,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="class-card class-card--junior">
               <span class="class-card__dot" aria-hidden="true"></span>
               <h4 data-i18n="sebome.c2Name">キウミ ジュニアクラス</h4>
-              <p class="class-card__kr" data-i18n="sebome.c2Kr">키우미 주니어 클래스</p>
+              <p class="class-card__kr" lang="ko" data-i18n="sebome.c2Kr">키우미 주니어 클래스</p>
               <p class="class-card__target" data-i18n="sebome.c2Target">中高生クラス</p>
               <p data-i18n="sebome.c2Text">学校や将来につながる力を、文法と会話の両方から育てます。</p>
             </div>
@@ -675,7 +723,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <a class="btn btn--line" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="sebome.lineCta">LINEで友だち追加</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </div>
           <a class="line-card__qr" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener">
-            <img src="assets/line-qr.png" alt="LINE公式アカウント @155sxowo のQRコード" width="360" height="360" loading="lazy">
+            <img src="assets/line-qr.png" alt="LINE公式アカウント @155sxowo のQRコード" data-i18n-alt="common.qrClassAlt" width="360" height="360" loading="lazy">
           </a>
         </article>
       </div>
@@ -781,7 +829,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c1Name">幼児クラス</span><span class="fee-table__kr" data-i18n="fees.c1Kr">유아반</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c1Name">幼児クラス</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c1Kr">유아반</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c1Time">30分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
                   <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span></td>
@@ -790,7 +838,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c1One">8,000円</span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" data-i18n="fees.c2Kr">초등 저학년</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c2Kr">초등 저학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c2Time">45分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
                   <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span></td>
@@ -799,7 +847,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c2One">10,000円</span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" data-i18n="fees.c3Kr">초등 고학년</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c3Kr">초등 고학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c3Time">50分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
                   <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span></td>
@@ -808,7 +856,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                   <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c3One">11,000円</span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c4Time">60分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
                   <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span></td>
@@ -824,6 +872,11 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <p class="fee-note fee-note--panel" data-i18n="fees.adultNote">※ 大人の方は、ご相談のうえ曜日と時間を決定します。</p>
           <p class="fee-note" data-i18n="fees.offNote">※「割引後（最大）」は、イベント3つすべてのご参加 −1,500円・教会メンバーのご家族 −1,000円・ご家族同時受講 −1,000円をすべて重ねた金額です。</p>
           <p class="fee-note" data-i18n="fees.example">例）幼児クラス：イベント1つ −500円 → 4,000円 ／ イベント3つすべて −1,500円 → 3,000円 ／ 教会メンバーのご家族・ご家族同時受講も重ねて最大 −3,500円 → 1,000円</p>
+
+          <div class="fee-first">
+            <p class="fee-first__title" data-i18n="fees.firstMonthTitle">初月の費用</p>
+            <p class="fee-first__text" data-i18n="fees.firstMonthText">初月は「月謝＋入会金＋教材費」です。入会金は通常3,000円（税込）で、2027年4・5月ご入学の方は無料。教材費はクラスにより異なり、4・5月ご入学の方は半額になります。教材費の金額は、お問い合わせの際にお伝えします。</p>
+          </div>
 
           <div class="fee-pay">
             <p class="fee-pay__title"><span class="fee-pay__icon" aria-hidden="true">¥</span><span data-i18n="fees.payTitle">お支払い方法</span></p>
@@ -1113,7 +1166,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="dhero__actions">
           <a class="btn btn--white" href="mailto:levelupk.ssem@gmail.com?subject=Level%20Up%20K%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span data-i18n="online.cta">メールで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--kakao ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--kakao ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </header>
 
@@ -1270,7 +1323,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <p class="line-card__id" data-i18n="common.lineId">@256venqk</p>
             <div class="line-card__actions">
               <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-              <a class="btn btn--kakao ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--kakao ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </div>
           <a class="line-card__qr" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
@@ -1287,7 +1340,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
       <header class="dhero dhero--gold">
         <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
         <div class="dhero__content">
-          <img class="dhero__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300">
+          <img class="dhero__photo" src="assets/teacher.jpg" alt="" width="300" height="300">
           <div class="dhero__text">
             <p class="dhero__kicker" data-i18n="profile.kicker">講師</p>
             <h2 class="dhero__title" tabindex="-1" data-i18n="profile.title">李 美愛</h2>
@@ -1360,7 +1413,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <span class="contact__label" data-i18n="profile.lineLabel">LINE公式</span>
               <span class="contact__value">@256venqk</span>
             </a>
-            <a class="contact ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
+            <a class="contact ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
               <span class="contact__label" data-i18n="profile.kakaoLabel">カカオトーク</span>
               <span class="contact__value">Level Up K · levelupk</span>
             </a>
@@ -1380,8 +1433,10 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     </div>
     <div class="site-footer__links">
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
-      <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">LINE @256venqk</a>
-      <a class="ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
+      <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener" data-i18n="common.footerLineOnline">LINE @256venqk（教材・オンライン）</a>
+      <a href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener" data-i18n="common.footerLineClass">LINE @155sxowo（教室・体験）</a>
+      <a href="https://levelupkwithmiaessem.stores.jp/tokushoho" target="_blank" rel="noopener" data-i18n="common.tokushoho">特定商取引法に基づく表記</a>
+      <a class="ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
     </div>
     <p class="site-footer__rights" data-i18n="footer.rights">© 2026 Level Up K with MiAe Ssem</p>
   </div>
@@ -1393,6 +1448,9 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   "@type": "EducationalOrganization",
   "name": "Level Up K with MiAe Ssem",
   "alternateName": "새봄에 한국어 교실 (セボメ韓国語教室)",
+  "url": "https://miae-design.github.io/levelupk/",
+  "logo": "https://miae-design.github.io/levelupk/assets/logo.png",
+  "image": "https://miae-design.github.io/levelupk/assets/og-home-1200x630.png",
   "description": "福島県郡山市の韓国語教室「セボメ韓国語教室」とオンラインレッスン、Amazonで販売中のオリジナル教材を提供しています。",
   "email": "levelupk.ssem@gmail.com",
   "address": {
@@ -1401,15 +1459,22 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     "addressRegion": "福島県",
     "addressCountry": "JP"
   },
+  "areaServed": { "@type": "City", "name": "郡山市" },
+  "sameAs": [
+    "https://levelupkwithmiaessem.stores.jp",
+    "https://www.amazon.com/author/levelupk"
+  ],
   "founder": {
     "@type": "Person",
     "name": "李 美愛",
-    "alternateName": "이미애"
+    "alternateName": "이미애",
+    "jobTitle": "韓国語講師",
+    "url": "https://miae-design.github.io/levelupk/#profile"
   }
 }
 </script>
 
-<script src="js/i18n.js?v=20261211"></script>
-<script src="js/app.js?v=20261207a"></script>
+<script src="js/i18n.js?v=20261211a"></script>
+<script src="js/app.js?v=20261211a"></script>
 </body>
 </html>
