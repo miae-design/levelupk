@@ -107,6 +107,14 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
+    /* 2026-12-11：レベルテストは、いま選んでいる言語で開く（?lang=ja|en|ko） */
+    $$('a[href*="app/level-test.html"]').forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      var base = href.split("?")[0];
+      a.setAttribute("href", base + "?lang=" + lang);
+      a.setAttribute("hreflang", lang);
+    });
+
     updateTrackLabels();
 
     if (!opts || !opts.silent) safeSet(window.localStorage, LANG_KEY, lang);
