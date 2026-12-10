@@ -416,8 +416,8 @@ var VOLUMES = [
       { slug: "ahop",              ko: "아홉",           ja: "ここのつ",         en: "Nine (native)" },
       { slug: "sip",               ko: "십",             ja: "じゅう",           en: "Ten" },
       { slug: "yeol",              ko: "열",             ja: "とお",             en: "Ten (native)" },
-      { slug: "isip",              ko: "이십",           ja: "にじゅう",         en: "Twenty" },
-      { slug: "seumul",            ko: "스물",           ja: "にじゅう",         en: "Twenty (native)" },
+      { slug: "isip",              ko: "이십",           ja: "にじゅう（漢数詞）",   en: "Twenty" },
+      { slug: "seumul",            ko: "스물",           ja: "にじゅう（固有数詞）", en: "Twenty (native)" },
       { slug: "baek",              ko: "백",             ja: "ひゃく",           en: "One hundred" },
       { slug: "cheon",             ko: "천",             ja: "せん",             en: "One thousand" },
       { slug: "man",               ko: "만",             ja: "いちまん",         en: "Ten thousand" }
@@ -1628,6 +1628,7 @@ var VOLUMES = [
     moreBox.hidden = true;
     noteBox.hidden = true;
     $("w-vol-no").textContent = volume.no;
+    $("w-vol-no").style.display = (volume.no === volume.ja) ? "none" : "";
     $("w-vol-ja").textContent = volume.ja;
     $("w-vol-ko").textContent = volume.ko;
     $("w-count").textContent = (index + 1) + " / " + volume.words.length;
@@ -1708,6 +1709,7 @@ var VOLUMES = [
     document.body.setAttribute("data-vol", String(volume.id));
     document.body.setAttribute("data-special", specialKind);
     $("w-vol-no").textContent = volume.no;
+    $("w-vol-no").style.display = (volume.no === info.badgeJa) ? "none" : "";
     $("w-vol-ja").textContent = info.badgeJa;
     $("w-vol-ko").textContent = info.badgeKo;
     countBox.hidden = true;
