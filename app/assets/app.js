@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.5";
+  var APP_VERSION = "1.0.7";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -152,6 +152,10 @@
         frame.setAttribute("srcdoc", window.LUK_EMBEDS[r.tool]);
       } else {
         var src = frame.getAttribute("data-src");
+        /* アプリ内表示モード（?embed=1）で開く：スタジオ側のヘッダー・言語トグルを隠す */
+        if (src && src.indexOf("embed=1") < 0) {
+          src += (src.indexOf("?") < 0 ? "?" : "&") + "embed=1";
+        }
         if (src) frame.setAttribute("src", src);
       }
     }

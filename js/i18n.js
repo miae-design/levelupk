@@ -1147,3 +1147,85 @@ window.I18N = {
     }
   }
 };
+
+/* =========================================================
+   2026-12-10 追記：旅の韓国語会話スタジオ（教材セクション・ヘッダー）
+   既存の文には手を触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      nav: { travel: "旅の韓国語会話スタジオ" },
+      home: { card1: { tag4: "旅の韓国語12課" } },
+      books: {
+        trBadge: "オンライン教材・販売中",
+        trTitle: "旅の韓国語会話スタジオ",
+        trSub: "空港から薬局まで、旅でそのまま使える韓国語を12課で。",
+        trLead: "空港・入国審査から薬局まで、旅の12場面でそのまま使える韓国語を、ネイティブ音声・発音ヒント・会話・クイズで学べるオンライン教材です。1〜2課は無料でお試しいただけます。購入者版は音声を内蔵した1つのファイルで、機内モードでも使えます。",
+        trChip1: "全12課",
+        trChip2: "ネイティブ音声120フレーズ",
+        trChip3: "クイズ72問",
+        trChip4: "1〜2課 無料",
+        trTrialLabel: "まずは無料体験",
+        trTrialPrice: "1〜2課 無料",
+        trTrialSub: "登録・カード不要",
+        trBuyLabel: "全12課 フルセット",
+        trBuySub: "発売記念価格（税込・通常 ¥1,980）",
+        trNote: "※ 価格は税込です。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。",
+        trCoverAlt: "旅の韓国語会話スタジオの画面",
+        trCoverCap: "全12課・ネイティブ音声120フレーズ・クイズ72問"
+      }
+    },
+    en: {
+      nav: { travel: "Travel Korean Studio" },
+      home: { card1: { tag4: "Travel Korean · 12" } },
+      books: {
+        trBadge: "Online course · on sale",
+        trTitle: "Travel Korean Conversation Studio",
+        trSub: "12 scenes, from the airport to the pharmacy — Korean you can use on your trip.",
+        trLead: "An online course for the twelve scenes of a trip — airport and immigration, hotels, convenience stores, cafés, restaurants, cosmetics, shopping, sightseeing, the KTX and pharmacies — with native audio, pronunciation hints, dialogues and quizzes. Lessons 1–2 are free to try. The buyer edition is a single file with the audio built in, so it works in airplane mode.",
+        trChip1: "12 lessons",
+        trChip2: "120 native audio phrases",
+        trChip3: "72 quizzes",
+        trChip4: "Lessons 1–2 free",
+        trTrialLabel: "Try it free",
+        trTrialPrice: "Lessons 1–2 free",
+        trTrialSub: "No sign-up, no card",
+        trBuyLabel: "All 12 lessons",
+        trBuySub: "Launch price (incl. tax · regular ¥1,980)",
+        trNote: "※ Prices include tax. Please check the shop page for the latest price and contents. One LINE writing correction is included as a buyer benefit.",
+        trCoverAlt: "Screens from the Travel Korean Conversation Studio",
+        trCoverCap: "12 lessons · 120 native audio phrases · 72 quizzes"
+      }
+    },
+    ko: {
+      nav: { travel: "여행 한국어 스튜디오" },
+      home: { card1: { tag4: "여행 한국어 12과" } },
+      books: {
+        trBadge: "온라인 교재・판매 중",
+        trTitle: "여행 한국어 회화 스튜디오",
+        trSub: "공항에서 약국까지, 여행에서 바로 쓰는 한국어를 12과로.",
+        trLead: "공항・입국심사부터 약국까지, 여행의 12장면에서 바로 쓰는 한국어를 원어민 음성・발음 힌트・회화・퀴즈로 배우는 온라인 교재입니다. 1〜2과는 무료로 보실 수 있습니다.",
+        trChip1: "전 12과",
+        trChip2: "원어민 음성 120문장",
+        trChip3: "퀴즈 72문항",
+        trChip4: "1〜2과 무료",
+        trTrialLabel: "먼저 무료 체험",
+        trTrialPrice: "1〜2과 무료",
+        trTrialSub: "가입・카드 불필요",
+        trBuyLabel: "전 12과 풀세트",
+        trBuySub: "발매기념 가격（세금 포함・통상 ¥1,980）",
+        trNote: "※ 가격은 세금 포함입니다. 최신 가격・내용은 판매 페이지에서 확인해 주세요.",
+        trCoverAlt: "여행 한국어 회화 스튜디오 화면",
+        trCoverCap: "전 12과・원어민 음성 120문장・퀴즈 72문항"
+      }
+    }
+  };
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = Object.assign({}, dst[sec] || {}, add[lang][sec]);
+    });
+  });
+})();

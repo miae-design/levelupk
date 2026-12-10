@@ -39,6 +39,19 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   } catch (e) {}
 })();
 </script>
+<style>
+  /* 2026-12-10 追加：ヘッダーの「旅の韓国語会話スタジオ」 */
+  .hdr-travel {
+    margin-left: auto; margin-right: 10px; display: inline-flex; align-items: center;
+    border: 1.5px solid #C4431F; background: #fff; color: #C4431F; border-radius: 999px;
+    padding: 8px 15px; font-weight: 800; font-size: 13px; text-decoration: none; white-space: nowrap;
+    min-height: 40px;
+  }
+  .hdr-travel:hover { background: #FFF3EE; }
+  @media (max-width: 640px) {
+    .hdr-travel { font-size: 12px; padding: 7px 11px; margin-right: 6px; }
+  }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">メインコンテンツへ</a>
@@ -71,6 +84,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
       <img class="brand__icon" src="assets/icon.png" alt="" width="256" height="256">
       <span class="brand__text">Level Up K <em>with MiAe Ssem</em></span>
     </a>
+    <a class="hdr-travel" href="app/travel-studio/" data-i18n="nav.travel">旅の韓国語会話スタジオ</a>
     <nav class="lang" aria-label="Language / 言語 / 언어">
       <button type="button" class="lang__btn is-active" data-lang="ja" aria-pressed="true">JP</button>
       <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
@@ -127,7 +141,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <span class="card__body">
             <span class="card__title" data-i18n="home.card1.title">教材・音声・動画</span>
             <span class="card__tags">
-              <span data-i18n="home.card1.tag1">Amazon発売中</span><span data-i18n="home.card1.tag2">音声QR</span><span data-i18n="home.card1.tag3">録画セット</span>
+              <span data-i18n="home.card1.tag1">Amazon発売中</span><span data-i18n="home.card1.tag2">音声QR</span><span data-i18n="home.card1.tag3">録画セット</span><span data-i18n="home.card1.tag4">旅の韓国語12課</span>
             </span>
             <span class="card__cta" data-i18n="home.card1.cta">見てみる</span>
           </span>
@@ -202,6 +216,49 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </header>
+
+      <!-- ============ 旅の韓国語会話スタジオ（2026-12-10 追加） ============ -->
+      <section class="diary" id="travel-studio" aria-labelledby="travel-studio-title">
+        <div class="diary__head">
+          <span class="diary__badge" data-i18n="books.trBadge">オンライン教材・販売中</span>
+          <h3 class="diary__title" id="travel-studio-title" data-i18n="books.trTitle">旅の韓国語会話スタジオ</h3>
+          <p class="diary__sub" data-i18n="books.trSub">空港から薬局まで、旅でそのまま使える韓国語を12課で。</p>
+        </div>
+
+        <div class="diary__top">
+          <figure class="diary__media">
+            <img class="diary__cover"
+                 src="app/travel-studio/og-image.png"
+                 width="1200" height="630" loading="lazy" decoding="async"
+                 alt="旅の韓国語会話スタジオ"
+                 data-i18n-alt="books.trCoverAlt">
+            <figcaption class="diary__figcap" data-i18n="books.trCoverCap">全12課・ネイティブ音声120フレーズ・クイズ72問</figcaption>
+          </figure>
+
+          <div class="diary__info">
+            <p class="diary__lead" data-i18n="books.trLead">空港・入国審査から薬局まで、旅の12場面でそのまま使える韓国語を、ネイティブ音声・発音ヒント・会話・クイズで学べるオンライン教材です。1〜2課は無料でお試しいただけます。購入者版は音声を内蔵した1つのファイルで、機内モードでも使えます。</p>
+            <ul class="chips chips--soft diary__chips">
+              <li data-i18n="books.trChip1">全12課</li>
+              <li data-i18n="books.trChip2">ネイティブ音声120フレーズ</li>
+              <li data-i18n="books.trChip3">クイズ72問</li>
+              <li data-i18n="books.trChip4">1〜2課 無料</li>
+            </ul>
+            <div class="diary__buy">
+              <a class="btn btn--green diary__btn" href="app/travel-studio/">
+                <span class="diary__btn-lang" data-i18n="books.trTrialLabel">まずは無料体験</span>
+                <span class="diary__btn-price" data-i18n="books.trTrialPrice">1〜2課 無料</span>
+                <span class="diary__btn-sub" data-i18n="books.trTrialSub">登録・カード不要</span>
+              </a>
+              <a class="btn btn--coral diary__btn" href="https://levelupkwithmiaessem.stores.jp/items/6b1a45712bdf9943bc1ed88b" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.trBuyLabel">全12課 フルセット</span>
+                <span class="diary__btn-price">¥1,480</span>
+                <span class="diary__btn-sub" data-i18n="books.trBuySub">発売記念価格（税込・通常 ¥1,980）</span>
+              </a>
+            </div>
+            <p class="diary__note" data-i18n="books.trNote">※ 価格は税込です。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。</p>
+          </div>
+        </div>
+      </section>
 
       <!-- ============ Diary Vol.1 (new release) ============ -->
       <section class="diary" id="diary-vol1" aria-labelledby="diary-vol1-title">
@@ -1351,7 +1408,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261207h"></script>
+<script src="js/i18n.js?v=20261210a"></script>
 <script src="js/app.js?v=20261207a"></script>
 </body>
 </html>
