@@ -1171,7 +1171,8 @@ window.I18N = {
         trTrialPrice: "1〜2課 無料",
         trTrialSub: "登録・カード不要",
         trBuyLabel: "全12課 フルセット",
-        trBuySub: "発売記念価格（税込・通常 ¥1,980）",
+        trBuySub: "税込・通常 ¥1,980",
+        trLaunch: "🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）",
         trNote: "※ 価格は税込です。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。",
         trCoverAlt: "旅の韓国語会話スタジオの画面",
         trCoverCap: "全12課・ネイティブ音声120フレーズ・クイズ72問"
@@ -1193,7 +1194,8 @@ window.I18N = {
         trTrialPrice: "Lessons 1–2 free",
         trTrialSub: "No sign-up, no card",
         trBuyLabel: "All 12 lessons",
-        trBuySub: "Launch price (incl. tax · regular ¥1,980)",
+        trBuySub: "incl. tax · regular ¥1,980",
+        trLaunch: "🎉 Launch Special until Dec 31: ¥1,480 (Reg. ¥1,980 · ¥500 OFF)",
         trNote: "※ Prices include tax. Please check the shop page for the latest price and contents. One LINE writing correction is included as a buyer benefit.",
         trCoverAlt: "Screens from the Travel Korean Conversation Studio",
         trCoverCap: "12 lessons · 120 native audio phrases · 72 quizzes"
@@ -1215,7 +1217,8 @@ window.I18N = {
         trTrialPrice: "1〜2과 무료",
         trTrialSub: "가입・카드 불필요",
         trBuyLabel: "전 12과 풀세트",
-        trBuySub: "발매기념 가격（세금 포함・통상 ¥1,980）",
+        trBuySub: "세금 포함・정가 ¥1,980",
+        trLaunch: "🎉 12월 31일까지 오픈 기념 특별가 ¥1,480 (정가 ¥1,980 · 500엔 할인)",
         trNote: "※ 가격은 세금 포함입니다. 최신 가격・내용은 판매 페이지에서 확인해 주세요.",
         trCoverAlt: "여행 한국어 회화 스튜디오 화면",
         trCoverCap: "전 12과・원어민 음성 120문장・퀴즈 72문항"

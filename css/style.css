@@ -992,6 +992,19 @@ button, input { font-family: inherit; }
   white-space: pre-line;
 }
 .diary__chips { margin: 14px 0 0; }
+.diary__launch {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border: 1.5px solid #E9B44C;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF3D6 0%, #FFE1B8 100%);
+  color: #7A4A05;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  text-align: center;
+  letter-spacing: .1px;
+}
 .diary__buy {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
