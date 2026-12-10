@@ -4,7 +4,7 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.5";
+const VERSION = "1.0.6";
 const CACHE = "luk-app-v" + VERSION;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -99,13 +99,20 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;      /* 外部リンクはそのまま */
 
-  /* 画面遷移：ネットワーク優先、オフラインならキャッシュの index.html */
+  /* 画面遷移：ネットワーク優先、オフラインならキャッシュの index.html
+     2026-12-10 修正: アプリ本体（/app/, /app/index.html）を開いたときだけ ./index.html を
+     上書きする。スタジオ（/app/travel-studio/）などの画面遷移でアプリの入口キャッシュが
+     スタジオHTMLに置き換わり、オフライン時にアプリが壊れるバグを止める。 */
   if (request.mode === "navigate") {
+    const shellPath = url.pathname.replace(/\/+$/, "");
+    const isShell = shellPath.endsWith("/app") || shellPath.endsWith("/app/index.html");
     event.respondWith((async () => {
       try {
         const fresh = await fetch(request);
-        const cache = await caches.open(CACHE);
-        cache.put("./index.html", fresh.clone()).catch(() => {});
+        if (isShell) {
+          const cache = await caches.open(CACHE);
+          cache.put("./index.html", fresh.clone()).catch(() => {});
+        }
         return fresh;
       } catch (err) {
         const cache = await caches.open(CACHE);
