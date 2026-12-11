@@ -34,7 +34,7 @@
   var LANG_KEY = "levelupk_lang";
   var SPLASH_KEY = "levelupk_splash_seen";
   var AUDIO_KEY = "levelupk_audio_ok_2027";
-  var VIEWS = ["home", "books", "audio", "sebome", "sebome-fees", "sebome-adult", "online", "profile"];
+  var VIEWS = ["home", "books", "audio", "sebome", "sebome-fees", "sebome-adult", "online", "profile", "profile-dong"];
 
   var lang = "ja";
   var currentTrack = -1;
@@ -154,7 +154,7 @@
   }
 
   /* ---------- analytics (GA4) ---------- */
-  /* 画面（#sebome / #sebome-fees / #sebome-adult / #online / #books / #audio / #profile）ごとに
+  /* 画面（#sebome / #sebome-fees / #sebome-adult / #online / #books / #audio / #profile / #profile-dong）ごとに
      page_view を送る。GA4 は初期表示の page_location から #より後ろを落とすため、
      page_location と page_title を画面名つきで上書きして「セクション別」に見られるようにする。
      同じ画面が連続で来たときは送らない（重複発火の防止）。 */
@@ -168,7 +168,8 @@
     "sebome-fees": "fees.title",
     "sebome-adult": "adult.title",
     online: "online.title",
-    profile: "profile.title"
+    profile: "profile.title",
+    "profile-dong": "dong.title"
   };
   var lastTrackedView = null;
   var lastTrackedAt = 0;

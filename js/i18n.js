@@ -1708,3 +1708,147 @@ window.I18N = {
     });
   });
 })();
+
+/* =========================================================
+   2026-12-11 追記：講師プロフィール2ページ化（#profile / #profile-dong）
+   - ホーム4枚目カードを「ミエ先生・ドン先生」2名の並列カードに
+   - ドン先生（李 銅錫）専用プロフィールページ用の文言
+   既存キーには触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      home: {
+        duoKicker: "講師プロフィール",
+        duoName1: "李 美愛 先生",
+        duoRole1: "教室・教材担当",
+        duoName2: "李 銅錫 先生",
+        duoRole2: "オンライン専任講師",
+        duoCta: "プロフィール"
+      },
+      profile: {
+        dongSwitchKicker: "オンライン専任講師",
+        dongSwitchTitle: "ドン先生（李 銅錫）のプロフィール",
+        dongSwitchText: "オンラインクラスは、オンライン専任のドン先生が担当します。",
+        dongSwitchCta: "プロフィールを見る"
+      },
+      dong: {
+        kicker: "オンライン専任講師",
+        title: "李 銅錫",
+        reading: "イ・ドンソク ／ 이동석 ／ Lee Dongseok",
+        nick: "ドン先生（동쌤）",
+        lead: "韓国・ソウル出身。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室での研修を経て、いまはオンラインクラスを担当しています。",
+        chip1: "ソウル出身",
+        chip2: "JLPT N1",
+        chip3: "ハングル学校教師認証",
+        bio1: "韓国・ソウル出身",
+        bio2: "ハングル学校教師認証課程 修了",
+        bio3: "日本語能力試験（JLPT）N1 取得 ・ 日本留学1年",
+        bio4: "日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（日本語では名前が呼びにくいため、当時お年寄りが親しみを込めて呼んだ「ドンちゃん」が「ドン先生」の呼び名の由来）",
+        bio5: "韓国・中央大学校 赤十字看護大学 卒業（コンピュータ専攻で入学後、看護師として勤務。機械設計の専攻・実務を経て、現在は放送通信大学で社会福祉学を履修中）",
+        strengthTitle: "指導の強み",
+        strength: "さまざまな分野の学びと実務、外国語の試験を自ら突破してきた経験から、「どうすればうまく身につくか」を丁寧にお伝えします。外国語を学ぶ難しさを誰よりも知っているからこそ、誠実に、やさしく指導します。",
+        ctaMiae: "李 美愛のプロフィール",
+        switchKicker: "教室・教材担当",
+        switchTitle: "李 美愛（イ・ミエ）のプロフィール",
+        switchText: "教室と教材は、李 美愛が担当しています。",
+        switchCta: "プロフィールを見る"
+      }
+    },
+    en: {
+      home: {
+        duoKicker: "Instructor profiles",
+        duoName1: "Miae Lee",
+        duoRole1: "Classroom & materials",
+        duoName2: "Dongseok Lee",
+        duoRole2: "Online class instructor",
+        duoCta: "Profile"
+      },
+      profile: {
+        dongSwitchKicker: "Online class instructor",
+        dongSwitchTitle: "Dong Ssem (Lee Dongseok) — Profile",
+        dongSwitchText: "Dong Ssem, our online instructor, teaches the online classes.",
+        dongSwitchCta: "View profile"
+      },
+      dong: {
+        kicker: "Online class instructor",
+        title: "Lee Dongseok",
+        reading: "Lee Dongseok ／ 이동석",
+        nick: "Dong Ssem (동쌤)",
+        lead: "Born in Seoul, Korea. He holds JLPT N1 and, after training at Korean classes in Japan, now teaches our online classes.",
+        chip1: "Seoul",
+        chip2: "JLPT N1",
+        chip3: "Hangul School Teacher Cert.",
+        bio1: "Born in Seoul, Korea",
+        bio2: "Completed the Hangul School Teacher Certification Course",
+        bio3: "JLPT N1 (Japanese-Language Proficiency Test, Level 1) · one year studying in Japan",
+        bio4: "Experience teaching Korean language and culture through lesson observation and training exchanges at Korean classes in Japan (his name was hard to say in Japanese, so the friendly “Don-chan” that older students used became “Dong Ssem”)",
+        bio5: "Graduated from Chung-Ang University Red Cross College of Nursing (entered in computer science, worked as a nurse, studied and worked in mechanical design, and is currently studying social welfare at Korea National Open University).",
+        strengthTitle: "How he teaches",
+        strength: "Having studied across many fields, worked in each of them, and passed a foreign-language exam himself, he explains kindly how to learn something well. Because he knows better than most how hard a foreign language can be, he teaches with sincerity and warmth.",
+        ctaMiae: "Miae Lee's profile",
+        switchKicker: "Classroom & materials",
+        switchTitle: "Miae Lee — Profile",
+        switchText: "Lee Miae looks after the classroom and the materials.",
+        switchCta: "View profile"
+      }
+    },
+    ko: {
+      home: {
+        duoKicker: "강사 프로필",
+        duoName1: "이미애 쌤",
+        duoRole1: "교실·교재 담당",
+        duoName2: "이동석 쌤",
+        duoRole2: "온라인 클래스 전담 강사",
+        duoCta: "프로필"
+      },
+      profile: {
+        dongSwitchKicker: "온라인 클래스 전담 강사",
+        dongSwitchTitle: "동쌤(이동석) 프로필",
+        dongSwitchText: "온라인 클래스는 온라인 전담 동쌤이 맡습니다.",
+        dongSwitchCta: "프로필 보기"
+      },
+      dong: {
+        kicker: "온라인 클래스 전담 강사",
+        title: "이동석",
+        reading: "이동석 ／ Lee Dongseok",
+        nick: "동쌤 (ドン先生)",
+        lead: "한국 서울 출신. 일본어능력시험(JLPT) N1을 가지고 있으며, 일본의 한국어 교실에서 연수를 거쳐 지금은 온라인 클래스를 맡고 있습니다.",
+        chip1: "서울 출신",
+        chip2: "JLPT N1",
+        chip3: "한글학교 교사인증",
+        bio1: "한국 서울 출신",
+        bio2: "한글학교 교사인증 과정 이수",
+        bio3: "일본어능력시험(JLPT) 1급(N1) 소지 · 일본 유학 1년",
+        bio4: "일본의 한국어 교실에서 수업을 참관하고 연수식으로 교류하며 한국어·문화 지도를 경험했습니다(일본어로 이름을 부르기 어려워 어르신들이 친근하게 부르던 '동짱'이 '동쌤'이 되었습니다).",
+        bio5: "중앙대학교 적십자간호대학 졸업 — 전산 전공 입학 후 간호학과를 졸업해 간호사로 일했고, 기계설계 전공·실무를 거쳐 현재 방송통신대학교에서 사회복지학을 공부하고 있습니다.",
+        strengthTitle: "지도의 강점",
+        strength: "여러 분야의 공부와 실무, 외국어 시험을 직접 통과하며 익힌 노하우를 바탕으로 '어떻게 하면 잘 익힐 수 있는지'를 친절하게 알려 드립니다. 외국어의 어려움을 누구보다 잘 알기 때문에 성의 있고 다정하게 지도합니다.",
+        ctaMiae: "이미애 프로필",
+        switchKicker: "교실·교재 담당",
+        switchTitle: "이미애 프로필",
+        switchText: "교실과 교재는 이미애가 맡고 있습니다.",
+        switchCta: "프로필 보기"
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();

@@ -4103,3 +4103,219 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .price-card--online .price-row { grid-template-columns: 1fr; }
   .price-opt--stack { width: 100%; }
 }
+
+/* =========================================================
+   2026-12-11 追加：ホーム4枚目カード（講師2名）＋講師プロフィール2ページ化
+   - 4枚目のカードの中に、ミエ先生・ドン先生の2つの顔写真ボタンを並べる
+   - #profile（李 美愛）と #profile-dong（李 銅錫）を行き来する案内リンク
+   ========================================================= */
+.card-duo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.card-duo:hover,
+.card-duo:active { transform: none; box-shadow: var(--shadow); }
+
+.card-duo__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  color: #8A5C05;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.card-duo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.duo-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FBF0D8 100%);
+  border: 1px solid #EBD9AC;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.duo-person:hover {
+  transform: translateY(-2px);
+  border-color: #D9B961;
+  box-shadow: 0 10px 22px rgba(18, 35, 58, .12);
+}
+.duo-person:active { transform: translateY(0); }
+.duo-person:focus-visible { outline: 3px solid #0E2B52; outline-offset: 2px; }
+
+.duo-person__photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .18);
+}
+
+.duo-person__name {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.duo-person__role {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #7A6320;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.duo-person__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #2A1B00;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .14);
+}
+.duo-person__cta::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-left: 1px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* プロフィール間の案内リンク（#profile ⇄ #profile-dong） */
+.profile-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.profile-switch:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.profile-switch:focus-visible { outline: 3px solid #0E2B52; outline-offset: 2px; }
+
+.profile-switch__avatar {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #FBF0D8;
+  box-shadow: 0 4px 12px rgba(18, 35, 58, .14);
+}
+.profile-switch__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.profile-switch__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.profile-switch__kicker {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #B07B0B;
+}
+.profile-switch__title {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.profile-switch__text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.profile-switch__cta {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #FBF0D8;
+  border: 1px solid #E7CE93;
+  color: #7A5300;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.profile-switch__cta::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dong-strength { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .card-duo { gap: 8px; }
+  .duo-person { padding: 12px 8px 10px; border-radius: 14px; }
+  .duo-person__photo { width: 64px; height: 64px; }
+  .duo-person__name { font-size: 14px; }
+  .profile-switch { padding: 13px 14px; }
+  .profile-switch__avatar { width: 48px; height: 48px; }
+  .profile-switch__cta { margin-left: 0; flex: 1 1 100%; justify-content: center; }
+}
+
+@media (max-width: 420px) {
+  .duo-person { padding: 11px 6px 10px; }
+  .duo-person__photo { width: 58px; height: 58px; }
+  .duo-person__name { font-size: 13.5px; }
+  .duo-person__role { font-size: 11px; }
+  .duo-person__cta { font-size: 11px; padding: 5px 10px; }
+}

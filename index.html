@@ -37,7 +37,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261211e">
+<link rel="stylesheet" href="css/style.css?v=20261211p">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -199,16 +199,25 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </span>
         </a>
 
-        <a class="card card--gold card--photo" href="#profile">
-          <img class="card__photo" src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy">
-          <span class="card__body">
-            <span class="card__title" data-i18n="home.card4.title">李 美愛 先生</span>
-            <span class="card__tags">
-              <span data-i18n="home.card4.tag1">韓国語教員資格2級</span><span data-i18n="home.card4.tag2">指導歴15年+</span>
-            </span>
-            <span class="card__cta" data-i18n="home.card4.cta">プロフィール</span>
-          </span>
-        </a>
+        <!-- 2026-12-11：4枚目カードを講師2名（ミエ先生・ドン先生）に分割。
+             それぞれの写真を押すと、各自のプロフィールページ（#profile / #profile-dong）へ。 -->
+        <div class="card card--gold card-duo">
+          <p class="card-duo__kicker" data-i18n="home.duoKicker">講師プロフィール</p>
+          <div class="card-duo__grid">
+            <a class="duo-person" href="#profile">
+              <img class="duo-person__photo" src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy">
+              <span class="duo-person__name" data-i18n="home.duoName1">李 美愛 先生</span>
+              <span class="duo-person__role" data-i18n="home.duoRole1">教室・教材担当</span>
+              <span class="duo-person__cta" data-i18n="home.duoCta">プロフィール</span>
+            </a>
+            <a class="duo-person" href="#profile-dong">
+              <img class="duo-person__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy">
+              <span class="duo-person__name" data-i18n="home.duoName2">李 銅錫 先生</span>
+              <span class="duo-person__role" data-i18n="home.duoRole2">オンライン専任講師</span>
+              <span class="duo-person__cta" data-i18n="home.duoCta">プロフィール</span>
+            </a>
+          </div>
+        </div>
 
       </div>
 
@@ -1114,7 +1123,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="adult-teacher">
             <span class="adult-teacher__avatar adult-teacher__avatar--photo" aria-hidden="true"><img src="assets/teacher-dong.jpg?v=20261211i" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
             <span class="adult-teacher__text" data-i18n="adult.teacherLine">オンラインクラスの担当：ドン先生（イ・ドンソク）</span>
-            <a class="adult-teacher__link" href="#profile"><span data-i18n="online.teacherCta">講師プロフィールを見る</span></a>
+            <a class="adult-teacher__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span></a>
           </div>
 
         </section>
@@ -1216,7 +1225,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <p class="teacher-call__kicker" data-i18n="online.teacherKicker">オンライン専任講師</p>
               <p class="teacher-call__name" data-i18n="online.teacherName">ドン先生（イ・ドンソク）</p>
               <p class="teacher-call__text" data-i18n="online.teacherText">オンラインクラスはすべて、オンライン専任のドン先生が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。</p>
-              <a class="teacher-call__link" href="#profile"><span data-i18n="online.teacherCta">講師プロフィールを見る</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              <a class="teacher-call__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </article>
 
@@ -1364,36 +1373,16 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="bio-card"><span class="bio-card__num">06</span><p data-i18n="profile.bio6">2027年4月 セボメ韓国語教室 開講予定</p></div>
         </div>
 
-        <section class="instructor" aria-labelledby="inst-title">
-          <div class="instructor__head">
-            <p class="instructor__kicker" data-i18n="profile.dongKicker">オンライン専任講師</p>
-            <h3 id="inst-title" data-i18n="profile.dongTitle">オンラインクラスを担当する先生</h3>
-            <p class="instructor__lead" data-i18n="profile.dongLead">教室と教材は李 美愛が、オンラインクラスはオンライン専任のドン先生が担当します。</p>
-          </div>
-          <article class="teacher-card">
-            <div class="teacher-card__head">
-              <span class="teacher-card__avatar teacher-card__avatar--photo" aria-hidden="true"><img src="assets/teacher-dong.jpg?v=20261211i" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
-              <div class="teacher-card__id">
-                <p class="teacher-card__role" data-i18n="profile.dongRole">オンラインクラス専任講師</p>
-                <p class="teacher-card__name" data-i18n="profile.dongName">李 銅錫</p>
-                <p class="teacher-card__reading" data-i18n="profile.dongReading">イ・ドンソク ／ 이동석 ／ Lee Dongseok</p>
-                <p class="teacher-card__nick" data-i18n="profile.dongNick">ドン先生（동쌤）</p>
-              </div>
-            </div>
-            <p class="teacher-card__label" data-i18n="profile.dongListTitle">資格・経験</p>
-            <ul class="teacher-card__list">
-              <li data-i18n="profile.dong1">ハングル学校教師認証課程 修了</li>
-              <li data-i18n="profile.dong2">日本語能力試験（JLPT）N1 取得 ・ 日本留学1年</li>
-              <li data-i18n="profile.dong3">日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（当時、お年寄りに親しまれた「ドンちゃん」から「ドン先生」の呼び名に）</li>
-              <li data-i18n="profile.dong4">韓国・中央大学校 赤十字看護大学 卒業（コンピュータ専攻で入学後、看護師として勤務。機械設計の専攻・実務を経て、現在は放送通信大学で社会福祉学を履修中）</li>
-            </ul>
-            <div class="teacher-card__strength">
-              <p class="teacher-card__label" data-i18n="profile.dongStrengthTitle">指導の強み</p>
-              <p data-i18n="profile.dongStrength">さまざまな分野の学びと実務、外国語の試験を自ら突破してきた経験から、「どうすればうまく身につくか」を丁寧にお伝えします。外国語を学ぶ難しさを誰よりも知っているからこそ、誠実に、やさしく指導します。</p>
-            </div>
-            <a class="btn btn--navy" href="#online"><span data-i18n="profile.dongCta">オンラインクラスを見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          </article>
-        </section>
+        <!-- 2026-12-11：ドン先生は専用ページ（#profile-dong）へ分離。ここは案内リンクのみ。 -->
+        <a class="profile-switch" href="#profile-dong">
+          <span class="profile-switch__avatar" aria-hidden="true"><img src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+          <span class="profile-switch__body">
+            <span class="profile-switch__kicker" data-i18n="profile.dongSwitchKicker">オンライン専任講師</span>
+            <span class="profile-switch__title" data-i18n="profile.dongSwitchTitle">ドン先生（李 銅錫）のプロフィール</span>
+            <span class="profile-switch__text" data-i18n="profile.dongSwitchText">オンラインクラスは、オンライン専任のドン先生が担当します。</span>
+          </span>
+          <span class="profile-switch__cta" data-i18n="profile.dongSwitchCta">プロフィールを見る</span>
+        </a>
 
         <article class="now-card" aria-labelledby="now-title">
           <div class="now-card__head">
@@ -1403,6 +1392,110 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div>
               <p class="now-card__kicker" data-i18n="profile.nowKicker">現在の指導</p>
               <h3 id="now-title" data-i18n="profile.nowTitle">いま、韓国語を教えている場所</h3>
+            </div>
+          </div>
+          <ul class="now-list">
+            <li class="now-item">
+              <span class="now-item__logo" aria-hidden="true"><img src="images/funstep-logo.png?v=20261207e" width="30" height="30" alt="" loading="lazy" decoding="async"></span>
+              <span class="now-item__name" data-i18n="profile.nowName1">funSTEP 韓国語（対面グループレッスン）</span>
+              <span class="now-item__tag" data-i18n="profile.nowTag">韓国語を指導中</span>
+            </li>
+            <li class="now-item">
+              <span class="now-item__logo now-item__logo--circle" aria-hidden="true"><img src="images/taegukgi.svg" width="30" height="30" alt="" loading="lazy" decoding="async"></span>
+              <span class="now-item__name" data-i18n="profile.nowName2">福島民団（対面グループレッスン）</span>
+              <span class="now-item__tag" data-i18n="profile.nowTag">韓国語を指導中</span>
+            </li>
+            <li class="now-item">
+              <span class="now-item__logo now-item__logo--circle" aria-hidden="true"><img src="images/toppogi-mark.png?v=20261207e" width="30" height="30" alt="" loading="lazy" decoding="async"></span>
+              <span class="now-item__name" data-i18n="profile.nowName3">サークル工房とっぽぎ（オンライン担当講座・教材監修）</span>
+              <span class="now-item__tag" data-i18n="profile.nowTag3">コラボ・教材監修</span>
+            </li>
+          </ul>
+          <p class="now-card__note" data-i18n="profile.nowNote">福島民団やオンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンライン担当講座・教材監修でご一緒しています。</p>
+        </article>
+
+        <article class="contact-panel">
+          <div class="contact-panel__head">
+            <h3 data-i18n="profile.contactTitle">お問合せ</h3>
+            <p data-i18n="profile.contactText">オンラインレッスンや教材についてのご質問は、メールでお送りください。（郡山教室はセボメ教室ページへ）</p>
+          </div>
+          <div class="contact-grid">
+            <a class="contact" href="mailto:levelupk.ssem@gmail.com">
+              <span class="contact__label" data-i18n="profile.emailLabel">メール</span>
+              <span class="contact__value">levelupk.ssem@gmail.com</span>
+            </a>
+            <a class="contact" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
+              <span class="contact__label" data-i18n="profile.lineLabel">LINE公式</span>
+              <span class="contact__value">@256venqk</span>
+            </a>
+            <a class="contact ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
+              <span class="contact__label" data-i18n="profile.kakaoLabel">カカオトーク</span>
+              <span class="contact__value">Level Up K · levelupk</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Profile — DongSeok（2026-12-11 新規） ============ -->
+  <section class="view" id="profile-dong" data-view="profile-dong">
+    <div class="wrap">
+      <header class="dhero dhero--gold">
+        <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
+        <div class="dhero__content">
+          <img class="dhero__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300">
+          <div class="dhero__text">
+            <p class="dhero__kicker" data-i18n="dong.kicker">オンライン専任講師</p>
+            <h2 class="dhero__title" tabindex="-1" data-i18n="dong.title">李 銅錫</h2>
+            <p class="dhero__sub" data-i18n="dong.reading">イ・ドンソク ／ 이동석 ／ Lee Dongseok</p>
+            <p class="dhero__sub" data-i18n="dong.nick">ドン先生（동쌤）</p>
+            <p class="dhero__lead" data-i18n="dong.lead">韓国・ソウル出身。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室の研修を経て、いまはオンラインクラスを担当しています。</p>
+            <ul class="dhero__chips">
+              <li data-i18n="dong.chip1">ソウル出身</li>
+              <li data-i18n="dong.chip2">JLPT N1</li>
+              <li data-i18n="dong.chip3">ハングル学校教師認証</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dhero__actions">
+          <a class="btn btn--white" href="#online"><span data-i18n="profile.dongCta">オンラインクラスを見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline" href="#profile"><span data-i18n="dong.ctaMiae">李 美愛のプロフィール</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </header>
+
+      <div class="detail detail--tight">
+        <div class="bio-grid">
+          <div class="bio-card"><span class="bio-card__num">01</span><p data-i18n="dong.bio1">韓国・ソウル出身</p></div>
+          <div class="bio-card"><span class="bio-card__num">02</span><p data-i18n="dong.bio2">ハングル学校教師認証課程 修了</p></div>
+          <div class="bio-card"><span class="bio-card__num">03</span><p data-i18n="dong.bio3">日本語能力試験（JLPT）N1 取得 ・ 日本留学1年</p></div>
+          <div class="bio-card"><span class="bio-card__num">04</span><p data-i18n="dong.bio4">日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（日本語では名前が呼びにくいため、当時お年寄りが親しみを込めて呼んだ「ドンちゃん」が「ドン先生」の呼び名の由来）</p></div>
+          <div class="bio-card"><span class="bio-card__num">05</span><p data-i18n="dong.bio5">韓国・中央大学校 赤十字看護大学 卒業（コンピュータ専攻で入学後、看護師として勤務。機械設計の専攻・実務を経て、現在は放送通信大学で社会福祉学を履修中）</p></div>
+        </div>
+
+        <article class="panel dong-strength">
+          <h3 data-i18n="dong.strengthTitle">指導の強み</h3>
+          <p data-i18n="dong.strength">さまざまな分野の学びと実務、外国語の試験を自ら突破してきた経験から、「どうすればうまく身につくか」を丁寧にお伝えします。外国語を学ぶ難しさを誰よりも知っているからこそ、誠実に、やさしく指導します。</p>
+        </article>
+
+        <a class="profile-switch" href="#profile">
+          <span class="profile-switch__avatar" aria-hidden="true"><img src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+          <span class="profile-switch__body">
+            <span class="profile-switch__kicker" data-i18n="dong.switchKicker">教室・教材担当</span>
+            <span class="profile-switch__title" data-i18n="dong.switchTitle">李 美愛（イ・ミエ）のプロフィール</span>
+            <span class="profile-switch__text" data-i18n="dong.switchText">教室と教材は、李 美愛が担当しています。</span>
+          </span>
+          <span class="profile-switch__cta" data-i18n="dong.switchCta">プロフィールを見る</span>
+        </a>
+
+        <article class="now-card" aria-labelledby="now-title-dong">
+          <div class="now-card__head">
+            <span class="now-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5L12 4l8.5 5.5"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg>
+            </span>
+            <div>
+              <p class="now-card__kicker" data-i18n="profile.nowKicker">現在の指導</p>
+              <h3 id="now-title-dong" data-i18n="profile.nowTitle">いま、韓国語を教えている場所</h3>
             </div>
           </div>
           <ul class="now-list">
@@ -1496,11 +1589,18 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     "alternateName": "이미애",
     "jobTitle": "韓国語講師",
     "url": "https://miae-design.github.io/levelupk/#profile"
+  },
+  "employee": {
+    "@type": "Person",
+    "name": "李 銅錫",
+    "alternateName": "이동석",
+    "jobTitle": "韓国語講師（オンラインクラス担当）",
+    "url": "https://miae-design.github.io/levelupk/#profile-dong"
   }
 }
 </script>
 
-<script src="js/i18n.js?v=20261211h"></script>
-<script src="js/app.js?v=20261211h"></script>
+<script src="js/i18n.js?v=20261211p"></script>
+<script src="js/app.js?v=20261211p"></script>
 </body>
 </html>
