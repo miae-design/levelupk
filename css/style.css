@@ -3795,6 +3795,21 @@ html[lang="ko"] .fee-table__kr { display: none; }
   font-weight: 900;
   letter-spacing: .02em;
 }
+/* 写真アバター（ドン先生） */
+.teacher-call__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(24, 52, 83, .16);
+}
+.teacher-call__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .teacher-call__body { min-width: 0; }
 .teacher-call__kicker {
   margin: 0;
@@ -3911,6 +3926,20 @@ html[lang="ko"] .fee-table__kr { display: none; }
   font-weight: 900;
   letter-spacing: .04em;
   box-shadow: 0 8px 18px rgba(24, 52, 83, .25);
+}
+/* 写真アバター（ドン先生） */
+.teacher-card__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 3px solid #fff;
+}
+.teacher-card__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 .teacher-card__id { min-width: 0; }
 .teacher-card__role {
