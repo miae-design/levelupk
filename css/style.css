@@ -4017,3 +4017,45 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .teacher-card .btn { display: flex; justify-content: center; }
   .adult-teacher__link { margin-left: 0; }
 }
+
+/* --- オンライン料金：3択をそろえて並べ、金額と1回あたりを2段で見せる --- */
+.price-opt--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 13px 9px;
+}
+.price-opt--stack .price-opt__label {
+  font-size: 11.3px;
+  line-height: 1.45;
+  color: #6B7A8C;
+}
+.price-opt--stack .price-opt__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.price-opt--stack .price-opt__per { margin-left: 0; }
+.price-opt--stack .price-opt__unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7A8798;
+}
+.price-card--online .price-row__opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.price-card--online .price-row {
+  grid-template-columns: minmax(0, 168px) minmax(0, 1fr);
+}
+.price-card--online .price-row__name { font-size: 14px; }
+
+@media (max-width: 900px) {
+  .price-card--online .price-row__opts { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .price-card--online .price-row { grid-template-columns: 1fr; }
+  .price-opt--stack { width: 100%; }
+}
