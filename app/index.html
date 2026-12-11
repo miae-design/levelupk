@@ -6,7 +6,6 @@
 <title>Level Up K with MiAe Ssem｜韓国語が、もっと楽しくなる。</title>
 <meta name="description" content="セボメ韓国語教室・オンラインレッスン・オリジナル教材・1分レベルテスト・旅の韓国語12課スタジオをひとつにした Level Up K with MiAe Ssem のアプリ。">
 <meta name="theme-color" content="#C4431F">
-<meta name="robots" content="noindex, follow"><!-- アプリ画面。検索結果は公式サイト本体へ -->
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -68,7 +67,7 @@
           <h1 class="hero__title" data-en="Level Up Your Korean">韓国語が、<span class="nw">もっと楽しくなる。</span></h1>
           <p class="hero__lead" data-en="Classes · Online lessons · Original books &amp; video">教室・オンライン・オリジナル教材&amp;動画</p>
           <ul class="hero__chips">
-            <li data-en="Korean teacher cert. Level 2">韓国語教員資格2級</li>
+            <li data-en="Teacher cert. Lv.2">韓国語教員資格2級</li>
             <li data-en="15+ years teaching">指導歴15年+</li>
             <li data-en="From Seoul">ソウル出身</li>
           </ul>
@@ -118,21 +117,46 @@
 
         <p class="banner banner--off" id="offlineBanner" hidden data-en="You are offline. Pages and audio you have opened once are still available.">オフラインです。一度開いたページと音声はそのまま使えます。</p>
 
-        <!-- プロフィール -->
+        <!-- プロフィール（2026-12-11 講師2名：李 美愛 / 李 銅錫） -->
         <div class="section" id="profile">
           <div class="sect-head">
-            <span class="sect-kicker" data-en="Instructor">講師</span>
-            <h2 class="sect-title" data-en="Miae Lee">李 美愛</h2>
+            <span class="sect-kicker" data-en="Instructor profiles">講師プロフィール</span>
+            <h2 class="sect-title" data-en="Two teachers">2人の講師</h2>
+            <p class="sect-lead" data-en="Miae Lee takes care of the classroom and the materials, and Dongseok Lee teaches the online classes. Tap a photo or a name to open that teacher’s profile.">教室と教材は李 美愛、オンラインクラスは李 銅錫が担当します。写真か名前を押すと、それぞれのプロフィールが開きます。</p>
           </div>
-          <div class="card">
+
+          <!-- 2人の切り替え（写真つき） -->
+          <div class="duo" role="tablist" aria-label="講師" data-en-aria="Instructors">
+            <button type="button" class="duo__card is-on" role="tab" id="tab-miae" aria-controls="profile-miae" aria-selected="true" data-who="miae">
+              <img class="duo__photo" src="assets/teacher.jpg" alt="" width="300" height="300">
+              <span class="duo__body">
+                <span class="duo__name" data-en="Miae Lee">李 美愛 先生</span>
+                <span class="duo__role" data-en="Classroom &amp; materials">教室・教材担当</span>
+                <span class="duo__cta" data-en="Profile">プロフィール</span>
+              </span>
+            </button>
+            <button type="button" class="duo__card" role="tab" id="tab-dong" aria-controls="profile-dong" aria-selected="false" data-who="dong">
+              <img class="duo__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300">
+              <span class="duo__body">
+                <span class="duo__name" data-en="Dongseok Lee">李 銅錫 先生</span>
+                <span class="duo__role" data-en="Online class instructor">オンライン専任講師</span>
+                <span class="duo__cta" data-en="Profile">プロフィール</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- 李 美愛（教室・教材担当） -->
+          <div class="card tpanel is-on" id="profile-miae" role="tabpanel" aria-labelledby="tab-miae">
             <div class="profile">
               <img class="profile__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300" data-en-aria="Miae Lee">
               <div>
+                <p class="profile__role" data-en="Classroom &amp; materials">教室・教材担当</p>
                 <p class="profile__name" data-en="Miae Lee">李 美愛</p>
-                <p class="profile__reading" lang="ko">이미애 ／ イ・ミエ ／ Lee Miae</p>
+                <p class="profile__reading" lang="ko" data-en="이미애 ／ Lee Miae">이미애 ／ イ・ミエ ／ Lee Miae</p>
                 <div class="profile__chips">
-                  <span class="tag tag--green" data-en="Korean teacher cert. Level 2">韓国語教員資格2級</span>
+                  <span class="tag tag--green" data-en="Teacher cert. Lv.2">韓国語教員資格2級</span>
                   <span class="tag" data-en="15+ years">指導歴15年+</span>
+                  <span class="tag tag--gold" data-en="From Seoul">ソウル出身</span>
                 </div>
               </div>
             </div>
@@ -145,10 +169,55 @@
               <div class="timeline__row"><span class="timeline__n">05</span><span class="timeline__t" data-en="Since 2011: private lessons and group lessons (Japan-Korea Friendship Association, Fukushima Mindan, DekiKan Online, funSTEP)">2011年〜 個人レッスンおよび各種グループレッスン（日韓友好会、福島民団、でき韓オンライン、funSTEP）</span></div>
               <div class="timeline__row"><span class="timeline__n">06</span><span class="timeline__t" data-en="Opening the Sebome Korean Class in April 2027">2027年4月 セボメ韓国語教室 開講予定</span></div>
             </div>
-            <p class="price-note" data-en="Now teaching at funSTEP Korean, Fukushima Mindan, and online — and working with サークル工房とっぽぎ on online classes and textbook supervision.">いまは funSTEP 韓国語、福島民団、オンラインレッスンで教えながら、サークル工房とっぽぎ のオンライン講座と教材監修を担当しています。</p>
+            <div class="now">
+              <p class="now__kicker" data-en="Currently teaching">現在の指導</p>
+              <h3 class="now__title" data-en="Where I teach Korean now">いま、韓国語を教えている場所</h3>
+              <ul class="now__list">
+                <li class="now__item"><span class="now__name" data-en="funSTEP Korean (in-person group lessons)">funSTEP 韓国語（対面グループレッスン）</span><span class="tag tag--green" data-en="Teaching now">韓国語を指導中</span></li>
+                <li class="now__item"><span class="now__name" data-en="Fukushima Mindan (in-person group lessons)">福島民団（対面グループレッスン）</span><span class="tag tag--green" data-en="Teaching now">韓国語を指導中</span></li>
+                <li class="now__item"><span class="now__name" data-en="Circle Kobo Toppogi (online classes &amp; textbook supervision)">サークル工房とっぽぎ（オンライン担当講座・教材監修）</span><span class="tag tag--gold" data-en="Collaboration">コラボ・教材監修</span></li>
+              </ul>
+              <p class="now__note" data-en="Alongside teaching at Fukushima Mindan and online lessons, we now teach Korean at funSTEP Korean too. With Circle Kobo Toppogi we work together on online classes and textbook supervision.">福島民団やオンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンライン担当講座・教材監修でご一緒しています。</p>
+            </div>
             <div class="card__cta">
               <a class="btn btn--ghost btn--sm" href="mailto:levelupk.ssem@gmail.com" data-en="Email us">メールで連絡</a>
               <a class="btn btn--green btn--sm" href="#/contact" data-en="Contact">お問合せ</a>
+              <a class="btn btn--ghost btn--sm" href="#/home?to=profile-dong" data-en="Dongseok Lee’s profile">李 銅錫のプロフィール</a>
+            </div>
+          </div>
+
+          <!-- 李 銅錫（オンライン専任） -->
+          <div class="card tpanel" id="profile-dong" role="tabpanel" aria-labelledby="tab-dong">
+            <div class="profile">
+              <img class="profile__photo" src="assets/teacher-dong.jpg" alt="李 銅錫（イ・ドンソク）" width="300" height="300" data-en-aria="Dongseok Lee">
+              <div>
+                <p class="profile__role" data-en="Online class instructor">オンライン専任講師</p>
+                <p class="profile__name" data-en="Dongseok Lee">李 銅錫</p>
+                <p class="profile__reading" lang="ko" data-en="Lee Dongseok ／ 이동석">イ・ドンソク ／ 이동석 ／ Lee Dongseok</p>
+                <p class="profile__nick" data-en="Dong Ssem (동쌤)">ドン先生（동쌤）</p>
+                <div class="profile__chips">
+                  <span class="tag tag--gold" data-en="From Seoul">ソウル出身</span>
+                  <span class="tag tag--green" data-en="JLPT N1">JLPT N1</span>
+                  <span class="tag" data-en="Hangul School Teacher Cert.">ハングル学校教師認証</span>
+                </div>
+              </div>
+            </div>
+            <p class="card__body" data-en="Born in Seoul, Korea. He holds JLPT N1 and, after training at Korean classes in Japan, now teaches our online classes.">韓国・ソウル出身。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室での研修を経て、いまはオンラインクラスを担当しています。</p>
+            <div class="timeline">
+              <div class="timeline__row"><span class="timeline__n">01</span><span class="timeline__t" data-en="Born in Seoul, Korea">韓国・ソウル出身</span></div>
+              <div class="timeline__row"><span class="timeline__n">02</span><span class="timeline__t" data-en="Completed the Hangul School Teacher Certification Course">ハングル学校教師認証課程 修了</span></div>
+              <div class="timeline__row"><span class="timeline__n">03</span><span class="timeline__t" data-en="JLPT N1 (Japanese-Language Proficiency Test, Level 1) · one year studying in Japan">日本語能力試験（JLPT）N1 取得 ・ 日本留学1年</span></div>
+              <div class="timeline__row"><span class="timeline__n">04</span><span class="timeline__t" data-en="Experience teaching Korean language and culture through lesson observation and training exchanges at Korean classes in Japan (his name was hard to say in Japanese, so the friendly “Don-chan” that older students used became “Dong Ssem”)">日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（日本語では名前が呼びにくいため、当時お年寄りが親しみを込めて呼んだ「ドンちゃん」が「ドン先生」の呼び名の由来）</span></div>
+              <div class="timeline__row"><span class="timeline__n">05</span><span class="timeline__t" data-en="Graduated from Chung-Ang University Red Cross College of Nursing (entered in computer science, worked as a nurse, studied and worked in mechanical design, and is currently studying social welfare at Korea National Open University).">韓国・中央大学校 赤十字看護大学 卒業（コンピュータ専攻で入学後、看護師として勤務。機械設計の専攻・実務を経て、現在は放送通信大学で社会福祉学を履修中）</span></div>
+            </div>
+            <div class="strength">
+              <h3 class="strength__title" data-en="How he teaches">指導の強み</h3>
+              <p class="strength__text" data-en="Having studied across many fields, worked in each of them, and passed a foreign-language exam himself, he explains kindly how to learn something well. Because he knows better than most how hard a foreign language can be, he teaches with sincerity and warmth.">さまざまな分野の学びと実務、外国語の試験を自ら突破してきた経験から、「どうすればうまく身につくか」を丁寧にお伝えします。外国語を学ぶ難しさを誰よりも知っているからこそ、誠実に、やさしく指導します。</p>
+            </div>
+            <div class="card__cta">
+              <a class="btn btn--green btn--sm" href="#/classroom?to=online" data-en="See the online classes">オンラインクラスを見る</a>
+              <a class="btn btn--ghost btn--sm" href="#/home?to=profile-miae" data-en="Miae Lee’s profile">李 美愛のプロフィール</a>
+              <a class="btn btn--ghost btn--sm" href="mailto:levelupk.ssem@gmail.com" data-en="Email us">メールで連絡</a>
             </div>
           </div>
         </div>
@@ -157,7 +226,7 @@
           <p class="foot__brand">Level Up K with MiAe Ssem</p>
           <p data-en="Classes · Online · Original materials">教室・オンライン・オリジナル教材</p>
           <p data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
-          <p class="foot__ver" id="appVersion">v1.0.7</p>
+          <p class="foot__ver" id="appVersion">v1.0.8</p>
         </div>
       </div>
     </section>
@@ -259,11 +328,11 @@
           <div class="hero__body">
             <span class="hero__kicker">새봄에 한국어 교실</span>
             <h1 class="hero__title" data-en="Sebome Korean Class">セボメ韓国語教室</h1>
-            <p class="hero__lead" data-en="Opening in April 2027 in Koriyama, Fukushima. Three lessons a month, three to six students per class.">2027年4月、福島県郡山市に開きます。月3回・1クラス3〜6名の少人数制です。</p>
+            <p class="hero__lead" data-en="Opening in April 2027 in Koriyama, Fukushima. Three lessons a month, five to six students per class.">2027年4月、福島県郡山市に開きます。月3回・1クラス5〜6名の少人数制です。</p>
             <ul class="hero__chips">
               <li data-en="Apr 2027">2027.4 開講</li>
-              <li data-en="3 lessons/month">月3回</li>
-              <li data-en="3–6 students">1クラス3〜6名</li>
+              <li data-en="3× a month">月3回</li>
+              <li data-en="5–6 students">1クラス5〜6名</li>
               <li data-en="Koriyama">郡山市</li>
             </ul>
           </div>
@@ -290,7 +359,7 @@
               <div class="list__row"><span><b data-en="Opens">開講</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="April 2027">2027年4月</span></div>
               <div class="list__row"><span><b data-en="Venue">会場</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="Koriyama, Fukushima">福島県郡山市</span></div>
               <div class="list__row"><span><b data-en="Frequency">回数</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="3 times a month">月3回</span></div>
-              <div class="list__row"><span><b data-en="Class size">定員</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="3–6 students">1クラス3〜6名</span></div>
+              <div class="list__row"><span><b data-en="Class size">定員</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy)" data-en="5–6 students">1クラス5〜6名</span></div>
               <div class="list__row"><span><b data-en="For">対象</b></span><span style="margin-left:auto;font-weight:800;color:var(--navy);text-align:right" data-en="Preschool &amp; elementary / middle &amp; high school / adults">幼児・小学生／中高生／大人</span></div>
             </div>
           </div>
@@ -514,6 +583,7 @@
             <h2 class="sect-title" data-en="Adult fees (church &amp; online)">大人クラス（教会・オンライン）受講料</h2>
             <p class="sect-lead" data-en="75 minutes, three lessons a month, tax included — per person, per month. Days and times are decided together.">75分・月3回・税込。表示はお一人様あたりの月額です。曜日と時間はご相談のうえ決めます。</p>
           </div>
+          <p class="sect-more sect-more--instr"><span class="sect-more__label" data-en="Instructor profiles">講師プロフィールを見る</span><span class="sect-more__links"><a href="#/home?to=profile-miae" data-en="Miae Lee (classroom)">李 美愛（教室）</a><a href="#/home?to=profile-dong" data-en="Dongseok Lee (online)">李 銅錫（オンライン）</a></span></p>
 
           <h3 class="card__title" data-en="In person at the church (Haeon Class)">教会での対面クラス（ヘオン クラス）</h3>
           <div class="price-list" style="margin-top:8px">
@@ -575,6 +645,7 @@
             <h2 class="sect-title" data-en="Online lessons <span class='sect-title__note'>(Not introduced through the church)</span>">オンラインレッスン<span class="sect-title__note">（教会を通じてご案内を受けていない場合）</span></h2>
             <p class="sect-lead" data-en="Korean lessons by video call, from anywhere. Times are set on Japan Standard Time (JST).">ビデオ通話で、どこからでも。日本時間（JST）を基準に時間を決めます。</p>
           </div>
+          <p class="sect-more sect-more--instr"><span class="sect-more__label" data-en="Instructor profile">講師プロフィールを見る</span><span class="sect-more__links"><a href="#/home?to=profile-dong" data-en="Dongseok Lee (online class instructor)">李 銅錫（オンライン専任）</a></span></p>
 
           <div class="list">
             <div class="list__row"><span class="list__num">1</span><span><b data-en="1:1 private lesson">1:1 個人レッスン</b> <span data-en="— content and pace built around your goal and level.">— 目的とレベルに合わせて内容と進み方を組みます。</span></span></div>

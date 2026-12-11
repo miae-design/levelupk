@@ -4,7 +4,7 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.7";
+const VERSION = "1.0.8";
 const CACHE = "luk-app-v" + VERSION;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -25,13 +25,14 @@ const CORE = [
   "./assets/og-image.png",
   "./assets/parking-map.png",
   "./assets/teacher.jpg",
+  "./assets/teacher-dong.jpg",
   "./assets/diary-cover.jpg",
   "./assets/diary-spread.jpg",
   "./assets/hanok.jpg"
 ];
 
 /* 音声（2MB 程度）。失敗してもインストールは止めない */
-const AUDIO_FILES = ["./travel-studio/audio/trial-1701ed79.m4a"];
+const AUDIO_FILES = ["./travel-studio/audio/trial-86ba93f8.m4a"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

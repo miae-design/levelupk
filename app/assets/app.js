@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.7";
+  var APP_VERSION = "1.0.8";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -49,6 +49,27 @@
     els.toast.classList.add("is-on");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { els.toast.classList.remove("is-on"); }, 2400);
+  }
+
+  /* ---------------- 講師2名の切り替え（2026-12-11） ---------------- */
+  var INSTRUCTORS = { miae: "profile-miae", dong: "profile-dong" };
+
+  function showInstructor(who, opts) {
+    var id = INSTRUCTORS[who];
+    if (!id || !document.getElementById(id)) return false;
+    $$(".duo__card[data-who]").forEach(function (b) {
+      var on = b.getAttribute("data-who") === who;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(INSTRUCTORS).forEach(function (k) {
+      var panel = document.getElementById(INSTRUCTORS[k]);
+      if (panel) panel.classList.toggle("is-on", k === who);
+    });
+    if (opts && opts.hash && (location.hash || "").indexOf("#/home") === 0) {
+      try { history.replaceState(null, "", "#/home?to=" + id); } catch (e) { /* noop */ }
+    }
+    return true;
   }
 
   /* ---------------- 言語 ---------------- */
@@ -194,6 +215,10 @@
     /* #/classroom?to=online のような指定で、その節まで移動する */
     var jump = /[?&]to=([\w-]+)/.exec(location.hash || "");
     if (jump && !isTool) {
+      /* 講師プロフィールへの指定は、その人のパネルを開いてから移動する */
+      if (jump[1] === "profile-miae" || jump[1] === "profile-dong") {
+        showInstructor(jump[1] === "profile-dong" ? "dong" : "miae");
+      }
       var el = document.getElementById(jump[1]);
       if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     }
@@ -421,6 +446,21 @@
         var target = document.getElementById(b.getAttribute("data-scroll"));
         if (!target) return;
         target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    /* 講師2名の切り替え（写真カード / 矢印キー） */
+    $$(".duo__card[data-who]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        showInstructor(b.getAttribute("data-who"), { hash: true });
+      });
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        var who = b.getAttribute("data-who") === "miae" ? "dong" : "miae";
+        e.preventDefault();
+        showInstructor(who, { hash: true });
+        var next = $('.duo__card[data-who="' + who + '"]');
+        if (next) next.focus();
       });
     });
 
