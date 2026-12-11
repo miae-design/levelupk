@@ -10,10 +10,16 @@
 </style>
 </head>
 <body>
-<iframe id="f" title="check" src="./index.html?lang=ja#home"></iframe>
+<iframe id="f" title="check" src="./index.html?lang=ja"></iframe>
 <script>
   var p = new URLSearchParams(location.search);
-  document.getElementById('f').src = './index.html?lang=' + (p.get('lang') || 'ja') + '#' + (p.get('s') || 'home');
+  var f = document.getElementById('f');
+  f.src = './index.html?lang=' + (p.get('lang') || 'ja') + '#' + (p.get('s') || 'home');
+  f.addEventListener('load', function () {
+    var y = parseInt(p.get('y') || '0', 10);
+    var go = function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
+    setTimeout(go, 900); setTimeout(go, 1800);
+  });
 </script>
 </body>
 </html>
