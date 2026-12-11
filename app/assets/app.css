@@ -329,44 +329,51 @@ html[lang="en"] .sect-more--instr .sect-more__label::after { content: ": "; }
 .profile__role { font-size: 11px; font-weight: 900; letter-spacing: .04em; color: var(--coral); }
 .profile__nick { margin-top: 2px; font-size: 11.5px; font-weight: 800; color: var(--navy); }
 
-/* ---------- 講師2名の切り替え（2026-12-11 追加） ---------- */
+/* ---------- 講師2名の切り替え（2026-12-11 追加 / v1.0.9 写真を小さく） ---------- */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .duo__card {
   appearance: none; display: flex; flex-direction: column; align-items: center; gap: 0;
-  padding: 10px 9px 11px; border-radius: 18px; cursor: pointer; text-align: center;
+  padding: 12px 9px 12px; border-radius: 16px; cursor: pointer; text-align: center;
   background: #fff; border: 1.5px solid var(--line); box-shadow: var(--shadow);
-  font-family: inherit; color: inherit; min-width: 0;
+  font-family: inherit; color: inherit; min-width: 0; text-decoration: none;
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 .duo__card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: #D6CDB9; }
+.duo__card:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .duo__card.is-on { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(196, 67, 31, .13), var(--shadow); }
 .duo__photo {
-  width: 100%; max-width: 120px; aspect-ratio: 1 / 1; height: auto; object-fit: cover;
-  border-radius: 13px; border: 1px solid var(--line);
+  width: 80px; height: 80px; max-width: 80px; aspect-ratio: 1 / 1;
+  object-fit: cover; object-position: center 30%; flex: 0 0 auto;
+  border-radius: 50%; border: 3px solid #fff; box-shadow: 0 6px 16px rgba(18, 35, 58, .16);
 }
 .duo__body { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
 .duo__name {
-  margin-top: 7px; font-size: .92rem; font-weight: 900; color: var(--navy); line-height: 1.35;
+  margin-top: 7px; font-size: .9rem; font-weight: 900; color: var(--navy); line-height: 1.35;
   word-break: keep-all; overflow-wrap: anywhere;
 }
 .duo__role { font-size: 10.5px; font-weight: 800; color: var(--muted); line-height: 1.5; }
 .duo__cta {
-  margin-top: 6px; display: inline-flex; align-items: center; justify-content: center;
-  min-height: 29px; padding: 4px 12px; border-radius: 999px;
+  margin-top: 7px; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 27px; padding: 3px 11px; border-radius: 999px;
   background: var(--cream-2); border: 1px solid var(--line); color: var(--navy);
-  font-size: 11px; font-weight: 900; line-height: 1.4;
+  font-size: 10.5px; font-weight: 900; line-height: 1.4;
 }
 .duo__card.is-on .duo__cta { background: var(--coral); border-color: var(--coral); color: #fff; }
+@media (max-width: 380px) {
+  .duo__card { padding: 11px 7px; }
+  .duo__photo { width: 72px; height: 72px; max-width: 72px; }
+  .duo__name { font-size: .86rem; }
+}
 @media (min-width: 560px) {
   .duo__card { flex-direction: row; align-items: center; text-align: left; gap: 12px; padding: 12px 14px; }
-  .duo__photo { flex: 0 0 auto; width: 96px; max-width: 96px; }
+  .duo__photo { width: 84px; height: 84px; max-width: 84px; }
   .duo__body { align-items: flex-start; }
   .duo__name { margin-top: 0; }
   .duo__cta { margin-top: 7px; }
 }
 
 /* 講師パネル（1人ずつ表示） */
-.tpanel { display: none; margin-top: 12px; }
+.tpanel { display: none; margin-top: 12px; scroll-margin-top: 8px; }
 .tpanel.is-on { display: block; }
 .tpanel .profile { align-items: flex-start; }
 .tpanel .profile__photo { width: 88px; height: 88px; border-radius: 24px; }

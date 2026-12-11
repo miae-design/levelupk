@@ -126,24 +126,24 @@
             <p class="sect-lead" data-en="Miae Lee takes care of the classroom and the materials, and Dongseok Lee teaches the online classes. Tap a photo or a name to open that teacher’s profile.">教室と教材は李 美愛、オンラインクラスは李 銅錫が担当します。写真か名前を押すと、それぞれのプロフィールが開きます。</p>
           </div>
 
-          <!-- 2人の切り替え（写真つき） -->
+          <!-- 2人の切り替え（写真つき・カード全体がプロフィールへのリンク） -->
           <div class="duo" role="tablist" aria-label="講師" data-en-aria="Instructors">
-            <button type="button" class="duo__card is-on" role="tab" id="tab-miae" aria-controls="profile-miae" aria-selected="true" data-who="miae">
+            <a class="duo__card is-on" role="tab" id="tab-miae" href="#/home?to=profile-miae" aria-controls="profile-miae" aria-selected="true" data-who="miae">
               <img class="duo__photo" src="assets/teacher.jpg" alt="" width="300" height="300">
               <span class="duo__body">
                 <span class="duo__name" data-en="Miae Lee">李 美愛 先生</span>
                 <span class="duo__role" data-en="Classroom &amp; materials">教室・教材担当</span>
                 <span class="duo__cta" data-en="Profile">プロフィール</span>
               </span>
-            </button>
-            <button type="button" class="duo__card" role="tab" id="tab-dong" aria-controls="profile-dong" aria-selected="false" data-who="dong">
+            </a>
+            <a class="duo__card" role="tab" id="tab-dong" href="#/home?to=profile-dong" aria-controls="profile-dong" aria-selected="false" data-who="dong">
               <img class="duo__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300">
               <span class="duo__body">
                 <span class="duo__name" data-en="Dongseok Lee">李 銅錫 先生</span>
                 <span class="duo__role" data-en="Online class instructor">オンライン専任講師</span>
                 <span class="duo__cta" data-en="Profile">プロフィール</span>
               </span>
-            </button>
+            </a>
           </div>
 
           <!-- 李 美愛（教室・教材担当） -->
@@ -227,7 +227,7 @@
           <p class="foot__brand">Level Up K with MiAe Ssem</p>
           <p data-en="Classes · Online · Original materials">教室・オンライン・オリジナル教材</p>
           <p data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
-          <p class="foot__ver" id="appVersion">v1.0.8</p>
+          <p class="foot__ver" id="appVersion">v1.0.9</p>
         </div>
       </div>
     </section>

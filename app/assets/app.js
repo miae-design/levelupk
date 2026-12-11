@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.8";
+  var APP_VERSION = "1.0.9";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -56,7 +56,8 @@
 
   function showInstructor(who, opts) {
     var id = INSTRUCTORS[who];
-    if (!id || !document.getElementById(id)) return false;
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return false;
     $$(".duo__card[data-who]").forEach(function (b) {
       var on = b.getAttribute("data-who") === who;
       b.classList.toggle("is-on", on);
@@ -68,6 +69,17 @@
     });
     if (opts && opts.hash && (location.hash || "").indexOf("#/home") === 0) {
       try { history.replaceState(null, "", "#/home?to=" + id); } catch (e) { /* noop */ }
+    }
+    if (opts && opts.scroll) {
+      /* v1.0.9: カードを押したら、その人のプロフィールが画面の先頭に来るように移動する */
+      setTimeout(function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        } catch (e) {
+          target.scrollIntoView();
+        }
+      }, 40);
     }
     return true;
   }
@@ -449,10 +461,18 @@
       });
     });
 
-    /* 講師2名の切り替え（写真カード / 矢印キー） */
+    /* 講師2名のカード（写真・名前・プロフィールボタン）→ その人のプロフィールへ移動 */
     $$(".duo__card[data-who]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        showInstructor(b.getAttribute("data-who"), { hash: true });
+      b.addEventListener("click", function (e) {
+        var who = b.getAttribute("data-who");
+        var id = INSTRUCTORS[who];
+        if (!id) return;
+        e.preventDefault();   /* 同じ人をもう一度押しても移動するよう、自分で履歴を積む */
+        var target = "#/home?to=" + id;
+        if ((location.hash || "") !== target) {
+          try { history.pushState(null, "", target); } catch (err) { location.hash = target; }
+        }
+        showInstructor(who, { scroll: true });
       });
       b.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
