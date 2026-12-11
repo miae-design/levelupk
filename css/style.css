@@ -3868,6 +3868,21 @@ html[lang="ko"] .fee-table__kr { display: none; }
   display: grid;
   place-items: center;
 }
+/* 写真アバター（ドン先生） */
+.adult-teacher__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(24, 52, 83, .16);
+}
+.adult-teacher__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .adult-teacher__text {
   font-size: 13px;
   font-weight: 800;
