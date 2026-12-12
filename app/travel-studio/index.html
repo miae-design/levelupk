@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-12d-trial -->
+<!-- ===== 2026-12-11f 빌드（build_source 최신 + 수빈 양 2차 녹음 14문장 + 발음 힌트 35건 + Android 안내 + 체험판 첨삭 안내） =====
+     trial  : 1〜2課のみ（音声は 잘라낸 audio/trial-<hash>.m4a）・robots は index 許可
+     member : 全12課 + 音声 base64 내장 1파일・검색 차단 유지
+     site   : 全12課 + 외부 audio/all.m4a（보관·검증용）
+     STORES_URL / TICKET_URL / HOME_URL / AUDIO_SRC / AUDIO_B64 / MEMBER_BUILD / ROBOTS / ICON_LINKS / OG_BASE -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+<meta name="theme-color" content="#0E2B52" />
+<meta name="description" content="空港・地下鉄・ホテル・コンビニ・カフェ・食堂・コスメ・ショッピング・観光・KTX・薬局・スモールトークまで、旅でそのまま使える韓国語を12課で。日本語 / English 切り替え、ネイティブ音声・発音ヒント・会話・クイズつき。Level Up K with MiAe Ssem" />
+<!-- 著者（共同執筆）: 日本語 / English 両表記 -->
+<meta name="author" content="李 美愛（ミエ先生）・李 銅錫（ドン先生） / MiAe Lee (MiAe Ssem) &amp; DongSeok Lee (Dong Ssem)" />
+<!-- SNS/LINEでリンクを送ったときのカード表示（OG / Twitter） -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Level Up K with MiAe Ssem" />
+<meta property="og:title" content="旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem" />
+<meta property="og:description" content="旅でそのまま使える韓国語を12課で。ネイティブ音声（120フレーズ）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
+<meta property="og:url" content="https://miae-design.github.io/levelupk/app/travel-studio/" />
+<meta property="og:image" content="https://miae-design.github.io/levelupk/app/travel-studio/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem" />
+<meta name="twitter:description" content="旅でそのまま使える韓国語を12課で。ネイティブ音声（120フレーズ）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
+<meta name="twitter:image" content="https://miae-design.github.io/levelupk/app/travel-studio/og-image.png" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<!-- アプリ内で使うため、スタジオ単体の manifest は外しています -->
+<title>旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem</title>
+<style>
+  :root {
+    --navy: #0E2B52;
+    --navy-deep: #0A1E3B;
+    /* 2026-12-09: WCAG AA(4.5:1) 대응 — 흰 글자/코랄 5.04:1, 코랄 글자/흰 배경 5.04:1 */
+    --coral: #C4431F;
+    --coral-dark: #A63B18;
+    --coral-soft: #FDECE6;
+    --green: #26703F;
+    --green-soft: #E4F1E8;
+    --gold: #96690A;
+    --gold-soft: #FBF0D8;
+    --cream: #F6F2EA;
+    --paper: #FFFFFF;
+    --ink: #12233A;
+    --body: #3F4F64;
+    --muted: #5E6D80;
+    --line: #E9E2D4;
+    --bad: #C0392B;
+    --bad-soft: #FDECEA;
+    --radius: 22px;
+    --shadow: 0 10px 30px rgba(18, 35, 58, 0.07);
+    --shadow-lift: 0 18px 40px rgba(18, 35, 58, 0.13);
+    --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic",
+            "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+            -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--cream); color: var(--body); font-family: var(--font); line-height: 1.65; overflow-x: hidden; }
+  body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  button { font-family: inherit; }
+  /* 키보드 포커스 링(접근성) */
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--navy); outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 14px 14px 30px; }
+
+  /* ---------- 制作者プレビュー帯 ---------- */
+  .devbar { display: none; background: var(--navy); color: #fff; font-size: 12px; padding: 7px 14px; text-align: center; letter-spacing: 0.02em; }
+  .devbar.on { display: block; }
+  .devbar b { color: #FFD48A; }
+
+  /* ---------- ヒーロー ---------- */
+  .hero {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 18px 16px; box-shadow: var(--shadow); margin-bottom: 12px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--coral) 60%, var(--gold) 100%);
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--coral); text-transform: uppercase; }
+  @media (max-width: 430px) { .brand-kicker { font-size: 10px; letter-spacing: 0.03em; } }
+  .langbox { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line); background: var(--cream); border-radius: 999px; padding: 2px; flex: 0 0 auto; }
+  .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; padding: 10px 12px; border-radius: 999px; cursor: pointer; line-height: 1.4; min-height: 44px; }
+  .lang-btn.active { background: var(--navy); color: #fff; }
+  h1 { margin: 3px 0 4px; font-size: 25px; line-height: 1.3; color: var(--navy); letter-spacing: 0.01em; font-weight: 800; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); }
+  .sub b { color: var(--ink); }
+  .hero-authors { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--navy); letter-spacing: 0.01em; line-height: 1.5; }
+  .foot-authors { color: var(--navy); font-weight: 700; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  /* 12月31日までのリリース記念価格（体験版のみ） */
+  .launch-banner { margin-top: 12px; background: linear-gradient(135deg, #FFF3D6 0%, #FFE1B8 100%);
+    border: 1.5px solid #E9B44C; border-radius: 14px; padding: 11px 13px; color: #7A4A05;
+    font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
+  .pill { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--cream); color: var(--navy); border: 1px solid var(--line); }
+  .pill.free { background: var(--green-soft); color: var(--green); border-color: #CBE4D3; }
+  .pill.paid { background: var(--coral-soft); color: var(--coral-dark); border-color: #F6CDBF; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .stat-box { background: var(--cream); border-radius: 16px; padding: 9px 10px; text-align: center; }
+  .stat-num { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--navy); }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  /* ---------- タブ ---------- */
+  .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--paper); color: var(--muted);
+    border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .15s ease;
+    min-height: 44px;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* ---------- レイアウト ---------- */
+  .layout-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 860px) {
+    .layout-grid { grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
+  }
+
+  .lesson-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .lesson-card {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 11px 13px;
+    cursor: pointer; text-align: left; width: 100%; color: var(--ink); transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+    display: block;
+  }
+  .lesson-card:active { transform: scale(0.99); }
+  .lesson-card.selected { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(232, 97, 60, 0.14); }
+  .lesson-card.locked { background: #FCFAF5; }
+  .lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: .02em; }
+  .badge.free { background: var(--green-soft); color: var(--green); }
+  .badge.paid { background: var(--coral-soft); color: var(--coral-dark); }
+  .badge.done { background: var(--gold-soft); color: #8A5C05; }
+  .badge.rev { background: #EEE9FB; color: #5B4B9B; }
+  .lesson-no { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .lesson-title { font-size: 14.5px; font-weight: 800; color: var(--navy); margin: 1px 0; line-height: 1.4; }
+  .lesson-ko { font-size: 12.5px; color: var(--muted); }
+  .lesson-scene { font-size: 12px; color: #6B7686; margin-top: 3px; }
+
+  /* ---------- スタジオ ---------- */
+  .studio-pane { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow); min-width: 0; }
+  .step-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 14px; background: var(--cream); padding: 4px; border-radius: 14px; }
+  .step-pill { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; padding: 10px 2px; border-radius: 10px; cursor: pointer; text-align: center; line-height: 1.3; min-height: 44px; }
+  .step-pill.active { background: var(--paper); color: var(--navy); box-shadow: 0 2px 6px rgba(18,35,58,.10); }
+  @media (max-width: 340px) { .step-pill { font-size: 10.5px; padding: 8px 0; } }
+
+  .mission-box { border-radius: 18px; padding: 15px; background: linear-gradient(140deg, var(--coral-soft), #FFF9F3 55%, var(--cream)); border: 1px solid #F6D9CD; margin-bottom: 13px; }
+  .mission-label { font-size: 11.5px; font-weight: 800; color: var(--coral-dark); margin-bottom: 6px; letter-spacing: .02em; }
+  .mission-ko { font-size: 23px; font-weight: 800; color: var(--navy); line-height: 1.45; word-break: keep-all; }
+  .mission-ja { font-size: 14.5px; color: var(--body); margin-top: 3px; }
+  .mission-pr { font-size: 12.5px; color: var(--coral-dark); margin-top: 3px; font-weight: 700; }
+  .pr-alt { color: var(--coral-dark); }
+  .pr-hint { font-size: 10.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .mission-audio { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; border: 1.5px solid var(--coral); background: var(--paper); color: var(--coral-dark); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .mission-audio.playing { background: var(--coral); color: #fff; }
+
+  .listen-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+  .mini-toggle { border: 1px solid var(--line); background: var(--cream); color: var(--muted); border-radius: 999px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .mini-toggle.on { background: var(--coral-soft); color: var(--coral-dark); border-color: #F1BFAD; }
+  .prosody-note { font-size: 11.5px; color: var(--muted); margin: 2px 0 10px; }
+
+  .section-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin: 15px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pattern-item { background: var(--cream); border-radius: 15px; padding: 10px 12px; margin-bottom: 7px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; transition: background .15s ease; }
+  .pattern-item.playing { background: var(--gold-soft); }
+  .pat-main { min-width: 0; flex: 1 1 55%; }
+  .pat-ko { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.45; word-break: keep-all; }
+  .pat-ja { font-size: 13.5px; color: var(--body); margin-top: 1px; }
+  .pat-pr { font-size: 12px; color: var(--coral-dark); margin-top: 1px; }
+  .pat-actions { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+  .play-btn {
+    width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--navy); background: var(--paper); color: var(--navy);
+    font-size: 12px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: transform .12s, background .15s, color .15s;
+  }
+  .play-btn:active { transform: scale(0.92); }
+  .speak-btn { border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 11px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; min-height: 44px; }
+  .speak-btn.checked { background: var(--green-soft); color: var(--green); border-color: #BFDCC8; }
+
+  .tone { color: var(--coral); font-weight: 800; margin-left: 1px; }
+  .hide-pr .pat-pr, .hide-pr .mission-pr, .hide-pr .bubble-pr { display: none; }
+  .masked { display: inline-block; background: var(--navy); color: transparent; border-radius: 7px; user-select: none; cursor: pointer; padding: 0 6px; }
+  .masked::after { content: "タップして表示"; color: #fff; font-size: 10.5px; margin-left: -100%; padding: 0 4px; }
+  .lang-en .masked::after { content: "Tap to show"; }
+
+  /* ---------- 会話 ---------- */
+  .full-dlg-btn { width: 100%; border: 1.5px solid var(--navy); background: var(--paper); color: var(--navy); border-radius: 14px; padding: 13px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-bottom: 9px; min-height: 44px; }
+  .full-dlg-btn.playing { background: var(--navy); color: #fff; }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+  .chip-btn { border: 1px solid var(--line); background: var(--cream); color: var(--body); border-radius: 999px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .chip-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .dialogue-list { display: flex; flex-direction: column; gap: 9px; }
+  .bubble-row { display: flex; gap: 8px; align-items: flex-start; border-radius: 16px; transition: background .18s ease; }
+  .bubble-row.role-b { flex-direction: row-reverse; }
+  .bubble-row.playing { background: var(--gold-soft); }
+  .bubble-row.playing .speech-card { border-color: var(--gold); }
+  .avatar { width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: 0 0 auto; background: var(--coral-soft); color: var(--coral-dark); }
+  .role-b .avatar { background: var(--navy); color: #fff; }
+  .speech-card { max-width: 84%; min-width: 0; background: var(--cream); border: 1px solid var(--line); border-radius: 15px; padding: 9px 12px; }
+  .role-b .speech-card { background: #F3F6FB; }
+  .speech-ko { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.5; word-break: keep-all; }
+  .speech-ja { font-size: 13.5px; color: var(--body); margin-top: 2px; }
+  .bubble-pr { font-size: 12.5px; color: var(--coral-dark); margin-top: 2px; }
+  .line-play { width: 44px; height: 44px; font-size: 12px; margin-top: 6px; }
+
+  .shadow-box { margin-top: 14px; padding: 12px; border-radius: 15px; background: var(--cream); border: 1px solid #EFE4CF; display: flex; flex-direction: column; align-items: stretch; gap: 9px; }
+  .shadow-head { display: flex; flex-direction: column; gap: 3px; }
+  .shadow-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .shadow-how { font-size: 11.5px; color: var(--body); line-height: 1.6; }
+  .shadow-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .shadow-btn { flex: 1 1 170px; min-height: 46px; border: none; border-radius: 12px; background: var(--coral); color: #fff; font-size: 13.5px; font-weight: 800; padding: 11px 12px; cursor: pointer; }
+  .shadow-btn.playing { background: var(--navy); }
+  .rep-dots { display: inline-flex; gap: 5px; }
+  .rep-dot { width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid #DCCFB4; background: var(--paper); color: var(--muted); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .rep-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+  .shadow-status { font-size: 12px; font-weight: 800; color: var(--coral-dark); min-height: 15px; line-height: 1.4; }
+  .rep-dots { display: flex; gap: 5px; }
+  .rep-btn { border: 1px solid var(--line); background: var(--paper); color: var(--body); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .rep-btn.done { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* ---------- クイズ ---------- */
+  .quiz-card { background: var(--cream); border-radius: 17px; padding: 13px; margin-bottom: 11px; }
+  .quiz-q { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.55; }
+  .quiz-sentence { font-size: 17px; font-weight: 800; color: var(--ink); background: var(--paper); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 9px; line-height: 1.6; word-break: keep-all; }
+  .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .opt-btn { border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 12px; padding: 11px 10px; text-align: center; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 48px; }
+  .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .opt-btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .tile-zone { min-height: 46px; background: var(--paper); border: 1.5px dashed #CFC6B2; border-radius: 12px; padding: 7px; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tile-bank { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+  .word-tile { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+  .word-tile.used { opacity: .28; pointer-events: none; }
+  .feedback-msg { font-size: 13px; font-weight: 700; margin-top: 8px; line-height: 1.6; }
+  .feedback-msg.ok { color: var(--green); }
+  .feedback-msg.err { color: var(--bad); }
+  .quiz-score { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 11px; font-size: 12.5px; color: var(--body); line-height: 1.6; }
+  .quiz-score b { color: var(--navy); font-size: 13px; display: block; margin-bottom: 2px; }
+  .opt-grid.wide { grid-template-columns: 1fr; }
+  .opt-btn .opt-ko { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .opt-btn .opt-sub { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .opt-btn .opt-plain { display: block; line-height: 1.45; }
+  .listen-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+  .listen-note { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- マイフレーズ ---------- */
+  .tip-box { background: var(--gold-soft); border-radius: 15px; padding: 12px 13px; font-size: 13.5px; color: #5B4708; margin-bottom: 13px; line-height: 1.7; }
+  .tip-box b { color: #7A5A05; }
+  /* --- 発音チェック --- */
+  .pron-btn { border: 1.5px dashed var(--coral); background: var(--paper); color: var(--coral-dark); border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 800; cursor: pointer; margin: 11px 0 0 6px; min-height: 44px; }
+  .pron-btn.listening { background: var(--bad); border-color: var(--bad); color: #fff; border-style: solid; animation: pronPulse 1.2s ease-in-out infinite; }
+  @keyframes pronPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.45); } 50% { box-shadow: 0 0 0 8px rgba(192, 57, 43, 0); } }
+  .pron-result { display: none; margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.7; }
+  .pron-result.show { display: block; }
+  .pron-heard { color: var(--muted); font-size: 11.5px; }
+  .pron-diff { font-size: 14.5px; font-weight: 800; color: var(--navy); margin: 3px 0; line-height: 1.6; }
+  .pron-diff .hit { color: var(--green); }
+  .pron-diff .miss { color: var(--bad); text-decoration: underline wavy var(--bad); text-underline-offset: 3px; }
+  .pron-msg { font-weight: 800; }
+  .pron-msg.ok { color: var(--green); }
+  .pron-msg.mid { color: var(--gold); }
+  .pron-msg.ng { color: var(--bad); }
+  /* 色の凡例・文字ごとの比較・練習する部分（2026-12-11 UX改善） */
+  .pron-legend { font-size: 11px; color: var(--muted); background: var(--cream); border-radius: 8px; padding: 5px 8px; margin-bottom: 6px; line-height: 1.6; }
+  .pron-live { color: var(--bad); }
+  .pron-chars { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.9; margin-top: 4px; word-break: break-all; }
+  .pron-char-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-right: 4px; letter-spacing: 0; }
+  .pron-chars .ch-hit { color: var(--green); }
+  .pron-chars .ch-miss { color: var(--bad); background: var(--bad-soft); border-radius: 4px; text-decoration: underline wavy var(--bad); text-underline-offset: 3px; }
+  .pron-chars .ch-gap { color: var(--muted); font-weight: 400; }
+  .pron-practice { font-size: 12px; font-weight: 800; color: var(--bad); margin-top: 2px; line-height: 1.6; }
+  .pron-notice { font-size: 12px; font-weight: 800; color: var(--bad); background: var(--bad-soft); border-radius: 8px; padding: 6px 8px; margin-top: 6px; line-height: 1.65; }
+  .mic-btn { width: 44px; height: 44px; border-radius: 999px; border: 1.5px dashed var(--coral); background: var(--paper); color: var(--coral-dark); font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin-top: 4px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .mic-btn.listening { background: var(--bad); border-color: var(--bad); color: #fff; border-style: solid; animation: micPulse 1.2s ease-in-out infinite; }
+  .mic-btn.pressed { transform: scale(0.88); background: var(--coral-soft); }
+  @keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 97, 60, 0.45); } 50% { box-shadow: 0 0 0 7px rgba(232, 97, 60, 0); } }
+  .pron-btn { touch-action: manipulation; }
+  .pron-result.inline { margin-top: 6px; }
+  .pron-link { display: inline-block; margin-top: 6px; font-size: 12.5px; font-weight: 800; color: var(--coral-dark); text-decoration: underline; word-break: break-all; }
+  /* 発音チェックの代わりに自分の声を録音して聴き比べる（C-2） */
+  .pron-rec { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .pron-rec-btn { border: 1.5px solid var(--coral); background: var(--paper); color: var(--coral-dark); border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  .pron-rec-btn[hidden] { display: none; }
+  .pron-rec-btn.ghost { border-color: var(--line); color: var(--navy); background: var(--cream); }
+  .pron-rec-audio { width: 100%; margin-top: 8px; height: 40px; }
+
+  /* --- 今日のひとこと作文 --- */
+  .write-card { background: var(--paper); border: 1.5px solid #E4DCC9; border-radius: 18px; padding: 13px; margin-bottom: 13px; }
+  .write-title { font-size: 13.5px; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .write-kicker { font-size: 10px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  .write-prompt { font-size: 12.5px; color: #5B4708; background: var(--gold-soft); border-radius: 11px; padding: 9px 11px; margin: 8px 0; line-height: 1.65; }
+  .write-input { width: 100%; min-height: 72px; border: 1.5px solid var(--line); background: var(--cream); color: var(--ink); border-radius: 13px; padding: 10px 11px; font-family: inherit; font-size: 14px; resize: vertical; line-height: 1.6; }
+  .write-toggle { width: 100%; border: 1px solid var(--line); background: var(--cream); color: var(--navy); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 8px; min-height: 44px; }
+  .model-box { background: var(--cream); border-radius: 13px; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; }
+  .model-head { font-weight: 800; color: var(--navy); font-size: 12px; margin-bottom: 2px; }
+  .model-line { padding: 6px 0; border-bottom: 1px dashed #DED5C2; }
+  .model-line:last-of-type { border-bottom: none; }
+  .model-ko { font-weight: 800; color: var(--navy); font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+  .model-ja { color: var(--muted); font-size: 11.5px; }
+  .points { margin: 5px 0 0; padding-left: 18px; font-size: 13px; color: var(--body); }
+  .points li { margin: 2px 0; }
+  .line-btn { width: 100%; border: 1.5px solid #06C755; background: #F0FFF5; color: #0B8A43; border-radius: 13px; padding: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 9px; min-height: 44px; }
+  .line-note { font-size: 10.5px; color: var(--muted); margin-top: 5px; text-align: center; line-height: 1.6; }
+  .ticket-link { display: inline-block; margin-top: 4px; color: var(--navy); font-weight: 800; text-decoration: underline; }
+  .write-benefit { margin-top: 9px; background: #FFF7EC; border: 1.5px solid #F3D9B0; border-radius: 14px; padding: 11px 12px; text-align: left; }
+  .write-benefit .wb-title { font-size: 12.5px; font-weight: 800; color: #8A5A12; }
+  .write-benefit .wb-note { font-size: 11.5px; color: #6B5A3C; line-height: 1.65; margin-top: 5px; }
+  .write-benefit .wb-price { font-size: 11.5px; font-weight: 800; color: var(--navy); text-align: center; margin-top: 6px; }
+  .write-benefit .wb-buy { display: flex; align-items: center; justify-content: center; text-decoration: none; background: #FFF0E6; border-color: #F0B99C; color: #B4512A; margin-top: 10px; }
+  .write-benefit .wb-ticket { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 8px; background: var(--cream); border-color: var(--line); color: var(--navy); }
+  .toast { position: fixed; left: 50%; transform: translateX(-50%) translateY(10px); bottom: 26px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 120; max-width: 90vw; text-align: center; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .memo-input { width: 100%; min-height: 84px; border: 1.5px solid var(--line); background: var(--cream); color: var(--ink); border-radius: 14px; padding: 11px; font-family: inherit; font-size: 14px; resize: vertical; line-height: 1.6; }
+  .primary-btn { width: 100%; border: none; background: var(--coral); color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 11px; min-height: 48px; }
+  .primary-btn.done { background: var(--green); }
+  .footer-links { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; }
+  .ext-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: var(--cream); color: var(--navy); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px; font-size: 13px; font-weight: 700; text-align: center; min-height: 44px; }
+  .ext-link.coral { background: var(--coral-soft); border-color: #F1BFAD; color: var(--coral-dark); }
+
+  /* ---------- 前後の課 ---------- */
+  .lesson-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .nav-btn { border: 1px solid var(--line); background: var(--paper); color: var(--navy); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 44px; }
+  .nav-btn:disabled { opacity: .4; cursor: default; }
+
+  /* ---------- ステップ下の移動・完了（2026-12-11 UX） ---------- */
+  .step-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); scroll-margin-top: 8px; }
+  .step-back-btn { border: 1px solid var(--line); background: var(--paper); color: var(--muted); border-radius: 12px; padding: 10px 11px; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 44px; white-space: nowrap; }
+  .step-back-btn[disabled] { visibility: hidden; pointer-events: none; }
+  .step-next-btn { flex: 1; min-width: 0; border: none; background: var(--navy); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 48px; }
+  .lesson-end { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .finish-btn { width: 100%; border: none; background: var(--green); color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer; min-height: 48px; }
+  .undo-btn { align-self: center; border: none; background: none; color: var(--muted); font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 8px; min-height: 40px; }
+  .next-lesson-btn { width: 100%; border: 1.5px solid var(--navy); background: var(--paper); color: var(--navy); border-radius: 14px; padding: 13px 16px; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px; }
+
+  /* ---------- ロック画面 ---------- */
+  .lock-wrap { text-align: center; padding: 6px 2px 2px; }
+  .lock-emoji { font-size: 40px; line-height: 1.2; }
+  .lock-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .lock-ko { font-size: 12.5px; color: var(--muted); }
+  .lock-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; background: var(--coral-soft); color: var(--coral-dark); border: 1px solid #F1BFAD; font-size: 12px; font-weight: 800; padding: 5px 13px; border-radius: 999px; }
+  .lock-card { text-align: left; background: var(--cream); border-radius: 16px; padding: 13px; margin-top: 12px; }
+  .lock-card h3 { margin: 0 0 6px; font-size: 12.5px; color: var(--navy); }
+  .lock-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--body); }
+  .lock-list li { margin: 3px 0; }
+  .teaser { background: var(--paper); border: 1px dashed #CFC6B2; border-radius: 14px; padding: 11px 13px; margin-top: 10px; text-align: left; }
+  .teaser-label { font-size: 11px; font-weight: 800; color: var(--coral-dark); margin-bottom: 4px; }
+  .teaser-ko { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .cta-btn { width: 100%; border: none; background: var(--coral); color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 12px; min-height: 48px; }
+  .ghost-btn { width: 100%; border: 1.5px solid var(--line); background: var(--paper); color: var(--navy); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 7px; min-height: 44px; }
+  .lock-note { font-size: 11px; color: var(--muted); margin-top: 9px; line-height: 1.6; }
+
+  /* ---------- モーダル ---------- */
+  .modal-back { position: fixed; inset: 0; background: rgba(10, 30, 59, 0.55); display: none; align-items: flex-end; justify-content: center; z-index: 90; padding: 0; }
+  .modal-back.on { display: flex; }
+  @media (min-width: 700px) { .modal-back { align-items: center; padding: 20px; } }
+  .modal { background: var(--paper); width: 100%; max-width: 460px; border-radius: 22px 22px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; }
+  @media (min-width: 700px) { .modal { border-radius: 22px; } }
+  .modal h2 { margin: 0 0 4px; font-size: 19px; color: var(--navy); }
+  .modal .modal-ko { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .modal p { font-size: 13px; color: var(--body); margin: 8px 0; line-height: 1.7; }
+  .modal .steps { background: var(--cream); border-radius: 14px; padding: 11px 13px; font-size: 12.5px; }
+  .modal .steps ol { margin: 4px 0 0; padding-left: 18px; }
+  .modal .steps li { margin: 3px 0; }
+  .dev-note { display: none; background: var(--navy); color: #FFD48A; font-size: 11px; border-radius: 10px; padding: 8px 10px; margin-top: 10px; line-height: 1.6; word-break: break-all; }
+  .dev-note.on { display: block; }
+  .close-btn { width: 100%; border: 1.5px solid var(--line); background: var(--paper); color: var(--navy); border-radius: 13px; padding: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 10px; min-height: 44px; }
+
+  /* ---------- フッター ---------- */
+  .foot { margin-top: 18px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.8; }
+  .foot a { color: var(--navy); display: inline-block; padding: 6px 5px; }
+  .dev-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; border: 1px dashed #C9C0AC; background: transparent; color: #7C7360; border-radius: 999px; padding: 6px 13px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .dev-toggle.on { background: var(--navy); color: #FFD48A; border-color: var(--navy); }
+  .empty-box { text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13px; }
+
+  /* ---------- 購入者向けご利用ガイド（会員版のみ） ---------- */
+  .buyer-guide { display: none; margin: 0 0 14px; }
+  .buyer-guide.on { display: block; }
+  .buyer-guide details { background: var(--gold-soft); border: 1px solid #E6D49A; border-radius: 16px; padding: 11px 14px; }
+  .buyer-guide summary { cursor: pointer; font-size: 13px; font-weight: 800; color: #7A5A05; min-height: 24px; }
+  .buyer-guide .bg-title { font-size: 12.5px; font-weight: 800; color: var(--navy); margin: 11px 0 2px; }
+  .buyer-guide ol { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; color: #5B4708; line-height: 1.75; }
+  .buyer-guide li { margin: 5px 0; }
+  .buyer-guide .bg-note { font-size: 11.5px; color: #7C7360; margin-top: 9px; line-height: 1.65; }
+
+  /* ---------- ❓ 困ったとき・よくある質問（音声・マイク・保存） ---------- */
+  .faq-box { margin: 0 0 14px; }
+  .faq-toggle { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--paper); border: 1.5px solid var(--navy); color: var(--navy); border-radius: 14px; padding: 12px 14px; font-family: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.45; text-align: center; cursor: pointer; min-height: 44px; }
+  .faq-toggle.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .faq-panel { display: none; margin-top: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; text-align: left; min-width: 0; scroll-margin-top: 8px; }
+  .faq-panel.on { display: block; }
+  .faq-head { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.45; word-break: break-word; }
+  .faq-lead { font-size: 12px; color: var(--muted); line-height: 1.65; margin: 4px 0 6px; word-break: break-word; }
+  .faq-item { border-top: 1px dashed #DED5C2; }
+  .faq-item:first-of-type { border-top: none; }
+  .faq-item summary { cursor: pointer; display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 800; color: var(--navy); padding: 10px 0; line-height: 1.5; word-break: break-word; overflow-wrap: anywhere; list-style: none; min-height: 24px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "\FF0B"; flex: 0 0 auto; margin-left: auto; color: var(--coral); font-weight: 800; }
+  .faq-item[open] summary::after { content: "\FF0D"; }
+  .faq-body { font-size: 12.5px; color: var(--body); line-height: 1.75; padding: 0 0 10px; word-break: break-word; overflow-wrap: anywhere; }
+  .faq-body b { color: var(--navy); }
+  .faq-body ul, .faq-body ol { margin: 2px 0 0; padding-left: 18px; }
+  .faq-body li { margin: 5px 0; }
+  .faq-close { width: 100%; border: 1.5px solid var(--line); background: var(--cream); color: var(--navy); border-radius: 12px; padding: 11px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 10px; min-height: 44px; }
+  .faq-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin-top: 8px; background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 11.5px; font-weight: 800; color: var(--navy); cursor: pointer; min-height: 36px; text-align: center; }
+  button.ext-link { width: 100%; font-family: inherit; cursor: pointer; }
+  .lock-price { font-size: 13px; font-weight: 800; color: var(--navy); margin-top: 12px; }
+  .modal-price { font-size: 12.5px; font-weight: 800; color: var(--navy); text-align: center; margin-top: 8px; }
+
+  /* ---------- 入場コード画面（現在は未使用） ---------- */
+  .gate { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; background: var(--cream); padding: 20px; }
+  .gate.on { display: flex; }
+  .gate-card { width: 100%; max-width: 380px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lift); padding: 22px 20px 18px; text-align: center; }
+  .gate-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--coral); text-transform: uppercase; }
+  .gate-card h2 { margin: 6px 0 4px; font-size: 19px; line-height: 1.35; color: var(--navy); }
+  .gate-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .gate form { display: flex; gap: 8px; }
+  .gate input { flex: 1 1 auto; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 20px; font-family: var(--mono); letter-spacing: 0.4em; text-align: center; color: var(--navy); background: var(--cream); }
+  .gate input:focus { outline: 2px solid var(--coral); outline-offset: 1px; }
+  .gate-btn { flex: 0 0 auto; border: 0; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; padding: 0 18px; cursor: pointer; }
+  .gate-msg { min-height: 18px; margin: 10px 0 0; font-size: 12px; color: var(--bad); font-weight: 800; }
+  .gate-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+  .gate.shake .gate-card { animation: gateShake .4s ease; }
+  @keyframes gateShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  body.gate-locked { overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- 入場コード画面は使いません（TEST_GATE_ENABLED=false） -->
+<div class="gate" id="testGate"></div>
+<div class="devbar" id="devbar"></div>
+
+<div class="wrap">
+  <div class="hero" id="hero"></div>
+  <div class="faq-box" id="faqBox"></div>
+  <div class="buyer-guide" id="buyerGuide"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="レッスン絞り込み"></div>
+
+  <div class="layout-grid">
+    <div class="lesson-list" id="lessonList"></div>
+    <div class="studio-pane" id="studioPane"></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<div class="modal-back" id="modalBack"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 빌드 설정（build_html.py が値を入れます） =====
+   STORES_URL / TICKET_URL : STORES 상품 페이지（12강 / 添削チケット4回）
+   MEMBER_BUILD : true = 구매자판（全12課・音声 내장）, false = 体験版（1〜2課）
+   AUDIO_SRC    : 음성 경로（体験版は 잘라낸 trial 音声, 구매자판은 내장）
+   AUDIO_B64    : 구매자판에서만 채우는 base64（読み込み時に Blob → objectURL） */
+const STORES_URL = "https://levelupkwithmiaessem.stores.jp/items/6b1a45712bdf9943bc1ed88b";
+const TICKET_URL = "https://levelupkwithmiaessem.stores.jp/items/6b1a4616b13d1b2d81a56a88";
+const MEMBER_BUILD = false;
+const TRIAL_BUILD = true;
+const PREVIEW_ENABLED = false;           /* 制作者プレビューは公開ファイルに残さない */
+const HOME_URL = "https://miae-design.github.io/levelupk/app/index.html#/home";
+const LINE_URL = "https://line.me/R/ti/p/@256venqk";
+const AUDIO_SRC = "audio/trial-78f0025f.m4a";
+const AUDIO_B64 = "";
+function storesReady() { return /^https?:\/\//.test(STORES_URL); }
+
+/* 구매자 파일: 2.9MB base64 를 data URI 로 그대로 쓰면 iOS Safari 에서 로딩에
+   실패하는 사례가 있어, 로드 시 Blob → objectURL 로 바꿔 재생한다. */
+const AUDIO_URL = (function () {
+  if (!AUDIO_B64) return AUDIO_SRC;
+  try {
+    const bin = atob(AUDIO_B64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "audio/mp4" }));
+  } catch (e) {
+    return "data:audio/mp4;base64," + AUDIO_B64;   /* Blob が使えない環境の保険 */
+  }
+})();
+
+/* ===== 入場コード（公開ファイルでは未使用） ===== */
+const TEST_GATE_ENABLED = false;
+const TEST_GATE_CODE = "";
+
+const LESSONS = [{"id":"t01","num":1,"emoji":"✈️","free":true,"titleJa":"空港・入国審査","titleKo":"공항 · 입국심사","titleEn":"Airport & Immigration","sceneJa":"到着ロビー → 入国審査 → 荷物受取 → 空港鉄道","sceneEn":"Arrivals hall → immigration → baggage claim → airport rail","mission":{"ko":"관광하러 왔어요.","pr":"관광하러 와써요","ja":"観光で来ました。","en":"I'm here for sightseeing.","tone":"→"},"tipJa":"入国審査では「관광（観光）」か「비즈니스（ビジネス）」かを聞かれます。パスポートはすぐ出せるように手元へ。空港鉄道・バスはT-moneyカードがあると乗り換えがラクです。","tipEn":"At immigration you'll be asked whether you are here for 관광 (tourism) or 비즈니스 (business). Keep your passport within reach. A T-money card makes the airport rail and buses easy to transfer with.","patterns":[{"ko":"여권 여기 있습니다.","pr":"여꿘 여기 읻씀니다","ja":"パスポートはこちらです。","en":"Here is my passport.","tone":"→"},{"ko":"일주일 머물 거예요.","pr":"일쭈일 머물 꺼예요","ja":"一週間滞在します。","en":"I'll stay for a week.","tone":"→"},{"ko":"짐 찾는 곳이 어디예요?","pr":"짐 찬는 고시 어디예요","ja":"荷物を受け取る場所はどこですか？","en":"Where do I pick up my luggage?","tone":"↗"},{"ko":"티머니 카드는 어디서 사요?","pr":"티머니 카드는 어디서 사요","ja":"T-moneyカードはどこで買えますか？","en":"Where can I buy a T-money card?","tone":"↗"}],"dialogue":[{"sp":"A","ko":"안녕하세요? 관광하러 왔어요.","pr":"안녕하세요? 관광하러 와써요","ja":"こんにちは。観光で来ました。","en":"Hello! I'm here for sightseeing.","tone":"→","toneMid":"↗"},{"sp":"B","ko":"여권 좀 보여 주세요.","pr":"여꿘 좀 보여 주세요","ja":"パスポートを見せてください。","en":"Your passport, please.","tone":"↘"},{"sp":"A","ko":"네, 여기 있습니다. 일주일 머물 거예요.","pr":"네, 여기 읻씀니다. 일쭈일 머물 꺼예요","ja":"はい、こちらです。一週間滞在します。","en":"Here you are. I'll stay for a week.","tone":"→"},{"sp":"B","ko":"숙소는 어디세요?","pr":"숙쏘는 어디세요","ja":"滞在先はどちらですか？","en":"Where are you staying?","tone":"↗"},{"sp":"A","ko":"서울역 근처 호텔이에요. 짐은 어디서 찾아요?","pr":"서울력 근처 호테리에요. 지믄 어디서 차자요","ja":"ソウル駅近くのホテルです。荷物はどこで受け取りますか？","en":"A hotel near Seoul Station. Where do I collect my luggage?","tone":"↗"}],"cloze":{"q":"「観光で来ました」と伝えるとき、空欄に入るのは？","qEn":"Which word goes in the blank to say “I came here for sightseeing”?","sentence":"관광하러 ______.","options":["왔어요","갔어요","샀어요","봤어요"],"answer":0,"explain":"「〜しに来ました」は「-(으)러 왔어요」。「관광하러」＋来るの過去形「왔어요」をセットで覚えましょう。","explainEn":"“I came here to …” is -(으)러 왔어요. Learn 관광하러 together with 왔어요 (came) as one pair."},"scramble":{"ja":"荷物を受け取る場所はどこですか？","en":"Where do I pick up my luggage?","words":["짐","찾는","곳이","어디예요?"]},"writing":{"prompt":"旅行の目的と、何日間滞在するかを書いてみましょう。","promptEn":"Write why you came on this trip and how many days you'll stay.","model":[{"ko":"관광하러 왔어요. 3일 머물 거예요.","ja":"観光で来ました。3日間滞在します。","en":"I'm here for sightseeing. I'll stay three days."},{"ko":"친구를 만나러 왔어요. 일주일 있을 거예요.","ja":"友だちに会いに来ました。1週間います。","en":"I came to meet a friend. I'll be here a week."}],"points":["「〜しに来ました」＝動詞の語幹＋「-(으)러 왔어요」","日数は「삼일（3日）」「일주일（1週間）」","滞在予定は「머물 거예요／있을 거예요」"],"pointsEn":["“I came here to …” = verb stem + -(으)러 왔어요","Days: 삼일 (3 days), 일주일 (one week)","Plans: 머물 거예요 / 있을 거예요"]},"cloze2":{"q":"「1週間滞在します」と言うとき、空欄に入るのは？","qEn":"Which word completes “I'll stay for a week”?","sentence":"일주일 ______ 거예요.","options":["머물","머물러","머물렀","머묾"],"answer":0,"explain":"「머물다（滞在する）」の語幹に「-ㄹ 거예요」が付いて「머물 거예요」。「머물러」は「머물다」＋「-러（〜しに）」，「머물렀」は過去形，「머묾」は名詞形なので、ここでは使えません。","explainEn":"The stem 머물- takes -ㄹ 거예요 to make 머물 거예요 (I will stay). 머물러 is 머물다 + -러 (“in order to”), which does not fit here."},"scramble2":{"ja":"T-moneyカードはどこで買えますか？","en":"Where can I buy a T-money card?","words":["티머니","카드는","어디서","사요?"]},"listening":[{"seg":"여권 좀 보여 주세요.","qJa":"入国審査で係員が言ったのは、どれですか？","qEn":"What did the officer say at immigration?","options":[{"ja":"パスポートを見せてください。","en":"Please show me your passport."},{"ja":"荷物をここに置いてください。","en":"Please put your luggage here."},{"ja":"こちらがパスポートです。","en":"Here is my passport."},{"ja":"どこに泊まりますか？","en":"Where are you staying?"}],"answer":0,"explainJa":"「여권」＝パスポート、「보여 주세요」＝見せてください。係員のセリフなので、自分が言うときは「여권 여기 있습니다.」です。","explainEn":"여권 = passport, 보여 주세요 = please show. This is the officer's line; you would answer with 여권 여기 있습니다."},{"seg":"숙소는 어디세요?","qJa":"「滞在先はどちらですか？」と聞かれたら、どう答えますか？","qEn":"You are asked 숙소는 어디세요? Which answer fits?","options":[{"ko":"서울역 근처 호텔이에요.","ja":"ソウル駅近くのホテルです。","en":"A hotel near Seoul Station."},{"ko":"일주일 머물 거예요.","ja":"1週間滞在します。","en":"I'll stay for a week."},{"ko":"여권 여기 있습니다.","ja":"パスポートはこちらです。","en":"Here is my passport."},{"ko":"티머니 카드는 어디서 사요?","ja":"T-moneyカードはどこで買えますか？","en":"Where can I buy a T-money card?"}],"answer":0,"explainJa":"「숙소（宿泊先）」を聞かれているので、泊まる場所を答えます。「서울역 근처 호텔이에요.」がぴったりです。","explainEn":"숙소 means your accommodation, so answer with where you are staying — 서울역 근처 호텔이에요. fits."}]},{"id":"t02","num":2,"emoji":"🚇","free":true,"titleJa":"地下鉄・タクシー・道案内","titleKo":"지하철 · 택시 · 길 묻기","titleEn":"Subway, Taxi & Directions","sceneJa":"駅の改札 → タクシー乗り場 → 目的地まで","sceneEn":"Ticket gate → taxi stand → getting to your destination","mission":{"ko":"여기서 세워 주세요.","pr":"여기서 세워 주세요","ja":"ここで止めてください。","en":"Please stop here.","tone":"→"},"tipJa":"地下鉄は出口番号が命。目的地の「○番出口」をメモしておくと迷いません。タクシーの深夜割増は22時から（23時〜2時は40%）。カード決済ができる車かどうかも、乗る前にひとこと確認を。","tipEn":"On the subway, the exit number is everything — note “Exit ○” for your destination and you won't get lost. Before you get into a taxi, ask about the late-night surcharge (from 22:00; 40% from 23:00 to 02:00) and whether the car takes cards.","patterns":[{"ko":"서울역까지 가 주세요.","pr":"서울력까지 가 주세요","ja":"ソウル駅まで行ってください。","en":"Please take me to Seoul Station.","tone":"→"},{"ko":"몇 번 출구로 나가요?","pr":"멷뻔 출구로 나가요","ja":"何番出口に出ればいいですか？","en":"Which exit should I take?","tone":"↗"},{"ko":"카드로 결제돼요?","pr":"카드로 결제돼요","ja":"カードで払えますか？","en":"Can I pay by card?","tone":"↗"},{"ko":"지하철 몇 호선이에요?","pr":"지하철 몇 호서니에요","ja":"地下鉄は何号線ですか？","en":"Which subway line is it?","tone":"↗"}],"dialogue":[{"sp":"A","ko":"저기요, 서울역까지 가 주세요.","pr":"저기요, 서울력까지 가 주세요","ja":"すみません、ソウル駅まで行ってください。","en":"Excuse me, please take me to Seoul Station.","tone":"→"},{"sp":"B","ko":"네, 어디서 세워 드릴까요?","pr":"네, 어디서 세워 드릴까요","ja":"はい、どちらで止めましょうか？","en":"Sure — where would you like me to stop?","tone":"↗"},{"sp":"A","ko":"역 앞에서 세워 주세요.","pr":"여가페서 세워 주세요","ja":"駅の前で止めてください。","en":"Please stop in front of the station.","tone":"→"},{"sp":"B","ko":"네, 알겠습니다.","pr":"네, 알겠씀니다","ja":"はい、かしこまりました。","en":"Certainly.","tone":"↘"},{"sp":"A","ko":"여기요, 카드로 결제돼요?","pr":"여기요, 카드로 결제돼요","ja":"これでお願いします。カードで払えますか？","en":"Here you go — can I pay by card?","tone":"↗"}],"cloze":{"q":"「ここで止めてください」とタクシーで言うとき、空欄に入るのは？","qEn":"Which word completes “Please stop here” in a taxi?","sentence":"여기서 ______ 주세요.","options":["세워","사워","서워","써워"],"answer":0,"explain":"「（車を）止める」は「세우다」。「-아/어 주세요」を付けて「세워 주세요」＝止めてください。タクシーでそのまま使えます。","explainEn":"The verb for stopping a car is 세우다. With -아/어 주세요 it becomes 세워 주세요, “please stop” — you can use it in a taxi as it is."},"scramble":{"ja":"何番出口に出ればいいですか？","en":"Which exit should I take?","words":["몇","번","출구로","나가요?"]},"writing":{"prompt":"行きたい場所と、降りたい場所を書いてみましょう。","promptEn":"Write where you want to go and where you want to get out.","model":[{"ko":"명동까지 가 주세요. 입구에서 세워 주세요.","ja":"明洞まで行ってください。入口で止めてください。","en":"Please take me to Myeongdong. Please stop at the entrance."},{"ko":"지하철 몇 번 출구로 나가요?","ja":"地下鉄は何番出口に出ればいいですか？","en":"Which exit should I take from the subway?"}],"points":["目的地＋「까지 가 주세요」","降りる場所＋「에서 세워 주세요」","出口は「몇 번 출구」"],"pointsEn":["Destination + 까지 가 주세요","Get-out point + 에서 세워 주세요","Exit: 몇 번 출구"]},"cloze2":{"q":"「カードで払えますか？」と言うとき、空欄に入るのは？","qEn":"Which word completes “Can I pay by card?”","sentence":"카드로 ______돼요?","options":["결제","동전","현금","영수증"],"answer":0,"explain":"「결제되다（決済できる）」で「카드로 결제돼요?」。「동전」は小銭、「현금」は現金、「영수증」はレシートです。","explainEn":"결제되다 means “to be payable”, so 카드로 결제돼요? works. 동전 is coins, 현금 is cash, 영수증 is a receipt."},"scramble2":{"ja":"ソウル駅まで行ってください。","en":"Please take me to Seoul Station.","words":["서울역까지","가","주세요."]},"listening":[{"seg":"네, 알겠습니다.","qJa":"運転手が「네, 알겠습니다.」と答えました。意味はどれですか？","qEn":"The driver answers 네, 알겠습니다. What does it mean?","options":[{"ja":"はい、かしこまりました。","en":"Certainly."},{"ja":"いいえ、わかりません。","en":"No, I don't understand."},{"ja":"ここで止めてください。","en":"Please stop here."},{"ja":"カードで払えますか？","en":"Can I pay by card?"}],"answer":0,"explainJa":"「네」＝はい、「알겠습니다」＝わかりました。行き先を理解した、という返事です。降りたい場所は「역 앞에서 세워 주세요.」と伝えます。","explainEn":"네 = yes, 알겠습니다 = understood — the driver has understood where to go. Tell him where to stop with 역 앞에서 세워 주세요."},{"seg":"네, 어디서 세워 드릴까요?","qJa":"「どちらで止めましょうか」と聞かれました。何と言いますか？","qEn":"The driver asks where you would like to stop. What do you say?","options":[{"ko":"역 앞에서 세워 주세요.","ja":"駅の前で止めてください。","en":"Please stop in front of the station."},{"ko":"서울역까지 가 주세요.","ja":"ソウル駅まで行ってください。","en":"To Seoul Station, please."},{"ko":"카드로 결제돼요?","ja":"カードで払えますか？","en":"Can I pay by card?"},{"ko":"몇 번 출구로 나가요?","ja":"何番出口に出ればいいですか？","en":"Which exit should I take?"}],"answer":0,"explainJa":"「어디서 세워 드릴까요?」＝「どちらで止めましょうか」。止めてほしい場所を「역 앞에서 세워 주세요.」と答えます。","explainEn":"어디서 세워 드릴까요? means “where shall I stop?” Answer with the place: 역 앞에서 세워 주세요."}]},{"id":"t03","num":3,"emoji":"🏨","free":false,"titleJa":"ホテルチェックイン","titleKo":"호텔 체크인","titleEn":"Hotel Check-in","sceneJa":"フロント → 荷物預け → Wi-Fi・朝食の確認","sceneEn":"Front desk → luggage storage → Wi-Fi & breakfast","teaserJa":"予約しています。","teaserEn":"I have a reservation.","teaserList":["チェックインしたいです。","荷物を預かってもらえますか？"],"teaserListEn":["I'd like to check in.","Could you keep my luggage?"]},{"id":"t04","num":4,"emoji":"🏪","free":false,"titleJa":"コンビニ・マート・屋台","titleKo":"편의점 · 마트 · 길거리 음식","titleEn":"Convenience Store, Mart & Street Food","sceneJa":"レジ → お弁当を温める → 袋 → 屋台","sceneEn":"Checkout counter → heating a lunch box → a bag → street food","teaserJa":"温めてください。","teaserEn":"Please heat it up.","teaserList":["これを温めてください。","袋をもらえますか？"],"teaserListEn":["Please heat this up.","I need a bag."]},{"id":"t05","num":5,"emoji":"☕","free":false,"titleJa":"カフェ・デザート","titleKo":"카페 · 디저트","titleEn":"Cafés & Desserts","sceneJa":"注文 → 呼び出しベル → 席 → レシート","sceneEn":"Order → buzzer → seat → receipt","teaserJa":"アイスアメリカーノを1杯ください。","teaserEn":"One iced Americano, please.","teaserList":["店内で食べていきます。","持ち帰りでお願いします。"],"teaserListEn":["I'll eat here.","To go, please."]},{"id":"t06","num":6,"emoji":"🍽️","free":false,"titleJa":"食堂・韓国料理での注文","titleKo":"식당 · 한국 음식 주문","titleEn":"Korean Restaurants & Ordering","sceneJa":"席につく → 注文 → おかわり → 会計","sceneEn":"Sit down → order → refills → pay","teaserJa":"辛くしないでください。","teaserEn":"Not spicy, please.","teaserList":["おすすめメニューは何ですか？","これを2つください。"],"teaserListEn":["What do you recommend?","Two of these, please."]},{"id":"t07","num":7,"emoji":"💄","free":false,"titleJa":"オリーブヤング・美容・スキンケア","titleKo":"올리브영 · 뷰티 · 스킨케어","titleEn":"Olive Young, Beauty & Skincare","sceneJa":"入店 → おすすめを聞く → テスター → 会計","sceneEn":"Walk in → ask for a recommendation → tester → checkout","teaserJa":"最近人気のものをおすすめしてください。","teaserEn":"Please recommend something popular these days.","teaserList":["敏感肌でも大丈夫ですか？","テスターで試してもいいですか？"],"teaserListEn":["Is this okay for sensitive skin?","May I try a tester?"]},{"id":"t08","num":8,"emoji":"🛍️","free":false,"titleJa":"ショッピング・免税・お会計","titleKo":"쇼핑 · 면세 · 결제","titleEn":"Shopping, Tax-Free & Checkout","sceneJa":"値段を聞く → 試着 → 免税カウンター → 袋","sceneEn":"Asking prices → trying on → tax-free counter → bag","teaserJa":"別のサイズはありますか？","teaserEn":"Do you have another size?","teaserList":["試着してもいいですか？","免税できますか？"],"teaserListEn":["May I try it on?","Is tax-free available?"]},{"id":"t09","num":9,"emoji":"📸","free":false,"titleJa":"写真・観光スポット","titleKo":"사진 · 관광지","titleEn":"Photos & Sightseeing Spots","sceneJa":"入場 → 写真をお願い → 営業時間 → 近くの食堂","sceneEn":"Enter → ask for a photo → opening hours → a nearby restaurant","teaserJa":"写真を撮っていただけますか？","teaserEn":"Could you take a photo for me?","teaserList":["何時までやっていますか？","ここで写真を撮ってもいいですか？"],"teaserListEn":["What time are you open until?","May I take photos here?"]},{"id":"t10","num":10,"emoji":"🚆","free":false,"titleJa":"KTX・地方移動・ロッカー","titleKo":"KTX · 지방 이동 · 물품 보관함","titleEn":"KTX, Intercity Travel & Lockers","sceneJa":"駅の窓口 → ホーム → ロッカー → 車内","sceneEn":"Ticket counter → platform → locker → on board","teaserJa":"釜山行きの切符を1枚ください。","teaserEn":"One ticket to Busan, please.","teaserList":["何番ホームですか？","荷物ロッカーはどこにありますか？"],"teaserListEn":["Which platform is it?","Where are the lockers?"]},{"id":"t11","num":11,"emoji":"💊","free":false,"titleJa":"薬局・体調・困ったとき","titleKo":"약국 · 긴급 상황","titleEn":"Pharmacy, Feeling Unwell & Trouble","sceneJa":"薬局 → 症状を伝える → 飲み方 → 紛失・道に迷う","sceneEn":"Pharmacy → describing symptoms → how to take it → lost items & getting lost","teaserJa":"風邪薬はありますか？","teaserEn":"Do you have cold medicine?","teaserList":["お腹が痛いです。","この薬は1日に何回飲みますか？"],"teaserListEn":["My stomach hurts.","How many times a day do I take this medicine?"]},{"id":"t12","num":12,"emoji":"💬","free":false,"titleJa":"現地の人とのひとこと会話","titleKo":"현지인과의 스몰토크","titleEn":"A Few Words with Local People","sceneJa":"屋台 → ひとこと交わす → お礼 → また来たい","sceneEn":"Street stall → a quick chat → thanks → I'd love to come back","teaserJa":"いいえ、ほんの少ししか話せません。","teaserEn":"No, I can only speak a very little bit.","teaserList":["本当においしいです！","これは何ですか？"],"teaserListEn":["It's really delicious!","What is this?"]}];
+const AUDIO_MAP = {"관광하러 왔어요.":{"f":"audio/trial-78f0025f.m4a","s":0.0,"e":4.23,"voice":"A"},"여권 여기 있습니다.":{"f":"audio/trial-78f0025f.m4a","s":4.58,"e":8.765,"voice":"A"},"일주일 머물 거예요.":{"f":"audio/trial-78f0025f.m4a","s":9.115,"e":12.95,"voice":"A"},"짐 찾는 곳이 어디예요?":{"f":"audio/trial-78f0025f.m4a","s":13.3,"e":18.87,"voice":"A"},"티머니 카드는 어디서 사요?":{"f":"audio/trial-78f0025f.m4a","s":19.22,"e":24.17,"voice":"A"},"안녕하세요? 관광하러 왔어요.":{"f":"audio/trial-78f0025f.m4a","s":24.52,"e":30.6,"voice":"A"},"여권 좀 보여 주세요.":{"f":"audio/trial-78f0025f.m4a","s":30.95,"e":34.5,"voice":"A"},"네, 여기 있습니다. 일주일 머물 거예요.":{"f":"audio/trial-78f0025f.m4a","s":34.85,"e":43.515,"voice":"A"},"숙소는 어디세요?":{"f":"audio/trial-78f0025f.m4a","s":43.865,"e":47.195,"voice":"A"},"서울역 근처 호텔이에요. 짐은 어디서 찾아요?":{"f":"audio/trial-78f0025f.m4a","s":47.545,"e":56.285,"voice":"A"},"여기서 세워 주세요.":{"f":"audio/trial-78f0025f.m4a","s":56.635,"e":60.475,"voice":"A"},"서울역까지 가 주세요.":{"f":"audio/trial-78f0025f.m4a","s":60.825,"e":65.995,"voice":"A"},"몇 번 출구로 나가요?":{"f":"audio/trial-78f0025f.m4a","s":66.345,"e":70.605,"voice":"A"},"카드로 결제돼요?":{"f":"audio/trial-78f0025f.m4a","s":70.955,"e":74.44,"voice":"A"},"지하철 몇 호선이에요?":{"f":"audio/trial-78f0025f.m4a","s":74.79,"e":79.47,"voice":"A"},"저기요, 서울역까지 가 주세요.":{"f":"audio/trial-78f0025f.m4a","s":79.82,"e":85.125,"voice":"A"},"네, 어디서 세워 드릴까요?":{"f":"audio/trial-78f0025f.m4a","s":85.475,"e":91.62,"voice":"A"},"역 앞에서 세워 주세요.":{"f":"audio/trial-78f0025f.m4a","s":91.97,"e":95.465,"voice":"A"},"네, 알겠습니다.":{"f":"audio/trial-78f0025f.m4a","s":95.815,"e":100.19,"voice":"A"},"여기요, 카드로 결제돼요?":{"f":"audio/trial-78f0025f.m4a","s":100.54,"e":106.66,"voice":"A"}};
+
+/* ===== 表示言語（日本語 / English） ===== */
+const I18N = {
+  ja: {
+    docTitle: "旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem",
+    appName: "✈️ 旅の韓国語会話スタジオ",
+    heroSub: "空港から薬局まで、<b>旅でそのまま使える12の場面</b>。ネイティブ音声で聴いて、声に出して、クイズで定着。",
+    authorsLine: "著者：李 美愛（ミエ先生）・李 銅錫（ドン先生）",
+    pillFree: "1〜2課 無料体験",
+    pillPaid: "3〜12課 有料版",
+    pillAll: "全12課・音声つき",
+    pillMember: "✅ 全12課 購入者版",
+    priceLine: "全12課 ¥1,480（税込）",
+    priceLineFull: "全12課 ¥1,980（税込）",
+    launchBanner: "🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）",
+    statStreak: "🔥 連続学習",
+    statDone: "✅ 完了した課",
+    statReview: "🔁 復習リスト",
+    dayUnit: "{n}日",
+    dayUnit1: "1日",
+    tabAll: "すべて ({n})",
+    tabFree: "🌱 無料体験 (1〜2課)",
+    tabPaid: "🔒 有料版 (3〜12課)",
+    tabReview: "🔁 復習リスト",
+    tabAllShort: "すべて",
+    tabFreeShort: "無料",
+    tabPaidShort: "有料",
+    tabReviewShort: "復習",
+    lessonNo: "第{n}課",
+    badgeFree: "無料体験",
+    badgePaidLocked: "🔒 購入者限定",
+    badgePaid: "有料版",
+    badgeDone: "✅ 完了",
+    badgeReview: "🔁 復習",
+    emptyReview: "🔁 まだ復習リストは空です。<br>クイズで間違えた課がここに集まります。",
+    devbar: "🔍 <b>制作者プレビュー中</b>：全12課が開いています（学習者には表示されません）",
+    devToggle: "🔍 制作者プレビュー（全レッスン解除）",
+    devToggleOn: "🔍 制作者プレビュー中（押すと通常表示に戻す）",
+    footLine1: "© Level Up K with MiAe Ssem ／ セボメ韓国語教室",
+    footAudio: "音声：先生（大人）と子どもの声（各1回）／ 全12課・各10文",
+    footAudioTrial: "音声：先生（大人）と子どもの声（各1回）／ 無料体験は1〜2課（20フレーズ）",
+    homeLink: "▶ ホームページへ",
+    gateTitle: "🎙️ 旅の韓国語会話スタジオ",
+    gateSub: "4桁の入場コードを入力してください。",
+    gateEnter: "入る",
+    gateNote: "コードは先生からお渡ししています。",
+    gateErr: "コードが違います。もう一度お試しください。",
+    gateAria: "4桁の入場コード",
+    modalTitle: "🔒 3〜12課は購入者限定です",
+    modalKo: "有料版・全12課フルセット",
+    modalBody: "1〜2課（空港・交通）は無料でお試しいただけます。3〜12課では、ホテル・コンビニ・カフェ・食堂・コスメ・ショッピング・観光・KTX・薬局・スモールトークの10場面を、音声・発音ヒント・会話・クイズつきで学べます。",
+    purchaseFlow: "購入の流れ",
+    buyStep1: "STORESの商品ページでお支払い",
+    buyStep2: "ご購入後、購入完了画面かご注文確認メールのダウンロードボタンから、全12課のファイルをお受け取りください",
+    buyStep3: "保存したファイルをブラウザで開くと、3〜12課がすべて使えます",
+    ctaStore: "🛒 STORESで購入する",
+    storePreparing: "🏠 販売ページ準備中（ホームページへ）",
+    storeNote: "販売ページの準備ができ次第、こちらからご購入いただけます。",
+    devNote: "制作者メモ：このファイルの STORES_URL（const STORES_URL）を、STORESの商品ページURLに差し替えてください。",
+    toFree: "🌱 まずは無料の1〜2課を試す",
+    close: "閉じる",
+    lockBadge: "🔒 購入者限定レッスン",
+    lockWhat: "この課で学ぶこと",
+    lockLi1: "ネイティブ音声の5文（ミッション＋パターン）",
+    lockLi2: "旅の会話 5行（やりとり）＋通し音声・ロールプレイ",
+    lockLi3: "発音ヒント（連音）と抑揚の矢印",
+    lockLi4: "穴埋め・語順クイズ＋復習リスト",
+    lockTeaserLabel: "この課のひとこと（日本語）",
+    lockCta: "🔓 有料版（3〜12課）を購入してひらく",
+    lockFree: "🌱 無料の1〜2課を試す",
+    lockNoteReady: "1〜2課（空港・交通）は無料でご利用いただけます。<br>3〜12課はSTORESにて販売中です。",
+    lockNotePrep: "1〜2課（空港・交通）は無料でご利用いただけます。<br>3〜12課は有料版です（販売ページ準備中）。",
+    tabAria: "レッスン絞り込み",
+    stepAria: "学習ステップ",
+    bgSummary: "📥 保存と使い方（はじめての方へ）",
+    bgTitle: "このファイル1つで、全12課と音声がすべて使えます。",
+    bg1: "<b>保存</b>：このHTMLファイルを、パソコンならデスクトップや書類フォルダへ、iPhoneなら「ファイル」Appへ、Androidなら「Files」またはダウンロードフォルダへ保存してください。",
+    bg2: "<b>開く</b>：保存したファイルをお使いのブラウザ（Safari／Chrome）で開きます。iPhoneは「ファイル」Appでファイルをタップ → 右上の共有 →「Safariで開く」、Androidは「Files」または「ダウンロード」でファイルをタップ →「Chrome」で開く（HTMLビューアではなくChromeを選択）のが確実です。",
+    bg3: "<b>オフラインOK</b>：音声（全120フレーズ分）はこのファイルに内蔵されています。機内モードやWi-Fiなしでも再生できます。各フレーズは、大人の声（先生）で1回、子どもの声で1回、続けて流れます。",
+    bg4: "<b>進め方</b>：週1回・12週でひととおり。1課は「フレーズ→会話→クイズ→書く」の4ステップです。",
+    bgNote: "発音チェック（🎤）はブラウザの音声認識を使います。マイクの使用を許可してください。ファイルを直接開いたときなど音声認識が使えない場合は、自分の声を録音して聴き比べられます。本ファイルの再配布・転載はご遠慮ください。ご購入・ご利用に関するお問合せは公式LINE（@256venqk）まで。",
+    step1: "1. フレーズ",
+    step2: "2. 会話",
+    step3: "3. クイズ",
+    step4: "4. 書く",
+    step4Full: "4. 書く・添削",
+    stepBack: "← 前のステップ",
+    stepNextTo: "次へ：{label} →",
+    finishBtn: "✅ この課を完了して一覧へ戻る",
+    nextLesson: "次の第{n}課へ進む →",
+    lessonDoneToast: "✅ 第{n}課を完了しました",
+    undoDone: "完了を取り消す",
+    missionLabel: "🎯 第{n}課 {title} ／ まずはこのひとこと",
+    missionPlay: "▶ ネイティブ音声を聴く",
+    pronBtn: "🎤 発音チェック",
+    prBoth: "どちらでも通じます",
+    speedSlow: "🐢 0.8倍（ゆっくり）",
+    speedNormal: "▶ 1.0倍（ふつう）",
+    prOn: "📝 発音ヒント表示",
+    prOff: "📝 発音ヒント非表示",
+    prosody: "オレンジの矢印は文の終わりの抑揚（↗上げる・↘下げる）。［　］は実際の発音（連音）です。",
+    patternsTitle: "🗣️ そのまま使えるフレーズ",
+    countPhrases: "{n}フレーズ",
+    saidDone: "✓ 言えた",
+    saidTodo: "🗣️ 言えた",
+    playAria: "音声を聴く",
+    fullDlg: "🎧 会話を最初から通しで聴く",
+    fullDlgStop: "⏹ 通しで聴くのを止める",
+    subBoth: "韓国語＋日本語",
+    subKo: "韓国語だけ",
+    subJa: "日本語だけ（練習）",
+    roleB: "🎭 私がB役（現地の人）",
+    shadow: "🔁 3回シャドーイング",
+    shadowNote: "音声のすぐ後を追いかけて声に出しましょう",
+    shadowHow: "🎧 使い方：再生すると音声が流れます。ポーズの間に声に出してマネしてみましょう（3回自動リピート）",
+    shadowStart: "🔁 3回シャドーイング開始",
+    shadowStop: "⏹ 停止",
+    shadowPlaying: "{r}/3回目 再生中… 声に出して練習！",
+    shadowDone: "🎉 3回完了！おつかれさまでした",
+    times: "{n}回",
+    quiz1: "1. 穴うめ（日本語 → 韓国語）",
+    quiz2: "2. 穴うめ（日本語 → 韓国語）",
+    quiz3: "3. 語順を組み立てる",
+    quiz4: "4. 語順を組み立てる",
+    quiz5: "5. リスニング（意味を選ぶ）",
+    quiz6: "6. リスニング（場面に合うひとこと）",
+    listenPlay: "🔊 聴く",
+    listenNote: "音声を聴いてから答えてください",
+    quizScore: "この課のクイズ：{ok} / {n} 正解",
+    quizScoreBad: "・まちがい {n}問（復習タブに入ります）",
+    quizScoreAll: "・全問正解！",
+    quizScoreTodo: "・まだ解いていない問題があります",
+    tileHint: "下の単語を順番にタップ",
+    retry: "↺ やり直す",
+    check: "答え合わせ",
+    correct: "🎉 正解です！ ",
+    wrong: "💡 復習リストに入れました。 ",
+    scrambleOk: "👏 ぴったりです！ ",
+    scrambleErr: "もう一度どうぞ。 ",
+    writeTitle: "✍️ 今日のひとこと作文",
+    writeKicker: "韓国語で1〜2文（100文字以内）",
+    writePh: "例：",
+    modelHide: "▲ 模範解答・ポイントを閉じる",
+    modelShow: "💡 模範解答・ポイントを見る",
+    modelHead: "模範解答",
+    pointsHead: "チェックポイント",
+    lineBtn: "💬 LINEで先生に添削してもらう",
+    lineNote: "作文をコピーして公式LINE（@256venqk）を開きます。貼り付けて送ってください。<br>※ 購入者特典として全12課を通じて1回無料添削（1〜2文・100文字以内）をご利用いただけます。2回目以降はLINE作文添削チケット（{p}）をご利用ください。",
+    ticketLink: "🎫 添削チケット（{p}）を見る",
+    ticketPriceSale: "4回 <b>¥1,480</b>（<s>¥1,980</s>・12月31日まで）",
+    ticketPriceFull: "4回 ¥1,980",
+    trialEditTitle: "✍️ 添削は有料版（購入者）の特典です",
+    trialEditNote: "有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内）をご利用いただけます。",
+    trialBuyBtn: "🔓 有料版（全12課）を購入する",
+    trialTicketBtn: "🎫 添削チケット（{p}）を見る",
+    tipHead: "💡 旅のひとことメモ",
+    doneBtn: "🎉 この課を完了にする",
+    doneOn: "✅ この課は完了（もう一度押すと解除）",
+    homeBtn: "🏠 Level Up K ホームページ",
+    lineAsk: "💬 購入・レッスン予約 LINE（@256venqk）",
+    prev: "← 第{n}課 {title}",
+    next: "第{n}課 {title} →",
+    pronUnsupported: "この画面ではブラウザの音声認識（マイク）を使えません。音声を聴いて、声に出して練習してみましょう。",
+    pronRecNote: "音声認識が使えないときは、自分の声を録音して聴き比べられます。",
+    pronRecStart: "🎙️ 録音する",
+    pronRecStop: "■ 停止して聴く",
+    pronRecUnavailable: "この画面では録音も使えません。音声を聴いて、声に出して練習してみましょう。",
+    pronRecDenied: "マイクの使用が許可されませんでした。ブラウザの設定でこのページのマイクを許可してください。",
+    pronPreparing: "🎤 マイクを準備しています…",
+    pronStartFail: "音声認識を開始できませんでした。時間をおいてもう一度お試しください。",
+    pronListening: "🎤 聴いています… 韓国語で話してみてください",
+    pronHeard: "聞こえたことば：{t}",
+    pronNothing: "（聞き取れませんでした）",
+    pronOk: "ばっちり！完璧に伝わります。",
+    pronMid: "あと少し！「{w}」の部分をもう一度言ってみましょう。",
+    pronNg: "ゆっくりで大丈夫。まずは音声を聴いて、まねして言ってみましょう。",
+    pronErrDefault: "音声を聞き取れませんでした。マイクを確認してもう一度お試しください。",
+    pronErrMic: "マイクの使用が許可されていません。ブラウザの設定でこのページのマイクを許可してください。",
+    pronErrNoSpeech: "声が聞こえませんでした。マイクに近づいて、もう一度お試しください。",
+    pronErrStart: "マイクを開始できませんでした。もう一度ボタンを押してください。",
+    pronLegend: "🟢 緑＝よく合っている部分 ・ 🔴 赤＝もう一度練習する部分",
+    pronCharLabel: "文字ごと：",
+    pronPractice: "もう一度練習する部分：{w}",
+    pronListeningBtn: "🔴 聴き取り中… もう一度押すと終了",
+    pronMicActive: "🎙️ マイク作動中 — 今お話しください",
+    pronNotRecognized: "韓国語として認識されませんでした。ネイティブ音声をもう一度聴いてはっきり話してみるか、下の録音ボタンでご自身の発音を聴き比べてみてください。",
+    copied: "コピーしました。LINEに貼り付けて送ってください",
+    copyFail: "コピーできませんでした。作文を長押ししてコピーしてください",
+    audioError: "音声を読み込めませんでした。通信を確かめて、もう一度お試しください。",
+    lineMsgTitle: "【旅の韓国語会話スタジオ 添削希望】",
+    lineMsgLesson: "第{n}課 {title}",
+    lineMsgPrompt: "お題：{p}",
+    lineMsgMine: "私の韓国語：{w}",
+    lineMsgEmpty: "（まだ書いていません）",
+    lineMsgFooter: "※ お手すきのときに添削をお願いします。",
+    lineMsgBenefit: "[購入者特典・無料添削1回 / STORES注文番号：          ]",
+    lineMsgBenefitTicket: "（4回チケットをご利用の場合は、チケットの注文番号もご記入ください）",
+
+    /* ❓ 困ったとき・よくある質問（音声・マイク・保存） */
+    faqToggleOpen: "❓ 困ったとき・よくある質問（音声・マイク・保存）",
+    faqToggleClose: "▲ よくある質問を閉じる",
+    faqBtnShort: "❓ よくある質問",
+    faqTitle: "❓ 困ったとき・よくある質問",
+    faqLead: "音声・マイク・保存でお困りのときは、まずこちらをご確認ください。見出しをタップすると答えが開きます。",
+    faqQ1: "📱 iPhone・Androidでファイルが開かない・ボタンが押せない",
+    faqA1: "開くときは、プレビュー画面ではなくブラウザを使ってください。iPhoneは「ファイル」AppでこのHTMLファイルをタップし、右上の共有ボタンから<b>「Safariで開く」</b>を選びます。Androidは「Files」または「ダウンロード」でファイルをタップし、<b>「Chrome」で開く</b>を選んでください（HTMLビューアのままでは、ボタンも音声も動きません）。パソコンはChrome／Safari／Edgeにファイルをドラッグするか、右クリック →「このアプリケーションで開く」からブラウザを選びます。ブラウザで開くと、ボタンも音声も正しく動きます。",
+    faqQ2: "🔇 音が出ないとき",
+    faqA2: "iPhone の側面にあるマナーモード（消音）スイッチがオンになっていないか確認し、音量を上げてから、もう一度再生ボタン（▶）を押してください。",
+    faqQ3: "🎤 発音チェックが動かない・「認識されませんでした」と出るとき",
+    faqA3Member: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。その場合は、この画面の<b>「🎙️ 録音する」</b>ボタンでご自身の発音を録音し、ネイティブ音声と聴き比べてください。</li><li>2回目以降で、ボタンが<b>「🔴 聴き取り中…」</b>のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
+    faqA3Trial: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。無料体験版には録音機能がありません（購入者版では「🎙️ 録音する」で録音して聴き比べられます）。</li><li>2回目以降で、ボタンが「🔴 聴き取り中…」のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
+    faqQ4: "💻 MacBookでマイクを押すと右上に「Zoom ノート作成使用可能」と出るとき",
+    faqA4: "この教材の不具合ではなく、バックグラウンドで動いているZoomアプリがマイクの使用を検知して出しているお知らせです。Zoomを終了するか、Zoomの設定（一般／Notes）でマイク検知のお知らせをオフにすると表示されなくなります。",
+    faqQ5: "✈️ 機内・Wi-Fiなしでも聴けますか（オフライン再生）",
+    faqA5Member: "購入者版（travel-12k-member-v1.html）は、全12課の音声がファイルの中に入っています。保存したファイルを開けば、機内モードやWi-Fiのない場所でもそのまま再生できます。",
+    faqA5Trial: "無料体験版は、ページと一緒に1〜2課（20フレーズ）の音声を読み込みます。ページを開いたままなら、そのまま聴き続けられます。全12課の音声は購入者版に内蔵されています。",
+    faqQ6: "✍️ 作文の添削と、レッスン予約の連絡先",
+    faqA6Trial: "添削は有料版（購入者）の特典です。有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内）をご利用いただけます。ご購入・レッスン予約のお問合せは、フッターの公式LINE（@256venqk）へお願いします。",
+    faqA6: "作文の添削は、各課の「4. 書く」タブからお願いできます（購入者特典で1回無料、または添削チケット4回）。ご購入・レッスン予約に関するお問合せは、フッターの公式LINE（@256venqk）へお願いします。"
+
+  },
+  en: {
+    docTitle: "Travel Korean Conversation Studio | Level Up K with MiAe Ssem",
+    appName: "✈️ Travel Korean Conversation Studio",
+    heroSub: "From the airport to the pharmacy — <b>12 scenes you can use on your trip</b>. Listen to native audio, say it out loud, and make it stick with quizzes.",
+    authorsLine: "Authors: MiAe Lee (MiAe Ssem) & DongSeok Lee (Dong Ssem)",
+    pillFree: "Lessons 1–2 · Free preview",
+    pillPaid: "Lessons 3–12 · Paid lessons",
+    pillAll: "All 12 lessons · with audio",
+    pillMember: "✅ All 12 lessons · buyer edition",
+    priceLine: "All 12 lessons ¥1,480 (incl. tax)",
+    priceLineFull: "All 12 lessons ¥1,980 (incl. tax)",
+    launchBanner: "🎉 Launch Special until Dec 31: ¥1,480 (Reg. ¥1,980 · ¥500 OFF)",
+    statStreak: "🔥 Study streak",
+    statDone: "✅ Lessons done",
+    statReview: "🔁 Review list",
+    dayUnit: "{n} days",
+    dayUnit1: "1 day",
+    tabAll: "All ({n})",
+    tabFree: "🌱 Free preview (1–2)",
+    tabPaid: "🔒 Paid lessons (3–12)",
+    tabReview: "🔁 Review list",
+    tabAllShort: "All",
+    tabFreeShort: "Free",
+    tabPaidShort: "Paid",
+    tabReviewShort: "Review",
+    lessonNo: "Lesson {n}",
+    badgeFree: "Free",
+    badgePaidLocked: "🔒 Paid lessons",
+    badgePaid: "Paid lessons",
+    badgeDone: "✅ Done",
+    badgeReview: "🔁 Review",
+    emptyReview: "🔁 Your review list is empty.<br>Lessons where you miss a quiz show up here.",
+    devbar: "🔍 <b>Creator preview</b>: all 12 lessons are unlocked (learners never see this)",
+    devToggle: "🔍 Creator preview (unlock all lessons)",
+    devToggleOn: "🔍 Creator preview on (tap to return to normal)",
+    footLine1: "© Level Up K with MiAe Ssem / Sebome Korean Language Class",
+    footAudio: "Audio: adult (teacher) & child voice, once each / 12 lessons × 10 sentences",
+    footAudioTrial: "Audio: adult (teacher) & child voice, once each / free preview: lessons 1–2 (20 phrases)",
+    homeLink: "▶ Visit the website",
+    gateTitle: "🎙️ Travel Korean Conversation Studio",
+    gateSub: "Please enter the 4-digit access code.",
+    gateEnter: "Enter",
+    gateNote: "Your teacher gives you the code.",
+    gateErr: "That code isn't right. Please try again.",
+    gateAria: "4-digit access code",
+    modalTitle: "🔒 Lessons 3–12 are paid lessons",
+    modalKo: "Paid lessons · the full 12-lesson set",
+    modalBody: "Lessons 1–2 (airport and transport) are free to try. Lessons 3–12 cover hotels, convenience stores, cafés, restaurants, cosmetics, shopping, sightseeing, the KTX, the pharmacy and small talk — ten scenes with audio, pronunciation hints, dialogues and quizzes.",
+    purchaseFlow: "How to buy",
+    buyStep1: "Pay on the STORES product page",
+    buyStep2: "Right after purchase, download the full 12-lesson file from the order page or the confirmation email",
+    buyStep3: "Open the saved file in your browser and every lesson from 3 to 12 is unlocked",
+    ctaStore: "🛒 Buy on STORES",
+    storePreparing: "🏠 Shop page coming soon (visit the website)",
+    storeNote: "The shop page opens soon — from then on you can buy here.",
+    devNote: "Creator note: replace STORES_URL (const STORES_URL) in this file with your STORES product page URL.",
+    toFree: "🌱 Try the free lessons 1–2 first",
+    close: "Close",
+    lockBadge: "🔒 Paid lesson",
+    lockWhat: "What you'll learn",
+    lockLi1: "Five sentences with native audio (mission + patterns)",
+    lockLi2: "A five-line travel dialogue with full audio and role-play",
+    lockLi3: "Pronunciation hints (linking sounds) and intonation arrows",
+    lockLi4: "Fill-in-the-blank and word-order quizzes, plus a review list",
+    lockTeaserLabel: "This lesson's key phrase",
+    lockCta: "🔓 Get the paid lessons (3–12) to open them",
+    lockFree: "🌱 Try the free lessons 1–2",
+    lockNoteReady: "Lessons 1–2 (airport and transport) are free.<br>Lessons 3–12 are on sale on STORES.",
+    lockNotePrep: "Lessons 1–2 (airport and transport) are free.<br>Lessons 3–12 are the paid version (shop page coming soon).",
+    tabAria: "Filter lessons",
+    stepAria: "Study steps",
+    bgSummary: "📥 Saving and how to use (first time)",
+    bgTitle: "This one file contains all 12 lessons and every audio clip.",
+    bg1: "<b>Save</b>: keep this HTML file on your desktop or in your Documents folder (computer), in the Files app (iPhone), or in Files or the Downloads folder (Android).",
+    bg2: "<b>Open</b>: open the saved file in your browser (Safari / Chrome). On iPhone, tap the file, then Share → Open in Safari. On Android, tap the file in Files or Downloads → Open with Chrome (choose Chrome, not HTML Viewer).",
+    bg3: "<b>Works offline</b>: the audio for all 120 phrases is inside this file, so it plays in airplane mode or without Wi-Fi. Every phrase plays once in the adult (teacher) voice, then once in the child voice.",
+    bg4: "<b>How to study</b>: one lesson a week for 12 weeks. Each lesson has four steps: phrases → dialogue → quiz → writing.",
+    bgNote: "The pronunciation check (🎤) uses your browser's speech recognition, so please allow the microphone. Where speech recognition is unavailable — for example when the file is opened directly from storage — you can record your own voice and compare. Please do not redistribute this file. Purchase & support inquiries: official LINE (@256venqk).",
+    step1: "1. Phrases",
+    step2: "2. Dialogue",
+    step3: "3. Quiz",
+    step4: "4. Write",
+    step4Full: "4. Write",
+    stepBack: "← Back",
+    stepNextTo: "Next: {label} →",
+    finishBtn: "✅ Finish & Back to Lessons",
+    nextLesson: "Next: Lesson {n} →",
+    lessonDoneToast: "✅ Lesson {n} completed",
+    undoDone: "Mark as not done",
+    missionLabel: "🎯 Lesson {n} · {title} — start with this one line",
+    missionPlay: "▶ Play native audio",
+    pronBtn: "🎤 Pronunciation check",
+    prBoth: "both are fine",
+    speedSlow: "🐢 0.8× (slow)",
+    speedNormal: "▶ 1.0× (normal)",
+    prOn: "📝 Show pronunciation hints",
+    prOff: "📝 Hide pronunciation hints",
+    prosody: "The orange arrow shows the end-of-sentence pitch (↗ rise, ↘ fall). [ ] shows how it actually sounds (linking).",
+    patternsTitle: "🗣️ Phrases you can use right away",
+    countPhrases: "{n} phrases",
+    saidDone: "✓ Said it",
+    saidTodo: "🗣️ Said it",
+    playAria: "Play audio",
+    fullDlg: "🎧 Play the whole dialogue",
+    fullDlgStop: "⏹ Stop the full playback",
+    subBoth: "Korean + English",
+    subKo: "Korean only",
+    subJa: "English only (practice)",
+    roleB: "🎭 I'll play B (the local)",
+    shadow: "🔁 Shadowing ×3",
+    shadowNote: "Follow just behind the audio and speak out loud",
+    shadowHow: "🎧 How to use: Listen and repeat aloud during each pause (plays 3 times automatically).",
+    shadowStart: "🔁 Start shadowing ×3",
+    shadowStop: "⏹ Stop",
+    shadowPlaying: "Round {r}/3 — repeat aloud!",
+    shadowDone: "🎉 All 3 rounds done. Nice work!",
+    times: "{n}×",
+    quiz1: "1. Fill in the blank (English → Korean)",
+    quiz2: "2. Fill in the blank (English → Korean)",
+    quiz3: "3. Put the words in order",
+    quiz4: "4. Put the words in order",
+    quiz5: "5. Listening (choose the meaning)",
+    quiz6: "6. Listening (choose the right reply)",
+    listenPlay: "🔊 Listen",
+    listenNote: "Listen to the audio, then answer",
+    quizScore: "Quiz in this lesson: {ok} / {n} correct",
+    quizScoreBad: " · {n} to review (added to the Review tab)",
+    quizScoreAll: " · All correct!",
+    quizScoreTodo: " · Some questions are not answered yet",
+    tileHint: "Tap the words below in order",
+    retry: "↺ Start over",
+    check: "Check answer",
+    correct: "🎉 Correct! ",
+    wrong: "💡 Added to your review list. ",
+    scrambleOk: "👏 Perfect! ",
+    scrambleErr: "Try again. ",
+    writeTitle: "✍️ Today's one-line writing",
+    writeKicker: "One or two sentences in Korean (up to 100 characters)",
+    writePh: "e.g. ",
+    modelHide: "▲ Hide the model answer and tips",
+    modelShow: "💡 Show the model answer and tips",
+    modelHead: "Model answers",
+    pointsHead: "Checkpoints",
+    lineBtn: "💬 Ask the teacher for feedback on LINE",
+    lineNote: "Your writing is copied and the official LINE (@256venqk) opens. Just paste and send.<br>※ Buyer benefit: one free correction (1–2 sentences, up to 100 characters) across all 12 lessons. From the second time, please use the LINE writing correction ticket ({p}).",
+    ticketLink: "🎫 See the correction ticket ({p})",
+    ticketPriceSale: "4 uses <b>¥1,480</b> (<s>¥1,980</s>, through Dec 31)",
+    ticketPriceFull: "4 uses ¥1,980",
+    trialEditTitle: "✍️ Feedback is a buyer benefit of the paid edition",
+    trialEditNote: "The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters).",
+    trialBuyBtn: "🔓 Buy the paid edition (all 12 lessons)",
+    trialTicketBtn: "🎫 Correction ticket ({p})",
+
+    tipHead: "💡 Travel tip",
+    doneBtn: "🎉 Mark this lesson as done",
+    doneOn: "✅ Lesson complete (tap again to undo)",
+    homeBtn: "🏠 Level Up K website",
+    lineAsk: "💬 Purchase & lesson booking (@256venqk)",
+    prev: "← Lesson {n} · {title}",
+    next: "Lesson {n} · {title} →",
+    pronUnsupported: "Speech recognition (the microphone) can't run on this screen. Listen to the audio and practise saying it out loud.",
+    pronRecNote: "Where speech recognition isn't available, you can record your own voice and compare it with the audio.",
+    pronRecStart: "🎙️ Record",
+    pronRecStop: "■ Stop and listen",
+    pronRecUnavailable: "Recording isn't available on this screen either. Listen to the audio and practise saying it out loud.",
+    pronRecDenied: "Microphone access wasn't allowed. Please allow the microphone for this page in your browser settings.",
+    pronPreparing: "🎤 Getting the microphone ready…",
+    pronStartFail: "Couldn't start speech recognition. Please try again in a moment.",
+    pronListening: "🎤 Listening… say it in Korean",
+    pronHeard: "I heard: {t}",
+    pronNothing: "(nothing heard)",
+    pronOk: "Perfect! That comes across clearly.",
+    pronMid: "Almost! Try “{w}” once more.",
+    pronNg: "Take it slowly. Listen to the audio first, then copy it.",
+    pronErrDefault: "I couldn't hear you. Check your microphone and try again.",
+    pronErrMic: "Microphone access isn't allowed. Please allow the microphone for this page in your browser settings.",
+    pronErrNoSpeech: "I didn't hear a voice. Move closer to the microphone and try again.",
+    pronErrStart: "Couldn't start the microphone. Please press the button again.",
+    pronLegend: "🟢 Green = matched well · 🔴 Red = practice again",
+    pronCharLabel: "Letter by letter:",
+    pronPractice: "Practice again: {w}",
+    pronListeningBtn: "🔴 Listening… Tap again to stop",
+    pronMicActive: "🎙️ Mic active — speak now",
+    pronNotRecognized: "Not recognized as Korean. Try listening to the native audio again and speaking clearly, or use the record button below to compare your pronunciation.",
+    copied: "Copied. Paste it into LINE and send.",
+    copyFail: "Couldn't copy. Long-press your writing and copy it.",
+    audioError: "Couldn't load the audio. Check your connection and try again.",
+    lineMsgTitle: "【Travel Korean Conversation Studio — feedback request】",
+    lineMsgLesson: "Lesson {n} · {title}",
+    lineMsgPrompt: "Task: {p}",
+    lineMsgMine: "My Korean: {w}",
+    lineMsgEmpty: "(nothing written yet)",
+    lineMsgFooter: "※ Please give me feedback when you have a moment.",
+    lineMsgBenefit: "[Buyer benefit · 1 free correction / STORES order No.:          ]",
+    lineMsgBenefitTicket: "(If you use the 4-use ticket, please also write the ticket order number.)",
+
+    /* ❓ Troubleshooting & FAQ (audio, microphone, saving) */
+    faqToggleOpen: "❓ Troubleshooting & FAQ (audio, mic, saving)",
+    faqToggleClose: "▲ Close the FAQ",
+    faqBtnShort: "❓ FAQ",
+    faqTitle: "❓ Troubleshooting & FAQ",
+    faqLead: "If the audio, the microphone or saving doesn't work, please check here first. Tap a heading to open the answer.",
+    faqQ1: "📱 On iPhone or Android the file won't open, or buttons don't respond",
+    faqA1: "Open the saved file in a browser, not in a preview screen. On iPhone, tap this HTML file in the Files app, then tap Share at the top right and choose <b>“Open in Safari”</b>. On Android, tap the file in Files or Downloads and choose <b>“Open with Chrome”</b> (the default HTML Viewer won't run the buttons or audio). On a computer, drag the file into Chrome / Safari / Edge, or right-click → “Open with” and choose a browser. In a browser the buttons and the audio work properly.",
+    faqQ2: "🔇 When there's no sound",
+    faqA2: "Check that the silent switch on the side of the iPhone is off, turn the volume up, then press the play button (▶) again.",
+    faqQ3: "🎤 When the pronunciation check won't start or shows “Not recognized”",
+    faqA3Member: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. In that case, record your own voice with <b>“🎙️ Record”</b> on this screen and compare it with the native audio.</li><li>From the second run on, if the button stays on <b>“🔴 Listening…”</b>, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
+    faqA3Trial: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. The free preview doesn't include recording (the buyer edition lets you record with “🎙️ Record” and compare).</li><li>From the second run on, if the button stays on “🔴 Listening…”, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
+    faqQ4: "💻 On a MacBook, pressing the mic shows “Zoom note taking available” at the top right",
+    faqA4: "This isn't a fault in this material: the Zoom app running in the background notices that the microphone is in use and shows that notice. Quit Zoom, or turn the microphone notice off in Zoom's settings (General / Notes), and it stops appearing.",
+    faqQ5: "✈️ Can I listen offline, in the air or without Wi-Fi?",
+    faqA5Member: "The buyer edition (travel-12k-member-v1.html) has the audio for all 12 lessons inside the file. Open the saved file and it plays in airplane mode or anywhere without Wi-Fi.",
+    faqA5Trial: "The free preview loads the audio for lessons 1–2 (20 phrases) together with the page, so it keeps playing while the page stays open. The audio for all 12 lessons is built into the buyer edition.",
+    faqQ6: "✍️ Writing feedback, and booking a lesson",
+    faqA6Trial: "Feedback on your writing is a benefit of the paid edition. The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters). For purchases and lesson bookings, please contact the official LINE (@256venqk) in the footer.",
+    faqA6: "You can ask for feedback on your writing from the “4. Write” tab of each lesson (one free correction as a buyer benefit, or a 4-use correction ticket). For purchase or lesson-booking questions, please contact the official LINE (@256venqk) in the footer."
+
+  }
+};
+
+function t(key, vars) {
+  const table = I18N[lang()] || I18N.ja;
+  let s = table[key] !== undefined ? table[key] : (I18N.ja[key] !== undefined ? I18N.ja[key] : key);
+  if (vars) {
+    for (const k in vars) {
+      s = s.split("{" + k + "}").join(String(vars[k]));
+    }
+  }
+  return s;
+}
+
+/* ===== 保存キー ===== */
+const LS = (function () {
+  try {
+    const t = "__trv_probe__";
+    window.localStorage.setItem(t, "1");
+    window.localStorage.removeItem(t);
+    return window.localStorage;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); },
+      removeItem: function (k) { delete mem[k]; }
+    };
+  }
+})();
+
+const K = {
+  slow: "trv_slow", pr: "trv_pr", sel: "trv_selected", streak: "trv_streak", lastDay: "trv_last_day",
+  preview: "trv_preview", sub: "trv_sub", lang: "trv_lang", quiz: "trv_quiz_"
+};
+
+let currentLang = LS.getItem(K.lang) === "en" ? "en" : "ja";
+function lang() { return currentLang; }
+/* 가격 문구는 언어별 i18n 키에서 읽는다（C-6: 영어 화면에 일본어 가격이 나오던 문제）
+   본편 가격도 출시 특가(2026-12-31 まで) → 2027-01-01 00:00 JST 정가로 자동 전환한다. */
+const SALE_END = Date.parse("2027-01-01T00:00:00+09:00");
+function onSale() { return Date.now() < SALE_END; }
+function priceLine() {
+  const v = t(onSale() ? "priceLine" : "priceLineFull");
+  return typeof v === "string" ? v : "";
+}
+
+/* 添削チケット（4回）も 본편과 같은 출시 특가 기간(2026-12-31 まで)에 ¥1,480、
+   2027-01-01 00:00 JST 이후 자동으로 정가 ¥1,980 표시로 돌아간다。
+   STORES 쪽 특가를 내렸을 때만 TICKET_SALE_ON 을 true 로 둔다（특가 종료일은 TICKET_SALE_END）。 */
+const TICKET_SALE_END = Date.parse("2027-01-01T00:00:00+09:00");
+const TICKET_SALE_ON = true;
+function ticketPriceHtml() {
+  return t(TICKET_SALE_ON && Date.now() < TICKET_SALE_END ? "ticketPriceSale" : "ticketPriceFull");
+}
+function withTicketPrice(v) {
+  return String(v == null ? "" : v).replace(/\{p\}/g, ticketPriceHtml());
+}
+
+/* ===== 入場コード（sessionStorage に記憶） ===== */
+const SS = (function () {
+  try {
+    const t = "__trv_ss_probe__";
+    window.sessionStorage.setItem(t, "1");
+    window.sessionStorage.removeItem(t);
+    return window.sessionStorage;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); },
+      removeItem: function (k) { delete mem[k]; }
+    };
+  }
+})();
+const GATE_KEY = "trv_gate_ok";
+
+function gateUnlocked() {
+  try { return SS.getItem(GATE_KEY) === "1"; } catch (e) { return false; }
+}
+
+let slowMode = LS.getItem(K.slow) === "1";
+let showPr = LS.getItem(K.pr) !== "0";
+let previewMode = MEMBER_BUILD || (PREVIEW_ENABLED && LS.getItem(K.preview) === "1");
+let subtitleMode = LS.getItem(K.sub) || "both";
+let currentFilter = "all";
+let selectedId = LS.getItem(K.sel) || LESSONS[0].id;
+let activeStep = 1;
+let roleplayB = false;
+let tilePick = [];
+let tilePick2 = [];
+let quizResult = {};
+
+/* ===== クイズの解答をブラウザに保存・復元（リロードしても復習表示とずれない） ===== */
+function loadQuizResult() {
+  for (let i = 0; i < LESSONS.length; i++) {
+    const raw = LS.getItem(K.quiz + LESSONS[i].id);
+    if (!raw) continue;
+    try {
+      const v = JSON.parse(raw);
+      if (v && typeof v === "object") quizResult[LESSONS[i].id] = v;
+    } catch (e) {}
+  }
+}
+function saveQuizResult(id) {
+  try { LS.setItem(K.quiz + id, JSON.stringify(quizResult[id] || {})); } catch (e) {}
+}
+
+function $(id) { return document.getElementById(id); }
+function isFree(l) { return !!l.free; }
+function isUnlocked() { return previewMode; }
+function canOpen(l) { return isFree(l) || isUnlocked(); }
+function isDone(id) { return LS.getItem("trv_done_" + id) === "1"; }
+function isReview(id) { return LS.getItem("trv_rev_" + id) === "1"; }
+function getReps(id) { return Number(LS.getItem("trv_reps_" + id) || "0"); }
+function getWrite(id) { return LS.getItem("trv_write_" + id) || ""; }
+
+/* ===== コンテンツの言語切り替え ===== */
+function lTitle(l) { return lang() === "en" ? l.titleEn : l.titleJa; }
+function lScene(l) { return lang() === "en" ? l.sceneEn : l.sceneJa; }
+function lTip(l) { return lang() === "en" ? l.tipEn : l.tipJa; }
+function pick(ja, en) { return lang() === "en" ? en : ja; }
+function clozeQ(c) { return lang() === "en" ? c.qEn : c.q; }
+function clozeExplain(c) { return lang() === "en" ? c.explainEn : c.explain; }
+function writingPrompt(w) { return lang() === "en" ? w.promptEn : w.prompt; }
+function writingPoints(w) { return lang() === "en" ? w.pointsEn : w.points; }
+function scrambleMeaning(s) { return lang() === "en" ? s.en : s.ja; }
+
+/* ===== 発音チェック（ブラウザ音声認識） ===== */
+let recog = null, pronBusy = false, toastTimer = null;
+
+function normKo(s) {
+  return String(s).toLowerCase().replace(/[\s.,!?~'"·…、。？！「」『』:;()\-]/g, "");
+}
+function wordsOfKo(s) {
+  return String(s).replace(/[.,!?~…]/g, "").split(/\s+/).filter(function (w) { return w.length > 0; });
+}
+function highlightKo(target, flags) {
+  let out = "", idx = 0, w = 0;
+  const re = /[^\s]+/g;
+  let m;
+  while ((m = re.exec(target))) {
+    out += target.slice(idx, m.index);
+    out += '<span class="' + (flags[w] ? "hit" : "miss") + '">' + m[0] + "</span>";
+    idx = m.index + m[0].length;
+    w++;
+  }
+  out += target.slice(idx);
+  return out;
+}
+function pronCheck(target, heard) {
+  const tw = wordsOfKo(target);
+  const hAll = normKo(heard);
+  let hits = 0;
+  const miss = [];
+  const flags = tw.map(function (w) {
+    const nw = normKo(w);
+    let ok = nw.length > 0 && hAll.indexOf(nw) >= 0;
+    if (!ok && nw.length > 0 && hAll.length > 0) {
+      // 発音どおりの書き取りでも拾えるよう、単語の類似度でも判定
+      for (let i = 0; i + nw.length - 1 < hAll.length && !ok; i++) {
+        const part = hAll.slice(Math.max(0, i - 1), i + nw.length + 1);
+        if (similarity(nw, part) >= 0.72) ok = true;
+      }
+    }
+    if (ok) hits++; else miss.push(w);
+    return ok;
+  });
+  const whole = similarity(normKo(target), hAll);
+  return { flags: flags, ratio: tw.length ? hits / tw.length : 0, miss: miss, exact: whole >= 0.92 };
+}
+function similarity(a, b) {
+  if (!a || !b) return 0;
+  const m = a.length, n = b.length;
+  let prev = [];
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    prev = cur;
+  }
+  return 1 - prev[n] / Math.max(m, n);
+}
+function charCompareKo(target, heard) {
+  /* 文字ごとに、聞き取れた音に含まれているかで緑／赤に分ける */
+  const hAll = normKo(heard);
+  const chars = String(target).split("");
+  let out = "";
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (/\s/.test(ch)) { out += " "; continue; }
+    const nch = normKo(ch);
+    if (!nch) { out += '<span class="ch-gap">' + ch + "</span>"; continue; }
+    out += '<span class="' + (hAll.indexOf(nch) >= 0 ? "ch-hit" : "ch-miss") + '">' + ch + "</span>";
+  }
+  return out;
+}
+function pronResultHtml(target, heard) {
+  const r = pronCheck(target, heard);
+  let cls = "ng", msg = t("pronNg");
+  if (r.exact || r.ratio >= 0.999) {
+    cls = "ok";
+    msg = t("pronOk");
+  } else if (r.ratio >= 0.6) {
+    cls = "mid";
+    msg = t("pronMid", { w: r.miss.slice(0, 2).join(lang() === "en" ? " / " : "／") });
+  }
+  let html = '<div class="pron-legend">' + t("pronLegend") + "</div>" +
+    '<div class="pron-heard">' + t("pronHeard", { t: (heard || t("pronNothing")) }) + "</div>" +
+    '<div class="pron-diff">' + highlightKo(target, r.flags) + "</div>";
+  /* 60%未満: どの文字・部分を練習すればよいかを色分けして示す */
+  if (r.ratio < 0.6) {
+    html += '<div class="pron-chars"><span class="pron-char-label">' + t("pronCharLabel") + "</span>" +
+      charCompareKo(target, heard) + "</div>";
+    const missTxt = r.miss.length ? r.miss.join(lang() === "en" ? " / " : "／") : target;
+    html += '<div class="pron-practice">' + t("pronPractice", { w: missTxt }) + "</div>";
+  }
+  html += '<div class="pron-msg ' + cls + '">' + msg + "</div>";
+  /* まったく違う音として聞かれたときも、あわせて案内を出す */
+  if (r.ratio < 0.34) html += '<div class="pron-notice">' + t("pronNotRecognized") + "</div>";
+  return html;
+}
+function pronBox(resId, btn) {
+  let box = $(resId);
+  if (box) return box;
+  try {
+    if (document.createElement) {
+      box = document.createElement("div");
+      box.className = "pron-result inline show";
+      box.id = resId;
+      const host = (btn && btn.parentNode && btn.parentNode.parentNode) ? btn.parentNode.parentNode : null;
+      if (host && host.appendChild) host.appendChild(box);
+    }
+  } catch (e) {}
+  return box || null;
+}
+/* 自分の声を録音して聴き比べる（SpeechRecognition が使えないときの代わり） */
+let recStream = null, recMedia = null, recChunks = [], recUrl = null;
+/* マイクとレコーダーを完全に放す（iPhone で2回目が録音・認識できない問題の対策） */
+function releaseRecorder() {
+  const m = recMedia, s = recStream;
+  recMedia = null;
+  recStream = null;
+  recChunks = [];
+  if (m) {
+    try { m.ondataavailable = null; m.onstop = null; } catch (e) {}
+    try { if (m.state !== "inactive") m.stop(); } catch (e) {}
+  }
+  if (s) {
+    try { s.getTracks().forEach(function (tr) { try { if (tr.stop) tr.stop(); } catch (e) {} }); } catch (e) {}
+  }
+}
+function recorderFallbackHtml() {
+  return '<div class="pron-rec">' +
+    '<button class="pron-rec-btn" data-rec-start="1" type="button">' + t("pronRecStart") + "</button>" +
+    '<button class="pron-rec-btn ghost" data-rec-stop="1" type="button" hidden>' + t("pronRecStop") + "</button>" +
+    '<audio class="pron-rec-audio" data-rec-audio="1" controls preload="none" hidden></audio>' +
+    "</div>";
+}
+function bindRecorder(box) {
+  if (!box || !box.querySelector) return;
+  const startB = box.querySelector("[data-rec-start]");
+  const stopB = box.querySelector("[data-rec-stop]");
+  const audioEl = box.querySelector("[data-rec-audio]");
+  if (!startB) return;
+  startB.addEventListener("click", function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      box.innerHTML = '<div class="pron-msg ng">' + t("pronRecUnavailable") + "</div>";
+      return;
+    }
+    /* 前回の録音・マイクが残っていれば先に必ず解放する（iPhone 2回目対策） */
+    releaseRecorder();
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      recStream = stream;
+      recChunks = [];
+      let media = null;
+      try {
+        media = new MediaRecorder(stream);
+      } catch (e) {
+        releaseRecorder();
+        box.innerHTML = '<div class="pron-msg ng">' + t("pronRecUnavailable") + "</div>";
+        return;
+      }
+      recMedia = media;
+      media.ondataavailable = function (ev) { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+      media.onstop = function () {
+        const chunks = recChunks.slice(0);
+        releaseRecorder();          /* トラック・レコーダー・チャンクをすべて空にする */
+        const type = (chunks[0] && chunks[0].type) || "audio/webm";
+        if (recUrl) { try { URL.revokeObjectURL(recUrl); } catch (e) {} }
+        recUrl = URL.createObjectURL(new Blob(chunks, { type: type }));
+        if (audioEl) { audioEl.src = recUrl; audioEl.hidden = false; }
+        if (startB) startB.hidden = false;
+        if (stopB) stopB.hidden = true;
+      };
+      try {
+        media.start();
+      } catch (e) {
+        releaseRecorder();
+        box.innerHTML = '<div class="pron-msg ng">' + t("pronRecUnavailable") + "</div>";
+        return;
+      }
+      startB.hidden = true;
+      if (stopB) stopB.hidden = false;
+    }).catch(function () {
+      releaseRecorder();
+      box.innerHTML = '<div class="pron-msg ng">' + t("pronRecDenied") + "</div>";
+    });
+  });
+  if (stopB) stopB.addEventListener("click", function () {
+    stopRecording(startB, stopB);
+  });
+}
+function stopRecording(startB, stopB) {
+  const m = recMedia;
+  if (stopB) stopB.hidden = true;
+  if (startB) startB.hidden = false;
+  if (!m) { releaseRecorder(); return; }
+  try {
+    if (m.state !== "inactive") { m.stop(); return; }   /* onstop で releaseRecorder */
+  } catch (e) {}
+  releaseRecorder();
+}
+
+/* マイクの状態表示（待機／動作中）とトグル、セッションの完全終了（iPhone 対策） */
+let pronActiveBtn = null, pronActiveBox = null, pronGotResult = false, pronSid = 0, pronTimer = null;
+function pronIsLineBtn(btn) {
+  return !!(btn && btn.getAttribute && btn.getAttribute("data-pron-line") !== null);
+}
+function pronSetActive(btn) {
+  if (!btn) return;
+  if (btn.classList) btn.classList.add("listening");
+  try {
+    if (pronIsLineBtn(btn)) {
+      btn.textContent = "🔴";
+      btn.setAttribute("aria-label", t("pronListeningBtn"));
+    } else {
+      btn.textContent = t("pronListeningBtn");
+    }
+  } catch (e) {}
+}
+function pronSetIdle(btn) {
+  if (!btn) return;
+  if (btn.classList) btn.classList.remove("listening");
+  try {
+    if (pronIsLineBtn(btn)) {
+      btn.textContent = "🎤";
+      btn.setAttribute("aria-label", t("pronBtn"));
+    } else {
+      btn.textContent = t("pronBtn");
+    }
+  } catch (e) {}
+}
+/* 音声認識のセッションを完全に終了させる（recog を残さない） */
+function pronDropRecog() {
+  const cur = recog;
+  recog = null;
+  pronBusy = false;
+  pronClearTimer();
+  if (cur) {
+    try { cur.onresult = null; cur.onerror = null; } catch (e) {}
+    try { if (cur.abort) cur.abort(); else if (cur.stop) cur.stop(); } catch (e) {}
+  }
+}
+function pronClearTimer() {
+  if (pronTimer) {
+    try { clearTimeout(pronTimer); } catch (e) {}
+    pronTimer = null;
+  }
+}
+/* onend が来ない環境（iOS でときどき起きる）でも必ず終わらせる */
+function pronSetTimer(sid, box, btn) {
+  pronClearTimer();
+  if (typeof setTimeout !== "function") return;
+  pronTimer = setTimeout(function () {
+    pronTimer = null;
+    if (sid !== pronSid || !pronBusy) return;
+    pronDropRecog();
+    pronActiveBtn = null;
+    pronActiveBox = null;
+    pronSetIdle(btn);
+    if (!pronGotResult) pronShowFallback(box, "");
+  }, 20000);
+}
+/* 認識できなかったときの共通表示（理由 ＋ 必ず案内、購入者版は録音・聴き比べ） */
+function pronFallbackHtml(m) {
+  let html = "";
+  if (m && m !== t("pronNotRecognized")) html += '<div class="pron-msg ng">' + m + "</div>";
+  html += '<div class="pron-notice">' + t("pronNotRecognized") + "</div>";
+  if (MEMBER_BUILD) html += recorderFallbackHtml();
+  return html;
+}
+function pronShowFallback(box, m) {
+  if (!box) return;
+  if (box.classList) box.classList.add("show");
+  box.innerHTML = pronFallbackHtml(m);
+  if (MEMBER_BUILD) bindRecorder(box);
+}
+
+function startPron(target, resId, btn) {
+  const box = pronBox(resId, btn);
+  if (!box) return;
+  /* 動作中に同じボタンをもう一度押したら止めて、その時点の認識内容で採点する */
+  if (pronBusy && recog && pronActiveBtn === btn) {
+    const cur = recog;
+    pronBusy = false;
+    pronActiveBtn = null;
+    recog = null;                    /* 参照を残さない（iPhone 2回目対策） */
+    pronClearTimer();
+    pronSetIdle(btn);
+    if (cur) {
+      try { if (cur.stop) cur.stop(); else if (cur.abort) cur.abort(); } catch (e) { try { cur.abort(); } catch (e2) {} }
+    }
+    return;
+  }
+  if (btn && btn.classList) {
+    btn.classList.add("pressed");
+    setTimeout(function () { if (btn.classList) btn.classList.remove("pressed"); }, 220);
+  }
+  box.classList.add("show");
+  /* タップには必ずその場で応える（無言で終わらせない） */
+  box.innerHTML = '<div class="pron-msg mid">' + t("pronPreparing") + "</div>";
+  /* 前回の録音・マイク・認識が残っていれば、新しいセッションの前に必ず解放する */
+  releaseRecorder();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  /* 体験版ページ（無料）へは絶対に送らない（C-2）。音声認識が使えないときは
+     購入者版では録音・聴き比べ、体験版では案内文だけを出す。 */
+  if (!SR) {
+    box.innerHTML = '<div class="pron-msg ng">' + t(MEMBER_BUILD ? "pronRecNote" : "pronUnsupported") + "</div>" +
+      (MEMBER_BUILD ? recorderFallbackHtml() : "");
+    if (MEMBER_BUILD) bindRecorder(box);
+    pronSetIdle(btn);
+    return;
+  }
+  /* 別のボタンが動作中でも、前のセッションは完全に終了させてから始める */
+  if (recog || pronBusy) {
+    const was = pronActiveBtn, oldBox = pronActiveBox;
+    pronDropRecog();
+    pronSetIdle(was);
+    if (oldBox && oldBox !== box) {
+      try { oldBox.innerHTML = ""; oldBox.classList.remove("show"); } catch (e) {}
+    }
+  }
+  pronActiveBox = null;
+  const sid = ++pronSid;
+  let inst = null;
+  try {
+    inst = new SR();
+  } catch (e) {
+    box.innerHTML = '<div class="pron-msg ng">' + t("pronStartFail") + "</div>";
+    return;
+  }
+  recog = inst;
+  inst.lang = "ko-KR";
+  inst.interimResults = false;
+  inst.maxAlternatives = 1;
+  pronBusy = true;
+  pronGotResult = false;
+  pronActiveBtn = btn;
+  pronActiveBox = box;
+  pronSetActive(btn);
+  box.innerHTML = '<div class="pron-msg mid pron-live">' + t("pronMicActive") + "</div>";
+  inst.onresult = function (ev) {
+    if (sid !== pronSid) return;
+    let heard = "";
+    try { heard = ev.results[0][0].transcript || ""; } catch (e) {}
+    if (!heard) return;              /* 空の結果は onend で案内する */
+    pronGotResult = true;
+    if (box.classList) box.classList.add("show");
+    box.innerHTML = pronResultHtml(target, heard);
+  };
+  inst.onerror = function (ev) {
+    if (sid !== pronSid) return;
+    const er = (ev && ev.error) || "";
+    let m = t("pronErrDefault");
+    if (er === "not-allowed" || er === "service-not-allowed") m = t("pronErrMic");
+    else if (er === "no-speech") m = t("pronErrNoSpeech");
+    pronGotResult = true;            /* onend で上書きしない */
+    pronShowFallback(box, m);
+  };
+  inst.onend = function () {
+    if (sid !== pronSid) return;      /* 新しいセッションが始まっていたら何もしない */
+    /* セッションを完全に終了してマイクを放す */
+    const was = pronActiveBtn;
+    recog = null;
+    pronBusy = false;
+    pronActiveBtn = null;
+    pronActiveBox = null;
+    pronClearTimer();
+    try { inst.onresult = null; inst.onerror = null; } catch (e) {}
+    pronSetIdle(was);
+    /* 無音・空結果・途中で止めた場合も、必ず案内を出す（無反応にしない） */
+    if (!pronGotResult) pronShowFallback(box, "");
+  };
+  try {
+    inst.start();
+    pronSetTimer(sid, box, btn);
+  } catch (e) {
+    if (sid === pronSid) {
+      pronGotResult = true;
+      pronDropRecog();
+      pronSetIdle(btn);
+      pronShowFallback(box, t("pronStartFail"));
+    }
+  }
+}
+
+/* ===== 添削用コピー・トースト ===== */
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("on");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2800);
+}
+function copyText(text) {
+  let done = false;
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+      done = true;
+    }
+  } catch (e) {}
+  if (!done && document.createElement) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done = true;
+    } catch (e) {}
+  }
+  return done;
+}
+function sendToLine(l) {
+  const mine = getWrite(l.id).trim();
+  const text = t("lineMsgBenefit") + "\n" + t("lineMsgBenefitTicket") + "\n" +
+    t("lineMsgTitle") + "\n" + t("lineMsgLesson", { n: l.num, title: lTitle(l) }) +
+    "\n" + t("lineMsgPrompt", { p: writingPrompt(l.writing) }) +
+    "\n" + t("lineMsgMine", { w: (mine || t("lineMsgEmpty")) }) +
+    "\n" + t("lineMsgFooter");
+  const copied = copyText(text);
+  showToast(copied ? t("copied") : t("copyFail"));
+  try {
+    if (window.open) window.open(LINE_URL, "_blank", "noopener");
+  } catch (e) {}
+}
+function isSaid(id, idx) { return LS.getItem("trv_said_" + id + "_" + idx) === "1"; }
+
+/* ===== 音声（1ファイル・スプライト再生） ===== */
+const player = new Audio();
+player.preload = "auto";
+let queue = [], cur = null, token = 0, endTimer = null, gapTimer = null;
+let fullPlaying = false, audioPrimed = false, srcReady = false;
+let queueGap = 220, queueTail = 1200, afterList = null;
+let shadowPlaying = false, shadowRound = 0, shadowSession = 0, shadowTimer = null;
+const SILENT_WAV = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+
+function audioFor(text) {
+  return Object.prototype.hasOwnProperty.call(AUDIO_MAP, text) ? AUDIO_MAP[text] : null;
+}
+function applyRate() {
+  try {
+    player.playbackRate = slowMode ? 0.8 : 1.0;
+    if ("preservesPitch" in player) player.preservesPitch = true;
+    if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
+  } catch (e) {}
+}
+function primeAudio() {
+  if (audioPrimed) return;
+  audioPrimed = true;
+  try {
+    player.src = SILENT_WAV;
+    const p = player.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+}
+function clearMarks() {
+  const els = document.querySelectorAll(".playing");
+  for (let i = 0; i < els.length; i++) els[i].classList.remove("playing");
+}
+function stopAudio() {
+  token++;
+  if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+  if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
+  queue = [];
+  cur = null;
+  fullPlaying = false;
+  queueGap = 220;
+  queueTail = 1200;
+  afterList = null;
+  try { player.pause(); } catch (e) {}
+  try { player.currentTime = 0; } catch (e) {}
+  clearMarks();
+  updateFullBtn();
+}
+function updateFullBtn() {
+  const b = $("fullDlgBtn");
+  if (!b) return;
+  if (fullPlaying) { b.classList.add("playing"); b.textContent = t("fullDlgStop"); }
+  else { b.classList.remove("playing"); b.textContent = t("fullDlg"); }
+}
+function playOne(clip, el) {
+  if (!clip) return;
+  if (shadowPlaying) cancelShadow();
+  primeAudio();
+  stopAudio();
+  queue = [{ clip: clip, el: el || null }];
+  next();
+}
+function playList(items, opts) {
+  const list = items.filter(function (it) { return !!it.clip; });
+  if (!list.length) return;
+  const o = opts || {};
+  primeAudio();
+  stopAudio();
+  queue = list;
+  queueGap = typeof o.gap === "number" ? o.gap : 220;
+  queueTail = typeof o.tail === "number" ? o.tail : 1200;
+  afterList = typeof o.done === "function" ? o.done : null;
+  fullPlaying = !o.notFull && items.length > 1;
+  updateFullBtn();
+  next();
+}
+function next() {
+  const item = queue.shift();
+  if (!item) {
+    fullPlaying = false;
+    clearMarks();
+    updateFullBtn();
+    const cb = afterList;
+    afterList = null;
+    if (cb) cb();
+    return;
+  }
+  const myToken = ++token;
+  if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+  clearMarks();
+  if (fullPlaying) updateFullBtn();
+  if (item.el) item.el.classList.add("playing");
+  const clip = item.clip;
+  const start = function () {
+    if (myToken !== token) return;
+    cur = clip;
+    try { player.currentTime = clip.s; } catch (e) {}
+    applyRate();
+    try { const p = player.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    const ms = Math.ceil(((clip.e - clip.s) / (slowMode ? 0.8 : 1.0)) * 1000) + queueTail;
+    endTimer = setTimeout(function () {
+      endTimer = null;
+      if (myToken !== token) return;
+      cur = null;
+      try { player.pause(); } catch (e) {}
+      gapTimer = setTimeout(function () { gapTimer = null; if (myToken === token) next(); }, queueGap);
+    }, ms);
+  };
+  if (srcReady && player.readyState >= 1) { start(); return; }
+  let begun = false;
+  const onReady = function () {
+    if (begun || myToken !== token) return;
+    begun = true;
+    player.removeEventListener("loadedmetadata", onReady);
+    player.removeEventListener("canplay", onReady);
+    player.removeEventListener("canplaythrough", onReady);
+    start();
+  };
+  player.addEventListener("loadedmetadata", onReady);
+  player.addEventListener("canplay", onReady);
+  player.addEventListener("canplaythrough", onReady);
+  if (!srcReady) {
+    srcReady = true;
+    player.src = AUDIO_URL;
+    try { player.load(); } catch (e) {}
+  }
+  setTimeout(function () { if (!begun && myToken === token) onReady(); }, 2500);
+}
+player.addEventListener("timeupdate", function () {
+  if (!cur) return;
+  if (player.currentTime >= cur.e - 0.05 && player.currentTime > cur.s) {
+    if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+    cur = null;
+    try { player.pause(); } catch (e) {}
+    const myToken = token;
+    gapTimer = setTimeout(function () { gapTimer = null; if (myToken === token) next(); }, queueGap);
+  }
+});
+player.addEventListener("error", function () {
+  cur = null;
+  srcReady = false;
+  afterList = null;
+  showToast(t("audioError"));
+  if (queue.length) next();
+  else { fullPlaying = false; clearMarks(); updateFullBtn(); }
+});
+
+/* ===== 3回シャドーイング（2026-12-11: 使い方の見える化・自動3回再生） ===== */
+function shadowItems(l) {
+  const rows = document.querySelectorAll(".bubble-row");
+  const items = [];
+  for (let i = 0; i < l.dialogue.length; i++) {
+    const clip = audioFor(l.dialogue[i].ko);
+    if (clip) items.push({ clip: clip, el: rows[i] || null });
+  }
+  return items;
+}
+function updateShadowUI(finished) {
+  const b = $("shadowBtn");
+  if (b) {
+    b.className = "shadow-btn" + (shadowPlaying ? " playing" : "");
+    b.textContent = shadowPlaying ? t("shadowStop") : t("shadowStart");
+    b.setAttribute("aria-pressed", shadowPlaying ? "true" : "false");
+  }
+  const st = $("shadowStatus");
+  if (st) {
+    st.textContent = shadowPlaying ? t("shadowPlaying", { r: shadowRound }) : (finished ? t("shadowDone") : "");
+    st.className = "shadow-status" + (shadowPlaying ? " on" : "");
+  }
+  const saved = getReps(selectedId);
+  const dots = document.querySelectorAll(".rep-dot");
+  for (let i = 0; i < dots.length; i++) {
+    const n = Number(dots[i].getAttribute("data-round"));
+    const filled = shadowPlaying ? (shadowRound >= n) : (saved >= n || !!finished);
+    dots[i].className = "rep-dot" + (filled ? " done" : "");
+  }
+}
+function cancelShadow() {
+  shadowSession += 1;
+  shadowPlaying = false;
+  shadowRound = 0;
+  if (shadowTimer) { clearTimeout(shadowTimer); shadowTimer = null; }
+  updateShadowUI(false);
+}
+function stopShadow() {
+  cancelShadow();
+  stopAudio();
+}
+function startShadow(l) {
+  if (shadowPlaying) { stopShadow(); return; }
+  const items = shadowItems(l);
+  if (!items.length) return;
+  primeAudio();
+  const sid = ++shadowSession;
+  shadowPlaying = true;
+  shadowRound = 1;
+  updateShadowUI(false);
+  playShadowRound(items, sid);
+}
+function playShadowRound(items, sid) {
+  if (sid !== shadowSession || !shadowPlaying) return;
+  playList(items, { gap: 520, tail: 2400, notFull: true, done: function () {
+    if (sid !== shadowSession || !shadowPlaying) return;
+    if (shadowRound >= 3) { completeShadow(sid); return; }
+    shadowRound += 1;
+    updateShadowUI(false);
+    shadowTimer = setTimeout(function () { shadowTimer = null; playShadowRound(items, sid); }, 900);
+  }});
+}
+function completeShadow(sid) {
+  if (sid !== shadowSession) return;
+  shadowPlaying = false;
+  shadowRound = 0;
+  LS.setItem("trv_reps_" + selectedId, "3");
+  updateShadowUI(true);
+  showToast(t("shadowDone"));
+}
+
+/* ===== 表示ヘルパー ===== */
+function koItem(item) {
+  let txt = item.ko;
+  if (item.toneMid) {
+    const cut = txt.indexOf("? ");
+    if (cut >= 0) txt = txt.slice(0, cut + 1) + ' <span class="tone">' + item.toneMid + "</span>" + txt.slice(cut + 1);
+  }
+  return txt + (item.tone ? ' <span class="tone">' + item.tone + "</span>" : "");
+}
+function ko(text, tone) {
+  return text + (tone ? ' <span class="tone">' + tone + "</span>" : "");
+}
+function prHtml(pr, cls, alt) {
+  if (!pr) return "";
+  /* 발음 표기가 두 가지로 통할 때(prAlt): 「기존 / 다른 표기 (どちらでもOK)」로 병기한다. */
+  const extra = alt
+    ? ' <span class="pr-alt">/ ［' + alt + "］</span>" +
+      ' <span class="pr-hint">' + t("prBoth") + "</span>"
+    : "";
+  return '<div class="' + (cls || "pat-pr") + '">［' + pr + "］" + extra + "</div>";
+}
+function lessonBy(id) {
+  for (let i = 0; i < LESSONS.length; i++) if (LESSONS[i].id === id) return LESSONS[i];
+  return null;
+}
+
+/* ===== 統計 ===== */
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function bumpStreak() {
+  const today = todayStr();
+  const last = LS.getItem(K.lastDay);
+  let streak = Number(LS.getItem(K.streak) || "0");
+  if (last !== today) {
+    if (last) {
+      const diff = (new Date(today) - new Date(last)) / 86400000;
+      streak = diff <= 1.5 ? streak + 1 : 1;
+    } else streak = 1;
+    LS.setItem(K.lastDay, today);
+    LS.setItem(K.streak, String(streak));
+  }
+}
+function updateStats() {
+  let done = 0, rev = 0;
+  for (let i = 0; i < LESSONS.length; i++) {
+    if (isDone(LESSONS[i].id)) done++;
+    if (isReview(LESSONS[i].id)) rev++;
+  }
+  $("statStreak").textContent = Number(LS.getItem(K.streak) || "0") === 1
+    ? t("dayUnit1", { n: 1 })
+    : t("dayUnit", { n: Number(LS.getItem(K.streak) || "0") });
+  $("statDone").textContent = done + " / " + LESSONS.length;
+  $("statReview").textContent = String(rev);
+}
+
+/* ===== シェル（ヒーロー・タブ・フッター・ゲート・モーダル） ===== */
+function renderHero() {
+  const pills = MEMBER_BUILD
+    ? '<span class="pill free">' + t("pillMember") + "</span>" + '<span class="pill">' + t("pillAll") + "</span>"
+    : '<span class="pill free">' + t("pillFree") + "</span>" +
+      '<span class="pill paid">' + t("pillPaid") + "</span>" +
+      '<span class="pill">' + t("pillAll") + "</span>";
+  $("hero").innerHTML =
+    '<div class="hero-top">' +
+      '<div class="brand-kicker">Level Up K with MiAe Ssem</div>' +
+      '<div class="langbox" role="group" aria-label="' + pick("表示言語", "Display language") + '">' +
+        '<button class="lang-btn ' + (lang() === "ja" ? "active" : "") + '" data-lang="ja" type="button">日本語</button>' +
+        '<button class="lang-btn ' + (lang() === "en" ? "active" : "") + '" data-lang="en" type="button">English</button>' +
+      "</div>" +
+    "</div>" +
+    "<h1>" + t("appName") + "</h1>" +
+    '<div class="hero-authors">' + t("authorsLine") + "</div>" +
+    '<p class="sub">' + t("heroSub") + "</p>" +
+    '<div class="hero-pills">' + pills + "</div>" +
+    (MEMBER_BUILD || !onSale() ? "" : '<div class="launch-banner">' + t("launchBanner") + "</div>") +
+    '<div class="stats-row">' +
+      '<div class="stat-box"><div class="stat-num" id="statStreak">0</div><div class="stat-lbl">' + t("statStreak") + "</div></div>" +
+      '<div class="stat-box"><div class="stat-num" id="statDone">0 / ' + LESSONS.length + '</div><div class="stat-lbl">' + t("statDone") + "</div></div>" +
+      '<div class="stat-box"><div class="stat-num" id="statReview">0</div><div class="stat-lbl">' + t("statReview") + "</div></div>" +
+    "</div>";
+}
+
+/* 360〜430px ではタブの文字を短くして、4つが画面に収まるようにする（C-7） */
+function narrowTabs() { return (window.innerWidth || 1024) < 430; }
+function renderTabs() {
+  const narrow = narrowTabs();
+  const tabAll = t(narrow ? "tabAllShort" : "tabAll", { n: LESSONS.length });
+  const tabReview = t(narrow ? "tabReviewShort" : "tabReview");
+  const tabs = MEMBER_BUILD
+    ? [["all", tabAll], ["review", tabReview]]
+    : [
+        ["all", tabAll],
+        ["free", t(narrow ? "tabFreeShort" : "tabFree")],
+        ["paid", t(narrow ? "tabPaidShort" : "tabPaid")],
+        ["review", tabReview]
+      ];
+  let html = "";
+  for (let i = 0; i < tabs.length; i++) {
+    const on = currentFilter === tabs[i][0];
+    html += '<button class="tab-btn ' + (on ? "active" : "") +
+      '" role="tab" aria-selected="' + (on ? "true" : "false") +
+      '" data-filter="' + tabs[i][0] + '" type="button">' + tabs[i][1] + "</button>";
+  }
+  $("tabs").innerHTML = html;
+  $("tabs").setAttribute("aria-label", t("tabAria"));
+}
+
+function renderFoot() {
+  $("foot").innerHTML =
+    '<div class="foot-authors">' + t("authorsLine") + "</div>" +
+    "<div>" + t("footLine1") + "</div>" +
+      "<div>" + t(TRIAL_BUILD ? "footAudioTrial" : "footAudio") + "</div>" +
+    '<div><a href="' + HOME_URL + '" target="_blank" rel="noopener">' + t("homeLink") + "</a></div>" +
+    '<div><button class="faq-link" id="faqFootBtn" type="button">' + t("faqBtnShort") + "</button></div>" +
+    (PREVIEW_ENABLED
+      ? "<div>" + '<button class="dev-toggle" id="devToggle" type="button">' + t("devToggle") + "</button>" + "</div>"
+      : "");
+}
+
+/* ===== ❓ 困ったとき・よくある質問（音声・マイク・保存） =====
+   푸터 버튼・과 하단 링크에서도 열린다. 내용은 I18N(ja/en)의 faq* 키. */
+let faqOpen = false;
+function faqItemKeys() {
+  return [
+    ["faqQ1", "faqA1"],
+    ["faqQ2", "faqA2"],
+    ["faqQ3", TRIAL_BUILD ? "faqA3Trial" : "faqA3Member"],
+    ["faqQ4", "faqA4"],
+    ["faqQ5", TRIAL_BUILD ? "faqA5Trial" : "faqA5Member"],
+    ["faqQ6", TRIAL_BUILD ? "faqA6Trial" : "faqA6"]
+  ];
+}
+function renderFaq() {
+  const box = $("faqBox");
+  if (!box) return;
+  box.className = "faq-box";
+  box.innerHTML =
+    '<button class="faq-toggle' + (faqOpen ? " on" : "") + '" id="faqToggle" type="button" aria-expanded="' +
+      (faqOpen ? "true" : "false") + '" aria-controls="faqPanel">' +
+      (faqOpen ? t("faqToggleClose") : t("faqToggleOpen")) + "</button>" +
+    '<div class="faq-panel' + (faqOpen ? " on" : "") + '" id="faqPanel" role="region" aria-label="' + t("faqTitle") + '">' +
+      '<div class="faq-head">' + t("faqTitle") + "</div>" +
+      '<div class="faq-lead">' + t("faqLead") + "</div>" +
+      faqItemKeys().map(function (it) {
+        return '<details class="faq-item"><summary>' + t(it[0]) + '</summary><div class="faq-body">' + t(it[1]) + "</div></details>";
+      }).join("") +
+      '<button class="faq-close" id="faqClose" type="button">' + t("close") + "</button>" +
+    "</div>";
+}
+function scrollToFaq() {
+  const p = $("faqPanel");
+  if (!p || !p.scrollIntoView) return;
+  try { p.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  catch (e) { p.scrollIntoView(); }
+}
+function setFaq(open) {
+  faqOpen = !!open;
+  renderFaq();
+  bindFaq();
+  if (!faqOpen) return;
+  /* 패널이 삽입된 직후에는 스크롤 앵커링이 위치를 되돌리므로, 한 박자 뒤에 패널 머리로 이동한다 */
+  try { window.setTimeout(scrollToFaq, 60); } catch (e) { scrollToFaq(); }
+}
+function bindFaq() {
+  const tg = $("faqToggle");
+  if (tg) tg.addEventListener("click", function () { setFaq(!faqOpen); });
+  const cl = $("faqClose");
+  if (cl) cl.addEventListener("click", function () { setFaq(false); });
+  const fb = $("faqFootBtn");
+  if (fb) fb.addEventListener("click", function () { setFaq(true); });
+}
+
+function renderGate() {
+  if (!TEST_GATE_ENABLED) { $("testGate").innerHTML = ""; return; }
+  $("testGate").innerHTML =
+    '<div class="gate-card">' +
+      '<div class="gate-kicker">Level Up K with MiAe Ssem</div>' +
+      "<h2>" + t("gateTitle") + "</h2>" +
+      '<p class="gate-sub">' + t("gateSub") + "</p>" +
+      '<form id="gateForm">' +
+        '<input id="gateInput" type="tel" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="0000" aria-label="' + t("gateAria") + '" />' +
+        '<button class="gate-btn" id="gateBtn" type="submit">' + t("gateEnter") + "</button>" +
+      "</form>" +
+      '<p class="gate-msg" id="gateMsg"></p>' +
+      '<p class="gate-note">' + t("gateNote") + "</p>" +
+    "</div>";
+}
+
+function renderModal() {
+  $("modalBack").innerHTML =
+    '<div class="modal" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">' +
+      "<h2 id=\"modalTitle\">" + t("modalTitle") + "</h2>" +
+      '<div class="modal-ko">' + t("modalKo") + "</div>" +
+      "<p>" + t("modalBody") + "</p>" +
+      '<div class="steps">' +
+        '<b style="font-size:12.5px;color:var(--navy);">' + t("purchaseFlow") + "</b>" +
+        "<ol><li>" + t("buyStep1") + "</li><li>" + t("buyStep2") + "</li><li>" + t("buyStep3") + "</li></ol>" +
+      "</div>" +
+      '<a class="cta-btn" id="storeBtn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;" href="#stores" target="_blank" rel="noopener">' + t("ctaStore") + "</a>" +
+      (priceLine() ? '<div class="modal-price">' + priceLine() + "</div>" : "") +
+      '<div id="storeNote" style="display:none;font-size:11.5px;color:var(--muted);margin-top:6px;text-align:center;">' + t("storeNote") + "</div>" +
+      '<div class="dev-note" id="devNote">' + t("devNote") + "</div>" +
+      '<button class="ghost-btn" id="toFreeBtn" type="button">' + t("toFree") + "</button>" +
+      '<button class="close-btn" id="closeModal" type="button">' + t("close") + "</button>" +
+    "</div>";
+}
+
+function renderShell() {
+  try {
+    if (document.documentElement) document.documentElement.lang = lang() === "en" ? "en" : "ja";
+  } catch (e) {}
+  try { document.title = t("docTitle"); } catch (e) {}
+  try {
+    if (document.body && document.body.classList) document.body.classList.toggle("lang-en", lang() === "en");
+  } catch (e) {}
+  renderHero();
+  renderFaq();
+  renderBuyerGuide();
+  renderTabs();
+  renderFoot();
+  renderGate();
+  renderModal();
+  renderDevState();
+}
+
+function setLang(next) {
+  currentLang = next === "en" ? "en" : "ja";
+  LS.setItem(K.lang, currentLang);
+  renderShell();
+  bindShell();
+  renderAll();
+}
+
+let _tabsNarrow = null;
+function bindTabResize() {
+  _tabsNarrow = narrowTabs();
+  if (!window.addEventListener) return;
+  window.addEventListener("resize", function () {
+    if (narrowTabs() === _tabsNarrow) return;
+    _tabsNarrow = narrowTabs();
+    renderTabs();
+    bindTabs();
+  });
+}
+
+function bindShell() {
+  const langBtns = $("hero").querySelectorAll(".lang-btn");
+  for (let i = 0; i < langBtns.length; i++) {
+    langBtns[i].addEventListener("click", function () {
+      setLang(this.getAttribute("data-lang"));
+    });
+  }
+  bindTabs();
+  bindFaq();
+  bindDev();
+  bindModal();
+  bindGate();
+}
+
+/* ===== レッスン一覧 ===== */
+function filteredLessons() {
+  if (currentFilter === "free") return LESSONS.filter(function (l) { return isFree(l); });
+  if (currentFilter === "paid") return LESSONS.filter(function (l) { return !isFree(l); });
+  if (currentFilter === "review") return LESSONS.filter(function (l) { return isReview(l.id); });
+  return LESSONS;
+}
+function renderList() {
+  const box = $("lessonList");
+  const items = filteredLessons();
+  if (!items.length) {
+    box.innerHTML = '<div class="empty-box">' + t("emptyReview") + "</div>";
+    return;
+  }
+  let ok = false;
+  for (let i = 0; i < items.length; i++) if (items[i].id === selectedId) ok = true;
+  if (!ok) {
+    stopAudio();        /* 一覧の絞り込みで課が変わったときも音声を止める */
+    selectedId = items[0].id;
+    LS.setItem(K.sel, selectedId);
+    tilePick = [];
+    tilePick2 = [];
+  }
+  box.innerHTML = items.map(function (l) {
+    const sel = l.id === selectedId ? "selected" : "";
+    const locked = !canOpen(l);
+    const badges = [];
+    if (!MEMBER_BUILD) {
+      if (isFree(l)) badges.push('<span class="badge free">' + t("badgeFree") + "</span>");
+      else badges.push('<span class="badge paid">' + (locked ? t("badgePaidLocked") : t("badgePaid")) + "</span>");
+    }
+    if (isDone(l.id)) badges.push('<span class="badge done">' + t("badgeDone") + "</span>");
+    if (isReview(l.id)) badges.push('<span class="badge rev">' + t("badgeReview") + "</span>");
+    return '<button class="lesson-card ' + sel + (locked ? " locked" : "") + '" data-id="' + l.id + '" type="button">' +
+      '<div class="lesson-meta"><div style="display:flex;gap:4px;flex-wrap:wrap;">' + badges.join("") + "</div>" +
+      '<span class="lesson-no">' + t("lessonNo", { n: l.num }) + "</span></div>" +
+      '<div class="lesson-title">' + l.emoji + " " + lTitle(l) + "</div>" +
+      '<div class="lesson-ko">' + l.titleKo + "</div>" +
+      '<div class="lesson-scene">' + lScene(l) + "</div>" +
+      "</button>";
+  }).join("");
+
+  const cards = box.querySelectorAll(".lesson-card");
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].addEventListener("click", function () {
+      cancelShadow();       /* 섀도잉 중이면 예약된 다음 회차를 취소 */
+      stopAudio();          /* 課の移動では音声を止める */
+      selectedId = this.getAttribute("data-id");
+      LS.setItem(K.sel, selectedId);
+      activeStep = 1;
+      tilePick = [];
+      tilePick2 = [];
+      renderAll();
+      /* 860px 未満はリストが本文の上に来るため、選んだら本文へ移動する（C-7） */
+      if ((window.innerWidth || 1024) < 860) {
+        const pane = $("studioPane");
+        if (pane && pane.scrollIntoView) {
+          try { pane.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (e) { pane.scrollIntoView(); }
+        }
+      }
+    });
+  }
+}
+
+/* ===== シャッフル（課ごとに固定・決定的） ===== */
+function shuffledWordList(words, seedText) {
+  const arr = words.map(function (w, i) { return { w: w, i: i }; });
+  let seed = seedText.split("").reduce(function (a, c) { return a + c.charCodeAt(0); }, 7);
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const j = seed % (i + 1);
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+/* ===== クイズ（1課6問：穴うめ2・語順2・リスニング2） ===== */
+function quizState(l) { quizResult[l.id] = quizResult[l.id] || {}; return quizResult[l.id]; }
+function quizOkCount(l) {
+  const q = quizResult[l.id] || {};
+  let ok = 0;
+  if (q.c1 === l.cloze.answer) ok++;
+  if (q.c2 === l.cloze2.answer) ok++;
+  if (q.s1 === "ok") ok++;
+  if (q.s2 === "ok") ok++;
+  if (q.l1 === l.listening[0].answer) ok++;
+  if (q.l2 === l.listening[1].answer) ok++;
+  return ok;
+}
+function quizWrongCount(l) {
+  const q = quizResult[l.id] || {};
+  let n = 0;
+  if (q.c1 !== undefined && q.c1 !== l.cloze.answer) n++;
+  if (q.c2 !== undefined && q.c2 !== l.cloze2.answer) n++;
+  if (q.s1 === "err") n++;
+  if (q.s2 === "err") n++;
+  if (q.l1 !== undefined && q.l1 !== l.listening[0].answer) n++;
+  if (q.l2 !== undefined && q.l2 !== l.listening[1].answer) n++;
+  return n;
+}
+function quizAttempted(l) {
+  const q = quizResult[l.id] || {};
+  if (q.c1 !== undefined || q.c2 !== undefined || q.l1 !== undefined || q.l2 !== undefined) return true;
+  return q.s1 === "ok" || q.s1 === "err" || q.s2 === "ok" || q.s2 === "err";
+}
+/* 復習リストは課ごと。6問のうち1問でも間違えたら復習、全部できたら外れる */
+function refreshReview(l) {
+  if (quizWrongCount(l) > 0) LS.setItem("trv_rev_" + l.id, "1");
+  else if (quizAttempted(l)) LS.removeItem("trv_rev_" + l.id);
+}
+function quizScoreBar(l) {
+  const ok = quizOkCount(l), wrong = quizWrongCount(l), n = 6;
+  let tail;
+  if (wrong > 0) tail = t("quizScoreBad", { n: wrong });
+  else if (ok === n) tail = t("quizScoreAll");
+  else tail = t("quizScoreTodo");
+  return '<div class="quiz-score"><b>' + t("quizScore", { ok: ok, n: n }) + "</b>" + tail + "</div>";
+}
+function qNum(key) {
+  return { c1: 1, c2: 2, s1: 3, s2: 4, l1: 5, l2: 6 }[key] || 1;
+}
+function clozeCard(l, field, key, num, ordinal) {
+  const c = l[field];
+  const picked = (quizResult[l.id] || {})[key];
+  const order = optOrder(l, key, c.options.length, c.answer, ordinal);
+  return '<div class="quiz-card q-' + key + '">' +
+    '<div class="quiz-q">' + t("quiz" + num) + '<br><span style="font-weight:600;color:var(--muted);">' + clozeQ(c) + "</span></div>" +
+    (c.sentence ? '<div class="quiz-sentence">' + c.sentence + "</div>" : "") +
+    '<div class="opt-grid">' +
+    order.map(function (oi) {
+      let cls = "";
+      if (picked !== undefined) {
+        if (oi === c.answer) cls = "correct";
+        else if (oi === picked) cls = "wrong";
+      }
+      return '<button class="opt-btn ' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button">' + c.options[oi] + "</button>";
+    }).join("") +
+    "</div>" +
+    (picked !== undefined
+      ? '<div class="feedback-msg ' + (picked === c.answer ? "ok" : "err") + '" role="status" aria-live="polite">' +
+        (picked === c.answer ? t("correct") : t("wrong")) + clozeExplain(c) + "</div>"
+      : "") +
+    "</div>";
+}
+function qTiles(l, key) {
+  const arr = shuffledWordList(l[key].words, l.id + key);
+  /* 最初から正解順で並ばないように、決定的に一箇所入れ替える */
+  const target = l[key].words.join(" ");
+  if (arr.length > 1 && arr.map(function (x) { return x.w; }).join(" ") === target) {
+    const tmp = arr[0]; arr[0] = arr[arr.length - 1]; arr[arr.length - 1] = tmp;
+  }
+  return arr;
+}
+/* 選択肢の並び：課と問ごとに決まったシャッフル。正解の位置は 1〜4 番に均等に散らす */
+function optOrder(l, key, n, ans, ordinal) {
+  const seedText = l.id + key;
+  const arr = shuffledWordList(Array.from({ length: n }, function (_, i) { return i; }), seedText)
+    .map(function (x) { return x.w; });
+  const want = ((l.num - 1) + (ordinal || 0)) % n;
+  const at = arr.indexOf(ans);
+  if (at >= 0 && at !== want) { const tmp = arr[at]; arr[at] = arr[want]; arr[want] = tmp; }
+  return arr;
+}
+function scrambleCard(l, field, key, num, pick) {
+  const sc = l[field];
+  const q = quizResult[l.id] || {};
+  const tiles = qTiles(l, field);
+  return '<div class="quiz-card q-' + key + '">' +
+    '<div class="quiz-q">' + t("quiz" + num) + '<br><span style="font-weight:600;color:var(--coral-dark);">「' + scrambleMeaning(sc) + "」</span></div>" +
+    '<div class="tile-zone">' +
+      (pick.length === 0
+        ? '<span style="font-size:11.5px;color:var(--muted);padding:4px;">' + t("tileHint") + "</span>"
+        : pick.map(function (ti, pos) { return '<button class="word-tile" data-q="' + key + '" data-remove="' + pos + '" type="button">' + tiles[ti].w + "</button>"; }).join("")) +
+    "</div>" +
+    '<div class="tile-bank">' +
+    tiles.map(function (item, tIdx) {
+      return '<button class="word-tile ' + (pick.indexOf(tIdx) >= 0 ? "used" : "") + '" data-q="' + key + '" data-add="' + tIdx + '" type="button">' + item.w + "</button>";
+    }).join("") +
+    "</div>" +
+    '<div style="display:flex;gap:7px;">' +
+      '<button class="chip-btn" data-q="' + key + '" data-reset="1" type="button">' + t("retry") + "</button>" +
+      '<button class="chip-btn active" data-q="' + key + '" data-check="1" type="button">' + t("check") + "</button>" +
+    "</div>" +
+    (q[key]
+      ? '<div class="feedback-msg ' + (q[key] === "ok" ? "ok" : "err") + '" role="status" aria-live="polite">' +
+        (q[key] === "ok" ? t("scrambleOk") + " " + sc.words.join(" ") : t("scrambleErr")) + "</div>"
+      : "") +
+    "</div>";
+}
+function listenOptionLabel(o) {
+  if (o.ko) {
+    return '<span class="opt-ko">' + o.ko + '</span><span class="opt-sub">' + pick(o.ja, o.en) + "</span>";
+  }
+  return '<span class="opt-plain">' + pick(o.ja, o.en) + "</span>";
+}
+function listenCard(l, idx, key, num, ordinal) {
+  const qd = l.listening[idx];
+  const q = quizResult[l.id] || {};
+  const picked = q[key];
+  const order = optOrder(l, key, qd.options.length, qd.answer, ordinal);
+  return '<div class="quiz-card q-' + key + '">' +
+    '<div class="quiz-q">' + t("quiz" + num) + '<br><span style="font-weight:600;color:var(--muted);">' + pick(qd.qJa, qd.qEn) + "</span></div>" +
+    '<div class="listen-row"><button class="chip-btn active listen-btn" data-listen="' + qd.seg + '" type="button">' + t("listenPlay") + "</button>" +
+    '<span class="listen-note">' + t("listenNote") + "</span></div>" +
+    '<div class="opt-grid wide">' +
+    order.map(function (oi) {
+      let cls = "";
+      if (picked !== undefined) {
+        if (oi === qd.answer) cls = "correct";
+        else if (oi === picked) cls = "wrong";
+      }
+      return '<button class="opt-btn ' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button">' + listenOptionLabel(qd.options[oi]) + "</button>";
+    }).join("") +
+    "</div>" +
+    (picked !== undefined
+      ? '<div class="feedback-msg ' + (picked === qd.answer ? "ok" : "err") + '" role="status" aria-live="polite">' +
+        (picked === qd.answer ? t("correct") : t("wrong")) + pick(qd.explainJa, qd.explainEn) + "</div>"
+      : "") +
+    "</div>";
+}
+
+/* ===== ロック画面 ===== */
+function renderLock(l) {
+  const pane = $("studioPane");
+  /* 体験版は有料課の本文を持たない（teaserJa / teaserList のみ）。
+     全課ビルド（member / site）は今までどおり mission・patterns から作る。 */
+  const teaserMain = l.teaserJa ? pick(l.teaserJa, l.teaserEn) : pick(l.mission.ja, l.mission.en);
+  const teaserList = l.teaserList ? pick(l.teaserList, l.teaserListEn) : l.patterns.slice(0, 2).map(function (p) { return pick(p.ja, p.en); });
+  const teaserPatterns = teaserList.map(function (line) {
+    return "<li>" + line + "</li>";
+  }).join("");
+  pane.innerHTML =
+    '<div class="lock-wrap">' +
+      '<div class="lock-emoji">' + l.emoji + "</div>" +
+      '<div class="lock-title">' + t("lessonNo", { n: l.num }) + " " + lTitle(l) + "</div>" +
+      '<div class="lock-ko">' + l.titleKo + " ／ " + lScene(l) + "</div>" +
+      '<div class="lock-badge">' + t("lockBadge") + "</div>" +
+      '<div class="lock-card">' +
+        "<h3>" + t("lockWhat") + "</h3>" +
+        '<ul class="lock-list">' +
+          "<li>" + t("lockLi1") + "</li>" +
+          "<li>" + t("lockLi2") + "</li>" +
+          "<li>" + t("lockLi3") + "</li>" +
+          "<li>" + t("lockLi4") + "</li>" +
+        "</ul>" +
+        '<div class="teaser">' +
+          '<div class="teaser-label">' + t("lockTeaserLabel") + "</div>" +
+          '<div class="teaser-ko" style="font-size:14px;color:var(--body);">' + teaserMain + "</div>" +
+          '<ul class="lock-list" style="margin-top:6px;">' + teaserPatterns + "</ul>" +
+        "</div>" +
+      "</div>" +
+      (priceLine() ? '<div class="lock-price">' + priceLine() + "</div>" : "") +
+      '<button class="cta-btn" id="lockCta" type="button">' + t("lockCta") + "</button>" +
+      '<button class="ghost-btn" id="lockFree" type="button">' + t("lockFree") + "</button>" +
+      '<div class="lock-note">' + t(storesReady() ? "lockNoteReady" : "lockNotePrep") + "</div>" +
+    "</div>";
+  $("lockCta").addEventListener("click", openModal);
+  $("lockFree").addEventListener("click", function () {
+    currentFilter = "free";
+    selectedId = LESSONS[0].id;
+    LS.setItem(K.sel, selectedId);
+    renderTabs();
+    bindTabs();
+    renderAll();
+  });
+}
+
+/* ===== スタジオ本体 ===== */
+function renderStudio() {
+  /* 2026-12-09: 再描画で音声を止めない（速度トグル・字幕・クイズ回答で再生が切れていた）
+     音声を止めるのは「課の移動」と「明示的な停止」だけ */
+  const pane = $("studioPane");
+  const l = lessonBy(selectedId) || LESSONS[0];
+  if (!l) return;
+  if (!canOpen(l)) { renderLock(l); return; }
+
+  const navHtml =
+    '<div class="step-nav" role="tablist" aria-label="' + t("stepAria") + '">' +
+      '<button class="step-pill ' + (activeStep === 1 ? "active" : "") + '" role="tab" aria-selected="' + (activeStep === 1 ? "true" : "false") + '" data-step="1" type="button">' + t("step1") + "</button>" +
+      '<button class="step-pill ' + (activeStep === 2 ? "active" : "") + '" role="tab" aria-selected="' + (activeStep === 2 ? "true" : "false") + '" data-step="2" type="button">' + t("step2") + "</button>" +
+      '<button class="step-pill ' + (activeStep === 3 ? "active" : "") + '" role="tab" aria-selected="' + (activeStep === 3 ? "true" : "false") + '" data-step="3" type="button">' + t("step3") + "</button>" +
+      '<button class="step-pill ' + (activeStep === 4 ? "active" : "") + '" role="tab" aria-selected="' + (activeStep === 4 ? "true" : "false") + '" data-step="4" type="button">' + t("step4") + "</button>" +
+    "</div>";
+
+  let body = "";
+
+  if (activeStep === 1) {
+    const hasMissionAudio = !!audioFor(l.mission.ko);
+    body =
+      '<div class="mission-box">' +
+        '<div class="mission-label">' + t("missionLabel", { n: l.num, title: lTitle(l) }) + "</div>" +
+        '<div class="mission-ko">' + koItem(l.mission) + "</div>" +
+        '<div class="mission-ja">' + pick(l.mission.ja, l.mission.en) + "</div>" +
+        prHtml(l.mission.pr, "mission-pr", l.mission.prAlt) +
+        (hasMissionAudio ? '<button class="mission-audio" id="missionBtn" type="button">' + t("missionPlay") + "</button>" : "") +
+        '<button class="pron-btn" id="pronBtn" type="button">' + t("pronBtn") + "</button>" +
+        '<div class="pron-result" id="pronResult" role="status" aria-live="polite"></div>' +
+      "</div>" +
+      '<div class="listen-bar">' +
+        '<button class="mini-toggle ' + (slowMode ? "on" : "") + '" id="speedToggle" type="button">' + (slowMode ? t("speedSlow") : t("speedNormal")) + "</button>" +
+        '<button class="mini-toggle ' + (showPr ? "on" : "") + '" id="prToggle" type="button">' + (showPr ? t("prOn") : t("prOff")) + "</button>" +
+      "</div>" +
+      '<div class="prosody-note">' + t("prosody") + "</div>" +
+      '<div class="section-title"><span>' + t("patternsTitle") + '</span><span style="font-size:11px;color:var(--muted);">' + t("countPhrases", { n: l.patterns.length }) + "</span></div>" +
+      l.patterns.map(function (p, idx) {
+        const said = isSaid(l.id, idx);
+        const hasAudio = !!audioFor(p.ko);
+        return '<div class="pattern-item" data-row="' + idx + '">' +
+          '<div class="pat-main">' +
+            '<div class="pat-ko">' + koItem(p) + "</div>" +
+            '<div class="pat-ja">' + pick(p.ja, p.en) + "</div>" +
+            prHtml(p.pr, null, p.prAlt) +
+          "</div>" +
+          '<div class="pat-actions">' +
+            (hasAudio ? '<button class="play-btn" data-play="' + idx + '" aria-label="' + t("playAria") + '" type="button">▶</button>' : "") +
+            '<button class="speak-btn ' + (said ? "checked" : "") + '" data-said="' + idx + '" type="button">' + (said ? t("saidDone") : t("saidTodo")) + "</button>" +
+          "</div></div>";
+      }).join("");
+  } else if (activeStep === 2) {
+    const reps = getReps(l.id);
+    body =
+      '<div class="listen-bar">' +
+        '<button class="mini-toggle ' + (slowMode ? "on" : "") + '" id="speedToggle" type="button">' + (slowMode ? t("speedSlow") : t("speedNormal")) + "</button>" +
+        '<button class="mini-toggle ' + (showPr ? "on" : "") + '" id="prToggle" type="button">' + (showPr ? t("prOn") : t("prOff")) + "</button>" +
+      "</div>" +
+      '<button class="full-dlg-btn" id="fullDlgBtn" type="button">' + t("fullDlg") + "</button>" +
+      '<div class="controls-bar">' +
+        '<button class="chip-btn ' + (subtitleMode === "both" ? "active" : "") + '" data-sub="both" type="button">' + t("subBoth") + "</button>" +
+        '<button class="chip-btn ' + (subtitleMode === "ko" ? "active" : "") + '" data-sub="ko" type="button">' + t("subKo") + "</button>" +
+        '<button class="chip-btn ' + (subtitleMode === "ja" ? "active" : "") + '" data-sub="ja" type="button">' + t("subJa") + "</button>" +
+        '<button class="chip-btn ' + (roleplayB ? "active" : "") + '" id="roleBtn" type="button">' + t("roleB") + "</button>" +
+      "</div>" +
+      '<div class="dialogue-list">' +
+      l.dialogue.map(function (d, i) {
+        const isB = d.sp === "B";
+        const hideKo = (subtitleMode === "ja") || (roleplayB && isB);
+        const showJa = subtitleMode !== "ko";
+        const hasAudio = !!audioFor(d.ko);
+        return '<div class="bubble-row ' + (isB ? "role-b" : "") + '" data-line="' + i + '">' +
+          '<div class="avatar">' + d.sp + "</div>" +
+          '<div class="speech-card">' +
+            '<div class="speech-ko">' + (hideKo ? '<span class="masked" data-reveal="' + i + '">' + koItem(d) + "</span>" : koItem(d)) + "</div>" +
+            (showJa ? '<div class="speech-ja">' + pick(d.ja, d.en) + "</div>" : "") +
+            prHtml(d.pr, "bubble-pr", d.prAlt) +
+          "</div>" +
+          (hasAudio ? '<button class="play-btn line-play" data-lineplay="' + i + '" aria-label="' + t("playAria") + '" type="button">▶</button>' : "") +
+          '<button class="mic-btn" data-pron-line="' + i + '" aria-label="' + t("pronBtn") + '" type="button">🎤</button>' +
+          "</div>" +
+          '<div class="pron-result inline" id="pronLineResult' + i + '" role="status" aria-live="polite"></div>';
+      }).join("") +
+      "</div>" +
+      '<div class="shadow-box">' +
+        '<div class="shadow-head">' +
+          '<div class="shadow-title">' + t("shadow") + '</div>' +
+          '<div class="shadow-how">' + t("shadowHow") + "</div>" +
+        "</div>" +
+        '<div class="shadow-actions">' +
+          '<button class="shadow-btn' + (shadowPlaying ? " playing" : "") + '" id="shadowBtn" type="button" aria-pressed="' + (shadowPlaying ? "true" : "false") + '">' + (shadowPlaying ? t("shadowStop") : t("shadowStart")) + "</button>" +
+          '<div class="rep-dots">' + [1, 2, 3].map(function (n) {
+            const mark = shadowPlaying ? (shadowRound >= n) : (reps >= n);
+            return '<span class="rep-dot' + (mark ? " done" : "") + '" data-round="' + n + '">' + n + "</span>";
+          }).join("") + "</div>" +
+        "</div>" +
+        '<div class="shadow-status' + (shadowPlaying ? " on" : "") + '" id="shadowStatus" role="status" aria-live="polite">' + (shadowPlaying ? t("shadowPlaying", { r: shadowRound }) : "") + "</div>" +
+      "</div>";
+  } else if (activeStep === 3) {
+    const st = quizResult[l.id] || {};
+    body =
+      quizScoreBar(l) +
+      clozeCard(l, "cloze", "c1", 1, 0) +
+      clozeCard(l, "cloze2", "c2", 2, 1) +
+      scrambleCard(l, "scramble", "s1", 3, tilePick) +
+      scrambleCard(l, "scramble2", "s2", 4, tilePick2) +
+      listenCard(l, 0, "l1", 5, 2) +
+      listenCard(l, 1, "l2", 6, 3);
+  } else {
+    const done = isDone(l.id);
+    const w = l.writing;
+    const showModel = LS.getItem("trv_model_" + l.id) === "1";
+    body =
+      '<div class="write-card">' +
+        '<div class="write-title"><span>' + t("writeTitle") + '</span><span class="write-kicker">' + t("writeKicker") + "</span></div>" +
+        '<div class="write-prompt">' + writingPrompt(w) + "</div>" +
+        '<textarea class="write-input" id="writeInput" placeholder="' + t("writePh") + w.model[0].ko + '">' + getWrite(l.id) + "</textarea>" +
+        '<button class="write-toggle" id="modelToggle" type="button">' + (showModel ? t("modelHide") : t("modelShow")) + "</button>" +
+        (showModel
+          ? '<div class="model-box">' +
+              '<div class="model-head">' + t("modelHead") + "</div>" +
+              w.model.map(function (m) {
+                return '<div class="model-line"><div class="model-ko">' + m.ko + '</div><div class="model-ja">' + pick(m.ja, m.en) + "</div></div>";
+              }).join("") +
+              '<div class="model-head" style="margin-top:8px;">' + t("pointsHead") + "</div>" +
+              '<ul class="points">' + writingPoints(w).map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
+            "</div>"
+          : "") +
+        (MEMBER_BUILD
+          ? '<button class="line-btn" id="lineSend" type="button">' + t("lineBtn") + "</button>" +
+            '<div class="line-note">' + withTicketPrice(t("lineNote")) + '<br><a class="ticket-link" href="' + TICKET_URL + '" target="_blank" rel="noopener">' + withTicketPrice(t("ticketLink")) + "</a></div>"
+          : '<div class="write-benefit">' +
+              '<div class="wb-title">' + t("trialEditTitle") + "</div>" +
+              '<div class="wb-note">' + t("trialEditNote") + "</div>" +
+              '<a class="line-btn wb-buy" href="' + (storesReady() ? STORES_URL : HOME_URL) + '" target="_blank" rel="noopener">' + t("trialBuyBtn") + "</a>" +
+              (priceLine() ? '<div class="wb-price">' + priceLine() + "</div>" : "") +
+            "</div>") +
+      "</div>" +
+      '<div class="tip-box"><b>' + t("tipHead") + "</b><br>" + lTip(l) + "</div>" +
+      '<div class="footer-links">' +
+        '<a class="ext-link coral" href="' + HOME_URL + '" target="_blank" rel="noopener">' + t("homeBtn") + "</a>" +
+        '<a class="ext-link" href="' + LINE_URL + '" target="_blank" rel="noopener">' + t("lineAsk") + "</a>" +
+        '<button class="ext-link" id="faqPaneBtn" type="button">' + t("faqBtnShort") + "</button>" +
+      "</div>";
+  }
+
+  const idx = LESSONS.indexOf(l);
+  const nxt = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+  /* 2026-12-11 UX: 1〜3단계 하단은「次のタブ」だけ（課の移動ボタンは置かない） */
+  let navRow;
+  if (activeStep < 4) {
+    const nextLabel = t(activeStep === 1 ? "step2" : (activeStep === 2 ? "step3" : (MEMBER_BUILD ? "step4Full" : "step4")));
+    navRow =
+      '<div class="step-foot">' +
+        '<button class="step-back-btn" id="stepBackBtn" type="button" ' + (activeStep === 1 ? 'disabled="disabled"' : "") + ">" + t("stepBack") + "</button>" +
+        '<button class="step-next-btn" id="stepNextBtn" type="button">' + t("stepNextTo", { label: nextLabel }) + "</button>" +
+      "</div>";
+  } else {
+    /* 4단계 하단: 課の完了→一覧 / 次の課（最後の課・体験版の有料課では出さない） */
+    const canNext = !!nxt && (!TRIAL_BUILD || !!nxt.free);
+    navRow =
+      '<div class="lesson-end">' +
+        '<button class="finish-btn" id="finishBtn" type="button">' + t("finishBtn") + "</button>" +
+        (canNext ? '<button class="next-lesson-btn" id="nextLessonBtn" type="button">' + t("nextLesson", { n: nxt.num }) + "</button>" : "") +
+        (isDone(l.id) ? '<button class="undo-btn" id="undoBtn" type="button">' + t("undoDone") + "</button>" : "") +
+      "</div>";
+  }
+
+  pane.className = "studio-pane" + (showPr ? "" : " hide-pr");
+  pane.innerHTML = navHtml + body + navRow;
+
+  /* --- 共通イベント --- */
+  const stepBtns = pane.querySelectorAll(".step-pill");
+  for (let i = 0; i < stepBtns.length; i++) {
+    stepBtns[i].addEventListener("click", function () {
+      const nextStep = Number(this.getAttribute("data-step"));
+      if (nextStep !== 2 && shadowPlaying) cancelShadow();
+      activeStep = nextStep;
+      renderStudio();
+    });
+  }
+  const speedBtn = $("speedToggle");
+  if (speedBtn) speedBtn.addEventListener("click", function () {
+    slowMode = !slowMode;
+    LS.setItem(K.slow, slowMode ? "1" : "0");
+    applyRate();
+    renderStudio();
+  });
+  const prBtn = $("prToggle");
+  if (prBtn) prBtn.addEventListener("click", function () {
+    showPr = !showPr;
+    LS.setItem(K.pr, showPr ? "1" : "0");
+    renderStudio();
+  });
+  const stepNextBtn = $("stepNextBtn");
+  if (stepNextBtn) stepNextBtn.addEventListener("click", function () {
+    if (activeStep >= 4) return;
+    activeStep += 1;
+    if (activeStep !== 2) cancelShadow();
+    renderStudio();
+    scrollStudioTop();
+  });
+  const stepBackBtn = $("stepBackBtn");
+  if (stepBackBtn) stepBackBtn.addEventListener("click", function () {
+    if (activeStep <= 1) return;
+    activeStep -= 1;
+    cancelShadow();
+    renderStudio();
+    scrollStudioTop();
+  });
+  const finishBtnEl = $("finishBtn");
+  if (finishBtnEl) finishBtnEl.addEventListener("click", function () { finishLesson(l); });
+  const nextLessonBtnEl = $("nextLessonBtn");
+  if (nextLessonBtnEl) nextLessonBtnEl.addEventListener("click", function () { if (nxt) goLesson(nxt.id); });
+  const paneFaqBtn = $("faqPaneBtn");
+  if (paneFaqBtn) paneFaqBtn.addEventListener("click", function () { setFaq(true); });
+
+  /* --- step 1 --- */
+  if (activeStep === 1) {
+    const mb = $("missionBtn");
+    if (mb) mb.addEventListener("click", function () { playOne(audioFor(l.mission.ko), mb); });
+    $("pronBtn").addEventListener("click", function () { startPron(l.mission.ko, "pronResult", this); });
+    const plays = pane.querySelectorAll("[data-play]");
+    for (let i = 0; i < plays.length; i++) {
+      plays[i].addEventListener("click", function () {
+        const n = Number(this.getAttribute("data-play"));
+        playOne(audioFor(l.patterns[n].ko), pane.querySelector('[data-row="' + n + '"]'));
+      });
+    }
+    const saids = pane.querySelectorAll("[data-said]");
+    for (let i = 0; i < saids.length; i++) {
+      saids[i].addEventListener("click", function () {
+        const n = this.getAttribute("data-said");
+        const key = "trv_said_" + l.id + "_" + n;
+        LS.setItem(key, LS.getItem(key) === "1" ? "0" : "1");
+        bumpStreak(); updateStats(); renderList(); renderStudio();
+      });
+    }
+  }
+
+  /* --- step 2 --- */
+  if (activeStep === 2) {
+    const lp = pane.querySelectorAll("[data-lineplay]");
+    for (let i = 0; i < lp.length; i++) {
+      lp[i].addEventListener("click", function () {
+        const n = Number(this.getAttribute("data-lineplay"));
+        playOne(audioFor(l.dialogue[n].ko), pane.querySelector('[data-line="' + n + '"]'));
+      });
+    }
+    $("fullDlgBtn").addEventListener("click", function () {
+      if (shadowPlaying) { stopShadow(); return; }
+      if (fullPlaying) { stopAudio(); return; }
+      const rows = pane.querySelectorAll(".bubble-row");
+      const items = [];
+      for (let i = 0; i < l.dialogue.length; i++) {
+        const clip = audioFor(l.dialogue[i].ko);
+        if (clip) items.push({ clip: clip, el: rows[i] || null });
+      }
+      playList(items);
+    });
+    const subs = pane.querySelectorAll("[data-sub]");
+    for (let i = 0; i < subs.length; i++) {
+      subs[i].addEventListener("click", function () {
+        subtitleMode = this.getAttribute("data-sub");
+        LS.setItem(K.sub, subtitleMode);
+        renderStudio();
+      });
+    }
+    $("roleBtn").addEventListener("click", function () { roleplayB = !roleplayB; renderStudio(); });
+    const masked = pane.querySelectorAll(".masked");
+    for (let i = 0; i < masked.length; i++) {
+      masked[i].addEventListener("click", function () { this.classList.remove("masked"); });
+    }
+    const mics = pane.querySelectorAll("[data-pron-line]");
+    for (let i = 0; i < mics.length; i++) {
+      mics[i].addEventListener("click", function () {
+        const n = Number(this.getAttribute("data-pron-line"));
+        startPron(l.dialogue[n].ko, "pronLineResult" + n, this);
+      });
+    }
+    $("shadowBtn").addEventListener("click", function () { startShadow(l); });
+    const reps = pane.querySelectorAll("[data-rep]");
+    for (let i = 0; i < reps.length; i++) {
+      reps[i].addEventListener("click", function () {
+        LS.setItem("trv_reps_" + l.id, this.getAttribute("data-rep"));
+        bumpStreak(); updateStats(); renderStudio();
+      });
+    }
+  }
+
+  /* --- step 3 --- */
+  if (activeStep === 3) {
+    const opts = pane.querySelectorAll("[data-opt]");
+    for (let i = 0; i < opts.length; i++) {
+      opts[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-q");
+        const picked = Number(this.getAttribute("data-opt"));
+        const st = quizState(l);
+        st[key] = picked;
+        saveQuizResult(l.id);
+        refreshReview(l);
+        bumpStreak(); updateStats(); renderList(); renderStudio();
+      });
+    }
+    const adds = pane.querySelectorAll("[data-add]");
+    for (let i = 0; i < adds.length; i++) {
+      adds[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-q");
+        const arr = key === "s2" ? tilePick2 : tilePick;
+        arr.push(Number(this.getAttribute("data-add")));
+        renderStudio();
+      });
+    }
+    const rems = pane.querySelectorAll("[data-remove]");
+    for (let i = 0; i < rems.length; i++) {
+      rems[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-q");
+        const arr = key === "s2" ? tilePick2 : tilePick;
+        arr.splice(Number(this.getAttribute("data-remove")), 1);
+        renderStudio();
+      });
+    }
+    const resets = pane.querySelectorAll("[data-reset]");
+    for (let i = 0; i < resets.length; i++) {
+      resets[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-q");
+        if (key === "s2") tilePick2 = []; else tilePick = [];
+        const st = quizState(l);
+        delete st[key];
+        saveQuizResult(l.id);
+        renderStudio();
+      });
+    }
+    const checks = pane.querySelectorAll("[data-check]");
+    for (let i = 0; i < checks.length; i++) {
+      checks[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-q");
+        const field = key === "s2" ? "scramble2" : "scramble";
+        const arr = key === "s2" ? tilePick2 : tilePick;
+        const tiles = qTiles(l, field);
+        const mine = arr.map(function (j) { return tiles[j].w; }).join(" ");
+        const target = l[field].words.join(" ");
+        const st = quizState(l);
+        st[key] = mine === target ? "ok" : "err";
+        saveQuizResult(l.id);
+        refreshReview(l);
+        bumpStreak(); updateStats(); renderList(); renderStudio();
+      });
+    }
+    const listens = pane.querySelectorAll("[data-listen]");
+    for (let i = 0; i < listens.length; i++) {
+      listens[i].addEventListener("click", function () {
+        const clip = audioFor(this.getAttribute("data-listen"));
+        if (clip) playOne(clip, this);
+      });
+    }
+  }
+
+  /* --- step 4 --- */
+  if (activeStep === 4) {
+    const wEl = $("writeInput");
+    wEl.value = getWrite(l.id);
+    wEl.addEventListener("input", function () { LS.setItem("trv_write_" + l.id, wEl.value); });
+    $("modelToggle").addEventListener("click", function () {
+      const now = LS.getItem("trv_model_" + l.id) === "1";
+      LS.setItem("trv_model_" + l.id, now ? "0" : "1");
+      renderStudio();
+    });
+    const lineBtnEl = $("lineSend");
+    if (lineBtnEl) lineBtnEl.addEventListener("click", function () { sendToLine(l); });
+    const undoBtnEl = $("undoBtn");
+    if (undoBtnEl) undoBtnEl.addEventListener("click", function () {
+      LS.setItem("trv_done_" + l.id, "0");
+      renderAll();
+    });
+  }
+}
+
+function goLesson(id) {
+  cancelShadow();         /* 섀도잉 중이면 예약된 다음 회차를 취소 */
+  stopAudio();            /* 課の移動では音声を止める */
+  selectedId = id;
+  LS.setItem(K.sel, selectedId);
+  activeStep = 1;
+  tilePick = [];
+  tilePick2 = [];
+  renderAll();
+}
+
+function scrollStudioTop() {
+  const p = $("studioPane");
+  if (!p || !p.scrollIntoView) return;
+  try { p.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  catch (e) { p.scrollIntoView(); }
+}
+
+function finishLesson(l) {
+  const key = "trv_done_" + l.id;
+  const wasDone = LS.getItem(key) === "1";
+  LS.setItem(key, "1");
+  if (!wasDone) bumpStreak();
+  renderAll();
+  showToast(t("lessonDoneToast", { n: l.num }));
+  const card = document.querySelector('[data-id="' + l.id + '"]');
+  const target = card || $("lessonList");
+  if (target && target.scrollIntoView) {
+    try { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { target.scrollIntoView(); }
+  }
+}
+
+/* ===== タブ ===== */
+function bindTabs() {
+  const tabs = $("tabs").querySelectorAll(".tab-btn");
+  for (let i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () {
+      currentFilter = this.getAttribute("data-filter");
+      tilePick = [];
+      tilePick2 = [];
+      renderTabs();
+      bindTabs();
+      renderAll();
+    });
+  }
+}
+
+/* ===== 購入者向けご利用ガイド（MEMBER_BUILD のみ表示） ===== */
+function renderBuyerGuide() {
+  const box = $("buyerGuide");
+  if (!box) return;
+  if (!MEMBER_BUILD) { box.className = "buyer-guide"; box.innerHTML = ""; return; }
+  box.className = "buyer-guide on";
+  box.innerHTML =
+    "<details" + (LS.getItem("trv_bg_seen") === "1" ? "" : " open") + ">" +
+      "<summary>" + t("bgSummary") + "</summary>" +
+      '<div class="bg-title">' + t("bgTitle") + "</div>" +
+      "<ol><li>" + t("bg1") + "</li><li>" + t("bg2") + "</li><li>" + t("bg3") + "</li><li>" + t("bg4") + "</li></ol>" +
+      '<div class="bg-note">' + t("bgNote") + "</div>" +
+    "</details>";
+  try { LS.setItem("trv_bg_seen", "1"); } catch (e) {}
+}
+
+/* ===== 制作者プレビュー ===== */
+function renderDevState() {
+  const bar = $("devbar");
+  if (bar) {
+    const showBar = PREVIEW_ENABLED && previewMode;
+    bar.innerHTML = showBar ? t("devbar") : "";
+    bar.className = "devbar" + (showBar ? " on" : "");
+  }
+  const tg = $("devToggle");
+  if (!tg) return;
+  if (!PREVIEW_ENABLED) {
+    tg.style.display = "none";
+    return;
+  }
+  tg.className = "dev-toggle" + (previewMode ? " on" : "");
+  tg.textContent = previewMode ? t("devToggleOn") : t("devToggle");
+  const note = $("devNote");
+  if (note) note.className = "dev-note" + (previewMode ? " on" : "");
+}
+function bindDev() {
+  const tg = $("devToggle");
+  if (!tg) return;
+  tg.addEventListener("click", function () {
+    previewMode = !previewMode;
+    LS.setItem(K.preview, previewMode ? "1" : "0");
+    renderDevState();
+    renderAll();
+  });
+}
+
+/* ===== モーダル ===== */
+function openModal() {
+  $("modalBack").classList.add("on");
+  const ready = storesReady();
+  const b = $("storeBtn");
+  b.setAttribute("href", ready ? STORES_URL : HOME_URL);
+  b.textContent = ready ? t("ctaStore") : t("storePreparing");
+  const note = $("storeNote");
+  if (note) note.style.display = ready ? "none" : "block";
+}
+function closeModal() { $("modalBack").classList.remove("on"); }
+function bindModal() {
+  const cl = $("closeModal");
+  if (cl) cl.addEventListener("click", closeModal);
+  const tf = $("toFreeBtn");
+  if (tf) tf.addEventListener("click", function () {
+    closeModal();
+    currentFilter = "free";
+    selectedId = LESSONS[0].id;
+    LS.setItem(K.sel, selectedId);
+    renderTabs();
+    bindTabs();
+    renderAll();
+  });
+  const back = $("modalBack");
+  if (back) back.addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+  if (!window.__trvEscBound) {
+    window.__trvEscBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      const m = $("modalBack");
+      if (m && m.classList.contains("on")) closeModal();
+    });
+  }
+}
+
+/* ===== 入場コード ===== */
+function initGate() {
+  renderGate();
+  const g = $("testGate");
+  if (!g) return;
+  if (!TEST_GATE_ENABLED || gateUnlocked()) {
+    g.classList.remove("on");
+    document.body.classList.remove("gate-locked");
+    return;
+  }
+  g.classList.add("on");
+  document.body.classList.add("gate-locked");
+  bindGate();
+}
+
+function bindGate() {
+  const g = $("testGate");
+  if (!g) return;
+  if (!TEST_GATE_ENABLED || gateUnlocked()) return;
+  g.classList.add("on");
+  document.body.classList.add("gate-locked");
+  const inp = $("gateInput"), msg = $("gateMsg"), form = $("gateForm");
+  const submit = function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const v = String((inp && inp.value) || "").replace(/\D/g, "");
+    if (v === TEST_GATE_CODE) {
+      SS.setItem(GATE_KEY, "1");
+      if (msg) msg.textContent = "";
+      if (inp) inp.value = "";
+      g.classList.remove("on");
+      document.body.classList.remove("gate-locked");
+      renderAll();
+    } else {
+      if (msg) msg.textContent = t("gateErr");
+      g.classList.add("shake");
+      setTimeout(function () { g.classList.remove("shake"); }, 500);
+      if (inp) { inp.value = ""; if (inp.focus) inp.focus(); }
+    }
+  };
+  if (form) form.addEventListener("submit", submit);
+  else if ($("gateBtn")) $("gateBtn").addEventListener("click", submit);
+  if (inp && inp.focus) setTimeout(function () { inp.focus(); }, 120);
+}
+
+/* ===== 起動 ===== */
+function renderAll() {
+  updateStats();
+  renderList();
+  renderStudio();
+  renderDevState();
+}
+
+loadQuizResult();
+renderShell();
+bindShell();
+bindTabResize();
+initGate();
+renderAll();
+</script>
+<!-- ===== Level Up K PWA: アプリ内（iframe / ?embed=1）表示用の調整 ===== -->
+<script>
+(function () {
+  var isEmbed = /[?&]embed=1(&|$)/.test(location.search || "");
+  var inFrame = false;
+  try { inFrame = !!(window.parent && window.parent !== window); } catch (e) {}
+  if (!isEmbed && !inFrame) return;   /* 単体で開いたときは何もしない */
+  try { document.documentElement.className += " is-embed"; } catch (e) {}
+
+  /* アプリ側のヘッダー・タブバーに合わせて、スタジオ自身の見出し帯と
+     言語トグル（二重になる）を隠す。タイトルと統計は残す。 */
+  var css = document.createElement("style");
+  css.textContent = ".langbox{display:none!important}" +
+    ".hero .brand-kicker{display:none!important}" +
+    ".hero{padding:14px 14px 12px;margin-bottom:10px}" +
+    ".hero h1{font-size:20px}" +
+    ".wrap{padding-top:8px}";
+  document.head.appendChild(css);
+
+  /* 外部リンクは新しいタブへ、アプリ内リンクは親アプリのルートへ */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/^https?:/i.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; return; }
+    if (/^index\.html/i.test(href)) {
+      e.preventDefault();
+      var hash = href.replace(/^index\.html/, "") || "#/home";
+      if (hash.charAt(0) !== "#") hash = "#" + hash;
+      try { parent.postMessage({ type: "luk-navigate", hash: hash }, "*"); } catch (err) {}
+    }
+  }, true);
+
+  /* アプリの言語設定 → このページの言語ボタン（JP / EN） */
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.type !== "luk-setlang") return;
+    var btn = document.querySelector('.lang__btn[data-lang="' + d.lang + '"], .lang-btn[data-lang="' + d.lang + '"]');
+    if (btn) btn.click();
+  });
+
+  function ready() {
+    try { parent.postMessage({ type: "luk-ready", tool: "travel" }, "*"); } catch (err) {}
+  }
+  ready();
+  window.addEventListener("load", ready);
+})();
+</script>
+
+</body>
+</html>
