@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-13a-trial -->
+<!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-13b-trial -->
+<!-- ===== 2026-12-13b 빌드（문구만 보완, 음성 all.m4a / trial-e5b70102.m4a 무변경） =====
+     12-13b 변경: ㆍ무료添削1回の有効期限も「ご購入から3か月」に統一（4. 書くの案内・利用条件・FAQ・体験版の案内）
+     音声・문장・퀴즈 정답・가격 로직은 12-13a와 동일. -->
 <!-- ===== 2026-12-13a 빌드（문구·UI만 보완, 음성 all.m4a / trial-e5b70102.m4a 무변경） =====
      12-13a 변경: ㆍ購入者版に利用条件・返金の案内（ガイド＋フッター） ㆍFAQのLINE位置・iPhone消音の案内を実際に合わせて修正
                    ㆍ添削チケットの有効期限（3か月）を明記 ㆍ12課の感嘆文の抑揚を↗→↘
@@ -482,7 +485,7 @@ const STORES_URL = "https://levelupkwithmiaessem.stores.jp/items/6b1a45712bdf994
 const TICKET_URL = "https://levelupkwithmiaessem.stores.jp/items/6b1a4616b13d1b2d81a56a88";
 const MEMBER_BUILD = false;
 const TRIAL_BUILD = true;
-const BUILD_ID = "2026-12-13a-trial";
+const BUILD_ID = "2026-12-13b-trial";
 const PREVIEW_ENABLED = false;           /* 制作者プレビューは公開ファイルに残さない */
 const HOME_URL = "https://miae-design.github.io/levelupk/app/index.html#/home";
 const LINE_URL = "https://line.me/R/ti/p/@256venqk";
@@ -599,7 +602,7 @@ const I18N = {
     bgT1: "本教材の著作権は著者（李 美愛・李 銅錫）に帰属します。ご購入者ご本人の学習用に限りご利用いただけます。",
     bgT2: "複製・再配布・転売・譲渡、音声データの抽出、本教材を使った商用利用はご遠慮ください。",
     bgT3: "デジタルコンテンツのため、ダウンロード後（ファイルのお受け取り後）の返品・返金はお受けできません。",
-    bgT4: "添削チケット（4回）の有効期限は、ご購入から3か月です。",
+    bgT4: "添削チケット（4回）と購入者特典の無料添削1回の有効期限は、いずれもご購入から3か月です。",
     step1: "1. フレーズ",
     step2: "2. 会話",
     step3: "3. クイズ",
@@ -666,12 +669,12 @@ const I18N = {
     modelHead: "模範解答",
     pointsHead: "チェックポイント",
     lineBtn: "💬 LINEで先生に添削してもらう",
-    lineNote: "作文をコピーして公式LINE（@256venqk）を開きます。貼り付けて送ってください。<br>※ 購入者特典として全12課を通じて1回無料添削（1〜2文・100文字以内）をご利用いただけます。2回目以降はLINE作文添削チケット（{p}・有効期限はご購入から3か月）をご利用ください。",
+    lineNote: "作文をコピーして公式LINE（@256venqk）を開きます。貼り付けて送ってください。<br>※ 購入者特典として全12課を通じて1回無料添削（1〜2文・100文字以内）をご利用いただけます。無料添削1回も添削チケット4回も、有効期限はご購入から3か月です。2回目以降は下の添削チケットをご利用ください。",
     ticketLink: "🎫 添削チケット（{p}）を見る",
     ticketPriceSale: "4回 <b>¥1,480</b>（<s>¥1,980</s>・12月31日まで）",
     ticketPriceFull: "4回 ¥1,980",
     trialEditTitle: "✍️ 添削は有料版（購入者）の特典です",
-    trialEditNote: "有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内）をご利用いただけます。",
+    trialEditNote: "有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内・有効期限はご購入から3か月）をご利用いただけます。",
     trialBuyBtn: "🔓 有料版（全12課）を購入する",
     trialTicketBtn: "🎫 添削チケット（{p}）を見る",
     tipHead: "💡 旅のひとことメモ",
@@ -736,8 +739,8 @@ const I18N = {
     faqA5Member: "購入者版（travel-12k-member-v1.html）は、全12課の音声がファイルの中に入っています。保存したファイルを開けば、機内モードやWi-Fiのない場所でもそのまま再生できます。",
     faqA5Trial: "無料体験版は、ページと一緒に1〜2課（20フレーズ）の音声を読み込みます。ページを開いたままなら、そのまま聴き続けられます。全12課の音声は購入者版に内蔵されています。",
     faqQ6: "✍️ 作文の添削と、レッスン予約の連絡先",
-    faqA6Trial: "添削は有料版（購入者）の特典です。有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内）をご利用いただけます。ご購入・レッスン予約のお問合せは、各課の「4. 書く」タブの下にある「💬 購入・レッスン予約 LINE（@256venqk）」から公式LINEを開いてお送りください。",
-    faqA6: "作文の添削は、各課の「4. 書く」タブからお願いできます（購入者特典で1回無料、または添削チケット4回・有効期限はご購入から3か月）。ご購入・レッスン予約に関するお問合せは、各課の「4. 書く」タブの下にある「💬 購入・レッスン予約 LINE（@256venqk）」から公式LINEを開いてお送りください。"
+    faqA6Trial: "添削は有料版（購入者）の特典です。有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内・有効期限はご購入から3か月）をご利用いただけます。ご購入・レッスン予約のお問合せは、各課の「4. 書く」タブの下にある「💬 購入・レッスン予約 LINE（@256venqk）」から公式LINEを開いてお送りください。",
+    faqA6: "作文の添削は、各課の「4. 書く」タブからお願いできます（購入者特典の1回無料・添削チケット4回とも、有効期限はご購入から3か月です）。ご購入・レッスン予約に関するお問合せは、各課の「4. 書く」タブの下にある「💬 購入・レッスン予約 LINE（@256venqk）」から公式LINEを開いてお送りください。"
 
   },
   en: {
@@ -826,7 +829,7 @@ const I18N = {
     bgT1: "Copyright of this course belongs to its authors, MiAe Lee and DongSeok Lee. It is licensed for the purchaser's own study only.",
     bgT2: "Please do not copy, redistribute, resell or transfer this file, extract the audio, or use the course commercially.",
     bgT3: "As this is digital content, we cannot accept returns or refunds after download (once you have received the file).",
-    bgT4: "A correction ticket (4 uses) is valid for three months from the date of purchase.",
+    bgT4: "The correction ticket (4 uses) and the one free correction (buyer benefit) are both valid for three months from the date of purchase.",
     step1: "1. Phrases",
     step2: "2. Dialogue",
     step3: "3. Quiz",
@@ -893,12 +896,12 @@ const I18N = {
     modelHead: "Model answers",
     pointsHead: "Checkpoints",
     lineBtn: "💬 Ask the teacher for feedback on LINE",
-    lineNote: "Your writing is copied and the official LINE (@256venqk) opens. Just paste and send.<br>※ Buyer benefit: one free correction (1–2 sentences, up to 100 characters) across all 12 lessons. From the second time, please use the LINE writing correction ticket ({p}, valid for three months from purchase).",
+    lineNote: "Your writing is copied and the official LINE (@256venqk) opens. Just paste and send.<br>※ Buyer benefit: one free correction (1–2 sentences, up to 100 characters) across all 12 lessons. Both the free correction and the 4-use correction ticket are valid for three months from purchase. From the second time, please use the correction ticket below.",
     ticketLink: "🎫 See the correction ticket ({p})",
     ticketPriceSale: "4 uses <b>¥1,480</b> (<s>¥1,980</s>, through Dec 31)",
     ticketPriceFull: "4 uses ¥1,980",
     trialEditTitle: "✍️ Feedback is a buyer benefit of the paid edition",
-    trialEditNote: "The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters).",
+    trialEditNote: "The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters, valid for three months from purchase).",
     trialBuyBtn: "🔓 Buy the paid edition (all 12 lessons)",
     trialTicketBtn: "🎫 Correction ticket ({p})",
 
@@ -964,8 +967,8 @@ const I18N = {
     faqA5Member: "The buyer edition (travel-12k-member-v1.html) has the audio for all 12 lessons inside the file. Open the saved file and it plays in airplane mode or anywhere without Wi-Fi.",
     faqA5Trial: "The free preview loads the audio for lessons 1–2 (20 phrases) together with the page, so it keeps playing while the page stays open. The audio for all 12 lessons is built into the buyer edition.",
     faqQ6: "✍️ Writing feedback, and booking a lesson",
-    faqA6Trial: "Feedback on your writing is a benefit of the paid edition. The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters). For purchases and lesson bookings, open the official LINE from the “💬 Purchase & lesson booking (@256venqk)” button at the bottom of the “4. Write” tab in each lesson.",
-    faqA6: "You can ask for feedback on your writing from the “4. Write” tab of each lesson (one free correction as a buyer benefit, or a 4-use correction ticket, valid for three months from purchase). For purchase or lesson-booking questions, open the official LINE from the “💬 Purchase & lesson booking (@256venqk)” button at the bottom of the “4. Write” tab in each lesson."
+    faqA6Trial: "Feedback on your writing is a benefit of the paid edition. The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters, valid for three months from purchase). For purchases and lesson bookings, open the official LINE from the “💬 Purchase & lesson booking (@256venqk)” button at the bottom of the “4. Write” tab in each lesson.",
+    faqA6: "You can ask for feedback on your writing from the “4. Write” tab of each lesson (one free correction as a buyer benefit, or a 4-use correction ticket — both valid for three months from purchase). For purchase or lesson-booking questions, open the official LINE from the “💬 Purchase & lesson booking (@256venqk)” button at the bottom of the “4. Write” tab in each lesson."
 
   }
 };
