@@ -3228,9 +3228,9 @@ var VOL2 = [
    },
    {
     "n": 6,
-    "kr": "네, 알겠습니다. 수고하셨습니다.",
-    "ja": "はい、承知しました。お疲れさまでした。",
-    "en": "Yes, understood. Thank you for your help.",
+    "kr": "네, 알겠습니다. 감사합니다.",
+    "ja": "はい、承知しました。ありがとうございます。",
+    "en": "Yes, understood. Thank you.",
     "file": "s05-6.mp3"
    }
   ],
@@ -3270,9 +3270,9 @@ var VOL2 = [
      "who": "수강생",
      "whoJa": "生徒",
      "whoEn": "Student",
-     "kr": "좋습니다. 그럼 목요일에 뵙겠습니다.",
-     "ja": "いいです。では木曜日にお目にかかります。",
-     "en": "That works. I'll see you Thursday."
+     "kr": "네, 알겠습니다. 감사합니다. 그럼 목요일에 뵙겠습니다.",
+     "ja": "はい、わかりました。ありがとうございます。では木曜日にお目にかかります。",
+     "en": "Yes, I understand. Thank you. Then I will see you on Thursday."
     }
    ]
   }
@@ -3563,8 +3563,8 @@ var VOL2_UI = {
   }
 
   function audioUrl(id) {
-    /* Vol.2 は 2026-12-13 に本編6本を差し替えたので ?v=2 でキャッシュを更新 */
-    return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3" + (VOL === "2" ? "?v=2" : "?v=1");
+    /* Vol.2 は 2026-12-13 に本編6本（?v=2）と s05 再録音分（?v=3）を差し替えたので ?v= でキャッシュを更新 */
+    return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3" + (VOL === "2" ? "?v=3" : "?v=1");
   }
 
   function resetPlayer() {
@@ -3676,7 +3676,8 @@ var VOL2_UI = {
     resetExButtons();
   }
 
-  function exUrl(id, n) { return "audio/diary/v2/ex/" + id + "-" + n + ".mp3"; }
+  /* 2026-12-13 発音修正5件・s05-6 を差し替えたので ?v=3 でキャッシュを更新 */
+  function exUrl(id, n) { return "audio/diary/v2/ex/" + id + "-" + n + ".mp3?v=3"; }
 
   function renderExamples(item) {
     var box = $("d-ex");
