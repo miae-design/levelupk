@@ -1624,9 +1624,9 @@ window.I18N = {
         trBadge: "オンライン教材・販売中",
         trTitle: "旅の韓国語会話スタジオ",
         trSub: "空港から薬局まで、旅でそのまま使える韓国語を12課で。",
-        trLead: "空港・入国審査から薬局まで、旅の12場面でそのまま使える韓国語を学べるオンライン教材です。音声・クイズ・発音練習がひとつになったデジタル学習教材で、1〜2課は無料でお試しいただけます。購入者版は音声を内蔵した1つのファイルで、機内モードでも使えます。",
+        trLead: "空港・入国審査から薬局まで、旅の12場面でそのまま使える韓国語を学べるオンライン教材です。音声はミエ先生・スビン（子ども音声）・ドン先生（男性役）の3人が担当し、旅先の会話をそのまま聴けます。クイズ・発音練習もひとつになったデジタル学習教材で、1〜2課は無料でお試しいただけます。購入者版は音声を内蔵した1つのファイルで、機内モードでも使えます。",
         trChip1: "全12課",
-        trChip2: "ネイティブ音声120フレーズ",
+        trChip2: "3人の声で120フレーズ",
         trChip3: "クイズ72問",
         trChip4: "1〜2課 無料",
         trTrialLabel: "まずは無料体験",
@@ -1637,7 +1637,7 @@ window.I18N = {
         trLaunch: "🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）",
         trNote: "※ 表示価格は税込です。発売記念価格は予告なく終了する場合があります。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。",
         trCoverAlt: "旅の韓国語会話スタジオの画面",
-        trCoverCap: "全12課・ネイティブ音声120フレーズ・クイズ72問"
+        trCoverCap: "全12課／ミエ先生・スビン（子ども音声）・ドン先生（男性役）の3人の声／クイズ72問"
       }
     },
     en: {
@@ -1647,9 +1647,9 @@ window.I18N = {
         trBadge: "Online Study Materials · on sale",
         trTitle: "Travel Korean Conversation Studio",
         trSub: "12 scenes, from the airport to the pharmacy — Korean you can use on your trip.",
-        trLead: "A set of interactive digital study materials with audio, quizzes & pronunciation practice, covering the twelve scenes of a trip — airport and immigration, hotels, convenience stores, cafés, restaurants, cosmetics, shopping, sightseeing, the KTX and pharmacies. Lessons 1–2 are free to try. The buyer edition is a single file with the audio built in, so it works in airplane mode.",
+        trLead: "A set of interactive digital study materials with audio, quizzes & pronunciation practice, covering the twelve scenes of a trip — airport and immigration, hotels, convenience stores, cafés, restaurants, cosmetics, shopping, sightseeing, the KTX and pharmacies. The audio is in three voices: MiAe Ssem, Subin (child voice) and Dong Ssem (male roles), so the conversation sounds like the trip itself. Lessons 1–2 are free to try. The buyer edition is a single file with the audio built in, so it works in airplane mode.",
         trChip1: "12 lessons",
-        trChip2: "120 native audio phrases",
+        trChip2: "120 phrases, three voices",
         trChip3: "72 quizzes",
         trChip4: "Lessons 1–2 free",
         trTrialLabel: "Try it free",
@@ -1660,7 +1660,7 @@ window.I18N = {
         trLaunch: "🎉 Launch Special until Dec 31: ¥1,480 (Reg. ¥1,980 · ¥500 OFF)",
         trNote: "* Prices include tax. The launch price may end without notice. Please check the shop page for the latest price and contents. One LINE writing correction is included as a buyer benefit.",
         trCoverAlt: "Screens from the Travel Korean Conversation Studio",
-        trCoverCap: "12 lessons · 120 native audio phrases · 72 quizzes"
+        trCoverCap: "12 lessons / MiAe Ssem, Subin (child voice) & Dong Ssem (male roles) / 72 quizzes"
       }
     },
     ko: {
@@ -1670,9 +1670,9 @@ window.I18N = {
         trBadge: "온라인 교재 · 판매 중",
         trTitle: "여행 한국어 회화 스튜디오",
         trSub: "공항에서 약국까지, 여행에서 바로 쓰는 한국어를 12과로.",
-        trLead: "공항·입국심사부터 약국까지, 여행의 12장면에서 바로 쓰는 한국어를 배우는 온라인 교재입니다. 음성·퀴즈·발음 연습이 함께 들어 있는 디지털 학습 교재로, 1~2과는 무료로 보실 수 있습니다.",
+        trLead: "공항·입국심사부터 약국까지, 여행의 12장면에서 바로 쓰는 한국어를 배우는 온라인 교재입니다. 음성은 이미애 쌤·수빈(아이 목소리)·동쌤(남자 역할) 세 사람이 맡아, 여행지 대화 그대로 들을 수 있습니다. 퀴즈·발음 연습도 함께 들어 있는 디지털 학습 교재로, 1~2과는 무료로 보실 수 있습니다.",
         trChip1: "전 12과",
-        trChip2: "원어민 음성 120문장",
+        trChip2: "세 사람의 음성 120문장",
         trChip3: "퀴즈 72문항",
         trChip4: "1~2과 무료",
         trTrialLabel: "먼저 무료 체험",
@@ -1683,7 +1683,7 @@ window.I18N = {
         trLaunch: "🎉 12월 31일까지 오픈 기념 특별가 ¥1,480 (정가 ¥1,980 · 500엔 할인)",
         trNote: "※ 표시 가격은 세금 포함입니다. 발매 기념 가격은 예고 없이 종료될 수 있습니다. 최신 가격·내용은 판매 페이지에서 확인해 주세요.",
         trCoverAlt: "여행 한국어 회화 스튜디오 화면",
-        trCoverCap: "전 12과 · 원어민 음성 120문장 · 퀴즈 72문항"
+        trCoverCap: "전 12과 / 이미애 쌤·수빈(아이 목소리)·동쌤(남자 역할) 음성 / 퀴즈 72문항"
       }
     }
   };
