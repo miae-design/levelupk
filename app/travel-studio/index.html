@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-12d-trial -->
+<!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-12e-trial -->
 <!-- ===== 2026-12-11f 빌드（build_source 최신 + 수빈 양 2차 녹음 14문장 + 발음 힌트 35건 + Android 안내 + 체험판 첨삭 안내） =====
      trial  : 1〜2課のみ（音声は 잘라낸 audio/trial-<hash>.m4a）・robots は index 許可
      member : 全12課 + 音声 base64 내장 1파일・검색 차단 유지
@@ -11,14 +11,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
 <meta name="theme-color" content="#0E2B52" />
-<meta name="description" content="空港・地下鉄・ホテル・コンビニ・カフェ・食堂・コスメ・ショッピング・観光・KTX・薬局・スモールトークまで、旅でそのまま使える韓国語を12課で。日本語 / English 切り替え、ネイティブ音声・発音ヒント・会話・クイズつき。Level Up K with MiAe Ssem" />
+<meta name="description" content="空港・地下鉄・ホテル・コンビニ・カフェ・食堂・コスメ・ショッピング・観光・KTX・薬局・スモールトークまで、旅でそのまま使える韓国語を12課で。日本語 / English 切り替え、ネイティブの先生と子どもの声・発音ヒント・会話・クイズつき。Level Up K with MiAe Ssem" />
 <!-- 著者（共同執筆）: 日本語 / English 両表記 -->
 <meta name="author" content="李 美愛（ミエ先生）・李 銅錫（ドン先生） / MiAe Lee (MiAe Ssem) &amp; DongSeok Lee (Dong Ssem)" />
 <!-- SNS/LINEでリンクを送ったときのカード表示（OG / Twitter） -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Level Up K with MiAe Ssem" />
 <meta property="og:title" content="旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem" />
-<meta property="og:description" content="旅でそのまま使える韓国語を12課で。ネイティブ音声（120フレーズ）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
+<meta property="og:description" content="旅でそのまま使える韓国語を12課で。ネイティブの先生と子どもの声（120フレーズ・各1回）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
 <meta property="og:url" content="https://miae-design.github.io/levelupk/app/travel-studio/" />
 <meta property="og:image" content="https://miae-design.github.io/levelupk/app/travel-studio/og-image.png" />
 <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem" />
-<meta name="twitter:description" content="旅でそのまま使える韓国語を12課で。ネイティブ音声（120フレーズ）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
+<meta name="twitter:description" content="旅でそのまま使える韓国語を12課で。ネイティブの先生と子どもの声（120フレーズ・各1回）・クイズ72問・発音ヒント・会話つき（1〜2課は無料体験）。" />
 <meta name="twitter:image" content="https://miae-design.github.io/levelupk/app/travel-studio/og-image.png" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
@@ -97,7 +97,9 @@
   .sub { margin: 0; font-size: 13px; color: var(--muted); }
   .sub b { color: var(--ink); }
   .hero-authors { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--navy); letter-spacing: 0.01em; line-height: 1.5; }
+  .hero-credits { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
   .foot-authors { color: var(--navy); font-weight: 700; }
+  .foot-credits { color: var(--muted); font-weight: 600; }
   .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   /* 12月31日までのリリース記念価格（体験版のみ） */
   .launch-banner { margin-top: 12px; background: linear-gradient(135deg, #FFF3D6 0%, #FFE1B8 100%);
@@ -391,6 +393,7 @@
   .buyer-guide ol { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; color: #5B4708; line-height: 1.75; }
   .buyer-guide li { margin: 5px 0; }
   .buyer-guide .bg-note { font-size: 11.5px; color: #7C7360; margin-top: 9px; line-height: 1.65; }
+  .buyer-guide .bg-credit { font-size: 11.5px; color: #7C7360; margin-top: 4px; line-height: 1.65; }
 
   /* ---------- ❓ 困ったとき・よくある質問（音声・マイク・保存） ---------- */
   .faq-box { margin: 0 0 14px; }
@@ -499,8 +502,9 @@ const I18N = {
   ja: {
     docTitle: "旅の韓国語会話スタジオ｜Level Up K with MiAe Ssem",
     appName: "✈️ 旅の韓国語会話スタジオ",
-    heroSub: "空港から薬局まで、<b>旅でそのまま使える12の場面</b>。ネイティブ音声で聴いて、声に出して、クイズで定着。",
+    heroSub: "空港から薬局まで、<b>旅でそのまま使える12の場面</b>。ネイティブの先生と子どもの声で聴いて、声に出して、クイズで定着。",
     authorsLine: "著者：李 美愛（ミエ先生）・李 銅錫（ドン先生）",
+    creditsLine: "音声協力：スビン（子ども音声）",
     pillFree: "1〜2課 無料体験",
     pillPaid: "3〜12課 有料版",
     pillAll: "全12課・音声つき",
@@ -556,7 +560,7 @@ const I18N = {
     close: "閉じる",
     lockBadge: "🔒 購入者限定レッスン",
     lockWhat: "この課で学ぶこと",
-    lockLi1: "ネイティブ音声の5文（ミッション＋パターン）",
+    lockLi1: "ネイティブの先生と子どもの声（各1回）で5文（ミッション＋パターン）",
     lockLi2: "旅の会話 5行（やりとり）＋通し音声・ロールプレイ",
     lockLi3: "発音ヒント（連音）と抑揚の矢印",
     lockLi4: "穴埋め・語順クイズ＋復習リスト",
@@ -586,7 +590,7 @@ const I18N = {
     lessonDoneToast: "✅ 第{n}課を完了しました",
     undoDone: "完了を取り消す",
     missionLabel: "🎯 第{n}課 {title} ／ まずはこのひとこと",
-    missionPlay: "▶ ネイティブ音声を聴く",
+    missionPlay: "▶ ネイティブの先生と子どもの声を聴く",
     pronBtn: "🎤 発音チェック",
     prBoth: "どちらでも通じます",
     speedSlow: "🐢 0.8倍（ゆっくり）",
@@ -678,7 +682,7 @@ const I18N = {
     pronPractice: "もう一度練習する部分：{w}",
     pronListeningBtn: "🔴 聴き取り中… もう一度押すと終了",
     pronMicActive: "🎙️ マイク作動中 — 今お話しください",
-    pronNotRecognized: "韓国語として認識されませんでした。ネイティブ音声をもう一度聴いてはっきり話してみるか、下の録音ボタンでご自身の発音を聴き比べてみてください。",
+    pronNotRecognized: "韓国語として認識されませんでした。ネイティブの先生と子どもの声をもう一度聴いてはっきり話してみるか、下の録音ボタンでご自身の発音を聴き比べてみてください。",
     copied: "コピーしました。LINEに貼り付けて送ってください",
     copyFail: "コピーできませんでした。作文を長押ししてコピーしてください",
     audioError: "音声を読み込めませんでした。通信を確かめて、もう一度お試しください。",
@@ -702,7 +706,7 @@ const I18N = {
     faqQ2: "🔇 音が出ないとき",
     faqA2: "iPhone の側面にあるマナーモード（消音）スイッチがオンになっていないか確認し、音量を上げてから、もう一度再生ボタン（▶）を押してください。",
     faqQ3: "🎤 発音チェックが動かない・「認識されませんでした」と出るとき",
-    faqA3Member: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。その場合は、この画面の<b>「🎙️ 録音する」</b>ボタンでご自身の発音を録音し、ネイティブ音声と聴き比べてください。</li><li>2回目以降で、ボタンが<b>「🔴 聴き取り中…」</b>のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
+    faqA3Member: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。その場合は、この画面の<b>「🎙️ 録音する」</b>ボタンでご自身の発音を録音し、ネイティブの先生と子どもの声と聴き比べてください。</li><li>2回目以降で、ボタンが<b>「🔴 聴き取り中…」</b>のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
     faqA3Trial: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。無料体験版には録音機能がありません（購入者版では「🎙️ 録音する」で録音して聴き比べられます）。</li><li>2回目以降で、ボタンが「🔴 聴き取り中…」のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
     faqQ4: "💻 MacBookでマイクを押すと右上に「Zoom ノート作成使用可能」と出るとき",
     faqA4: "この教材の不具合ではなく、バックグラウンドで動いているZoomアプリがマイクの使用を検知して出しているお知らせです。Zoomを終了するか、Zoomの設定（一般／Notes）でマイク検知のお知らせをオフにすると表示されなくなります。",
@@ -717,8 +721,9 @@ const I18N = {
   en: {
     docTitle: "Travel Korean Conversation Studio | Level Up K with MiAe Ssem",
     appName: "✈️ Travel Korean Conversation Studio",
-    heroSub: "From the airport to the pharmacy — <b>12 scenes you can use on your trip</b>. Listen to native audio, say it out loud, and make it stick with quizzes.",
+    heroSub: "From the airport to the pharmacy — <b>12 scenes you can use on your trip</b>. Listen to the native teacher and child voice, say it out loud, and make it stick with quizzes.",
     authorsLine: "Authors: MiAe Lee (MiAe Ssem) & DongSeok Lee (Dong Ssem)",
+    creditsLine: "Audio: Subin",
     pillFree: "Lessons 1–2 · Free preview",
     pillPaid: "Lessons 3–12 · Paid lessons",
     pillAll: "All 12 lessons · with audio",
@@ -774,7 +779,7 @@ const I18N = {
     close: "Close",
     lockBadge: "🔒 Paid lesson",
     lockWhat: "What you'll learn",
-    lockLi1: "Five sentences with native audio (mission + patterns)",
+    lockLi1: "Five sentences with the native teacher & child voice (once each; mission + patterns)",
     lockLi2: "A five-line travel dialogue with full audio and role-play",
     lockLi3: "Pronunciation hints (linking sounds) and intonation arrows",
     lockLi4: "Fill-in-the-blank and word-order quizzes, plus a review list",
@@ -804,7 +809,7 @@ const I18N = {
     lessonDoneToast: "✅ Lesson {n} completed",
     undoDone: "Mark as not done",
     missionLabel: "🎯 Lesson {n} · {title} — start with this one line",
-    missionPlay: "▶ Play native audio",
+    missionPlay: "▶ Play native teacher & child voice",
     pronBtn: "🎤 Pronunciation check",
     prBoth: "both are fine",
     speedSlow: "🐢 0.8× (slow)",
@@ -897,7 +902,7 @@ const I18N = {
     pronPractice: "Practice again: {w}",
     pronListeningBtn: "🔴 Listening… Tap again to stop",
     pronMicActive: "🎙️ Mic active — speak now",
-    pronNotRecognized: "Not recognized as Korean. Try listening to the native audio again and speaking clearly, or use the record button below to compare your pronunciation.",
+    pronNotRecognized: "Not recognized as Korean. Try listening to the native teacher and child voice again and speaking clearly, or use the record button below to compare your pronunciation.",
     copied: "Copied. Paste it into LINE and send.",
     copyFail: "Couldn't copy. Long-press your writing and copy it.",
     audioError: "Couldn't load the audio. Check your connection and try again.",
@@ -921,7 +926,7 @@ const I18N = {
     faqQ2: "🔇 When there's no sound",
     faqA2: "Check that the silent switch on the side of the iPhone is off, turn the volume up, then press the play button (▶) again.",
     faqQ3: "🎤 When the pronunciation check won't start or shows “Not recognized”",
-    faqA3Member: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. In that case, record your own voice with <b>“🎙️ Record”</b> on this screen and compare it with the native audio.</li><li>From the second run on, if the button stays on <b>“🔴 Listening…”</b>, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
+    faqA3Member: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. In that case, record your own voice with <b>“🎙️ Record”</b> on this screen and compare it with the native teacher and child voice.</li><li>From the second run on, if the button stays on <b>“🔴 Listening…”</b>, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
     faqA3Trial: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. The free preview doesn't include recording (the buyer edition lets you record with “🎙️ Record” and compare).</li><li>From the second run on, if the button stays on “🔴 Listening…”, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
     faqQ4: "💻 On a MacBook, pressing the mic shows “Zoom note taking available” at the top right",
     faqA4: "This isn't a fault in this material: the Zoom app running in the background notices that the microphone is in use and shows that notice. Quit Zoom, or turn the microphone notice off in Zoom's settings (General / Notes), and it stops appearing.",
@@ -1780,6 +1785,7 @@ function renderHero() {
     "</div>" +
     "<h1>" + t("appName") + "</h1>" +
     '<div class="hero-authors">' + t("authorsLine") + "</div>" +
+    '<div class="hero-credits">' + t("creditsLine") + "</div>" +
     '<p class="sub">' + t("heroSub") + "</p>" +
     '<div class="hero-pills">' + pills + "</div>" +
     (MEMBER_BUILD || !onSale() ? "" : '<div class="launch-banner">' + t("launchBanner") + "</div>") +
@@ -1817,7 +1823,8 @@ function renderTabs() {
 
 function renderFoot() {
   $("foot").innerHTML =
-    '<div class="foot-authors">' + t("authorsLine") + "</div>" +
+    '<div class="foot-authors" id="footAuthors">' + t("authorsLine") + "</div>" +
+    '<div class="foot-credits" id="audioCredit">' + t("creditsLine") + "</div>" +
     "<div>" + t("footLine1") + "</div>" +
       "<div>" + t(TRIAL_BUILD ? "footAudioTrial" : "footAudio") + "</div>" +
     '<div><a href="' + HOME_URL + '" target="_blank" rel="noopener">' + t("homeLink") + "</a></div>" +
@@ -2673,6 +2680,7 @@ function renderBuyerGuide() {
       '<div class="bg-title">' + t("bgTitle") + "</div>" +
       "<ol><li>" + t("bg1") + "</li><li>" + t("bg2") + "</li><li>" + t("bg3") + "</li><li>" + t("bg4") + "</li></ol>" +
       '<div class="bg-note">' + t("bgNote") + "</div>" +
+      '<div class="bg-credit" id="bgCredit">' + t("creditsLine") + "</div>" +
     "</details>";
   try { LS.setItem("trv_bg_seen", "1"); } catch (e) {}
 }

@@ -4,7 +4,7 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.15";
+const VERSION = "1.0.16";
 const CACHE = "luk-app-v" + VERSION;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
