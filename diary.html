@@ -3789,6 +3789,7 @@ var VOL2_UI = {
     if (exAudio.getAttribute("src") === src && !exAudio.paused) { stopEx(); return; }
     resetExButtons();
     try { exAudio.pause(); } catch (e) {}
+    try { audioEl.pause(); } catch (e) {}
     exAudio.src = src;
     btn.classList.add("is-playing");
     btn.innerHTML = ICON_PAUSE;
@@ -3867,6 +3868,7 @@ var VOL2_UI = {
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
     setPlayLabel(false);
+    stopEx();
   });
   audioEl.addEventListener("pause", function () {
     playBtn.classList.remove("is-playing");
