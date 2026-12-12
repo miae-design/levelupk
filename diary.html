@@ -114,6 +114,22 @@ gtag('config', 'G-DQSEK3SPGJ');
           </p>
         </div>
       </section>
+      <!-- 例文（中・上級編 Vol.1） — 1本ずつ再生 -->
+      <section class="dex" id="d-ex" aria-labelledby="dex-title" hidden>
+        <div class="dex__head">
+          <h2 class="dex__title" id="dex-title">例文</h2>
+          <span class="dex__hint" id="d-ex-hint">1本ずつ聞けます</span>
+        </div>
+        <ol class="dex__list" id="d-ex-list"></ol>
+        <audio id="d-ex-audio" preload="none" hidden></audio>
+      </section>
+
+      <!-- 台本（中・上級編 Vol.1） — 音声に入っている対話・エッセイ -->
+      <section class="dscript" id="d-script" aria-labelledby="dscript-title" hidden>
+        <h2 class="dscript__title" id="dscript-title">音声の台本</h2>
+        <div class="dscript__body" id="d-script-body"></div>
+      </section>
+
     </article>
 
     <!-- 一覧（36件）と まえ／つぎ は 2026-12-05 に削除。
@@ -1397,7 +1413,10 @@ var UI = {
  }
 };
 
-/* 中・上級編 Vol.1（?vol=2）の42件 — work/kdp_diary_vol2_96p/data_v2.json 에서 생성 */
+/* 中・上級編 Vol.1（?vol=2）の42件
+   work/kdp_diary_vol2_96p/build_diary_vol2.py 로 생성
+   = data_v2.json（本文） + vol2_examples_final.json（例文96） + web_scripts.json（台本）
+   ★ 例文の音声は audio/diary/v2/ex/{id}-{n}.mp3、本文は audio/diary/v2/{id}.mp3 */
 var VOL2 = [
  {
   "id": "m01",
@@ -1407,7 +1426,68 @@ var VOL2 = [
   "labelEn": "January idiom",
   "kr": "작심삼일",
   "ja": "三日坊主",
-  "en": "a resolution that lasts only three days"
+  "en": "a resolution that lasts only three days",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "목표는 작심삼일로 끝내지 않으려고 매일 한 줄이라도 쓰기로 했어요.",
+    "ja": "目標が三日坊主で終わらないように、毎日一行だけでも書くことにしました。",
+    "en": "So my new goal wouldn't fizzle out in three days, I decided to write at least one line every day.",
+    "file": "m01-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "작심삼일이 되지 않으려면 목표를 아주 작게 쪼개는 게 좋아요.",
+    "ja": "三日坊主にならないためには、目標をとても小さく分けたほうがいいですよ。",
+    "en": "To keep a resolution from dying in three days, it helps to break the goal into very small pieces.",
+    "file": "m01-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "수빈아, 올해 목표 세웠어?",
+     "ja": "スビン、今年の目標は決めた？",
+     "en": "Subin, have you set your goal for this year?"
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "네! 매일 아침 달리기요. 그런데 벌써 사흘째예요.",
+     "ja": "うん！毎朝ランニング。でももう三日目。",
+     "en": "Yes! A run every morning. But I'm already on day three."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "사흘째면 작심삼일이 되겠는걸. 내일도 뛸 수 있어?",
+     "ja": "三日目なら三日坊主になりそうね。明日も走れる？",
+     "en": "Day three already—this could turn into a three-day fling. Can you run tomorrow too?"
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "그럼요. 엄마는요? 엄마 목표는 뭐예요?",
+     "ja": "もちろん。お母さんは？お母さんの目標は？",
+     "en": "Of course. What about you, Mom? What's your goal?"
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "나는 매일 한 줄 쓰기. 작심삼일이 되지 않게 봐 줘.",
+     "ja": "私は毎日一行書くこと。三日坊主にならないよう見ててね。",
+     "en": "Mine is to write one line every day. Watch me so it doesn't fizzle out in three days."
+    }
+   ]
+  }
  },
  {
   "id": "m02",
@@ -1417,7 +1497,60 @@ var VOL2 = [
   "labelEn": "February idiom",
   "kr": "꿩 대신 닭",
   "ja": "次善の策（無いよりはまし）",
-  "en": "the next best thing; a substitute"
+  "en": "the next best thing; a substitute",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "원하는 시간이 없어서 꿩 대신 닭으로 오후 수업을 골랐어요.",
+    "ja": "希望の時間がなかったので、次善の策として午後のクラスを選びました。",
+    "en": "The time I wanted was full, so I settled for the afternoon class as the next best option.",
+    "file": "m02-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "꿩 대신 닭이라고 이 가게 빵도 충분히 맛있어요.",
+    "ja": "次善の策というもので、この店のパンも十分おいしいですよ。",
+    "en": "It may not be what I came for, but this shop's bread is plenty good.",
+    "file": "m02-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "엄마, 오늘 저녁 삼겹살 어때요?",
+     "ja": "お母さん、今夜はサムギョプサルはどう？",
+     "en": "Mom, how about samgyeopsal for dinner tonight?"
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "좋지. 그런데 집에 고기가 없네. 두부밖에 없어.",
+     "ja": "いいね。でも家に肉がないわ。豆腐しかないの。",
+     "en": "Sounds good. But there's no meat at home—only tofu."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "그럼 꿩 대신 닭으로, 두부김치 어때요?",
+     "ja": "じゃあ次善の策で、豆腐キムチはどう？",
+     "en": "Then how about tofu kimchi as the next best thing?"
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "오, 좋은 생각이야. 꿩 대신 닭이지만 맛있을 거야.",
+     "ja": "お、いい考えね。代わりだけどおいしいはずよ。",
+     "en": "Oh, good idea. Not what we planned, but it'll be tasty."
+    }
+   ]
+  }
  },
  {
   "id": "m03",
@@ -1427,7 +1560,60 @@ var VOL2 = [
   "labelEn": "March idiom",
   "kr": "첫술에 배부르랴",
   "ja": "最初の一匙で満腹にはならない",
-  "en": "you can't be full on the first spoonful"
+  "en": "you can't be full on the first spoonful",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "첫술에 배부르랴, 하루에 한 문장씩 늘려 가요.",
+    "ja": "最初の一匙で満腹にはなれませんから、一日一文ずつ増やしていきます。",
+    "en": "You can't get full on the first spoonful, so I'm adding one sentence a day.",
+    "file": "m03-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "첫술에 배부르랴 하고 했는데 벌써 문장이 길어졌네요.",
+    "ja": "最初からうまくいくはずはないと聞いていましたが、もう文が長くなりましたね。",
+    "en": "They say you can't be full on the first spoonful, but my sentences are already getting longer.",
+    "file": "m03-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "엄마, 저 한국어 일기가 한 줄밖에 안 써져요.",
+     "ja": "お母さん、韓国語の日記が一行しか書けない。",
+     "en": "Mom, I can only get one line down in my Korean diary."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "첫술에 배부르랴. 처음엔 다 그래.",
+     "ja": "最初の一匙で満腹にはならないよ。最初はみんなそう。",
+     "en": "You can't be full on the first spoonful. Everyone starts like that."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "친구는 세 줄이나 쓴대요.",
+     "ja": "友だちは三行も書くんだって。",
+     "en": "My friend says she writes three lines."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "친구는 오래 했잖아. 내일은 두 줄, 모레는 세 줄. 그렇게 늘려 보자.",
+     "ja": "友だちは長くやってるでしょ。明日は二行、明後日は三行。そうやって増やそう。",
+     "en": "She's been at it a long time. Two lines tomorrow, three the day after. Let's build it up that way."
+    }
+   ]
+  }
  },
  {
   "id": "m04",
@@ -1437,7 +1623,60 @@ var VOL2 = [
   "labelEn": "April idiom",
   "kr": "꽃샘추위",
   "ja": "花冷え／春先の寒の戻り",
-  "en": "a cold snap in spring, when the flowers are out"
+  "en": "a cold snap in spring, when the flowers are out",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "꽃샘추위가 지나가야 진짜 봄이 오는 것 같아요.",
+    "ja": "花冷えが過ぎてから、本当の春が来るような気がします。",
+    "en": "It feels like real spring only comes after the last cold snap.",
+    "file": "m04-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "꽃샘추위에 벚꽃이 얼까 봐 사진을 서둘러 찍었어요.",
+    "ja": "花冷えで桜が凍えてしまわないか心配で、急いで写真を撮りました。",
+    "en": "I hurried to take pictures of the cherry blossoms, afraid the cold snap might freeze them.",
+    "file": "m04-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "엄마, 오늘 너무 추워요. 봄인데 왜 이래요?",
+     "ja": "お母さん、今日すごく寒い。春なのにどうして？",
+     "en": "Mom, it's so cold today. Why, when it's spring?"
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "꽃샘추위야. 꽃이 피려는데 추위가 시샘하는 거지.",
+     "ja": "花冷えよ。花が咲こうとするのを寒さがねたむの。",
+     "en": "It's a spring cold snap—the cold is jealous of the flowers about to bloom."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "그래서 벚꽃이 아직 안 폈구나.",
+     "ja": "だから桜がまだ咲いてないんだ。",
+     "en": "So that's why the cherry blossoms haven't opened yet."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "응. 꽃샘추위가 지나가야 진짜 봄이 와.",
+     "ja": "うん。花冷えが過ぎてから本当の春が来るのよ。",
+     "en": "Right. Real spring comes only after the cold snap passes."
+    }
+   ]
+  }
  },
  {
   "id": "m05",
@@ -1447,7 +1686,60 @@ var VOL2 = [
   "labelEn": "May idiom",
   "kr": "피는 못 속인다",
   "ja": "血は争えない",
-  "en": "blood will tell"
+  "en": "blood will tell",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "역시 피는 못 속이네요. 딸도 노래를 좋아하네요.",
+    "ja": "やはり血は争えませんね。娘も歌が好きなんですよ。",
+    "en": "Blood will tell — my daughter loves singing too.",
+    "file": "m05-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "피는 못 속인다고 아버지처럼 걸음이 빠르네요.",
+    "ja": "血は争えないもので、お父さんと同じで歩くのが速いですね。",
+    "en": "Blood will tell — you walk as fast as your father.",
+    "file": "m05-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "수빈아, 노래하는 거 보니까 정말 신나 보인다.",
+     "ja": "スビン、歌ってるのを見ると本当に楽しそうね。",
+     "en": "Subin, watching you sing, you look so happy."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "엄마도 노래 좋아하시잖아요.",
+     "ja": "お母さんも歌好きじゃない。",
+     "en": "You like singing too, Mom."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "그러니까. 피는 못 속인다더니, 목소리까지 닮았네.",
+     "ja": "そうなの。血は争えないって言うけど、声まで似てる。",
+     "en": "I do. They say blood will tell—even our voices are alike."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "그럼 다음에 같이 노래해요!",
+     "ja": "じゃあ今度一緒に歌おう！",
+     "en": "Then let's sing together next time!"
+    }
+   ]
+  }
  },
  {
   "id": "m06",
@@ -1457,7 +1749,60 @@ var VOL2 = [
   "labelEn": "June idiom",
   "kr": "유종의 미",
   "ja": "有終の美",
-  "en": "the grace of finishing well"
+  "en": "the grace of finishing well",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "남은 두 주, 유종의 미를 거두고 싶어요.",
+    "ja": "残り二週間、有終の美を飾りたいです。",
+    "en": "I want to finish these last two weeks on a strong note.",
+    "file": "m06-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "유종의 미를 거두려면 마지막 날까지 한 줄을 써 보세요.",
+    "ja": "有終の美を飾るには、最終日まで一行ずつ書いてみてください。",
+    "en": "To end on a high note, try writing one line a day until the very last day.",
+    "file": "m06-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "turns": [
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "엄마, 다이어리 마지막 장이에요. 오늘로 끝나요.",
+     "ja": "お母さん、ダイアリーの最後のページ。今日で終わり。",
+     "en": "Mom, this is the last page of the diary. It ends today."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "그래? 반년 동안 매일 썼구나. 대단하다.",
+     "ja": "そう？半年間毎日書いたんだね。すごい。",
+     "en": "Really? You wrote every day for half a year. That's wonderful."
+    },
+    {
+     "who": "수빈",
+     "whoJa": "スビン",
+     "whoEn": "Subin",
+     "kr": "마지막이라 조금 아쉬워요.",
+     "ja": "最後だから少し寂しい。",
+     "en": "It's the last one, so I feel a little sad."
+    },
+    {
+     "who": "엄마",
+     "whoJa": "お母さん",
+     "whoEn": "Mom",
+     "kr": "유종의 미를 거두자. 오늘 한 줄을 제일 정성껏 써 봐.",
+     "ja": "有終の美を飾ろう。今日の一行を一番心を込めて書いてみて。",
+     "en": "Let's finish well. Write today's line with the most care of all."
+    }
+   ]
+  }
  },
  {
   "id": "w01",
@@ -1467,7 +1812,36 @@ var VOL2 = [
   "labelEn": "Week 1 phrase",
   "kr": "어쩐지",
   "ja": "どうりで／なんだか",
-  "en": "No wonder. / That explains it."
+  "en": "No wonder. / That explains it.",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "어쩐지 오늘 지하철이 한산하더니 연휴였네요.",
+    "ja": "なんだか今日は地下鉄が空いていると思ったら、連休だったんですね。",
+    "en": "No wonder the subway was so empty today — it's a long weekend.",
+    "file": "w01-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "어쩐지 기분이 좋다 했어요. 좋은 일이 있었군요.",
+    "ja": "なんだかご機嫌だと思ったら、いいことがあったんですね。",
+    "en": "You seemed in a good mood — so something nice happened.",
+    "file": "w01-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "어쩐지 오늘 교실이 조용하더니, 다들 시험 기간이었네요. 어쩐지 아이들이 인사만 하고 가더라고요.",
+    "ja": "どうりで今日は教室が静かだと思ったら、みんな試験期間だったんですね。どうりで子どもたちが挨拶だけして帰っていくわけです。",
+    "en": "No wonder the classroom was so quiet today—everyone was in exam week. No wonder the children just said hello and left."
+   },
+   "point": {
+    "ko": "여기서 '어쩐지'는 이유를 이제 알겠다는 뜻이에요. 그래서 뒤에 '그랬구나' 같은 말이 와요.",
+    "ja": "ここでの「어쩐지」は、理由が今わかったという意味です。だから後ろに「そうだったんだ」のような言葉が来ます。",
+    "en": "Here 어쩐지 means \"now I see why.\" That's why a phrase like \"so that's how it was\" follows it."
+   }
+  }
  },
  {
   "id": "w02",
@@ -1477,7 +1851,36 @@ var VOL2 = [
   "labelEn": "Week 2 phrase",
   "kr": "마음을 다잡다",
   "ja": "気持ちを引き締める",
-  "en": "to pull oneself together"
+  "en": "to pull oneself together",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "계획이 흐지부지됐지만 다시 마음을 다잡고 책상에 앉았어요.",
+    "ja": "計画がうやむやになってしまいましたが、気持ちを立て直して机に向かいました。",
+    "en": "My plan fell through, but I pulled myself together and sat back down at my desk.",
+    "file": "w02-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "시험이 끝난 뒤가 마음을 다잡기 어려워요.",
+    "ja": "試験が終わった後のほうが、気持ちを引き締めるのが難しいです。",
+    "en": "It's harder to get yourself focused after an exam than before it.",
+    "file": "w02-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "연말에는 일이 자꾸 밀립니다. 그래도 아침에 책상을 정리하고 마음을 다잡으면 하루가 달라집니다.",
+    "ja": "年末は仕事がどんどんたまります。それでも朝に机を片付けて気持ちを引き締めると、一日が変わります。",
+    "en": "At the end of the year, work keeps piling up. Still, if I tidy my desk in the morning and pull myself together, the day turns out different."
+   },
+   "point": {
+    "ko": "'마음을 다잡다'는 이미 흐트러진 마음을 다시 잡는다는 뜻이에요. 처음 먹는 결심은 '다짐하다'라고 해요.",
+    "ja": "「마음을 다잡다」は、すでに乱れた心を立て直すという意味です。初めてする決意は「다짐하다」と言います。",
+    "en": "마음을 다잡다 means to steady a mind that has already wandered. A resolve you make for the first time is 다짐하다."
+   }
+  }
  },
  {
   "id": "w03",
@@ -1487,7 +1890,36 @@ var VOL2 = [
   "labelEn": "Week 3 phrase",
   "kr": "-기 마련이다",
   "ja": "〜するものだ／〜しがちだ",
-  "en": "is bound to; inevitably does"
+  "en": "is bound to; inevitably does",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "처음에는 서투르기 마련이니 너무 걱정하지 마세요.",
+    "ja": "最初は誰でも不慣れなものですから、あまり心配しないでください。",
+    "en": "Everyone is clumsy at first, so please don't worry too much.",
+    "file": "w03-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "처음 해보는 일이 서투르기 마련이에요.",
+    "ja": "初めてやることは、どうしても不慣れなものです。",
+    "en": "Anything you do for the first time is bound to feel awkward.",
+    "file": "w03-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "아이들은 실수하기 마련입니다. 그렇다고 제가 다 고쳐 줄 수는 없지요. 기다려 주는 것도 가르침이라고 생각합니다.",
+    "ja": "子どもたちは失敗するものです。とはいえ、私が全部直してあげるわけにもいきません。待ってあげることも教えることだと思います。",
+    "en": "Children are bound to make mistakes. That said, I can't fix everything for them. I think waiting for them is teaching too."
+   },
+   "point": {
+    "ko": "'-기 마련이다'는 누구에게나 그런 당연한 일을 말해요. 그래서 위로가 되는 표현이지요.",
+    "ja": "「-기 마련이다」は、誰にでもある当然のことを言います。だから慰めになる表現です。",
+    "en": "-기 마련이다 states something that is only natural for anyone. That's why it comforts."
+   }
+  }
  },
  {
   "id": "w04",
@@ -1497,7 +1929,36 @@ var VOL2 = [
   "labelEn": "Week 4 phrase",
   "kr": "그럴 만도 하다",
   "ja": "それも当然だ／無理はない",
-  "en": "I can see why. / No wonder."
+  "en": "I can see why. / No wonder.",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "그동안 야근을 했으니 피곤할 만도 하죠.",
+    "ja": "ずっと残業していたのですから、疲れていても当然ですね。",
+    "en": "You've been working late all this time, so it's no wonder you're tired.",
+    "file": "w04-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "그 이야기를 들으면 화가 날 만도 해요.",
+    "ja": "その話を聞いたら、腹が立っても無理はありません。",
+    "en": "Hearing that, anyone would be angry.",
+    "file": "w04-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "수업에 늦는 학생이 있었어요. 아침마다 아기를 어린이집에 데려간다고 하더라고요. 늦을 만도 하지요.",
+    "ja": "授業に遅れる学生がいました。毎朝赤ちゃんを保育園に連れて行くんだそうです。遅れるのも無理はありません。",
+    "en": "One student kept coming late to class. She said she drops her baby at daycare every morning. No wonder she's late."
+   },
+   "point": {
+    "ko": "'그럴 만도 하다'는 상대를 이해한다는 뜻이에요. '당연하다'보다 마음이 담긴 말이에요.",
+    "ja": "「그럴 만도 하다」は相手を理解するという意味です。「当然だ」より気持ちのこもった言葉です。",
+    "en": "그럴 만도 하다 means you understand the other person. It carries more feeling than \"of course.\""
+   }
+  }
  },
  {
   "id": "w05",
@@ -1507,7 +1968,36 @@ var VOL2 = [
   "labelEn": "Week 5 phrase",
   "kr": "어깨가 무겁다",
   "ja": "責任の重さを感じる",
-  "en": "to feel the weight of responsibility"
+  "en": "to feel the weight of responsibility",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "새로 맡은 반 아이들이 많아서 어깨가 무겁습니다.",
+    "ja": "新しく担当するクラスの生徒が多くて、責任の重さを感じます。",
+    "en": "I've taken on a new class with so many students that the responsibility weighs on me.",
+    "file": "w05-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "팀장을 맡으니 어깨가 무겁습니다.",
+    "ja": "チームリーダーを任されて、責任の重さを感じます。",
+    "en": "Being made team leader, I feel the weight of the responsibility.",
+    "file": "w05-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "새 학기에는 반 아이들 이름을 다 외워야 합니다. 스무 명이 넘으니 어깨가 무겁지요. 그래도 이름을 부르면 아이들이 웃습니다.",
+    "ja": "新学期はクラスの子どもの名前を全部覚えなければなりません。20人を超えるので責任の重さを感じます。それでも名前を呼ぶと子どもたちは笑います。",
+    "en": "At the start of term I have to learn every name in my class. With more than twenty, it weighs on my shoulders. Still, when I call their names, the children smile."
+   },
+   "point": {
+    "ko": "'어깨가 무겁다'는 책임이 많다는 뜻이에요. 실제로 어깨가 아프다는 말이 아니에요.",
+    "ja": "「어깨가 무겁다」は責任が大きいという意味です。実際に肩が痛いという意味ではありません。",
+    "en": "어깨가 무겁다 means you carry a lot of responsibility. It doesn't mean your shoulders actually hurt."
+   }
+  }
  },
  {
   "id": "w06",
@@ -1517,7 +2007,36 @@ var VOL2 = [
   "labelEn": "Week 6 phrase",
   "kr": "-더라고요",
   "ja": "〜でしたよ（経験して知った）",
-  "en": "I found that… / I noticed that…"
+  "en": "I found that… / I noticed that…",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "그 카페에 가 봤는데 생각보다 조용하더라고요.",
+    "ja": "そのカフェに行ってみたのですが、思ったより静かでしたよ。",
+    "en": "I went to that café, and it was quieter than I expected.",
+    "file": "w06-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "그 책을 읽어 보니 생각보다 어렵더라고요.",
+    "ja": "その本を読んでみたら、思ったより難しかったですよ。",
+    "en": "I tried reading that book, and it was harder than I expected.",
+    "file": "w06-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "주말에 새로 생긴 카페에 가 봤어요. 사람이 많을 줄 알았는데 아주 조용하더라고요. 창가 자리가 특히 좋았습니다.",
+    "ja": "週末に新しくできたカフェに行ってみました。人が多いと思ったら、とても静かでした。窓際の席が特に良かったです。",
+    "en": "I tried a café that opened over the weekend. I expected a crowd, but it was very quiet. The window seats were especially nice."
+   },
+   "point": {
+    "ko": "'-더라고요'는 내가 직접 겪어서 알게 된 것을 말해요. 듣기만 한 이야기는 '-대요'를 써요.",
+    "ja": "「-더라고요」は自分が直接経験して知ったことを言います。人から聞いただけの話は「-대요」を使います。",
+    "en": "-더라고요 reports what you learned by experiencing it yourself. For something you only heard from others, use -대요."
+   }
+  }
  },
  {
   "id": "w07",
@@ -1527,7 +2046,36 @@ var VOL2 = [
   "labelEn": "Week 7 phrase",
   "kr": "-기는 하지만",
   "ja": "〜ではあるけれど",
-  "en": "It's true that…, but…"
+  "en": "It's true that…, but…",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "맛있기는 하지만 저는 조금 짜게 느껴졌어요.",
+    "ja": "おいしいことはおいしいのですが、私には少し塩辛く感じました。",
+    "en": "It's good, but to me it tasted a little too salty.",
+    "file": "w07-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "그 제안도 좋기는 하지만 지금은 쉬고 싶어요.",
+    "ja": "その提案も悪くはないのですが、今は休みたいです。",
+    "en": "That offer is fine, but right now I just want to rest.",
+    "file": "w07-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "이 책은 좋기는 하지만 모든 학습자에게 맞지는 않아요. 초급자에게는 조금 어렵습니다. 그래서 저는 반을 나누어 씁니다.",
+    "ja": "この本は良いのは良いのですが、すべての学習者に合うわけではありません。初級者には少し難しいです。だから私はクラスを分けて使います。",
+    "en": "This book is good, but it doesn't suit every learner. It's a little hard for beginners. So I split the class when I use it."
+   },
+   "point": {
+    "ko": "'-기는 하지만'은 상대 말을 먼저 인정하고 내 생각을 말할 때 써요. '-지만'보다 부드러워요.",
+    "ja": "「-기는 하지만」は相手の話をまず認めて、自分の考えを言うときに使います。「-지만」よりやわらかいです。",
+    "en": "-기는 하지만 acknowledges the other side first, then gives your own view. It's softer than -지만."
+   }
+  }
  },
  {
   "id": "w08",
@@ -1537,7 +2085,36 @@ var VOL2 = [
   "labelEn": "Week 8 phrase",
   "kr": "손이 가다",
   "ja": "手間がかかる",
-  "en": "to take effort; to be labour-intensive"
+  "en": "to take effort; to be labour-intensive",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "이 요리는 재료가 간단한데 손이 많이 가요.",
+    "ja": "この料理は材料は簡単なのに、手間がかかります。",
+    "en": "This dish has simple ingredients, but it takes a lot of work.",
+    "file": "w08-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "김치를 담그는 일은 시간도 많이 걸리고 손도 많이 가요.",
+    "ja": "キムチを漬けるのは、時間もたくさんかかるし手間もかかります。",
+    "en": "Making kimchi takes both a lot of time and a lot of work.",
+    "file": "w08-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "이 요리는 재료가 세 가지뿐인데 손이 많이 갑니다. 다 썰어야 하고, 하나씩 볶아야 하거든요. 그래도 맛은 있어요.",
+    "ja": "この料理は材料が三つだけなのに手間がかかります。全部切って、一つずつ炒めないといけませんから。それでもおいしいです。",
+    "en": "This dish has only three ingredients, but it takes a lot of work. Everything has to be sliced, then fried one by one. Still, it tastes good."
+   },
+   "point": {
+    "ko": "'손이 가다'는 준비하고 관리하는 품이 든다는 뜻이에요. 시간이 걸린다는 말과는 달라요.",
+    "ja": "「손이 가다」は準備や手入れに手間がかかるという意味です。「時間がかかる」とは違います。",
+    "en": "손이 가다 means it takes hands-on care to prepare and manage. It isn't the same as taking a long time."
+   }
+  }
  },
  {
   "id": "w09",
@@ -1547,7 +2124,36 @@ var VOL2 = [
   "labelEn": "Week 9 phrase",
   "kr": "손에 익다",
   "ja": "手に馴染む／身につく",
-  "en": "to become second nature"
+  "en": "to become second nature",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "처음엔 어색했는데 이제 한글 자판이 손에 익어요.",
+    "ja": "最初はぎこちなかったのですが、もうハングルのキーボードが手に馴染みました。",
+    "en": "It felt awkward at first, but now the Korean keyboard feels natural under my fingers.",
+    "file": "w09-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "운전은 이제 손에 익어서 앞만 보면 됩니다.",
+    "ja": "運転はもう身についたので、前だけ見ていれば大丈夫です。",
+    "en": "Driving is second nature now, so I just have to watch the road ahead.",
+    "file": "w09-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "처음에는 한글 자판이 낯설었어요. 두 달쯤 지나니 손에 익어서 생각하지 않고도 칩니다. 몸이 먼저 기억하지요.",
+    "ja": "最初はハングルのキーボードが勝手が違いました。二か月ほどたつと手に馴染んで、考えなくても打てます。体が先に覚えるんですね。",
+    "en": "At first the Korean keyboard felt unfamiliar. After about two months it settled into my hands, and I type without thinking. The body remembers first."
+   },
+   "point": {
+    "ko": "'손에 익다'는 반복해서 몸에 밴 기술이에요. 머리로 아는 것과는 달라요.",
+    "ja": "「손에 익다」は繰り返して体に身についた技術です。頭で知っていることとは違います。",
+    "en": "손에 익다 is a skill worn into the body by repetition. It's different from knowing something in your head."
+   }
+  }
  },
  {
   "id": "w10",
@@ -1557,7 +2163,36 @@ var VOL2 = [
   "labelEn": "Week 10 phrase",
   "kr": "-는 바람에",
   "ja": "〜したせいで（不意の原因）",
-  "en": "because of (an unexpected event)"
+  "en": "because of (an unexpected event)",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "늦잠을 자는 바람에 첫 수업에 늦었어요.",
+    "ja": "寝坊してしまったせいで、最初の授業に遅れました。",
+    "en": "I overslept, so I was late for my first class.",
+    "file": "w10-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "갑자기 비가 오는 바람에 빨래를 다 못 널었어요.",
+    "ja": "急に雨が降ってきたせいで、洗濯物を全部干せませんでした。",
+    "en": "It suddenly started raining, so I couldn't hang out all the laundry.",
+    "file": "w10-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "아침에 버스를 놓쳤어요. 신호가 바뀌는 바람에 길을 건너지 못했거든요. 그날 수업에 오 분 늦었습니다.",
+    "ja": "朝、バスに乗り遅れました。信号が変わってしまったせいで道を渡れなかったのです。その日は授業に5分遅れました。",
+    "en": "I missed the bus this morning. The light changed on me and I couldn't cross. I was five minutes late for class that day."
+   },
+   "point": {
+    "ko": "'-는 바람에'는 예상하지 못한 일이 원인이 되어 나쁜 결과가 났을 때 써요.",
+    "ja": "「-는 바람에」は予想しなかったことが原因で悪い結果になったときに使います。",
+    "en": "-는 바람에 is used when something unforeseen causes a bad result."
+   }
+  }
  },
  {
   "id": "w11",
@@ -1567,7 +2202,36 @@ var VOL2 = [
   "labelEn": "Week 11 phrase",
   "kr": "어색하다 / 낯설다",
   "ja": "ぎこちない／不慣れだ",
-  "en": "awkward / unfamiliar"
+  "en": "awkward / unfamiliar",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "오랜만에 만난 사촌과 처음엔 어색했지만 금방 편해졌어요.",
+    "ja": "久しぶりに会ったいとこと最初は気まずかったのですが、すぐに打ち解けました。",
+    "en": "It was awkward at first with my cousin, whom I hadn't seen in a long time, but we warmed up quickly.",
+    "file": "w11-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "새 동네라 길이 낯설어서 자꾸 지도를 봐요.",
+    "ja": "新しい町で道に慣れていないので、つい地図を見てしまいます。",
+    "en": "It's a new neighborhood and the streets are unfamiliar, so I keep looking at the map.",
+    "file": "w11-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "처음 만난 분들과 식탁에 앉았어요. 분위기가 낯설어서 어색했지요. 이야기를 나누다 보니 금방 편해졌습니다.",
+    "ja": "初めてお会いする方々と食卓に着きました。雰囲気が勝手が違ってぎこちなかったです。話しているうちにすぐに打ち解けました。",
+    "en": "I sat down at the table with people I'd just met. The mood was unfamiliar, so it felt awkward. As we talked, I soon relaxed."
+   },
+   "point": {
+    "ko": "'낯설다'는 익숙하지 않다는 원인이에요. 그래서 분위기가 '어색하다'는 결과가 돼요.",
+    "ja": "「낯설다」は慣れていないという原因です。だから雰囲気が「어색하다」という結果になります。",
+    "en": "낯설다 is the cause—being unused to something. So the mood being 어색하다 is the result."
+   }
+  }
  },
  {
   "id": "w12",
@@ -1577,7 +2241,36 @@ var VOL2 = [
   "labelEn": "Week 12 phrase",
   "kr": "마음이 놓이다",
   "ja": "安心する",
-  "en": "to feel relieved"
+  "en": "to feel relieved",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "무사히 도착했다는 연락을 받고 마음이 놓였어요.",
+    "ja": "無事に着いたという連絡をもらって、安心しました。",
+    "en": "I was relieved when I got word that they had arrived safely.",
+    "file": "w12-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "수업이 끝나고 나서야 마음이 놓였어요.",
+    "ja": "授業が終わってからようやくほっとしました。",
+    "en": "I only felt relieved after the class was over.",
+    "file": "w12-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "아이가 혼자 버스를 타고 갔어요. 그날 저녁 전화를 받고 마음이 놓였습니다. 그때서야 밥맛이 났어요.",
+    "ja": "子どもが一人でバスに乗って行きました。その日の夕方、電話をもらって安心しました。そのときになってやっとご飯がおいしく感じました。",
+    "en": "My child took the bus alone. When the call came that evening, I felt relieved. Only then did food taste good again."
+   },
+   "point": {
+    "ko": "'마음이 놓이다'는 걱정이 사라져 편안해진다는 뜻이에요. '마음이 편하다'는 계속 편한 상태예요.",
+    "ja": "「마음이 놓이다」は心配が消えて楽になるという意味です。「마음이 편하다」はずっと楽な状態です。",
+    "en": "마음이 놓이다 means worry is gone and you feel at ease. 마음이 편하다 describes a state that stays comfortable."
+   }
+  }
  },
  {
   "id": "w13",
@@ -1587,7 +2280,36 @@ var VOL2 = [
   "labelEn": "Week 13 phrase",
   "kr": "-을 계기로",
   "ja": "〜をきっかけに",
-  "en": "taking … as an opportunity"
+  "en": "taking … as an opportunity",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "이번 여행을 계기로 한국어 공부를 다시 시작했어요.",
+    "ja": "今回の旅行をきっかけに、韓国語の勉強をまた始めました。",
+    "en": "This trip gave me the chance to start studying Korean again.",
+    "file": "w13-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "아이의 말을 계기로 수업 방식을 바꿨어요.",
+    "ja": "子どもの言葉をきっかけに、授業のやり方を変えました。",
+    "en": "What my child said made me change the way I teach.",
+    "file": "w13-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "작년에 도쿄에서 열린 연수를 다녀왔어요. 그 연수를 계기로 교재를 직접 만들기 시작했습니다. 지금 이 다이어리도 그때 시작했어요.",
+    "ja": "去年、東京で開かれた研修に行ってきました。その研修をきっかけに、教材を自分で作り始めました。今のこのダイアリーもそのとき始めたものです。",
+    "en": "Last year I went to a training course in Tokyo. That course was the start of making my own materials. This diary began then too."
+   },
+   "point": {
+    "ko": "'-을 계기로'는 사건을 시작점으로 다음 행동이 이어진다는 뜻이에요. '때문에'는 원인만 말해요.",
+    "ja": "「-을 계기로」は出来事を出発点にして次の行動が続くという意味です。「때문에」は原因だけを言います。",
+    "en": "-을 계기로 makes an event the starting point for what follows. 때문에 only states a cause."
+   }
+  }
  },
  {
   "id": "w14",
@@ -1597,7 +2319,36 @@ var VOL2 = [
   "labelEn": "Week 14 phrase",
   "kr": "입에 맞다",
   "ja": "口に合う",
-  "en": "to suit one's taste"
+  "en": "to suit one's taste",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "이 김치는 덜 맵고 저희 입에 딱 맞네요.",
+    "ja": "このキムチは辛さが控えめで、私たちの口にぴったりですね。",
+    "en": "This kimchi isn't too spicy — it suits our taste perfectly.",
+    "file": "w14-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "이 식당은 저희 가족 입에 딱 맞아서 자주 와요.",
+    "ja": "この食堂は家族の口にぴったりなので、よく来ます。",
+    "en": "This restaurant suits my family's taste, so we come here often.",
+    "file": "w14-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "손님이 김치를 조금 남겼어요. 너무 맵다고 하시더라고요. 다음에는 덜 맵게 만들어 드리면 입에 맞을 거예요.",
+    "ja": "お客さんがキムチを少し残しました。辛すぎるとおっしゃっていました。次は辛さを控えめに作れば口に合うはずです。",
+    "en": "A guest left some of the kimchi. They said it was too spicy. If I make it less spicy next time, it should suit their taste."
+   },
+   "point": {
+    "ko": "'입에 맞다'는 내 취향에 맞는다는 뜻이에요. '맛있다'는 음식 전체의 평가예요.",
+    "ja": "「입에 맞다」は自分の好みに合うという意味です。「맛있다」は料理全体の評価です。",
+    "en": "입에 맞다 means it suits your taste. 맛있다 is a judgement of the food as a whole."
+   }
+  }
  },
  {
   "id": "w15",
@@ -1607,7 +2358,36 @@ var VOL2 = [
   "labelEn": "Week 15 phrase",
   "kr": "-잖아요",
   "ja": "〜じゃないですか",
-  "en": "as you know; you see"
+  "en": "as you know; you see",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "제가 지난주에 말씀드렸잖아요. 금요일은 쉰다고요.",
+    "ja": "先週お話ししましたよね。金曜日は休みなんです。",
+    "en": "I told you last week, didn't I? I have Fridays off.",
+    "file": "w15-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "여기 저희 집 근처잖아요. 산책하기 좋죠?",
+    "ja": "ここ、うちの近くなんですよ。散歩にいいでしょう？",
+    "en": "This is near my place, you know. It's nice for a walk, isn't it?",
+    "file": "w15-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "지난주에 금요일 수업이 없다고 말씀드렸잖아요. 그런데 오늘 한 학생이 왔어요. 제가 다시 알려 드려야겠지요.",
+    "ja": "先週、金曜日の授業はないとお伝えしたじゃないですか。ところが今日、一人の学生が来ました。私がまたお知らせしなければなりませんね。",
+    "en": "I told you last week that there's no Friday class. Yet one student came today. I'll have to let them know again."
+   },
+   "point": {
+    "ko": "'-잖아요'는 서로 아는 사실을 확인하는 말이에요. 윗사람에게는 '말씀드렸잖아요'처럼 정중하게 해요.",
+    "ja": "「-잖아요」は互いに知っている事実を確認する言葉です。目上の人には「말씀드렸잖아요」のように丁寧に言います。",
+    "en": "-잖아요 confirms something both sides know. To someone senior, say it politely, as in 말씀드렸잖아요."
+   }
+  }
  },
  {
   "id": "w16",
@@ -1617,7 +2397,36 @@ var VOL2 = [
   "labelEn": "Week 16 phrase",
   "kr": "기대에 부응하다",
   "ja": "期待に応える",
-  "en": "to live up to expectations"
+  "en": "to live up to expectations",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "기대에 부응할 수 있도록 최선을 다하겠습니다.",
+    "ja": "ご期待に応えられるよう、全力を尽くします。",
+    "en": "I'll do my best to meet your expectations.",
+    "file": "w16-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "부모님의 기대에 부응하고 싶은 마음이 큽니다.",
+    "ja": "両親の期待に応えたいという気持ちが強いです。",
+    "en": "I really want to live up to my parents' expectations.",
+    "file": "w16-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "새 반을 맡으면 기대에 부응하고 싶은 마음이 커집니다. 그래서 첫 수업을 일주일 전부터 준비합니다. 그 시간이 저를 키워요.",
+    "ja": "新しいクラスを任されると、期待に応えたい気持ちが大きくなります。だから最初の授業は一週間前から準備します。その時間が私を育ててくれます。",
+    "en": "When I take on a new class, I want more than ever to live up to expectations. So I prepare the first lesson from a week ahead. That time is what grows me."
+   },
+   "point": {
+    "ko": "'기대에 부응하다'는 격식 있는 표현이에요. 반대로는 '기대에 못 미치다'라고 해요.",
+    "ja": "「기대에 부응하다」は格式のある表現です。反対は「기대에 못 미치다」と言います。",
+    "en": "기대에 부응하다 is a formal expression. Its opposite is 기대에 못 미치다, to fall short of expectations."
+   }
+  }
  },
  {
   "id": "w17",
@@ -1627,7 +2436,36 @@ var VOL2 = [
   "labelEn": "Week 17 phrase",
   "kr": "-는 김에",
   "ja": "〜ついでに",
-  "en": "while one is at it"
+  "en": "while one is at it",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "은행에 가는 김에 우체국에도 들렀어요.",
+    "ja": "銀行に行くついでに、郵便局にも寄りました。",
+    "en": "While I was going to the bank, I stopped by the post office too.",
+    "file": "w17-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "시장에 가는 김에 과일도 사 왔어요.",
+    "ja": "市場に行くついでに、果物も買ってきました。",
+    "en": "Since I was going to the market, I picked up some fruit as well.",
+    "file": "w17-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "은행 볼일이 있었어요. 은행에 가는 김에 우체국에도 들렀습니다. 한 번에 두 가지를 끝내니 하루가 가벼웠어요.",
+    "ja": "銀行の用事がありました。銀行に行くついでに郵便局にも寄りました。一度に二つを済ませると、一日が軽く感じました。",
+    "en": "I had business at the bank. Since I was going, I stopped at the post office too. Getting two things done at once made the day feel lighter."
+   },
+   "point": {
+    "ko": "'-는 김에'는 이미 하는 일에 다른 일을 얹는다는 뜻이에요. 같은 사람의 행동일 때 써요.",
+    "ja": "「-는 김에」はすでにする用事に別の用事を重ねるという意味です。同じ人の行動のときに使います。",
+    "en": "-는 김에 means adding another errand to one you're already doing. It's used when the same person does both."
+   }
+  }
  },
  {
   "id": "w18",
@@ -1637,7 +2475,36 @@ var VOL2 = [
   "labelEn": "Week 18 phrase",
   "kr": "속이 시원하다",
   "ja": "胸がすっとする",
-  "en": "to feel refreshed and relieved"
+  "en": "to feel refreshed and relieved",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "오해가 풀리니 속이 시원해요.",
+    "ja": "誤解が解けて、胸がすっとします。",
+    "en": "Now that the misunderstanding is cleared up, I feel relieved.",
+    "file": "w18-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "오래 고민했던 것을 털어놓으니 속이 시원해졌어요.",
+    "ja": "長く悩んでいたことを打ち明けたら、気が楽になりました。",
+    "en": "Once I got the thing I'd been worrying about off my chest, I felt much lighter.",
+    "file": "w18-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "수업에서 실수를 했는데 하루 종일 말을 못 했어요. 다음 날 아이들에게 솔직히 말했지요. 그랬더니 속이 시원했습니다.",
+    "ja": "授業で失敗したのに一日中言えませんでした。次の日に子どもたちに正直に話しました。そうしたら胸がすっとしました。",
+    "en": "I made a mistake in class and couldn't say anything all day. The next day I told the children honestly. After that, my chest felt clear."
+   },
+   "point": {
+    "ko": "'속이 시원하다'는 답답한 것이 풀린다는 뜻이에요. '후련하다'와 비슷한 느낌이에요.",
+    "ja": "「속이 시원하다」はもやもやが晴れるという意味です。「후련하다」と似た感じです。",
+    "en": "속이 시원하다 means something stifling has cleared. It feels close to 후련하다."
+   }
+  }
  },
  {
   "id": "w19",
@@ -1647,7 +2514,36 @@ var VOL2 = [
   "labelEn": "Week 19 phrase",
   "kr": "정이 들다",
   "ja": "情が移る",
-  "en": "to grow attached"
+  "en": "to grow attached",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "이 동네에 산 지 5년인데 어느새 정이 들었어요.",
+    "ja": "この町に住んで5年になりますが、いつの間にか愛着がわきました。",
+    "en": "I've lived in this neighborhood for five years, and without noticing I've grown attached to it.",
+    "file": "w19-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "매일 지나던 길에도 어느새 정이 들어요.",
+    "ja": "毎日通っていた道にも、いつの間にか愛着がわきます。",
+    "en": "Before you know it, you grow fond even of the road you walk every day.",
+    "file": "w19-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "이 동네에 산 지 오 년이 됩니다. 처음에는 낯설었는데 지금은 단골 가게도 생겼어요. 시간이 정을 만들어 주더라고요.",
+    "ja": "この町に住んで五年になります。最初は勝手が違いましたが、今は行きつけの店もできました。時間が情をつくるのだなと思いました。",
+    "en": "I've lived in this neighbourhood for five years. At first it was unfamiliar, but now I have regular shops. Time is what builds affection, I've found."
+   },
+   "point": {
+    "ko": "'정이 들다'는 시간을 두고 정이 쌓인다는 뜻이에요. 사람에게도 동네에도 쓸 수 있어요.",
+    "ja": "「정이 들다」は時間をかけて情が積み重なるという意味です。人にも町にも使えます。",
+    "en": "정이 들다 means affection accumulating over time. You can use it for people and for a place."
+   }
+  }
  },
  {
   "id": "w20",
@@ -1657,7 +2553,36 @@ var VOL2 = [
   "labelEn": "Week 20 phrase",
   "kr": "혹시 괜찮으시다면",
   "ja": "もしよろしければ",
-  "en": "if it's not too much trouble"
+  "en": "if it's not too much trouble",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "혹시 괜찮으시다면 다음 주에 한 번 더 뵐 수 있을까요?",
+    "ja": "もしよろしければ、来週もう一度お会いできますでしょうか。",
+    "en": "If it's all right with you, could we meet once more next week?",
+    "file": "w20-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "혹시 괜찮으시다면 제 수업을 한번 들어보시겠어요?",
+    "ja": "もしよろしければ、私の授業を一度受けてみませんか。",
+    "en": "If you're willing, would you like to try one of my classes?",
+    "file": "w20-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "다음 주에 시간을 내어 달라고 부탁할 일이 있습니다. 혹시 괜찮으시다면 화요일 오후는 어떨까요. 상대가 거절할 여지를 남기는 말투가 좋아요.",
+    "ja": "来週、時間を取っていただくお願いがあります。もしよろしければ火曜日の午後はいかがでしょうか。相手が断る余地を残す言い方がよいです。",
+    "en": "Next week I have a favour to ask that needs some of your time. If it's all right with you, how about Tuesday afternoon? It's good to leave the other person room to decline."
+   },
+   "point": {
+    "ko": "'혹시 괜찮으시다면'은 부탁을 시작할 때 쓰는 정중한 말이에요. 상대에게 선택을 남겨 줍니다.",
+    "ja": "「혹시 괜찮으시다면」はお願いを始めるときに使う丁寧な言葉です。相手に選択を残します。",
+    "en": "혹시 괜찮으시다면 is a polite opener for a request. It leaves the choice with the other person."
+   }
+  }
  },
  {
   "id": "w21",
@@ -1667,7 +2592,36 @@ var VOL2 = [
   "labelEn": "Week 21 phrase",
   "kr": "매듭을 짓다",
   "ja": "けりをつける／区切りをつける",
-  "en": "to wrap up; to bring closure"
+  "en": "to wrap up; to bring closure",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "이번 주에 오래 미뤄 둔 일의 매듭을 지었어요.",
+    "ja": "今週、ずっと先延ばしにしていた仕事にけりをつけました。",
+    "en": "This week I finally wrapped up a task I'd been putting off for a long time.",
+    "file": "w21-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "미뤄 둔 서류 일의 매듭을 오늘 지으려고요.",
+    "ja": "先延ばしにしていた書類の仕事に、今日けりをつけるつもりです。",
+    "en": "Today I'm going to finish off the paperwork I've been putting off.",
+    "file": "w21-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "오래 미뤄 둔 강의안이 있었어요. 오늘 아침에 매듭을 지었습니다. 끝내고 나면 책상이 넓어 보입니다.",
+    "ja": "長いこと先延ばしにしていた講義案がありました。今朝、けりをつけました。終わってしまうと机が広く見えます。",
+    "en": "There was a lecture plan I'd put off for a long time. This morning I tied it up. Once it was done, my desk looked wider."
+   },
+   "point": {
+    "ko": "'매듭을 짓다'는 일을 정리해서 끝낸다는 뜻이에요. '끝내다'보다 마무리의 느낌이 강해요.",
+    "ja": "「매듭을 짓다」は物事を整理して終えるという意味です。「끝내다」より締めくくりの感じが強いです。",
+    "en": "매듭을 짓다 means to settle and finish something. It has a stronger sense of closing than 끝내다."
+   }
+  }
  },
  {
   "id": "w22",
@@ -1677,7 +2631,36 @@ var VOL2 = [
   "labelEn": "Week 22 phrase",
   "kr": "뿌듯하다",
   "ja": "誇らしい／満足だ",
-  "en": "to feel proud and satisfied"
+  "en": "to feel proud and satisfied",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "6개월을 채우고 나니 스스로 뿌듯해요.",
+    "ja": "6か月をやり遂げて、自分でも誇らしい気持ちです。",
+    "en": "Having made it through six months, I feel proud of myself.",
+    "file": "w22-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "아이가 혼자 신발을 신은 걸 보고 뿌듯했어요.",
+    "ja": "子どもが一人で靴を履いたのを見て、うれしい気持ちになりました。",
+    "en": "I felt a warm sense of pride watching my child put on shoes by herself.",
+    "file": "w22-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "육 개월 동안 매일 한 줄을 썼습니다. 마지막 장을 넘기는데 마음이 뿌듯했습니다. 별것 아닌 일이 별것이 되더라고요.",
+    "ja": "半年間、毎日一行を書きました。最後のページをめくるとき、誇らしい気持ちでした。取るに足らないことが大したことになるんですね。",
+    "en": "For six months I wrote one line every day. Turning the last page, I felt proud. Something small turned out to be not small at all."
+   },
+   "point": {
+    "ko": "'뿌듯하다'는 스스로 해냈다는 만족이에요. '자랑스럽다'는 남에게 내세우는 느낌이 더 강해요.",
+    "ja": "「뿌듯하다」は自分でやり遂げた満足です。「자랑스럽다」は人に見せる感じがより強いです。",
+    "en": "뿌듯하다 is the satisfaction of having done it yourself. 자랑스럽다 leans more towards showing it to others."
+   }
+  }
  },
  {
   "id": "w23",
@@ -1687,7 +2670,36 @@ var VOL2 = [
   "labelEn": "Week 23 phrase",
   "kr": "아쉽다 / 섭섭하다",
   "ja": "惜しい／寂しくて不満だ",
-  "en": "a shame / hurt and disappointed"
+  "en": "a shame / hurt and disappointed",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "끝나니까 아쉬운 마음이 커요.",
+    "ja": "終わってみると、名残惜しい気持ちが大きいです。",
+    "en": "Now that it's over, I feel a strong pang of regret that it's finished.",
+    "file": "w23-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "연락이 없어서 조금 섭섭했어요.",
+    "ja": "連絡がなかったので、少し寂しく思いました。",
+    "en": "I felt a little hurt that there was no word from them.",
+    "file": "w23-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "수업이 끝나니 아쉬운 마음이 큽니다. 한 학생은 연락이 없어서 조금 섭섭했어요. 그래도 모두 수고했다고 말하고 싶습니다.",
+    "ja": "授業が終わると惜しい気持ちが大きくなります。一人の学生は連絡がなくて少し寂しく、不満でした。それでもみんなにお疲れさまでしたと言いたいです。",
+    "en": "Now the class is over, I feel a strong sense of loss. One student didn't get in touch, which left me a little hurt. Still, I want to tell them all: well done."
+   },
+   "point": {
+    "ko": "'아쉽다'는 끝나거나 놓쳐서 아쉬운 것, '섭섭하다'는 기대만큼 챙겨 주지 않아 서운한 것이에요.",
+    "ja": "「아쉽다」は終わったり逃したりして惜しいこと、「섭섭하다」は期待したほど気にかけてもらえず寂しいことです。",
+    "en": "아쉽다 is the pang of something ending or being missed. 섭섭하다 is feeling let down because you weren't treated as well as you hoped."
+   }
+  }
  },
  {
   "id": "w24",
@@ -1697,7 +2709,36 @@ var VOL2 = [
   "labelEn": "Week 24 phrase",
   "kr": "-기 나름이다",
   "ja": "〜次第だ",
-  "en": "depends on how one does it"
+  "en": "depends on how one does it",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "힘든 일도 생각하기 나름이에요.",
+    "ja": "つらいことも、考え方次第です。",
+    "en": "Even hard times depend on how you look at them.",
+    "file": "w24-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "같은 시간이라도 쓰기 나름이에요.",
+    "ja": "同じ時間でも、使い方次第です。",
+    "en": "Even the same amount of time depends on how you use it.",
+    "file": "w24-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "바쁘면 공부할 시간이 없다고 말하기 쉽습니다. 그런데 오 분도 쓰기 나름이에요. 저는 지하철에서 단어를 외웁니다.",
+    "ja": "忙しいと勉強する時間がないと言いがちです。でも五分も使い方次第です。私は地下鉄で単語を覚えます。",
+    "en": "It's easy to say there's no time to study when you're busy. But even five minutes depends on how you use it. I memorise words on the subway."
+   },
+   "point": {
+    "ko": "'-기 나름이다'는 결과가 태도와 방법에 달렸다는 뜻이에요. 주관과 의지를 강조해요.",
+    "ja": "「-기 나름이다」は結果が姿勢と方法にかかっているという意味です。主体性と意志を強調します。",
+    "en": "-기 나름이다 says the result depends on your attitude and method. It stresses your own will."
+   }
+  }
  },
  {
   "id": "w25",
@@ -1707,7 +2748,36 @@ var VOL2 = [
   "labelEn": "Week 25 phrase",
   "kr": "더위를 먹다",
   "ja": "夏バテする",
-  "en": "to suffer from the summer heat"
+  "en": "to suffer from the summer heat",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "요즘 더위를 먹었는지 입맛이 없어요.",
+    "ja": "最近夏バテしたのか、食欲がありません。",
+    "en": "I don't have much appetite these days — maybe the heat is getting to me.",
+    "file": "w25-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "더위를 먹어서인지 오후에는 힘이 없어요.",
+    "ja": "夏バテのせいか、午後は力が出ません。",
+    "en": "Maybe because of the heat, I have no energy in the afternoons.",
+    "file": "w25-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "요즘 더위를 먹었는지 입맛이 없습니다. 그래서 아침에는 죽을 먹어요. 몸이 먼저 계절을 알더라고요.",
+    "ja": "最近、夏バテしたのか食欲がありません。それで朝はおかゆを食べます。体が先に季節を知るんですね。",
+    "en": "Lately I've had no appetite—maybe the heat has got to me. So I have porridge for breakfast. The body notices the season first."
+   },
+   "point": {
+    "ko": "'더위를 먹다'는 더위 때문에 입맛과 기력이 떨어진다는 뜻이에요. 여름에 자주 써요.",
+    "ja": "「더위를 먹다」は暑さで食欲と気力が落ちるという意味です。夏によく使います。",
+    "en": "더위를 먹다 means the heat has sapped your appetite and energy. It's used often in summer."
+   }
+  }
  },
  {
   "id": "w26",
@@ -1717,7 +2787,36 @@ var VOL2 = [
   "labelEn": "Week 26 phrase",
   "kr": "되돌아보다",
   "ja": "振り返る",
-  "en": "to look back on"
+  "en": "to look back on",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "지난 6개월을 되돌아보면 매일 한 줄이 저를 바꿨습니다.",
+    "ja": "この6か月を振り返ると、毎日の一行が私を変えてくれました。",
+    "en": "Looking back on the past six months, writing one line a day changed me.",
+    "file": "w26-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "오늘 수업을 되돌아보니 아쉬운 점이 보여요.",
+    "ja": "今日の授業を振り返ると、物足りなかった点が見えてきます。",
+    "en": "Looking back on today's class, I can see what was lacking.",
+    "file": "w26-2.mp3"
+   }
+  ],
+  "script": {
+   "type": "essay",
+   "essay": {
+    "ko": "지난 육 개월을 되돌아보면 매일 한 줄이 저를 바꿨습니다. 처음에는 힘들었는데 지금은 기다려집니다. 내일도 한 줄을 쓸 거예요.",
+    "ja": "この半年を振り返ると、毎日の一行が私を変えました。最初は大変でしたが、今は待ち遠しいです。明日も一行を書きます。",
+    "en": "Looking back on the past six months, one line a day changed me. At first it was hard; now I look forward to it. Tomorrow I'll write one more line."
+   },
+   "point": {
+    "ko": "'되돌아보다'는 지난 시간을 다시 살핀다는 뜻이에요. 뒤를 보는 '돌아보다'와는 달라요.",
+    "ja": "「되돌아보다」は過ぎた時間を改めて見つめるという意味です。後ろを見る「돌아보다」とは違います。",
+    "en": "되돌아보다 means to look back over time past. It differs from 돌아보다, to turn and look behind you."
+   }
+  }
  },
  {
   "id": "s01",
@@ -1727,7 +2826,93 @@ var VOL2 = [
   "labelEn": "Real-life ①",
   "kr": "병원 · 약국",
   "ja": "病院・薬局",
-  "en": "Hospital · Pharmacy"
+  "en": "Hospital · Pharmacy",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "어제부터 목이 아프고 열이 나요.",
+    "ja": "昨日から喉が痛くて熱があります。",
+    "en": "Since yesterday I've had a sore throat and a fever.",
+    "file": "s01-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "통증이 얼마나 심한가요?",
+    "ja": "痛みはどのくらいひどいですか。",
+    "en": "How severe is the pain?",
+    "file": "s01-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "이 약을 먹으면 졸릴 수 있어요.",
+    "ja": "この薬を飲むと眠くなることがあります。",
+    "en": "This medicine may make you sleepy.",
+    "file": "s01-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "부작용이 있었어요.",
+    "ja": "副作用がありました。",
+    "en": "I had side effects.",
+    "file": "s01-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "다른 약으로 바꿔 주세요.",
+    "ja": "別の薬に変えてください。",
+    "en": "Please change it to a different medicine.",
+    "file": "s01-5.mp3"
+   },
+   {
+    "n": 6,
+    "kr": "처방전을 일주일 분 더 받을 수 있을까요?",
+    "ja": "処方箋をあと1週間分もらえますか。",
+    "en": "Could I get another week's worth of prescription?",
+    "file": "s01-6.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "증상의 강도·기간·부작용을 말하고, 처방을 요청합니다.",
+    "ja": "症状の強さ・期間・副作用を伝え、処方を頼みます。",
+    "en": "Describe how strong and how long, mention side effects, and ask for a prescription."
+   },
+   "turns": [
+    {
+     "who": "손님",
+     "whoJa": "患者さん",
+     "whoEn": "Patient",
+     "kr": "이 약은 식후에 먹나요?",
+     "ja": "この薬は食後に飲みますか？",
+     "en": "Do I take this after meals?"
+    },
+    {
+     "who": "약사",
+     "whoJa": "薬剤師",
+     "whoEn": "Pharmacist",
+     "kr": "네, 식후 30분에 드세요.",
+     "ja": "はい、食後30分に飲んでください。",
+     "en": "Yes, take it 30 minutes after eating."
+    },
+    {
+     "who": "손님",
+     "whoJa": "患者さん",
+     "whoEn": "Patient",
+     "kr": "약 먹고 수영장에 가도 되나요?",
+     "ja": "薬を飲んでプールに行ってもいいですか？",
+     "en": "Can I take this medicine and go to the pool?"
+    },
+    {
+     "who": "약사",
+     "whoJa": "薬剤師",
+     "whoEn": "Pharmacist",
+     "kr": "오늘은 피하시는 게 좋아요.",
+     "ja": "今日は控えたほうがいいですよ。",
+     "en": "Better to avoid it today."
+    }
+   ]
+  }
  },
  {
   "id": "s02",
@@ -1737,7 +2922,86 @@ var VOL2 = [
   "labelEn": "Real-life ②",
   "kr": "은행 · 관공서 · 통신",
   "ja": "銀行・役所・通信",
-  "en": "Bank · Office · Phone"
+  "en": "Bank · Office · Phone",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "번호표를 먼저 뽑아 주세요.",
+    "ja": "まず番号札を取ってください。",
+    "en": "Please take a number first.",
+    "file": "s02-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "어떻게 드릴까요?",
+    "ja": "どのようにいたしましょうか。",
+    "en": "How can I help you?",
+    "file": "s02-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "통장을 새로 만들고 싶어요.",
+    "ja": "通帳を新しく作りたいです。",
+    "en": "I'd like to open a new bank account.",
+    "file": "s02-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "신분증을 보여주시겠어요?",
+    "ja": "身分証明書を見せていただけますか。",
+    "en": "Could you show me your ID?",
+    "file": "s02-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "여기에 서명해 주세요.",
+    "ja": "こちらに署名してください。",
+    "en": "Please sign here.",
+    "file": "s02-5.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "번호표, 서류, 본인확인까지 한 번에 익힙니다.",
+    "ja": "番号札、書類、本人確認まで一度に覚えます。",
+    "en": "Number tickets, forms and identity checks—all in one place."
+   },
+   "turns": [
+    {
+     "who": "직원",
+     "whoJa": "窓口の人",
+     "whoEn": "Bank staff",
+     "kr": "어떤 일로 오셨어요?",
+     "ja": "どのようなご用件ですか？",
+     "en": "What brings you in today?"
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "계좌를 새로 만들고 싶습니다.",
+     "ja": "口座を新しく作りたいです。",
+     "en": "I'd like to open an account."
+    },
+    {
+     "who": "직원",
+     "whoJa": "窓口の人",
+     "whoEn": "Bank staff",
+     "kr": "신분증과 도장을 준비해 주세요.",
+     "ja": "身分証明書と印鑑をご用意ください。",
+     "en": "Please bring your ID and seal."
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "네, 여기 있습니다. 서류는 어디에 쓰면 되나요?",
+     "ja": "はい、こちらです。書類はどこに書けばいいですか？",
+     "en": "Here you are. Where should I fill in the form?"
+    }
+   ]
+  }
  },
  {
   "id": "s03",
@@ -1747,7 +3011,86 @@ var VOL2 = [
   "labelEn": "Real-life ③",
   "kr": "미용실 · 부동산 · 택배",
   "ja": "美容室・不動産・宅配",
-  "en": "Salon · Housing · Delivery"
+  "en": "Salon · Housing · Delivery",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "앞머리만 다듬어 주세요.",
+    "ja": "前髪だけ整えてください。",
+    "en": "Just trim my bangs, please.",
+    "file": "s03-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "많이 자르지 말아 주세요.",
+    "ja": "あまり切りすぎないでください。",
+    "en": "Please don't cut too much.",
+    "file": "s03-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "예약 시간을 바꿀 수 있을까요?",
+    "ja": "予約時間を変更できますか。",
+    "en": "Could I change my appointment time?",
+    "file": "s03-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "문 앞에 놓아 주세요.",
+    "ja": "ドアの前に置いてください。",
+    "en": "Please leave it at the door.",
+    "file": "s03-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "이 상품을 반품하고 싶어요.",
+    "ja": "この商品を返品したいです。",
+    "en": "I'd like to return this item.",
+    "file": "s03-5.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "예약을 바꾸고, 계약 어휘를 익히고, 배송을 확인합니다.",
+    "ja": "予約を変え、契約の語彙を覚え、配達を確認します。",
+    "en": "Change a booking, learn contract words, and chase a delivery."
+   },
+   "turns": [
+    {
+     "who": "원장",
+     "whoJa": "美容師",
+     "whoEn": "Hairdresser",
+     "kr": "오늘은 어떻게 해 드릴까요?",
+     "ja": "今日はどうなさいますか？",
+     "en": "What would you like today?"
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "앞머리만 다듬고 싶어요. 길이는 그대로요.",
+     "ja": "前髪だけ整えたいです。長さはそのままで。",
+     "en": "Just the fringe, please—same length."
+    },
+    {
+     "who": "원장",
+     "whoJa": "美容師",
+     "whoEn": "Hairdresser",
+     "kr": "네, 조금만 다듬어 드릴게요.",
+     "ja": "はい、少しだけ整えますね。",
+     "en": "All right, I'll just tidy it a little."
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "감사합니다. 다음에는 예약하고 올게요.",
+     "ja": "ありがとうございます。次は予約して来ます。",
+     "en": "Thank you. I'll book next time."
+    }
+   ]
+  }
  },
  {
   "id": "s04",
@@ -1757,7 +3100,86 @@ var VOL2 = [
   "labelEn": "Real-life ④",
   "kr": "식당 · 카페 · 예약",
   "ja": "食堂・カフェ・予約",
-  "en": "Restaurant · Café · Booking"
+  "en": "Restaurant · Café · Booking",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "덜 맵게 해 주세요.",
+    "ja": "辛さを控えめにしてください。",
+    "en": "Not too spicy, please.",
+    "file": "s04-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "아주 조금만 맵게 해 주세요.",
+    "ja": "ほんの少しだけ辛くしてください。",
+    "en": "Just a little bit spicy, please.",
+    "file": "s04-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "이거 포장해 주세요.",
+    "ja": "これを持ち帰りにしてください。",
+    "en": "I'd like this to go, please.",
+    "file": "s04-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "땅콩 알레르기가 있어요.",
+    "ja": "ピーナッツアレルギーがあります。",
+    "en": "I'm allergic to peanuts.",
+    "file": "s04-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "따로 계산해 주시겠어요?",
+    "ja": "別々に会計していただけますか。",
+    "en": "Could we pay separately?",
+    "file": "s04-5.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "맵기 조절, 포장, 알레르기까지 정확하게 말합니다.",
+    "ja": "辛さの調整、持ち帰り、アレルギーまで正確に伝えます。",
+    "en": "Say it precisely: less spicy, to go, or an allergy."
+   },
+   "turns": [
+    {
+     "who": "직원",
+     "whoJa": "店員",
+     "whoEn": "Server",
+     "kr": "주문하시겠어요?",
+     "ja": "ご注文はお決まりですか？",
+     "en": "Are you ready to order?"
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "아이스 라떼 한 잔, 덜 달게 해 주세요.",
+     "ja": "アイスラテを一つ、甘さ控えめで。",
+     "en": "One iced latte, less sweet, please."
+    },
+    {
+     "who": "직원",
+     "whoJa": "店員",
+     "whoEn": "Server",
+     "kr": "시럽은 빼 드릴까요?",
+     "ja": "シロップは抜きましょうか？",
+     "en": "Shall I leave out the syrup?"
+    },
+    {
+     "who": "손님",
+     "whoJa": "お客様",
+     "whoEn": "Customer",
+     "kr": "네, 그리고 이거 포장해 주세요.",
+     "ja": "はい、それからこれを持ち帰りで。",
+     "en": "Yes—and this one to go, please."
+    }
+   ]
+  }
  },
  {
   "id": "s05",
@@ -1767,7 +3189,93 @@ var VOL2 = [
   "labelEn": "Real-life ⑤",
   "kr": "전화 · 문자 · 메신저",
   "ja": "電話・メール・メッセンジャー",
-  "en": "Phone · Text · Chat"
+  "en": "Phone · Text · Chat",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "여보세요?",
+    "ja": "もしもし？",
+    "en": "Hello?",
+    "file": "s05-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "미애인데요.",
+    "ja": "ミエですが。",
+    "en": "This is Miae.",
+    "file": "s05-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "다시 한 번 말씀해 주시겠어요?",
+    "ja": "もう一度おっしゃっていただけますか。",
+    "en": "Could you say that again?",
+    "file": "s05-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "잘 안 들려요. 조금 크게 말씀해 주세요.",
+    "ja": "よく聞こえません。少し大きな声で話してください。",
+    "en": "I can't hear you well. Please speak a little louder.",
+    "file": "s05-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "그러면 나중에 다시 연락드릴게요.",
+    "ja": "では、後でまたご連絡します。",
+    "en": "Then I'll get in touch with you again later.",
+    "file": "s05-5.mp3"
+   },
+   {
+    "n": 6,
+    "kr": "네, 알겠습니다. 수고하셨습니다.",
+    "ja": "はい、承知しました。お疲れさまでした。",
+    "en": "Yes, understood. Thank you for your help.",
+    "file": "s05-6.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "첫마디, 못 들었을 때, 끊는 인사까지 매너 있게.",
+    "ja": "第一声、聞き取れないとき、切るときの挨拶まで丁寧に。",
+    "en": "The first word, the moment you can't hear, and the polite goodbye."
+   },
+   "turns": [
+    {
+     "who": "선생님",
+     "whoJa": "先生",
+     "whoEn": "Teacher",
+     "kr": "여보세요, 새봄에 한국어 교실입니다.",
+     "ja": "もしもし、セボメ韓国語教室です。",
+     "en": "Hello, Sebome Korean Class."
+    },
+    {
+     "who": "수강생",
+     "whoJa": "生徒",
+     "whoEn": "Student",
+     "kr": "안녕하세요, 김수빈입니다. 내일 수업을 바꿀 수 있을까요?",
+     "ja": "こんにちは、キム・スビンです。明日の授業を変えられますか？",
+     "en": "Hello, this is Kim Subin. Could I change tomorrow's lesson?"
+    },
+    {
+     "who": "선생님",
+     "whoJa": "先生",
+     "whoEn": "Teacher",
+     "kr": "네, 목요일 오후는 어떠세요?",
+     "ja": "はい、木曜日の午後はいかがですか？",
+     "en": "Of course—how about Thursday afternoon?"
+    },
+    {
+     "who": "수강생",
+     "whoJa": "生徒",
+     "whoEn": "Student",
+     "kr": "좋습니다. 그럼 목요일에 뵙겠습니다.",
+     "ja": "いいです。では木曜日にお目にかかります。",
+     "en": "That works. I'll see you Thursday."
+    }
+   ]
+  }
  },
  {
   "id": "s06",
@@ -1777,7 +3285,86 @@ var VOL2 = [
   "labelEn": "Real-life ⑥",
   "kr": "한국 생활 · 모임 문화",
   "ja": "韓国の暮らし・集まりの文化",
-  "en": "Life in Korea · Gatherings"
+  "en": "Life in Korea · Gatherings",
+  "examples": [
+   {
+    "n": 1,
+    "kr": "아주머니, 이거 얼마예요?",
+    "ja": "おばさん、これいくらですか。",
+    "en": "Excuse me, ma'am — how much is this?",
+    "file": "s06-1.mp3"
+   },
+   {
+    "n": 2,
+    "kr": "사장님, 여기요.",
+    "ja": "店長さん、すみません。",
+    "en": "Excuse me! (calling the owner over)",
+    "file": "s06-2.mp3"
+   },
+   {
+    "n": 3,
+    "kr": "나이가 어떻게 되세요?",
+    "ja": "おいくつですか。",
+    "en": "How old are you?",
+    "file": "s06-3.mp3"
+   },
+   {
+    "n": 4,
+    "kr": "제가 한번 사겠습니다.",
+    "ja": "私がおごります。",
+    "en": "Let me pay for this one.",
+    "file": "s06-4.mp3"
+   },
+   {
+    "n": 5,
+    "kr": "요즘 어떻게 지내세요?",
+    "ja": "最近どうしていますか。",
+    "en": "How have you been lately?",
+    "file": "s06-5.mp3"
+   }
+  ],
+  "script": {
+   "type": "dialogue",
+   "lead": {
+    "ko": "호칭, 나이, 눈치, 정(情) — 말보다 먼저 오는 것들.",
+    "ja": "呼び方、年齢、눈치（空気を読む）、情 — 言葉より先に来るもの。",
+    "en": "Forms of address, age, reading the room, jeong—what arrives before the words."
+   },
+   "turns": [
+    {
+     "who": "동료",
+     "whoJa": "同僚",
+     "whoEn": "Colleague",
+     "kr": "오늘 다 같이 저녁 먹을까요?",
+     "ja": "今日みんなで夕食を食べませんか？",
+     "en": "Shall we all have dinner tonight?"
+    },
+    {
+     "who": "나",
+     "whoJa": "私",
+     "whoEn": "Me",
+     "kr": "좋아요. 저는 좀 일찍 가야 해서 먼저 계산할게요.",
+     "ja": "いいですね。私は早めに帰るので先に払いますね。",
+     "en": "Sounds good. I have to leave early, so let me pay my share first."
+    },
+    {
+     "who": "동료",
+     "whoJa": "同僚",
+     "whoEn": "Colleague",
+     "kr": "아니에요, 오늘은 제가 살게요.",
+     "ja": "いいえ、今日は私がおごります。",
+     "en": "No—today is on me."
+    },
+    {
+     "who": "나",
+     "whoJa": "私",
+     "whoEn": "Me",
+     "kr": "그럼 다음에 제가 사겠습니다. 고맙습니다.",
+     "ja": "では次は私が払います。ありがとうございます。",
+     "en": "Then it's my turn next time. Thank you."
+    }
+   ]
+  }
  },
  {
   "id": "c01",
@@ -1825,13 +3412,23 @@ var VOL2_UI = {
   "baseTitle": "다이어리 中・上級編 Vol.1 音声｜Level Up K with MiAe Ssem",
   "kicker": "手帳の音声 ／ 다이어리 음성",
   "title": "다이어리 中・上級編 Vol.1 音声\u003cspan\u003e1月〜6月・96ページの手帳「Level Up K Diary 中・上級編」\u003c/span\u003e",
-  "titleSuffix": "다이어리 中・上級編 Vol.1 音声"
+  "titleSuffix": "다이어리 中・上級編 Vol.1 音声",
+  "exTitle": "例文",
+  "exHint": "1本ずつ聞けます",
+  "scriptDialogue": "音声の対話（台本）",
+  "scriptEssay": "音声のエッセイ（台本）",
+  "pointLabel": "ポイント"
  },
  "en": {
   "baseTitle": "Level Up K Diary Intermediate–Advanced Vol.1 — audio｜Level Up K with MiAe Ssem",
   "kicker": "AUDIO FOR YOUR DIARY ／ 다이어리 음성",
   "title": "Level Up K Diary Intermediate–Advanced Vol.1 — audio\u003cspan\u003eJanuary to June · 96 pages · Undated\u003c/span\u003e",
-  "titleSuffix": "Level Up K Diary Intermediate–Advanced Vol.1 audio"
+  "titleSuffix": "Level Up K Diary Intermediate–Advanced Vol.1 audio",
+  "exTitle": "Example sentences",
+  "exHint": "Play one at a time",
+  "scriptDialogue": "Dialogue in the audio (script)",
+  "scriptEssay": "Essay in the audio (script)",
+  "pointLabel": "Point"
  }
 };
 
@@ -1966,7 +3563,8 @@ var VOL2_UI = {
   }
 
   function audioUrl(id) {
-    return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3?v=1";
+    /* Vol.2 は 2026-12-13 に本編6本を差し替えたので ?v=2 でキャッシュを更新 */
+    return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3" + (VOL === "2" ? "?v=2" : "?v=1");
   }
 
   function resetPlayer() {
@@ -2056,6 +3654,154 @@ var VOL2_UI = {
 
   function itemLabel(item) { return isEn() ? item.labelEn : item.label; }
 
+  /* ---------- 中・上級編（Vol.2）の例文・台本 ---------- */
+  var exAudio = document.getElementById("d-ex-audio");
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.2-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
+
+  function resetExButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".dex__play"), function (b) {
+      b.classList.remove("is-playing");
+      b.innerHTML = ICON_PLAY;
+      b.setAttribute("aria-pressed", "false");
+    });
+  }
+
+  function stopEx() {
+    try {
+      exAudio.pause();
+      exAudio.removeAttribute("src");
+      exAudio.load();
+    } catch (e) {}
+    resetExButtons();
+  }
+
+  function exUrl(id, n) { return "audio/diary/v2/ex/" + id + "-" + n + ".mp3"; }
+
+  function renderExamples(item) {
+    var box = $("d-ex");
+    var list = $("d-ex-list");
+    list.innerHTML = "";
+    if (!item.examples || !item.examples.length) { box.hidden = true; return; }
+    $("dex-title").textContent = T("exTitle");
+    $("d-ex-hint").textContent = T("exHint");
+    item.examples.forEach(function (ex) {
+      var li = document.createElement("li");
+      li.className = "dex__item";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dex__play";
+      btn.innerHTML = ICON_PLAY;
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", T("play") + " " + ex.n);
+      btn.setAttribute("data-src", exUrl(item.id, ex.n));
+      var body = document.createElement("div");
+      body.className = "dex__body";
+      var kr = document.createElement("p");
+      kr.className = "dex__kr";
+      kr.lang = "ko";
+      kr.textContent = ex.kr;
+      var mean = document.createElement("p");
+      mean.className = "dex__mean";
+      mean.textContent = isEn() ? ex.en : ex.ja;
+      body.appendChild(kr);
+      body.appendChild(mean);
+      li.appendChild(btn);
+      li.appendChild(body);
+      list.appendChild(li);
+    });
+    box.hidden = false;
+  }
+
+  function renderScript(item) {
+    var box = $("d-script");
+    var body = $("d-script-body");
+    var sc = item.script;
+    body.innerHTML = "";
+    if (!sc) { box.hidden = true; return; }
+    $("dscript-title").textContent = T(sc.type === "essay" ? "scriptEssay" : "scriptDialogue");
+
+    if (sc.lead) {
+      var lead = document.createElement("p");
+      lead.className = "dscript__lead";
+      lead.textContent = isEn() ? sc.lead.en : sc.lead.ja;
+      body.appendChild(lead);
+    }
+
+    if (sc.type === "essay") {
+      var essay = document.createElement("p");
+      essay.className = "dscript__essay";
+      essay.lang = "ko";
+      essay.textContent = sc.essay.ko;
+      var essayTr = document.createElement("p");
+      essayTr.className = "dscript__tr";
+      essayTr.textContent = isEn() ? sc.essay.en : sc.essay.ja;
+      body.appendChild(essay);
+      body.appendChild(essayTr);
+
+      var pbox = document.createElement("div");
+      pbox.className = "dscript__point";
+      var plabel = document.createElement("p");
+      plabel.className = "dscript__point-label";
+      plabel.textContent = T("pointLabel");
+      var pkr = document.createElement("p");
+      pkr.className = "dscript__point-kr";
+      pkr.lang = "ko";
+      pkr.textContent = sc.point.ko;
+      var ptr = document.createElement("p");
+      ptr.className = "dscript__point-tr";
+      ptr.textContent = isEn() ? sc.point.en : sc.point.ja;
+      pbox.appendChild(plabel);
+      pbox.appendChild(pkr);
+      pbox.appendChild(ptr);
+      body.appendChild(pbox);
+    } else {
+      var ol = document.createElement("ol");
+      ol.className = "dscript__turns";
+      sc.turns.forEach(function (t) {
+        var li = document.createElement("li");
+        li.className = "dscript__turn";
+        var who = document.createElement("span");
+        who.className = "dscript__who";
+        who.textContent = isEn() ? t.whoEn : t.whoJa;
+        var k = document.createElement("p");
+        k.className = "dscript__kr";
+        k.lang = "ko";
+        k.textContent = t.kr;
+        var m = document.createElement("p");
+        m.className = "dscript__tr";
+        m.textContent = isEn() ? t.en : t.ja;
+        li.appendChild(who);
+        li.appendChild(k);
+        li.appendChild(m);
+        ol.appendChild(li);
+      });
+      body.appendChild(ol);
+    }
+    box.hidden = false;
+  }
+
+  document.getElementById("d-ex-list").addEventListener("click", function (ev) {
+    var node = ev.target;
+    var btn = node && node.closest ? node.closest(".dex__play") : null;
+    if (!btn) return;
+    var src = btn.getAttribute("data-src");
+    if (exAudio.getAttribute("src") === src && !exAudio.paused) { stopEx(); return; }
+    resetExButtons();
+    try { exAudio.pause(); } catch (e) {}
+    try { audioEl.pause(); } catch (e) {}
+    exAudio.src = src;
+    btn.classList.add("is-playing");
+    btn.innerHTML = ICON_PAUSE;
+    btn.setAttribute("aria-pressed", "true");
+    var p = exAudio.play();
+    if (p && typeof p.catch === "function") p.catch(function () { stopEx(); });
+  });
+  exAudio.addEventListener("ended", stopEx);
+  exAudio.addEventListener("error", function () {
+    if (exAudio.getAttribute("src")) stopEx();
+  });
+
   function docTitle(item) {
     if (item.blocks || item.med) return itemLabel(item) + "｜" + T("titleSuffix");
     return itemLabel(item) + "「" + item.kr + "」｜" + T("titleSuffix");
@@ -2101,6 +3847,10 @@ var VOL2_UI = {
     document.title = docTitle(item);
     setUrl(item.id);
 
+    stopEx();
+    renderExamples(item);
+    renderScript(item);
+
     resetPlayer();
     loadAudio(item.id);
   }
@@ -2118,6 +3868,7 @@ var VOL2_UI = {
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
     setPlayLabel(false);
+    stopEx();
   });
   audioEl.addEventListener("pause", function () {
     playBtn.classList.remove("is-playing");
