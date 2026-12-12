@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.12";
+  var APP_VERSION = "1.0.13";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
