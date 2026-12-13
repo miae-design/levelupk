@@ -1031,6 +1031,8 @@ button, input { font-family: inherit; }
   text-align: center;
 }
 .diary__btn--stores { grid-column: 1 / -1; }
+/* 2026-12-14 追加：添削チケット（4回分）など、2列の下に横いっぱいで置くオプション商品ボタン */
+.diary__btn--wide { grid-column: 1 / -1; }
 /* STORES 特別価格は日本語版・日本国内発送のみのため、英語（EN）画面では表示しない */
 html[lang="en"] .diary__btn--stores { display: none; }
 /* STORES 発売記念特価の注意書きは、韓国からの購入案内を含むため英語（EN）画面でも表示する */
