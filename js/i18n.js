@@ -1962,7 +1962,7 @@ window.I18N = {
         trBuyLabel: "全12課 フルセット",
         trBuySub: "税込・通常 ¥1,980",
         trLaunch: "🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）",
-        trNote: "※ 表示価格は税込です。発売記念価格は予告なく終了する場合があります。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。",
+        trNote: "※ 表示価格は税込です。発売記念価格は予告なく終了する場合があります。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。この添削1回も添削チケット（4回分）も、ミエ先生・ドン先生からご希望の先生をお選びいただけます。",
         trCoverAlt: "旅の韓国語会話スタジオの画面",
         trCoverCap: "全12課／ミエ先生・スビン（子ども音声）・ドン先生（男性役）の3人の声／クイズ72問"
       }
@@ -1985,7 +1985,7 @@ window.I18N = {
         trBuyLabel: "All 12 lessons",
         trBuySub: "incl. tax · regular ¥1,980",
         trLaunch: "🎉 Launch Special until Dec 31: ¥1,480 (Reg. ¥1,980 · ¥500 OFF)",
-        trNote: "* Prices include tax. The launch price may end without notice. Please check the shop page for the latest price and contents. One LINE writing correction is included as a buyer benefit.",
+        trNote: "* Prices include tax. The launch price may end without notice. Please check the shop page for the latest price and contents. One LINE writing correction is included as a buyer benefit. For both that correction and the 4-use correction ticket, you can choose MiAe Ssem or Dong Ssem.",
         trCoverAlt: "Screens from the Travel Korean Conversation Studio",
         trCoverCap: "12 lessons / MiAe Ssem, Subin (child voice) & Dong Ssem (male roles) / 72 quizzes"
       }
@@ -2008,7 +2008,7 @@ window.I18N = {
         trBuyLabel: "전 12과 풀세트",
         trBuySub: "세금 포함 · 정가 ¥1,980",
         trLaunch: "🎉 12월 31일까지 오픈 기념 특별가 ¥1,480 (정가 ¥1,980 · 500엔 할인)",
-        trNote: "※ 표시 가격은 세금 포함입니다. 발매 기념 가격은 예고 없이 종료될 수 있습니다. 최신 가격·내용은 판매 페이지에서 확인해 주세요.",
+        trNote: "※ 표시 가격은 세금 포함입니다. 발매 기념 가격은 예고 없이 종료될 수 있습니다. 최신 가격·내용은 판매 페이지에서 확인해 주세요. 구매자 혜택으로 LINE 작문 첨삭 1회가 제공되며, 이 첨삭 1회와 첨삭 티켓(4회권) 모두 미애쌤·동쌤 중 원하는 선생님을 선택하실 수 있습니다.",
         trCoverAlt: "여행 한국어 회화 스튜디오 화면",
         trCoverCap: "전 12과 / 미애쌤·수빈(아이 목소리)·동쌤(남자 역할) 음성 / 퀴즈 72문항"
       }
