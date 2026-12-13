@@ -4329,3 +4329,145 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .duo-person__role { font-size: 11px; }
   .duo-person__cta { font-size: 11px; padding: 5px 10px; }
 }
+
+/* =========================================================
+   2026-12-14 追加：幼児 ハングル ことば・ぬりえブック（全25巻）
+   ========================================================= */
+/* 表紙の桃色と空色に合わせた差し色（ダイアリーの珊瑚色と区別） */
+.diary--wb::before {
+  background: linear-gradient(90deg, #E99578 0%, #F4C795 52%, #9CC6E2 100%);
+}
+.diary--wb .diary__badge {
+  background: #FFF2E6;
+  border-color: #F2D1B4;
+  color: #B4582C;
+}
+
+.wb__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: 22px;
+}
+.wb__covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.wb__cover { margin: 0; }
+.wb__cover-link {
+  display: block;
+  border: 1px solid #E6DFD0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FBF8F1;
+  box-shadow: 0 12px 26px rgba(18, 35, 58, .13);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wb__cover-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(18, 35, 58, .19);
+}
+.wb__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wb__cover figcaption {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__info { min-width: 0; }
+
+.wb__spread { margin: 26px 0 0; }
+.wb__spread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #E6DFD0;
+  background: #fff;
+}
+.wb__spread figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+.wb__vols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+  gap: 8px;
+}
+.wb__vols li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #EDE7DA;
+  border-radius: 10px;
+  background: #FAF8F3;
+  color: var(--navy);
+  font-size: 12.3px;
+  font-weight: 800;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__vols li.is-live {
+  border-color: #EFC9A8;
+  background: #FFF6EC;
+}
+.wb__vol-no {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F2E2D2;
+  color: #A9552A;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+.wb__vols li.is-live .wb__vol-no {
+  background: var(--coral);
+  color: #fff;
+}
+.wb__vol-live {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FDECE6;
+  border: 1px solid #F6CDBD;
+  color: var(--coral-dark);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .wb__top { grid-template-columns: 1fr; }
+  .wb__covers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .wb__cover figcaption { font-size: 10.5px; }
+}
+
+@media (max-width: 600px) {
+  .wb__covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb__vols { grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 7px; }
+  .wb__spread { margin-top: 20px; }
+}

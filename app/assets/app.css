@@ -621,3 +621,36 @@ details.acc summary small { display: block; font-size: 11px; font-weight: 700; c
   body { background: #EDE7DA; }
   .page { padding: 20px 22px 34px; }
 }
+
+/* =========================================================
+   2026-12-14 追加：幼児 ハングル ことば・ぬりえブック（全25巻）
+   ========================================================= */
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.wb-grid figure { margin: 0; }
+.wb-grid a {
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #FBF8F1;
+  box-shadow: 0 8px 18px rgba(18, 35, 58, .12);
+}
+.wb-grid img { display: block; width: 100%; height: auto; }
+.wb-grid figcaption {
+  margin-top: 4px;
+  font-size: 9.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+  .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .wb-grid figcaption { font-size: 10.5px; }
+}

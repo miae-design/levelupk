@@ -4,7 +4,7 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.22";
+const VERSION = "1.0.23";
 const CACHE = "luk-app-v" + VERSION;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -27,7 +27,14 @@ const CORE = [
   "./assets/teacher.jpg",
   "./assets/teacher-dong.jpg",
   "./assets/diary-cover.jpg",
+  "./assets/diary-adv-cover.jpg",
   "./assets/diary-spread.jpg",
+  "./assets/wordbook-vol1-ja.jpg",
+  "./assets/wordbook-vol1-en.jpg",
+  "./assets/wordbook-vol3-ja.jpg",
+  "./assets/wordbook-vol3-en.jpg",
+  "./assets/wordbook-spread-ja.jpg",
+  "./assets/wordbook-spread-en.jpg",
   "./assets/hanok.jpg"
 ];
 
