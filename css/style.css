@@ -4403,6 +4403,54 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   text-align: center;
 }
 
+/* 紹介動画（2026-12-14 追加）: 16:9 のレスポンシブ埋め込み */
+.wb__video {
+  margin: 30px 0 0;
+  text-align: center;
+}
+.wb__video > .diary__block-title {
+  margin-bottom: 0;
+  text-align: left;
+}
+.wb__video-frame {
+  position: relative;
+  max-width: 720px;
+  margin: 12px auto 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #E6DFD0;
+  background: #10202f;
+  box-shadow: 0 12px 26px rgba(18, 35, 58, .13);
+}
+.wb__video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wb__video-note {
+  max-width: 720px;
+  margin: 11px auto 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__video-link {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12.3px;
+  font-weight: 800;
+  color: var(--coral-dark);
+  text-decoration: none;
+  border-bottom: 1px solid #F0C3B2;
+}
+.wb__video-link:hover { color: var(--coral); }
+
 .wb__vols {
   list-style: none;
   margin: 0;

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.24";
+  var APP_VERSION = "1.0.25";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -119,6 +119,18 @@
     $$("[data-en-title]").forEach(function (el) {
       var v = en ? el.getAttribute("data-en-title") : el.getAttribute("data-ja-title");
       if (v) el.setAttribute("title", v);
+    });
+    /* 2026-12-14：ことば・ぬりえブック紹介動画（言語ごとに動画IDを差し替え） */
+    $$("[data-video-ja], [data-video-en]").forEach(function (el) {
+      var id = el.getAttribute(en ? "data-video-en" : "data-video-ja");
+      if (!id) return;
+      if (el.tagName === "IFRAME") {
+        var vsrc = "https://www.youtube.com/embed/" + id + "?rel=0";
+        if (el.getAttribute("src") !== vsrc) el.setAttribute("src", vsrc);
+      } else if (el.tagName === "A") {
+        var vhref = "https://youtu.be/" + id;
+        if (el.getAttribute("href") !== vhref) el.setAttribute("href", vhref);
+      }
     });
     if (els.title) els.title.textContent = en
       ? "Level Up K with MiAe Ssem | Korean, made more fun"

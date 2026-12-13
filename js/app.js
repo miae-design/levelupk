@@ -95,6 +95,20 @@
       if (src && el.getAttribute("src") !== src) el.setAttribute("src", src);
     });
 
+    /* 2026-12-14：こどば・ぬりえブックの紹介動画。data-video-ja / -en / -ko に YouTube の動画IDを入れると、
+       言語に合わせて iframe の src かリンクの href を差し替える */
+    $$("[data-video-ja], [data-video-en], [data-video-ko]").forEach(function (el) {
+      var id = el.getAttribute("data-video-" + lang) || el.getAttribute("data-video-ja");
+      if (!id) return;
+      if (el.tagName === "IFRAME") {
+        var vsrc = "https://www.youtube.com/embed/" + id + "?rel=0";
+        if (el.getAttribute("src") !== vsrc) el.setAttribute("src", vsrc);
+      } else if (el.tagName === "A") {
+        var vhref = "https://youtu.be/" + id;
+        if (el.getAttribute("href") !== vhref) el.setAttribute("href", vhref);
+      }
+    });
+
     if (dict.meta) {
       document.title = dict.meta.title;
       var desc = $('meta[name="description"]');

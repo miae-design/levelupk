@@ -654,3 +654,39 @@ details.acc summary small { display: block; font-size: 11px; font-weight: 700; c
   .wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .wb-grid figcaption { font-size: 10.5px; }
 }
+
+/* 紹介動画（2026-12-14 追加）: 16:9 のレスポンシブ埋め込み */
+.wb-video { margin-top: 12px; }
+.wb-video__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #10202f;
+  box-shadow: 0 8px 18px rgba(18, 35, 58, .12);
+}
+.wb-video__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wb-video__note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb-video__link {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--coral-dark);
+  text-decoration: none;
+  border-bottom: 1px solid #F0C3B2;
+}
