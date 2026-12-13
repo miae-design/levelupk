@@ -941,6 +941,16 @@ button, input { font-family: inherit; }
   font-weight: 900;
   letter-spacing: .06em;
 }
+/* 中・上級編 Vol.1（2026-12-13）— 表紙の紫の帯に合わせた差し色 */
+.diary--adv::before {
+  background: linear-gradient(90deg, #6B3F7A 0%, #A4689E 58%, #E9C46A 100%);
+}
+.diary--adv .diary__badge {
+  background: #F5ECF7;
+  border-color: #DDC7E3;
+  color: #6B3F7A;
+}
+.diary--adv .diary__sub { color: #6B3F7A; }
 .diary__title {
   margin: 10px 0 4px;
   font-size: clamp(1.35rem, 2.6vw, 1.75rem);
