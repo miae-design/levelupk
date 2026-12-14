@@ -107,7 +107,7 @@ gtag('config', 'G-DQSEK3SPGJ');
           </div>
         </div>
 
-        <div class="wnotice" id="w-pending">
+        <div class="wnotice" id="w-pending" hidden>
           <span class="wnotice__ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2h.01"/></svg>
           </span>
@@ -1527,10 +1527,11 @@ var VOLUMES = [
     return step();
   }
 
-  function resetPlayer() {
+  /* keepPendingHidden=true のときは「音声準備中」を出さずに待つ（存在確認が終わってから出す） */
+  function resetPlayer(keepPendingHidden) {
     currentAudioUrl = "";
     playerBox.hidden = true;
-    pendingBox.hidden = false;
+    pendingBox.hidden = !!keepPendingHidden;
     hidePlayFallback();
     playBtn.classList.remove("is-playing");
     playBtn.setAttribute("aria-label", "再生");
@@ -1703,7 +1704,7 @@ var VOLUMES = [
     document.title = word.ko + "（" + word.ja + "・" + word.en + "）｜ことばカード｜Level Up K";
     setUrl(word.slug);
 
-    resetPlayer();
+    resetPlayer(true);
     loadAudio(word);
     renderPhoto(word);
 
@@ -1775,7 +1776,7 @@ var VOLUMES = [
     navHint.textContent = info.hint;
     document.title = info.word + "（" + info.badgeJa + "）｜ことばカード｜Level Up K";
     setUrlSpecial(specialKind, volume.id);
-    resetPlayer();
+    resetPlayer(true);
     loadAudio({ slug: specialKind, ko: info.word });
     photoBox.hidden = true;
     if (opts && opts.scroll) {

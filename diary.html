@@ -105,7 +105,7 @@ gtag('config', 'G-DQSEK3SPGJ');
           </div>
         </div>
 
-        <div class="dnotice" id="d-pending">
+        <div class="dnotice" id="d-pending" hidden>
           <span class="dnotice__ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2h.01"/></svg>
           </span>
@@ -3617,10 +3617,11 @@ var VOL2_UI = {
     return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3" + (VOL === "2" ? "?v=3" : "?v=1");
   }
 
-  function resetPlayer() {
+  /* keepPendingHidden=true のときは「音声準備中」を出さずに待つ（存在確認が終わってから出す） */
+  function resetPlayer(keepPendingHidden) {
     currentAudioUrl = "";
     playerBox.hidden = true;
-    pendingBox.hidden = false;
+    pendingBox.hidden = !!keepPendingHidden;
     hidePlayFallback();
     playBtn.classList.remove("is-playing");
     setPlayLabel(true);
@@ -3926,7 +3927,7 @@ var VOL2_UI = {
     renderExamples(item);
     renderScript(item);
 
-    resetPlayer();
+    resetPlayer(true);
     loadAudio(item.id);
   }
 
