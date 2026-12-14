@@ -36,6 +36,16 @@
   var AUDIO_KEY = "levelupk_audio_ok_2027";
   var VIEWS = ["home", "books", "audio", "audio-help", "sebome", "sebome-fees", "sebome-adult", "online", "profile", "profile-dong"];
 
+  /* 2026-12-14：教材画面（#books）の中のカードへ直接リンクされたとき（例：#diary-vol1 /
+     #diary-adv1 / #travel-studio / #wordbook）、home に戻さずに教材画面を開いて
+     そのカードまで移動する。 */
+  var SECTION_VIEWS = {
+    "travel-studio": "books",
+    "diary-adv1": "books",
+    "diary-vol1": "books",
+    "wordbook": "books"
+  };
+
   var lang = "ja";
   var currentTrack = -1;
 
@@ -137,7 +147,9 @@
   /* ---------- routing ---------- */
   function currentView() {
     var hash = (location.hash || "").replace("#", "");
-    return VIEWS.indexOf(hash) !== -1 ? hash : "home";
+    if (VIEWS.indexOf(hash) !== -1) return hash;
+    if (SECTION_VIEWS[hash]) return SECTION_VIEWS[hash];
+    return "home";
   }
 
   var initialRoute = true;
@@ -159,6 +171,15 @@
       }
     }
     initialRoute = false;
+
+    /* 2026-12-14：セクションへの直接リンクは、開いたあとそのカードまで移動する */
+    var sectionId = (location.hash || "").replace("#", "");
+    if (SECTION_VIEWS[sectionId] === target) {
+      var section = document.getElementById(sectionId);
+      if (section) {
+        try { section.scrollIntoView({ block: "start" }); } catch (e) { section.scrollIntoView(); }
+      }
+    }
 
     trackView(target);
   }
