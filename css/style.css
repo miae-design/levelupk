@@ -803,6 +803,16 @@ button, input { font-family: inherit; }
 }
 .btn--soft:hover { background: #F1F7EF; }
 
+/* 2026-12-14：オンライン／教材の問い合わせカード（明るい背景）用のメールボタン。
+   .btn--outline は濃い背景用（白文字）なので、白地のカードではこちらを使う。 */
+.btn--mail {
+  background: #fff;
+  border-color: #BFD8C6;
+  color: #2C5B3D;
+  box-shadow: 0 8px 18px rgba(18, 35, 58, .08);
+}
+.btn--mail:hover { background: #F1F7EF; }
+
 /* ---------- Feature cards ---------- */
 .feature-grid {
   display: grid;
