@@ -227,7 +227,7 @@
           <p class="foot__brand">Level Up K with MiAe Ssem</p>
           <p data-en="Classes · Online · Original materials">教室・オンライン・オリジナル教材</p>
           <p data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
-          <p class="foot__ver" id="appVersion">v1.0.28</p>
+          <p class="foot__ver" id="appVersion">v1.0.29</p>
         </div>
       </div>
     </section>
@@ -550,7 +550,7 @@
                 <button type="button" data-calc-plan="one" aria-pressed="false" data-en="1:1">1:1個人</button>
               </div>
             </div>
-            <div class="calc__field">
+            <div class="calc__field" id="calcEventField">
               <span class="calc__label" data-en="Church events attended">参加した教会イベント</span>
               <div class="seg" role="group" aria-label="Church events attended">
                 <button type="button" data-calc-event="0" aria-pressed="true" data-en="0">0</button>
@@ -559,7 +559,7 @@
                 <button type="button" data-calc-event="3" aria-pressed="false" data-en="3 (−¥1,500)">3（−1,500円）</button>
               </div>
             </div>
-            <div class="calc__field">
+            <div class="calc__field" id="calcOtherField">
               <span class="calc__label" data-en="Other discounts">そのほかの割引</span>
               <div class="calc__checks">
                 <label class="check"><input type="checkbox" id="calcChurch"><span data-en="Family of a church member −¥1,000">教会メンバーのご家族 −1,000円</span></label>
@@ -612,103 +612,93 @@
             </div>
           </div>
 
-          <h3 class="card__title" style="margin-top:16px" data-en="Haeon Online Class">ヘオン オンラインクラス</h3>
-          <p class="price-note" data-en="Video call (Zoom · LINE) · ¥500 a month less than in person.">ビデオ通話（Zoom・LINE）・対面より月500円お得です。</p>
+          <h3 class="card__title" style="margin-top:16px" data-en="Online class (adults)">オンラインクラス（大人）</h3>
+          <p class="price-note" data-en="Video call (Zoom · LINE) · taught by Dong Ssem · monthly for three lessons, tax included, per person. Online classes have no church discount.">ビデオ通話（Zoom・LINE）・オンライン専任のドン先生が担当。月額（月3回・税込・1人あたり）で、教会割引はありません。</p>
           <div class="price-list" style="margin-top:8px">
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Group (3–6)">3〜6名グループ</span><span class="price-row__time" data-en="75 min">75分</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥7,500</span></div>
-                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥4,000</span></div>
+              <div class="price-grid" style="grid-template-columns:minmax(0,1fr)">
+                <div class="price-cell"><span class="price-cell__label" data-en="Monthly · 3 lessons">月額・月3回</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span></div>
               </div>
             </div>
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Pair (per person)">2人ペア（1人あたり）</span><span class="price-row__time" data-en="75 min">75分</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥9,500</span></div>
-                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥6,000</span></div>
+              <div class="price-grid" style="grid-template-columns:minmax(0,1fr)">
+                <div class="price-cell"><span class="price-cell__label" data-en="Monthly · 3 lessons">月額・月3回</span><span class="price-cell__value">¥6,000</span><span class="price-cell__note" data-en="about ¥2,000 a lesson">1回あたり約2,000円</span></div>
               </div>
             </div>
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="1:1 private">1:1個人</span><span class="price-row__time" data-en="75 min">75分</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Standard">通常</span><span class="price-cell__value">¥13,500</span></div>
-                <div class="price-cell price-cell--off"><span class="price-cell__label" data-en="Max discount">割引後（最大）</span><span class="price-cell__value">¥10,000</span></div>
+              <div class="price-grid" style="grid-template-columns:minmax(0,1fr)">
+                <div class="price-cell"><span class="price-cell__label" data-en="Monthly · 3 lessons">月額・月3回</span><span class="price-cell__value">¥10,000</span><span class="price-cell__note" data-en="about ¥3,333 a lesson">1回あたり約3,333円</span></div>
               </div>
             </div>
           </div>
-          <p class="price-note" data-en="※ Discount conditions: for in-person lessons only when the lesson is at the church; for online lessons only for those introduced through the church. Lessons at cafés or other venues take no discount and each person pays their own drinks.">※ 割引は、対面は教会（郡山グレースガーデンチャペル）でのレッスンに限り、オンラインは教会を通じてご案内を受けた方に限り適用されます。カフェなど教会以外の場所では割引はなく、飲み物・お食事代は各自別途です。</p>
+          <p class="price-note" data-en="※ Discounts apply only to in-person lessons held at the church (Koriyama Grace Garden Chapel). Online classes have no church discount. Lessons at cafés or other venues take no discount and each person pays their own drinks.">※ 割引は、対面は教会（郡山グレースガーデンチャペル）でのレッスンに限り適用されます。オンラインクラスに教会割引はありません。カフェなど教会以外の場所では割引はなく、飲み物・お食事代は各自別途です。</p>
         </div>
 
         <!-- オンライン -->
         <div class="section" id="online">
           <div class="sect-head">
             <span class="sect-kicker" data-en="Online">オンライン</span>
-            <h2 class="sect-title" data-en="Online lessons <span class='sect-title__note'>(Not introduced through the church)</span>">オンラインレッスン<span class="sect-title__note">（教会を通じてご案内を受けていない場合）</span></h2>
-            <p class="sect-lead" data-en="Korean lessons by video call, from anywhere. Times are set on Japan Standard Time (JST).">ビデオ通話で、どこからでも。日本時間（JST）を基準に時間を決めます。</p>
+            <h2 class="sect-title" data-en="Online lessons <span class='sect-title__note'>(Taught by Dong Ssem · 3 lessons a month)</span>">オンラインレッスン<span class="sect-title__note">（オンライン専任・ドン先生が担当 ／ 月3回・月謝制）</span></h2>
+            <p class="sect-lead" data-en="Korean lessons by video call, from anywhere. Every online class is taught by Dong Ssem (Lee Dongseok), and the fee is a monthly amount for three lessons, per person, tax included.">ビデオ通話で、どこからでも。オンラインクラスはすべてオンライン専任のドン先生（イ・ドンソク）が担当し、料金は月額（月3回・税込・1人あたり）でご案内します。</p>
           </div>
           <p class="sect-more sect-more--instr"><span class="sect-more__label" data-en="Instructor profile">講師プロフィールを見る</span><span class="sect-more__links"><a href="#/home?to=profile-dong" data-en="Dongseok Lee (online class instructor)">李 銅錫（オンライン専任）</a></span></p>
 
           <div class="list">
             <div class="list__row"><span class="list__num">1</span><span><b data-en="1:1 private lesson">1:1 個人レッスン</b> <span data-en="— content and pace built around your goal and level.">— 目的とレベルに合わせて内容と進み方を組みます。</span></span></div>
-            <div class="list__row"><span class="list__num">2</span><span><b data-en="Small group">少人数グループ</b> <span data-en="— with family or friends, with plenty of speaking.">— 家族や友だちと一緒に。会話の練習をたっぷりと。</span></span></div>
-            <div class="list__row"><span class="list__num">3</span><span><b data-en="TOPIK &amp; Hangul Proficiency">TOPIK・ハングル能力検定対策</b> <span data-en="— past papers and weak points.">— 過去問と弱点の補強を中心に。</span></span></div>
-            <div class="list__row"><span class="list__num">4</span><span><b data-en="Kids &amp; teens">キッズ・中高生</b> <span data-en="— starting from a short session.">— 子どものペースに合わせて、短い時間から。</span></span></div>
+            <div class="list__row"><span class="list__num">2</span><span><b data-en="Pair lessons (2 people)">2人ペアレッスン</b> <span data-en="— learn happily with family or a friend, with more time for questions and conversation practice than in a group lesson.">— ご家族やお友だちと一緒に楽しく学びながら、グループレッスンに比べて質問や会話の練習時間をしっかり確保できます。</span></span></div>
+            <div class="list__row"><span class="list__num">3</span><span><b data-en="TOPIK &amp; Hangul Proficiency">TOPIK・ハングル能力検定対策</b> <span data-en="— work through past papers in the exam format and focus on your weak areas.">— 試験形式に沿って過去問を解き、苦手な部分を集中的に補います。</span></span></div>
+            <div class="list__row"><span class="list__num">4</span><span><b data-en="Kids &amp; teens">キッズ・中高生</b> <span data-en="— learn happily with peers of the same age, in step with each child’s growth.">— お子さまの成長に合わせて、同年代の子どもたちと楽しく韓国語を身につけます。</span></span></div>
           </div>
 
-          <h3 class="card__title" style="margin-top:16px" data-en="Online (adults)">オンライン（大人・一般）</h3>
+          <h3 class="card__title" style="margin-top:16px" data-en="Online fees (monthly · 3 lessons · tax included · per person)">オンライン受講料（月額・月3回・税込・1人あたり）</h3>
           <div class="price-list" style="margin-top:8px">
             <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Private lesson">個人レッスン</span><span class="price-row__time" data-en="per lesson">1回</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="30 min">30分</span><span class="price-cell__value">¥3,000</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="60 min">60分</span><span class="price-cell__value">¥4,500</span></div>
-              </div>
-            </div>
-            <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Friends discount (60 min)">友達割レッスン（60分）</span><span class="price-row__time" data-en="per person">1人あたり</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Up to 3 people">3名まで</span><span class="price-cell__value">¥3,500</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="4 or more">4名以上</span><span class="price-cell__value">¥3,000</span></div>
-              </div>
-            </div>
-            <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Group, 5 or more">5名以上グループ</span><span class="price-row__time" data-en="monthly">月額</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="4 lessons a month">月4回</span><span class="price-cell__value">¥12,000</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="5 lessons a month">月5回</span><span class="price-cell__value">¥15,000</span></div>
-              </div>
-              <p class="price-note" data-en="The number of lessons varies between four and five a month.">回数は月によって4回・5回と変わります。</p>
-            </div>
-          </div>
-
-          <h3 class="card__title" style="margin-top:16px" data-en="Online (kids &amp; teens)">オンライン（幼児・小学生・中高生）</h3>
-          <div class="price-list" style="margin-top:8px">
-            <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Preschool (30 min)">幼児（30分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-row__head"><span class="price-row__name" data-en="Adult (75 min)">大人（75分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥2,500</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="Small (2–4)">少人数（2〜4名）</span><span class="price-cell__value">¥2,000</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="5 or more">5名以上</span><span class="price-cell__value">¥1,800</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥6,000</span><span class="price-cell__note" data-en="about ¥2,000 a lesson">1回あたり約2,000円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥10,000</span><span class="price-cell__note" data-en="about ¥3,333 a lesson">1回あたり約3,333円</span></div>
               </div>
             </div>
             <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Elementary (45 min)">小学生（45分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
-              <div class="price-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥3,500</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="Small (2–4)">少人数（2〜4名）</span><span class="price-cell__value">¥2,500</span></div>
-              </div>
-            </div>
-            <div class="price-row">
-              <div class="price-row__head"><span class="price-row__name" data-en="Junior &amp; senior high (60 min)">中高生（60分）</span><span class="price-row__time" data-en="per lesson">1回</span></div>
+              <div class="price-row__head"><span class="price-row__name" data-en="Middle &amp; high (60 min)">中高生（60分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="1:1">1:1</span><span class="price-cell__value">¥4,000</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="Small (≤3)">少人数（3名まで）</span><span class="price-cell__value">¥3,000</span></div>
-                <div class="price-cell"><span class="price-cell__label" data-en="4 or more">4名以上</span><span class="price-cell__value">¥2,500</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥3,500</span><span class="price-cell__note" data-en="about ¥1,167 a lesson">1回あたり約1,167円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥5,500</span><span class="price-cell__note" data-en="about ¥1,833 a lesson">1回あたり約1,833円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥8,500</span><span class="price-cell__note" data-en="about ¥2,833 a lesson">1回あたり約2,833円</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Elementary (upper, 50 min)">小学校上学年（50分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,500</span><span class="price-cell__note" data-en="about ¥833 a lesson">1回あたり約833円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥4,500</span><span class="price-cell__note" data-en="about ¥1,500 a lesson">1回あたり約1,500円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥7,500</span><span class="price-cell__note" data-en="about ¥2,500 a lesson">1回あたり約2,500円</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Elementary (lower, 45 min)">小学校下学年（45分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,000</span><span class="price-cell__note" data-en="about ¥667 a lesson">1回あたり約667円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥3,500</span><span class="price-cell__note" data-en="about ¥1,167 a lesson">1回あたり約1,167円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥6,500</span><span class="price-cell__note" data-en="about ¥2,167 a lesson">1回あたり約2,167円</span></div>
+              </div>
+            </div>
+            <div class="price-row">
+              <div class="price-row__head"><span class="price-row__name" data-en="Preschool (30 min)">幼児（30分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
+              <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥1,000</span><span class="price-cell__note" data-en="about ¥333 a lesson">1回あたり約333円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥2,500</span><span class="price-cell__note" data-en="about ¥833 a lesson">1回あたり約833円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥4,500</span><span class="price-cell__note" data-en="about ¥1,500 a lesson">1回あたり約1,500円</span></div>
               </div>
             </div>
           </div>
-          <p class="price-note" data-en="※ Kids &amp; teens fees are per person, per lesson. ※ In-person lessons in Koriyama and nearby are the online fee +¥500 per lesson (a drink charge may be added). Payment is cash as a rule.">※ 幼児・小学生・中高生の料金は、すべて1人あたり・1回ごとの料金です。※ 郡山近郊などの対面レッスンは、オンラインの各料金＋500円です（場所によりお茶代などの実費を別途いただく場合があります）。</p>
+          <p class="price-note" data-en="※ Online classes have no church discount. Group and pair amounts are both per person, per month, for three lessons.">※ オンラインクラスに教会割引はありません。グループも2人ペアも、表示はすべて1人あたりの月額（月3回）です。</p>
+          <p class="price-note" data-en="※ If fewer than three people apply for a group lesson, two people switch to the pair fee and one person to the 1:1 private fee.">※ グループレッスンのお申し込みが3名に満たない場合は、2名なら2人ペアの料金、お一人なら1:1個人の料金に切り替えてご案内します。</p>
+          <p class="price-note" data-en="※ All prices include tax. How to pay for online lessons is explained by email or LINE after you apply.">※ 表示価格はすべて税込です。オンラインレッスンのお支払い方法は、お申し込み後にメールまたはLINEでご案内します。</p>
         </div>
 
         <div class="section">

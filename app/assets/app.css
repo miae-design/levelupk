@@ -422,6 +422,7 @@ html[lang="en"] .sect-more--instr .sect-more__label::after { content: ": "; }
 .price-cell { background: var(--cream-2); border-radius: 11px; padding: 8px 9px; }
 .price-cell__label { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); line-height: 1.4; }
 .price-cell__value { display: block; margin-top: 1px; font-size: 14.5px; font-weight: 900; color: var(--navy); letter-spacing: .01em; }
+.price-cell__note { display: block; margin-top: 1px; font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.35; }
 .price-cell--off .price-cell__value { color: var(--coral-dark); }
 .price-note { margin-top: 10px; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
 .price-table { margin-top: 12px; }

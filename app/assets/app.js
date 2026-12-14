@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.28";
+  var APP_VERSION = "1.0.29";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -311,7 +311,7 @@
     sho2: { group: 6000, pair: 8000, one: 11000 },
     chu: { group: 7000, pair: 9000, one: 12000 },
     adultFace: { group: 8000, pair: 10000, one: 14000 },
-    adultOnline: { group: 7500, pair: 9500, one: 13500 }
+    adultOnline: { group: 4000, pair: 6000, one: 10000 }
   };
   var calcState = { course: "youji", plan: "group", events: 0, church: false, family: false };
 
@@ -320,23 +320,29 @@
   function renderCalc() {
     if (!els.calcOut) return;
     var row = CALC[calcState.course];
+    var online = calcState.course === "adultOnline";
     var base = row[calcState.plan];
-    var raw = calcState.events * 500 + (calcState.church ? 1000 : 0) + (calcState.family ? 1000 : 0);
+    var raw = online ? 0 : calcState.events * 500 + (calcState.church ? 1000 : 0) + (calcState.family ? 1000 : 0);
     var off = Math.min(3500, raw);
     var price = Math.max(0, base - off);
+    /* 2026-12-14：オンラインは教会割引がないので、割引の項目を隠して金額をそのまま出す */
+    if (els.calcEventField) els.calcEventField.hidden = online;
+    if (els.calcOtherField) els.calcOtherField.hidden = online;
     els.calcPrice.innerHTML = yen(price) + ' <small data-x="unit">' +
       (state.lang === "en" ? "/ month" : "／月") + "</small>";
-    els.calcWas.textContent = state.lang === "en"
-      ? "Standard " + yen(base) + " (tax incl.)"
-      : "通常 " + yen(base) + "（税込）";
+    els.calcWas.textContent = online
+      ? (state.lang === "en" ? "Monthly for three lessons, tax included" : "月額・月3回（税込）")
+      : (state.lang === "en"
+        ? "Standard " + yen(base) + " (tax incl.)"
+        : "通常 " + yen(base) + "（税込）");
     els.calcOff.textContent = off > 0
       ? (state.lang === "en" ? "−" + yen(off).slice(1) + " off" : "−" + yen(off).slice(1) + " 割引")
       : (state.lang === "en" ? "No discount" : "割引なし");
     if (els.calcNote) {
-      els.calcNote.textContent = calcState.course === "adultOnline"
+      els.calcNote.textContent = online
         ? (state.lang === "en"
-          ? "※ For online lessons the discount applies only to those introduced through the church. · 75 min × 3 a month"
-          : "※ オンラインは教会を通じてご案内を受けた方に限り適用されます。75分・月3回。")
+          ? "※ Online classes have no church discount. Monthly for three lessons, 75 min."
+          : "※ オンラインクラスに教会割引はありません。75分・月3回。")
         : (state.lang === "en"
           ? "※ Group, pair and 1:1 all receive the same discount (up to ¥3,500)."
           : "※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,500円）。");
@@ -392,6 +398,8 @@
     els.calcWas = $("#calcWas");
     els.calcOff = $("#calcOff");
     els.calcNote = $("#calcNote");
+    els.calcEventField = $("#calcEventField");
+    els.calcOtherField = $("#calcOtherField");
 
     els.routes = {};
     $$(".route").forEach(function (sec) { els.routes[sec.getAttribute("data-route")] = sec; });
