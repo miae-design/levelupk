@@ -700,3 +700,18 @@ details.acc summary small { display: block; font-size: 11px; font-weight: 700; c
   text-decoration: none;
   border-bottom: 1px solid #F0C3B2;
 }
+
+/* 2026-12-14：自動翻訳よけ（固有名詞）。app/assets/app.js が <x-np> で包む */
+x-np.notranslate {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  white-space: inherit;
+}

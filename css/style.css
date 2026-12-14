@@ -4807,3 +4807,20 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .ahelp--page { padding: 16px 16px; }
   .ahelp--page .ahelp__steps { font-size: 13.5px; }
 }
+
+/* 2026-12-14：自動翻訳よけ（固有名詞）。
+   js/app.js が固有名詞を <x-np class="notranslate" translate="no"> で包む。
+   既存の「.xxx span」に当たらないよう span ではなく x-np を使い、表示は inline を明示。 */
+x-np.notranslate {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  white-space: inherit;
+}

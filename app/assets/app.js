@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.30";
+  var APP_VERSION = "1.0.31";
   var STORE_KEY = "luk-app-lang";
 
   /* ---------------- ルート定義 ---------------- */
@@ -84,6 +84,171 @@
     return true;
   }
 
+  /* ---------------- 自動翻訳よけ（固有名詞） 2026-12-14 ----------------
+     ブラウザの自動翻訳が、教室名・ブランド名・先生の名前まで訳してしまわないように、
+     画面上のテキストノードのうち固有名詞だけを <x-np class="notranslate" translate="no"> で包む。
+     ・span ではなく x-np を使う（「.appbar__brand span」などの既存 CSS に当てないため）
+     ・言語を切り替えたときは、先に自分の包みを外してから包み直す（二重包みの防止） */
+  var PN_TERMS = [
+    "Level Up K with MiAe Ssem",
+    "Level Up K",
+    "LEVEL UP K with MiAe Ssem",
+    "LEVEL UP K",
+    "MiAe Ssem",
+    "MiAe Lee",
+    "Lee Miae",
+    "MiAe",
+    "Dong Ssem",
+    "DongSeok Lee",
+    "Lee Dongseok",
+    "Dongseok",
+    "Sebome Korean Classroom",
+    "Sebome Korean Class",
+    "Sebome",
+    "セボメ韓国語教室",
+    "セボメ",
+    "새봄에 한국어 교실",
+    "새봄에",
+    "李 美愛",
+    "李美愛",
+    "李 銅錫",
+    "李銅錫",
+    "이미애",
+    "이동석",
+    "미애쌤",
+    "미애 쌤",
+    "동쌤",
+    "동 쌤",
+    "ミエ先生",
+    "ドン先生",
+    "イ・ミエ",
+    "イ・ドンソク",
+    "郡山グレースガーデンチャペル",
+    "グレースガーデンチャペル",
+    "Koriyama Grace Garden Chapel",
+    "아이좋아",
+    "키우미",
+    "アイジョア",
+    "キウミ",
+    "Aijoa",
+    "Kiumi",
+    "スビン",
+    "Subin",
+    "funSTEP",
+    "STORES",
+    "LINE"
+  ];
+
+  var PN_RULES = PN_TERMS.map(function (term) {
+    var body = term.split(/[\s\u00a0]+/).map(function (part) {
+      return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("[\\s\\u00a0]+");
+    return { re: new RegExp(body, "g"), latin: /[A-Za-z]/.test(term) };
+  });
+
+  function pnRanges(text) {
+    var ranges = [];
+    PN_RULES.forEach(function (rule) {
+      var m;
+      rule.re.lastIndex = 0;
+      while ((m = rule.re.exec(text)) !== null) {
+        if (!m[0]) { rule.re.lastIndex += 1; continue; }
+        var start = m.index;
+        var end = start + m[0].length;
+        if (rule.latin) {
+          var before = start > 0 ? text.charAt(start - 1) : "";
+          var after = end < text.length ? text.charAt(end) : "";
+          if (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)) continue;
+        }
+        ranges.push({ start: start, end: end });
+      }
+    });
+    if (!ranges.length) return ranges;
+    ranges.sort(function (a, b) { return a.start - b.start || b.end - a.end; });
+    var picked = [];
+    var last = -1;
+    ranges.forEach(function (r) {
+      if (r.start < last) return;
+      picked.push(r);
+      last = r.end;
+    });
+    return picked;
+  }
+
+  var PN_SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|TITLE|OPTION|CODE|PRE|KBD|SAMP|IFRAME)$/;
+
+  function pnBlocked(node) {
+    var el = node.parentNode;
+    while (el && el.nodeType === 1) {
+      var tag = el.tagName;
+      if (PN_SKIP_TAGS.test(tag) || tag === "svg" || tag === "SVG" || tag === "MATH") return true;
+      if (el.getAttribute("translate") === "no") return true;
+      if (el.classList && el.classList.contains("notranslate")) return true;
+      if (el === document.body) return false;
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  /* フレックス／グリッドの直下のテキストは、テキストノードを分けると
+     境界の空白が落ちて見た目が変わる（例：「Taught by Dong Ssem」が「byDong」）。
+     その場合は分けずに、短い要素なら要素ごと翻訳しない扱いにする。 */
+  function pnFlexish(el) {
+    if (!el || el.nodeType !== 1) return false;
+    try {
+      var d = window.getComputedStyle(el).display || "";
+      return d.indexOf("flex") !== -1 || d.indexOf("grid") !== -1;
+    } catch (e) { return false; }
+  }
+
+  function pnUnwrap(root) {
+    var wraps = root.querySelectorAll("x-np");
+    for (var i = wraps.length - 1; i >= 0; i--) {
+      var el = wraps[i];
+      var parent = el.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    }
+  }
+
+  function pnApply(root) {
+    root = root || document.body;
+    if (!root) return;
+    pnUnwrap(root);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text || !/[\S]/.test(text)) return;
+      if (pnBlocked(node)) return;
+      var ranges = pnRanges(text);
+      if (!ranges.length) return;
+      var parentEl = node.parentNode;
+      if (pnFlexish(parentEl)) {
+        if ((parentEl.textContent || "").length <= 80 && !parentEl.hasAttribute("translate")) {
+          parentEl.setAttribute("translate", "no");
+          parentEl.classList.add("notranslate");
+        }
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      var pos = 0;
+      ranges.forEach(function (r) {
+        if (r.start > pos) frag.appendChild(document.createTextNode(text.slice(pos, r.start)));
+        var span = document.createElement("x-np");
+        span.className = "notranslate";
+        span.setAttribute("translate", "no");
+        span.textContent = text.slice(r.start, r.end);
+        frag.appendChild(span);
+        pos = r.end;
+      });
+      if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+  }
+
   /* ---------------- 言語 ---------------- */
   function detectLang() {
     var saved = store(STORE_KEY);
@@ -151,6 +316,8 @@
     renderTitle();
     if (els.installBtn) refreshInstallUI();
     renderCalc();
+    /* 2026-12-14：自動翻訳よけ。言語を切り替えたあとのテキストに固有名詞を包み直す */
+    pnApply(document.body);
   }
 
   /* ---------------- ルート ---------------- */
