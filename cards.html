@@ -101,8 +101,9 @@ gtag('config', 'G-DQSEK3SPGJ');
             <svg class="wplay__pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
           </button>
           <div class="wplayer__body">
-            <audio class="wplayer__audio" id="w-audio" controls preload="none"></audio>
+            <audio class="wplayer__audio" id="w-audio" controls preload="metadata"></audio>
             <p class="wplayer__hint">大きな音で聞くときは、端末の音量にご注意ください。</p>
+            <p class="wplayer__fallback" id="w-play-fallback" role="status" aria-live="polite" hidden>再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。</p>
           </div>
         </div>
 
@@ -1286,6 +1287,7 @@ var VOLUMES = [
   var volume = null;
   var index = 0;
   var audioToken = 0;
+  var currentAudioUrl = "";
   var specialKind = null; /* null（ことば）｜"title"｜"jalhaesseoyo" */
 
   var audioEl = document.getElementById("w-audio");
@@ -1434,16 +1436,60 @@ var VOLUMES = [
     wordEl.style.lineHeight = Math.max(1.1, (max / size) > 1.35 ? 1.12 : 1.14);
   }
 
-  /* ---------- 音声 ---------- */
+  /* ---------- 音声 ----------
+     iOS 26 Safari では、ユーザー操作のない new Audio().load() に loadedmetadata が来ず、
+     6秒のタイムアウトで「音声準備中」に落ちていました。まず HEAD リクエストで存在を確かめ、
+     判定できないときだけ従来の Audio プローブを使います。 */
   function probe(url) {
     if (probeCache[url] !== undefined) return Promise.resolve(probeCache[url]);
+    return probeByFetch(url).then(function (ok) {
+      if (ok !== null) return ok;
+      return probeByAudio(url);
+    }).then(function (ok) {
+      probeCache[url] = ok;
+      return ok;
+    });
+  }
+
+  /* true=あり／false=なし／null=判定できず */
+  function probeByFetch(url) {
+    if (typeof fetch !== "function" || typeof AbortController !== "function") {
+      return Promise.resolve(null);
+    }
+    return new Promise(function (resolve) {
+      var ctrl = new AbortController();
+      var done = false;
+      var timer = window.setTimeout(function () {
+        try { ctrl.abort(); } catch (e) {}
+        if (!done) { done = true; resolve(null); }
+      }, 8000);
+      function finish(v) {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        resolve(v);
+      }
+      try {
+        fetch(url, { method: "HEAD", cache: "no-store", signal: ctrl.signal }).then(function (res) {
+          if (res && res.ok) return finish(true);
+          var st = res ? res.status : 0;
+          /* HEAD 非対応・拒否・混雑は「判定できず」→ Audio プローブへ */
+          if (st === 405 || st === 501 || st === 403 || st === 429 || st >= 500) return finish(null);
+          finish(false);
+        }).catch(function () { finish(null); });
+      } catch (e) {
+        finish(null);
+      }
+    });
+  }
+
+  function probeByAudio(url) {
     return new Promise(function (resolve) {
       var el = new Audio();
       var settled = false;
       function finish(ok) {
         if (settled) return;
         settled = true;
-        probeCache[url] = ok;
         el.removeAttribute("src");
         try { el.load(); } catch (e) {}
         resolve(ok);
@@ -1482,8 +1528,10 @@ var VOLUMES = [
   }
 
   function resetPlayer() {
+    currentAudioUrl = "";
     playerBox.hidden = true;
     pendingBox.hidden = false;
+    hidePlayFallback();
     playBtn.classList.remove("is-playing");
     playBtn.setAttribute("aria-label", "再生");
     try {
@@ -1510,10 +1558,13 @@ var VOLUMES = [
     findAudio(word.slug).then(function (url) {
       if (token !== audioToken) return;
       if (!url) { resetPlayer(); return; }
+      currentAudioUrl = url;
+      /* src を入れるだけで読み込みが始まります（preload="metadata"）。
+         操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
       playerBox.hidden = false;
       pendingBox.hidden = true;
-      try { audioEl.load(); } catch (e) {}
+      hidePlayFallback();
     });
   }
 
@@ -1758,19 +1809,71 @@ var VOLUMES = [
     show({ volume: vol, index: 0 }, { scroll: true });
   });
 
-  playBtn.addEventListener("click", function () {
-    if (!audioEl.getAttribute("src")) return;
-    if (audioEl.paused) {
-      var p = audioEl.play();
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    } else {
-      audioEl.pause();
+  /* ---------- 再生（iOS 26 対策） ---------- */
+  function armAudioSession() {
+    /* iOS 17.4+ Safari: マナーモード中でも再生できるよう playback を指定 */
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  }
+  function showPlayFallback() {
+    var el = document.getElementById("w-play-fallback");
+    if (el) el.hidden = false;
+  }
+  function hidePlayFallback() {
+    var el = document.getElementById("w-play-fallback");
+    if (el) el.hidden = true;
+  }
+
+  function warnAudio(where, err) {
+    try {
+      console.warn("[" + where + "] play failed: " + (err && err.name ? err.name + " " : "") + (err && err.message ? err.message : ""));
+    } catch (e) {}
+  }
+
+  function startMain() {
+    if (!currentAudioUrl) return;
+    armAudioSession();
+    hidePlayFallback();
+    audioEl.preload = "auto";
+    if (!audioEl.currentSrc || audioEl.readyState === 0) {
+      audioEl.src = currentAudioUrl;
+      try { audioEl.load(); } catch (e) {}
     }
+    var p;
+    try {
+      p = audioEl.play();
+    } catch (e) {
+      warnAudio("w-audio", e);
+      showPlayFallback();
+      return;
+    }
+    if (p && typeof p.catch === "function") {
+      p.catch(function (err) {
+        /* 一度だけ src を入れ直して再試行し、だめなら短い案内を出す */
+        try {
+          audioEl.src = currentAudioUrl;
+          audioEl.load();
+        } catch (e) {}
+        var q = audioEl.play();
+        if (q && typeof q.catch === "function") {
+          q.catch(function (err2) {
+            warnAudio("w-audio", err2 || err);
+            showPlayFallback();
+          });
+        }
+      });
+    }
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (!currentAudioUrl) return;
+    if (audioEl.paused) startMain();
+    else audioEl.pause();
   });
 
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
     playBtn.setAttribute("aria-label", "一時停止");
+    hidePlayFallback();
   });
   audioEl.addEventListener("pause", function () {
     playBtn.classList.remove("is-playing");

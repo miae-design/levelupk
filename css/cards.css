@@ -381,6 +381,18 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   color: var(--muted);
   font-weight: 600;
 }
+.wplayer__fallback {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFF3EC;
+  border: 1px dashed #E5A585;
+  color: #9A3B12;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.wplayer__fallback[hidden] { display: none; }
 
 .wnotice {
   display: flex;

@@ -99,8 +99,9 @@ gtag('config', 'G-DQSEK3SPGJ');
             <svg class="dplay__pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
           </button>
           <div class="dplayer__body">
-            <audio class="dplayer__audio" id="d-audio" controls preload="none"></audio>
+            <audio class="dplayer__audio" id="d-audio" controls preload="metadata"></audio>
             <p class="dplayer__hint" data-i18n="playHint">大きな音で聞くときは、端末の音量にご注意ください。</p>
+            <p class="dplayer__fallback" id="d-play-fallback" role="status" aria-live="polite" data-i18n="playFallback" hidden>再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。</p>
           </div>
         </div>
 
@@ -121,7 +122,7 @@ gtag('config', 'G-DQSEK3SPGJ');
           <span class="dex__hint" id="d-ex-hint">1本ずつ聞けます</span>
         </div>
         <ol class="dex__list" id="d-ex-list"></ol>
-        <audio id="d-ex-audio" preload="none" hidden></audio>
+        <audio id="d-ex-audio" preload="metadata" hidden></audio>
       </section>
 
       <!-- 台本（中・上級編 Vol.1） — 音声に入っている対話・エッセイ -->
@@ -1370,6 +1371,8 @@ var UI = {
   "audioTitle": "音声で聞く ／ 듣기",
   "captionSuffix": "の音声",
   "playHint": "大きな音で聞くときは、端末の音量にご注意ください。",
+  "playFallback": "再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。",
+  "exFailHint": "再生できないときは、もう一度押すか、Safariで開き直してお試しください。",
   "pendingTitle": "音声準備中（まもなく公開）",
   "pendingSub": "음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。",
   "howtoTitle": "つかいかた",
@@ -1397,6 +1400,8 @@ var UI = {
   "audioTitle": "Listen",
   "captionSuffix": " audio",
   "playHint": "Take care with your device volume when you listen at a high level.",
+  "playFallback": "If it will not play, try the play bar below (▶) or reopen this page in Safari. Check the volume and the silent switch too.",
+  "exFailHint": "If it will not play, tap once more or reopen this page in Safari.",
   "pendingTitle": "Audio coming soon",
   "pendingSub": "음성 준비 중 — the recording will be added here once the teacher has recorded it.",
   "howtoTitle": "How to use",
@@ -3439,6 +3444,7 @@ var VOL2_UI = {
   var ORDER = (VOL === "2") ? VOL2 : ITEMS;
   var current = 0;
   var token = 0;
+  var currentAudioUrl = "";
   var probeCache = {};
   var audioEl = document.getElementById("d-audio");
   var playerBox = document.getElementById("dplayer");
@@ -3539,16 +3545,60 @@ var VOL2_UI = {
     select(ORDER[current].id);
   }
 
-  /* ---------- audio probe ---------- */
+  /* ---------- audio probe ----------
+     iOS 26 Safari では、ユーザー操作のない new Audio().load() に loadedmetadata が来ず、
+     6秒のタイムアウトで「音声準備中」に落ちていました。まず HEAD リクエストで存在を確かめ、
+     判定できないときだけ従来の Audio プローブを使います。 */
   function probe(url) {
     if (probeCache[url] !== undefined) return Promise.resolve(probeCache[url]);
+    return probeByFetch(url).then(function (ok) {
+      if (ok !== null) return ok;
+      return probeByAudio(url);
+    }).then(function (ok) {
+      probeCache[url] = ok;
+      return ok;
+    });
+  }
+
+  /* true=あり／false=なし／null=判定できず */
+  function probeByFetch(url) {
+    if (typeof fetch !== "function" || typeof AbortController !== "function") {
+      return Promise.resolve(null);
+    }
+    return new Promise(function (resolve) {
+      var ctrl = new AbortController();
+      var done = false;
+      var timer = window.setTimeout(function () {
+        try { ctrl.abort(); } catch (e) {}
+        if (!done) { done = true; resolve(null); }
+      }, 8000);
+      function finish(v) {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        resolve(v);
+      }
+      try {
+        fetch(url, { method: "HEAD", cache: "no-store", signal: ctrl.signal }).then(function (res) {
+          if (res && res.ok) return finish(true);
+          var st = res ? res.status : 0;
+          /* HEAD 非対応・拒否・混雑は「判定できず」→ Audio プローブへ */
+          if (st === 405 || st === 501 || st === 403 || st === 429 || st >= 500) return finish(null);
+          finish(false);
+        }).catch(function () { finish(null); });
+      } catch (e) {
+        finish(null);
+      }
+    });
+  }
+
+  function probeByAudio(url) {
     return new Promise(function (resolve) {
       var el = new Audio();
       var settled = false;
       function finish(ok) {
         if (settled) return;
         settled = true;
-        probeCache[url] = ok;
         el.removeAttribute("src");
         try { el.load(); } catch (e) {}
         resolve(ok);
@@ -3568,8 +3618,10 @@ var VOL2_UI = {
   }
 
   function resetPlayer() {
+    currentAudioUrl = "";
     playerBox.hidden = true;
     pendingBox.hidden = false;
+    hidePlayFallback();
     playBtn.classList.remove("is-playing");
     setPlayLabel(true);
     try {
@@ -3585,10 +3637,13 @@ var VOL2_UI = {
     probe(url).then(function (ok) {
       if (mine !== token) return;
       if (!ok) { resetPlayer(); return; }
+      currentAudioUrl = url;
+      /* src を入れるだけで読み込みが始まります（preload="metadata"）。
+         操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
       playerBox.hidden = false;
       pendingBox.hidden = true;
-      try { audioEl.load(); } catch (e) {}
+      hidePlayFallback();
     });
   }
 
@@ -3787,16 +3842,35 @@ var VOL2_UI = {
     var btn = node && node.closest ? node.closest(".dex__play") : null;
     if (!btn) return;
     var src = btn.getAttribute("data-src");
+    if (!src) return;
     if (exAudio.getAttribute("src") === src && !exAudio.paused) { stopEx(); return; }
     resetExButtons();
     try { exAudio.pause(); } catch (e) {}
     try { audioEl.pause(); } catch (e) {}
+    armAudioSession();
+    hidePlayFallback();
+    $("d-ex-hint").textContent = T("exHint");
+    exAudio.preload = "auto";
     exAudio.src = src;
     btn.classList.add("is-playing");
     btn.innerHTML = ICON_PAUSE;
     btn.setAttribute("aria-pressed", "true");
+    function retryEx() {
+      try {
+        exAudio.src = src;
+        exAudio.load();
+      } catch (e) {}
+      var q = exAudio.play();
+      if (q && typeof q.catch === "function") {
+        q.catch(function (err) {
+          warnAudio("d-ex-audio", err);
+          stopEx();
+          $("d-ex-hint").textContent = T("exFailHint");
+        });
+      }
+    }
     var p = exAudio.play();
-    if (p && typeof p.catch === "function") p.catch(function () { stopEx(); });
+    if (p && typeof p.catch === "function") p.catch(retryEx);
   });
   exAudio.addEventListener("ended", stopEx);
   exAudio.addEventListener("error", function () {
@@ -3857,18 +3931,70 @@ var VOL2_UI = {
   }
 
   /* ---------- events ---------- */
-  playBtn.addEventListener("click", function () {
-    if (!audioEl.getAttribute("src")) return;
-    if (audioEl.paused) {
-      var p = audioEl.play();
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    } else {
-      audioEl.pause();
+  /* ---------- 再生（iOS 26 対策） ---------- */
+  function armAudioSession() {
+    /* iOS 17.4+ Safari: マナーモード中でも再生できるよう playback を指定 */
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  }
+  function showPlayFallback() {
+    var el = $("d-play-fallback");
+    if (el) el.hidden = false;
+  }
+  function hidePlayFallback() {
+    var el = $("d-play-fallback");
+    if (el) el.hidden = true;
+  }
+
+  function warnAudio(where, err) {
+    try {
+      console.warn("[" + where + "] play failed: " + (err && err.name ? err.name + " " : "") + (err && err.message ? err.message : ""));
+    } catch (e) {}
+  }
+
+  function startMain() {
+    if (!currentAudioUrl) return;
+    armAudioSession();
+    hidePlayFallback();
+    audioEl.preload = "auto";
+    if (!audioEl.currentSrc || audioEl.readyState === 0) {
+      audioEl.src = currentAudioUrl;
+      try { audioEl.load(); } catch (e) {}
     }
+    var p;
+    try {
+      p = audioEl.play();
+    } catch (e) {
+      warnAudio("d-audio", e);
+      showPlayFallback();
+      return;
+    }
+    if (p && typeof p.catch === "function") {
+      p.catch(function (err) {
+        /* 一度だけ src を入れ直して再試行し、だめなら短い案内を出す */
+        try {
+          audioEl.src = currentAudioUrl;
+          audioEl.load();
+        } catch (e) {}
+        var q = audioEl.play();
+        if (q && typeof q.catch === "function") {
+          q.catch(function (err2) {
+            warnAudio("d-audio", err2 || err);
+            showPlayFallback();
+          });
+        }
+      });
+    }
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (!currentAudioUrl) return;
+    if (audioEl.paused) startMain();
+    else audioEl.pause();
   });
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
     setPlayLabel(false);
+    hidePlayFallback();
     stopEx();
   });
   audioEl.addEventListener("pause", function () {
