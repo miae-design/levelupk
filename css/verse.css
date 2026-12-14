@@ -438,3 +438,15 @@ body.verse-page {
 @media (max-width: 380px) {
   .brand__text em { display: none; }
 }
+
+/* =========================================================
+   Tap targets（2026-12-14）
+   指で押す端末（iPhone / Android / iPad）で押しやすい大きさを確保する。
+   （月の切り替えは 720px 以下で 6列×2行。行の高さだけ広げる）
+   ========================================================= */
+@media (pointer: coarse) {
+  .vhead__link { min-height: 44px; }
+  .mswitch__nav { width: 44px; height: 44px; }
+  .mswitch__btn { min-height: 44px; }
+  .vplayer__audio { min-height: 44px; }
+}

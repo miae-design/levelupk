@@ -804,3 +804,15 @@ body.diary-page {
   .dex__item { padding: 10px; gap: 9px; }
   .dex__play { width: 32px; height: 32px; }
 }
+
+/* =========================================================
+   Tap targets（2026-12-14）
+   指で押す端末（iPhone / Android / iPad）で押しやすい高さを確保する。
+   幅や配置は変えず、高さだけ 44px 以上にする。
+   ========================================================= */
+@media (pointer: coarse) {
+  .dhead__link { min-height: 44px; }
+  .dplayer__audio { min-height: 44px; }
+  /* 中・上級編の「例文を1本ずつ再生」ボタンは 32–34px と小さかったので 44px に */
+  .dex__play { width: 44px; height: 44px; }
+}

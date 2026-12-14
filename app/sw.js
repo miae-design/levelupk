@@ -4,7 +4,7 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.27";
+const VERSION = "1.0.28";
 const CACHE = "luk-app-v" + VERSION;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -72,31 +72,55 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
-/* Range 要求（<audio> のシーク）に、キャッシュした音声から 206 で応答 */
+/* Range 要求（<audio> のシーク）に、キャッシュした音声から 206 で応答。
+   Range の無い通常の GET には 200 で全体を返す（RFC 7233: 206 は Range 要求のときだけ）。
+   Safari は Range の無い 206 を正しく扱えないことがあるため、ここを取り違えない。 */
 async function respondWithRange(request, cached) {
   const buffer = await cached.arrayBuffer();
   const size = buffer.byteLength;
+  const type = cached.headers.get("Content-Type") || "audio/mp4";
+  const common = {
+    "Content-Type": type,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=31536000, immutable"
+  };
   const range = request.headers.get("range") || "";
+  if (!range) {
+    return new Response(buffer, {
+      status: 200,
+      headers: Object.assign({}, common, { "Content-Length": String(size) })
+    });
+  }
   const match = /bytes=(\d*)-(\d*)/.exec(range);
   let start = 0;
   let end = size - 1;
   if (match) {
-    if (match[1]) start = parseInt(match[1], 10);
-    if (match[2]) end = parseInt(match[2], 10);
-    if (isNaN(start) || start < 0) start = 0;
-    if (isNaN(end) || end >= size) end = size - 1;
+    if (!match[1] && match[2]) {
+      /* bytes=-500 は「末尾から500バイト」 */
+      const n = parseInt(match[2], 10);
+      start = Math.max(0, size - (isNaN(n) ? 0 : n));
+    } else {
+      if (match[1]) start = parseInt(match[1], 10);
+      if (match[2]) end = parseInt(match[2], 10);
+      if (isNaN(start) || start < 0) start = 0;
+      if (isNaN(end) || end >= size) end = size - 1;
+    }
   }
-  if (start > end) start = 0;
+  if (size === 0 || start >= size || start > end) {
+    return new Response(null, {
+      status: 416,
+      statusText: "Range Not Satisfiable",
+      headers: Object.assign({}, common, { "Content-Range": "bytes */" + size })
+    });
+  }
   const chunk = buffer.slice(start, end + 1);
   return new Response(chunk, {
     status: 206,
     statusText: "Partial Content",
-    headers: {
-      "Content-Type": cached.headers.get("Content-Type") || "audio/mp4",
+    headers: Object.assign({}, common, {
       "Content-Length": String(chunk.byteLength),
-      "Content-Range": "bytes " + start + "-" + end + "/" + size,
-      "Accept-Ranges": "bytes"
-    }
+      "Content-Range": "bytes " + start + "-" + end + "/" + size
+    })
   });
 }
 
@@ -140,7 +164,8 @@ self.addEventListener("fetch", (event) => {
   if (isAudio) {
     event.respondWith((async () => {
       const cache = await caches.open(AUDIO_CACHE);
-      const cached = await cache.match(request, { ignoreSearch: true });
+      /* ?v= が変わった音声を差し替えたとき、古い版を返さないよう完全一致を先に見る */
+      const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
       if (cached) return respondWithRange(request, cached);
       try {
         const fresh = await fetch(request);

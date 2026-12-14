@@ -3445,7 +3445,9 @@ var VOL2_UI = {
   var current = 0;
   var token = 0;
   var currentAudioUrl = "";
-  var probeCache = {};
+  var currentAudioCertain = true;  /* 音声の存在をサーバーで確認できたか */
+  var probeCache = {};             /* true=あり／false=なしが確定。判定できなかったものは入れない */
+  var probeUncertain = false;      /* 直前の確認が通信の都合で判定できなかったか */
   var audioEl = document.getElementById("d-audio");
   var playerBox = document.getElementById("dplayer");
   var playBtn = document.getElementById("d-play");
@@ -3548,30 +3550,46 @@ var VOL2_UI = {
   /* ---------- audio probe ----------
      iOS 26 Safari では、ユーザー操作のない new Audio().load() に loadedmetadata が来ず、
      6秒のタイムアウトで「音声準備中」に落ちていました。まず HEAD リクエストで存在を確かめ、
-     判定できないときだけ従来の Audio プローブを使います。 */
+     判定できないときだけ従来の Audio プローブを使います。
+     通信が不安定なときの結果は覚えません。一度の失敗を記憶してしまうと、そのページを
+     開いている間ずっと「音声準備中」に固定され、電波が戻っても聞けなくなるためです。
+     はっきり「無い」と分かったとき（404 など）だけ記憶します。 */
   function probe(url) {
-    if (probeCache[url] !== undefined) return Promise.resolve(probeCache[url]);
-    return probeByFetch(url).then(function (ok) {
-      if (ok !== null) return ok;
-      return probeByAudio(url);
-    }).then(function (ok) {
-      probeCache[url] = ok;
-      return ok;
+    if (probeCache[url] !== undefined) {
+      probeUncertain = false;
+      return Promise.resolve(probeCache[url]);
+    }
+    return probeByFetch(url).then(function (state) {
+      if (state === "yes") { probeCache[url] = true; probeUncertain = false; return true; }
+      if (state === "no") { probeCache[url] = false; probeUncertain = false; return false; }
+      if (state === "timeout") {
+        /* 応答が返らない回線: これ以上待たせず、再生ボタンで試してもらう */
+        probeUncertain = true;
+        return true;
+      }
+      /* HEAD を使えないブラウザ・アプリ内ブラウザ: 従来の Audio 確認へ */
+      return probeByAudio(url).then(function (ok) {
+        if (ok === true) { probeCache[url] = true; probeUncertain = false; return true; }
+        /* Audio のエラーは「ファイルが無い」と「通信の失敗」の区別がつかないので、
+           ここでは決めつけず再生ボタンを出す（再生できなければ error で戻す） */
+        probeUncertain = true;
+        return true;
+      });
     });
   }
 
-  /* true=あり／false=なし／null=判定できず */
+  /* "yes"=あり／"no"=なし（404 など）／"blocked"=HEAD 不可／"timeout"=応答なし */
   function probeByFetch(url) {
     if (typeof fetch !== "function" || typeof AbortController !== "function") {
-      return Promise.resolve(null);
+      return Promise.resolve("blocked");
     }
     return new Promise(function (resolve) {
       var ctrl = new AbortController();
       var done = false;
       var timer = window.setTimeout(function () {
         try { ctrl.abort(); } catch (e) {}
-        if (!done) { done = true; resolve(null); }
-      }, 8000);
+        if (!done) { done = true; resolve("timeout"); }
+      }, 4000);
       function finish(v) {
         if (done) return;
         done = true;
@@ -3580,14 +3598,14 @@ var VOL2_UI = {
       }
       try {
         fetch(url, { method: "HEAD", cache: "no-store", signal: ctrl.signal }).then(function (res) {
-          if (res && res.ok) return finish(true);
+          if (res && res.ok) return finish("yes");
           var st = res ? res.status : 0;
-          /* HEAD 非対応・拒否・混雑は「判定できず」→ Audio プローブへ */
-          if (st === 405 || st === 501 || st === 403 || st === 429 || st >= 500) return finish(null);
-          finish(false);
-        }).catch(function () { finish(null); });
+          if (st === 404 || st === 410) return finish("no");
+          /* 405・501・403・429・5xx・通信断は「判定できず」→ Audio プローブへ */
+          finish("blocked");
+        }).catch(function () { finish("blocked"); });
       } catch (e) {
-        finish(null);
+        finish("blocked");
       }
     });
   }
@@ -3596,9 +3614,11 @@ var VOL2_UI = {
     return new Promise(function (resolve) {
       var el = new Audio();
       var settled = false;
+      var timer = 0;
       function finish(ok) {
         if (settled) return;
         settled = true;
+        window.clearTimeout(timer);
         el.removeAttribute("src");
         try { el.load(); } catch (e) {}
         resolve(ok);
@@ -3606,7 +3626,7 @@ var VOL2_UI = {
       el.preload = "metadata";
       el.addEventListener("loadedmetadata", function () { finish(true); });
       el.addEventListener("error", function () { finish(false); });
-      window.setTimeout(function () { finish(false); }, 6000);
+      timer = window.setTimeout(function () { finish(false); }, 5000);
       el.src = url;
       try { el.load(); } catch (e) { finish(false); }
     });
@@ -3639,12 +3659,15 @@ var VOL2_UI = {
       if (mine !== token) return;
       if (!ok) { resetPlayer(); return; }
       currentAudioUrl = url;
+      currentAudioCertain = !probeUncertain;
       /* src を入れるだけで読み込みが始まります（preload="metadata"）。
          操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
       playerBox.hidden = false;
       pendingBox.hidden = true;
       hidePlayFallback();
+      /* 通信の都合で存在を確認できなかったときは、再生できない場合の案内を先に出しておく */
+      if (probeUncertain) showPlayFallback();
     });
   }
 
@@ -4008,7 +4031,18 @@ var VOL2_UI = {
     audioEl.currentTime = 0;
   });
   audioEl.addEventListener("error", function () {
-    if (audioEl.getAttribute("src")) resetPlayer();
+    if (!audioEl.getAttribute("src")) return;
+    /* 存在が確認できている音声のエラーは通信の一時的な失敗であることが多い。
+       プレーヤーを消さずに案内を出し、もう一度押せば再試行できるようにする。 */
+    if (currentAudioCertain) { showPlayFallback(); return; }
+    resetPlayer();
+  });
+
+  /* Android の「戻る」などでページが復元されたとき、ボタンの表示を実際の再生状態に合わせる */
+  window.addEventListener("pageshow", function (ev) {
+    if (!ev || !ev.persisted) return;
+    playBtn.classList.toggle("is-playing", !audioEl.paused);
+    setPlayLabel(audioEl.paused);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll(".lang__btn"), function (btn) {

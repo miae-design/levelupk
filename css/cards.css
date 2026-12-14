@@ -629,3 +629,14 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   .wcard, .chero { box-shadow: none; }
   .wphoto { break-inside: avoid; }
 }
+
+/* =========================================================
+   Tap targets（2026-12-14）
+   指で押す端末（iPhone / Android / iPad）で押しやすい高さを確保する。
+   ========================================================= */
+@media (pointer: coarse) {
+  .vhead__link { min-height: 44px; }
+  .langtoggle__btn { min-height: 44px; }
+  .wmore__btn { min-height: 44px; }
+  .wplayer__audio { min-height: 44px; }
+}
