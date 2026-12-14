@@ -1043,6 +1043,18 @@ button, input { font-family: inherit; }
 .diary__btn--stores { grid-column: 1 / -1; }
 /* 2026-12-14 追加：添削チケット（4回分）など、2列の下に横いっぱいで置くオプション商品ボタン */
 .diary__btn--wide { grid-column: 1 / -1; }
+/* 2026-12-14 追加：デジタルPDF版（ダウンロード商品）。紙の本と見間違えないよう、淡い背景＋金色の枠で区別する。
+   STORES 特価ボタンと違い、英語画面でも（日本語版であることを明記して）表示する。 */
+.diary__btn--pdf {
+  grid-column: 1 / -1;
+  background: #FFFDF6;
+  color: var(--navy);
+  border-color: #C98A12;
+  box-shadow: 0 8px 18px rgba(201, 138, 18, .16);
+}
+.diary__btn--pdf:hover { background: #FFF6DF; box-shadow: 0 12px 24px rgba(201, 138, 18, .22); }
+.diary__btn--pdf .diary__btn-lang { color: #8A5D0B; opacity: 1; }
+.diary__btn--pdf .diary__btn-sub { color: #5E6D80; opacity: 1; }
 /* STORES 特別価格は日本語版・日本国内発送のみのため、英語（EN）画面では表示しない */
 html[lang="en"] .diary__btn--stores { display: none; }
 /* STORES 発売記念特価の注意書きは、韓国からの購入案内を含むため英語（EN）画面でも表示する */
@@ -1079,6 +1091,13 @@ html[lang="en"] .diary__btn--stores { display: none; }
   font-size: 11.5px;
   line-height: 1.7;
   color: var(--muted);
+}
+/* 2026-12-14 追加：デジタルPDF版の注意書き（金色の細い線でボタンと対応させる） */
+.diary__note--pdf {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid #E9C77A;
+  color: #7A5C1B;
 }
 
 .diary__preview {

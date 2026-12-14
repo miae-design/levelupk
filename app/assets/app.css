@@ -209,6 +209,15 @@ main {
 .btn--green:hover { background: #1E5A32; }
 .btn--navy { background: var(--navy); box-shadow: 0 10px 22px rgba(14, 43, 82, .26); }
 .btn--navy:hover { background: var(--navy-deep); }
+/* 2026-12-14 追加：デジタルPDF版（ダウンロード商品）。紙の本のボタンと見間違えないよう淡い背景＋金色の枠。 */
+.btn--pdf {
+  background: #FFFDF6;
+  color: var(--navy);
+  border: 2px solid #C98A12;
+  box-shadow: 0 8px 18px rgba(201, 138, 18, .16);
+}
+.btn--pdf:hover { background: #FFF6DF; }
+.btn--pdf .btn__label small { opacity: .8; }
 .btn--sm { min-height: 40px; padding: 8px 14px; font-size: 13px; border-radius: 12px; }
 .btn--line { background: #06C755; box-shadow: 0 10px 22px rgba(6, 199, 85, .26); }
 .btn--line:hover { background: #05B04B; }
