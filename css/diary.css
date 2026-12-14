@@ -807,12 +807,29 @@ body.diary-page {
 
 /* =========================================================
    Tap targets（2026-12-14）
-   指で押す端末（iPhone / Android / iPad）で押しやすい高さを確保する。
-   幅や配置は変えず、高さだけ 44px 以上にする。
+   指で押す端末（iPhone / Android / iPad）で押しやすい当たり判定を確保する。
+   見た目・配置は変えず、::after で判定だけ 44px に広げる
+   （iOS/Android のガイドライン 44pt/48dp に合わせる）。
    ========================================================= */
 @media (pointer: coarse) {
-  .dhead__link { min-height: 44px; }
+  .dhead__link { position: relative; }
+  .dhead__link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  /* 中・上級編「例文を1本ずつ再生」ボタン（32–34px） */
+  .dex__play { position: relative; }
+  .dex__play::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 44px; height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+  /* 端末標準の再生バーは少し高さを確保する */
   .dplayer__audio { min-height: 44px; }
-  /* 中・上級編の「例文を1本ずつ再生」ボタンは 32–34px と小さかったので 44px に */
-  .dex__play { width: 44px; height: 44px; }
 }

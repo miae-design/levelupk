@@ -632,11 +632,19 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
 
 /* =========================================================
    Tap targets（2026-12-14）
-   指で押す端末（iPhone / Android / iPad）で押しやすい高さを確保する。
+   指で押す端末（iPhone / Android / iPad）で押しやすい当たり判定を確保する。
+   見た目・配置は変えず、::after で判定だけ 44px に広げる。
    ========================================================= */
 @media (pointer: coarse) {
-  .vhead__link { min-height: 44px; }
-  .langtoggle__btn { min-height: 44px; }
-  .wmore__btn { min-height: 44px; }
+  .vhead__link, .langtoggle__btn, .wmore__btn { position: relative; }
+  .vhead__link::after,
+  .langtoggle__btn::after,
+  .wmore__btn::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
   .wplayer__audio { min-height: 44px; }
 }
