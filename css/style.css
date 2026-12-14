@@ -4622,7 +4622,7 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   font-weight: 600;
   line-height: 1.7;
   color: var(--muted);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 .ahelp__mail a { color: var(--navy); font-weight: 800; }
 .ahelp__hint {

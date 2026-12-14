@@ -1409,7 +1409,7 @@ var UI = {
   "help1": "アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。",
   "help2": "iPhoneは側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。",
   "help3": "Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。",
-  "helpNote": "「音声準備中」は、録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。",
+  "helpNote": "録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。",
   "helpFaq": "音声のFAQ",
   "helpLine": "LINEで質問",
   "helpMail": "メールで質問",
@@ -1448,7 +1448,7 @@ var UI = {
   "help1": "Open the page again in your device's own browser — Safari on iPhone or iPad, Chrome on Android or a computer — not inside another app.",
   "help2": "On iPhone, turn off the silent switch on the side of the phone, then raise the media volume with the volume buttons.",
   "help3": "Check that you have Wi-Fi or mobile data, then reload the page (for example, by pulling it down).",
-  "helpNote": "“Audio coming soon” means the recording is not in yet. We are adding them one by one, so please try again later.",
+  "helpNote": "The recording for that page is not in yet. We are adding them one by one, so please try again later.",
   "helpFaq": "Audio FAQ",
   "helpLine": "Ask on LINE",
   "helpMail": "Email us",
@@ -3576,6 +3576,11 @@ var VOL2_UI = {
       var on = btn.getAttribute("data-lang") === state.lang;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    /* 2026-12-14 追加：音声ヘルプ（ホームの #audio-help）を、いま見ている言語で開く。
+       ホーム側は日本語が初期値なので、英語で読んでいる人には ?lang=en を付ける。 */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="index.html"][href*="audio-help"]'), function (a) {
+      a.setAttribute("href", isEn() ? "index.html?lang=en#audio-help" : "index.html#audio-help");
     });
     document.title = T("baseTitle");
     setPlayLabel(audioEl.paused);
