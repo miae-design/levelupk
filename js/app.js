@@ -34,7 +34,7 @@
   var LANG_KEY = "levelupk_lang";
   var SPLASH_KEY = "levelupk_splash_seen";
   var AUDIO_KEY = "levelupk_audio_ok_2027";
-  var VIEWS = ["home", "books", "audio", "sebome", "sebome-fees", "sebome-adult", "online", "profile", "profile-dong"];
+  var VIEWS = ["home", "books", "audio", "audio-help", "sebome", "sebome-fees", "sebome-adult", "online", "profile", "profile-dong"];
 
   var lang = "ja";
   var currentTrack = -1;
@@ -178,6 +178,7 @@
     home: "meta.title",
     books: "books.title",
     audio: "audio.title",
+    "audio-help": "audioHelp.title",
     sebome: "sebome.title",
     "sebome-fees": "fees.title",
     "sebome-adult": "adult.title",

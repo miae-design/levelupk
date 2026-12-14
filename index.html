@@ -37,7 +37,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261211p">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -45,7 +45,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   try {
     var hash = (location.hash || "").replace("#", "");
     var page = new URLSearchParams(location.search).get("page");
-    var skip = hash === "audio" || page === "audio" ||
+    var skip = hash === "audio" || hash === "audio-help" || page === "audio" ||
       sessionStorage.getItem("levelupk_splash_seen") === "1";
     if (skip) document.documentElement.className += " splash-skip";
   } catch (e) {}
@@ -886,6 +886,71 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </section>
 
         <p class="privacy"><span class="privacy__lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/></svg></span> <span data-i18n="audio.privacy">このページでは、氏名・メールアドレスなどの個人情報を入力・収集しません。</span></p>
+
+        <div class="ahelp__actions">
+          <a class="ahelp__btn" href="#audio-help"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 114.3 1.8c-.8.8-1.9 1.2-1.9 2.4M12 16.8h.01"/></svg><span data-i18n="audioHelp.audioLink">音声が鳴らないときは、こちら（ヘルプ）</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Audio help（2026-12-14 追加） ============ -->
+  <section class="view" id="audio-help" data-view="audio-help">
+    <div class="wrap">
+      <header class="dhero dhero--coral dhero--compact">
+        <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
+        <div class="dhero__content">
+          <span class="dhero__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+          </span>
+          <div class="dhero__text">
+            <p class="dhero__kicker" data-i18n="audioHelp.kicker">音声のヘルプ</p>
+            <h2 class="dhero__title" tabindex="-1" data-i18n="audioHelp.title">音声が鳴らないとき</h2>
+            <p class="dhero__lead" data-i18n="audioHelp.lead">教材のQRコードから開いた音声が鳴らないときは、次の3つを順に確かめてください。それでも直らないときは、いちばん下の窓口へご連絡ください。</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="detail detail--tight detail--narrow">
+        <section class="ahelp ahelp--page" aria-labelledby="ahelp-check-title">
+          <h3 class="ahelp__title" id="ahelp-check-title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5L9.5 17 4 11.5"/></svg>
+            <span data-i18n="audioHelp.checkTitle">まず、この3つを確かめてください</span>
+          </h3>
+          <ol class="ahelp__steps">
+            <li data-i18n="audioHelp.step1">アプリ（LINE・Instagramなど）の中のブラウザではなく、Safari（iPhone・iPad）やChrome（Android・パソコン）など、端末の標準ブラウザで開き直してください。</li>
+            <li data-i18n="audioHelp.step2">iPhoneは、側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。</li>
+            <li data-i18n="audioHelp.step3">Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。</li>
+          </ol>
+          <p class="ahelp__note">
+            <strong data-i18n="audioHelp.noteTitle">「音声準備中」と表示されるとき</strong>
+            <span data-i18n="audioHelp.note">録音がまだ入っていないページです。順次アップロードしていますので、しばらくしてからもう一度お試しください。すでに公開している教材の音声が鳴らないときは、お手数ですがご連絡ください。</span>
+          </p>
+        </section>
+
+        <section class="ahelp ahelp--page" aria-labelledby="ahelp-contact-title">
+          <h3 class="ahelp__title" id="ahelp-contact-title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"/></svg>
+            <span data-i18n="audioHelp.contactTitle">お問い合わせ窓口</span>
+          </h3>
+          <p class="ahelp__hint" data-i18n="audioHelp.contactLead">どちらでも構いません。お使いの国・地域に合うほうへお送りください。</p>
+          <div class="ahelp-links">
+            <a class="ahelp-link ahelp-link--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
+              <span class="ahelp-link__label" data-i18n="audioHelp.lineLabel">公式LINE（日本・韓国）</span>
+              <span class="ahelp-link__value">@256venqk</span>
+              <span class="ahelp-link__note" data-i18n="audioHelp.lineNote">日本・韓国のお客様は、LINEがいちばん早く届きます。</span>
+            </a>
+            <a class="ahelp-link" href="mailto:levelupk.ssem@gmail.com">
+              <span class="ahelp-link__label" data-i18n="audioHelp.emailLabel">メール（LINEをお使いでない国・地域の方）</span>
+              <span class="ahelp-link__value">levelupk.ssem@gmail.com</span>
+              <span class="ahelp-link__note" data-i18n="audioHelp.emailNote">アメリカなど、LINEをお使いでない国・地域の方はメールでお送りください。教材名（ダイアリー Vol.1・ことばカード・聖句など）と、ページ番号または単語を添えてください。</span>
+            </a>
+          </div>
+          <div class="ahelp__actions">
+            <a class="ahelp__btn ahelp__btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="audioHelp.lineCta">LINEで相談する</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <a class="ahelp__btn" href="#audio"><span data-i18n="audio.title">教材・書籍 音声ポータル</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -1811,6 +1876,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     <div class="site-footer__links">
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
       <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener" data-i18n="common.footerLineOnline">LINE @256venqk（教材・オンライン）</a>
+      <a href="#audio-help" data-i18n="audioHelp.footerLink">音声が鳴らないとき（ヘルプ）</a>
       <a href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener" data-i18n="common.footerLineClass">LINE @155sxowo（教室・体験）</a>
       <a href="https://levelupkwithmiaessem.stores.jp/tokushoho" target="_blank" rel="noopener" data-i18n="common.tokushoho">特定商取引法に基づく表記</a>
       <a class="ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
@@ -1858,7 +1924,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261214d"></script>
-<script src="js/app.js?v=20261211p"></script>
+<script src="js/i18n.js?v=20261214e"></script>
+<script src="js/app.js?v=20261214a"></script>
 </body>
 </html>

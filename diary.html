@@ -22,8 +22,8 @@ gtag('config', 'G-DQSEK3SPGJ');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/diary.css">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
+<link rel="stylesheet" href="css/diary.css?v=20261214a">
 </head>
 <body class="diary-page">
 <a class="skip-link" href="#diary-main" data-i18n="skip">メインコンテンツへ</a>
@@ -112,7 +112,31 @@ gtag('config', 'G-DQSEK3SPGJ');
           <p id="d-pending-text">
             <span class="dtip" data-i18n="pendingTitle">音声準備中（まもなく公開）</span>
             <span class="dsub" data-i18n="pendingSub">음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。</span>
+            <a class="dnotice__link" href="index.html#audio-help" data-i18n="pendingLink">音声が出ないときの確認・お問い合わせはこちら</a>
           </p>
+        </div>
+
+        <!-- 2026-12-14 追加：音声が鳴らないときの確認と連絡先（公式LINE・FAQ・メール） -->
+        <div class="ahelp">
+          <h3 class="ahelp__title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+            <span data-i18n="helpTitle">音声が鳴らないときは</span>
+          </h3>
+          <ol class="ahelp__steps">
+            <li data-i18n="help1">アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。</li>
+            <li data-i18n="help2">iPhoneは側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。</li>
+            <li data-i18n="help3">Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。</li>
+          </ol>
+          <p class="ahelp__note">
+            <strong data-i18n="pendingTitle">音声準備中（まもなく公開）</strong>
+            <span data-i18n="helpNote">「音声準備中」は、録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。</span>
+          </p>
+          <div class="ahelp__actions">
+            <a class="ahelp__btn ahelp__btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="helpLine">LINEで質問</span> @256venqk</a>
+            <a class="ahelp__btn" href="index.html#audio-help" data-i18n="helpFaq">音声のFAQ</a>
+            <a class="ahelp__btn" href="mailto:levelupk.ssem@gmail.com" data-i18n="helpMail">メールで質問</a>
+          </div>
+          <p class="ahelp__mail"><span data-i18n="helpMailNote">LINEをお使いでない国・地域の方（アメリカなど）は、教材名（ダイアリー Vol.1など）とページ番号、または単語を添えてメールでお送りください。</span> <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a></p>
         </div>
       </section>
       <!-- 例文（中・上級編 Vol.1） — 1本ずつ再生 -->
@@ -148,7 +172,9 @@ gtag('config', 'G-DQSEK3SPGJ');
 
     <div class="dnext">
       <a class="btn btn--navy" href="index.html" data-i18n="back">教室サイトへ戻る</a>
-      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com" data-i18n="contact">お問い合わせ</a>
+      <a class="btn btn--ghost" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="helpLine">LINEで質問</span> @256venqk</a>
+      <a class="btn btn--ghost" href="index.html#audio-help" data-i18n="helpFaq">音声のFAQ</a>
+      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com" data-i18n="contact">メールでお問い合わせ</a>
     </div>
 
   </div>
@@ -1379,8 +1405,18 @@ var UI = {
   "howto1": "手帳の QR コードを読み取ると、このページがそのページのことばで開きます。",
   "howto2": "「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。",
   "howto3": "韓国語の下にカナの読みはつけていません。まず音を聞いて、声に出してまねしてみましょう。",
+  "helpTitle": "音声が鳴らないときは",
+  "help1": "アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。",
+  "help2": "iPhoneは側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。",
+  "help3": "Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。",
+  "helpNote": "「音声準備中」は、録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。",
+  "helpFaq": "音声のFAQ",
+  "helpLine": "LINEで質問",
+  "helpMail": "メールで質問",
+  "helpMailNote": "LINEをお使いでない国・地域の方（アメリカなど）は、教材名（ダイアリー Vol.1など）とページ番号、または単語を添えてメールでお送りください。",
+  "pendingLink": "音声が出ないときの確認・お問い合わせはこちら",
   "back": "教室サイトへ戻る",
-  "contact": "お問い合わせ",
+  "contact": "メールでお問い合わせ",
   "footerHome": "ホーム",
   "footerSub": "教室・オンライン・オリジナル教材",
   "play": "再生",
@@ -1408,8 +1444,18 @@ var UI = {
   "howto1": "Scan the QR code in the diary and this page opens at that page's words.",
   "howto2": "“Audio coming soon” means the teacher's recording is not in yet — please check back.",
   "howto3": "No reading aid is printed under the Korean. Listen first, then imitate it aloud.",
+  "helpTitle": "If the audio won't play",
+  "help1": "Open the page again in your device's own browser — Safari on iPhone or iPad, Chrome on Android or a computer — not inside another app.",
+  "help2": "On iPhone, turn off the silent switch on the side of the phone, then raise the media volume with the volume buttons.",
+  "help3": "Check that you have Wi-Fi or mobile data, then reload the page (for example, by pulling it down).",
+  "helpNote": "“Audio coming soon” means the recording is not in yet. We are adding them one by one, so please try again later.",
+  "helpFaq": "Audio FAQ",
+  "helpLine": "Ask on LINE",
+  "helpMail": "Email us",
+  "helpMailNote": "Outside Japan and Korea (for example, in the U.S.)? Email us the book name (Level Up K Diary Vol.1 and so on) and the page number or the word.",
+  "pendingLink": "Checks and contact if the audio won't play",
   "back": "Back to class site",
-  "contact": "Contact",
+  "contact": "Email us",
   "footerHome": "Home",
   "footerSub": "Class · Online · Original materials",
   "play": "Play",

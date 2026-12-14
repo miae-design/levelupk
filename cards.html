@@ -23,8 +23,8 @@ gtag('config', 'G-DQSEK3SPGJ');
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nanum-barun-gothic-bold.subset.woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/style.css?v=20261214a">
+<link rel="stylesheet" href="css/cards.css?v=20261214a">
 </head>
 <body class="cards-page">
 <a class="skip-link" href="#card-main">メインコンテンツへ</a>
@@ -114,7 +114,32 @@ gtag('config', 'G-DQSEK3SPGJ');
           <p>
             音声準備中 ／ Audio Coming Soon
             <span id="w-pending-text">先生の録音が入ると、ここから聞けます。それまでは、おうちの人と一緒に声に出して言ってみましょう。</span>
+            <a class="wnotice__link" href="index.html#audio-help">音声が出ないときの確認・お問い合わせ ／ Help &amp; contact</a>
           </p>
+        </div>
+
+        <!-- 2026-12-14 追加：音声が鳴らないときの確認と連絡先（公式LINE・FAQ・メール） -->
+        <div class="ahelp">
+          <h3 class="ahelp__title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+            <span>音声が鳴らないときは<span class="ahelp__en" lang="en">If the audio won't play</span></span>
+          </h3>
+          <ol class="ahelp__steps">
+            <li>アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。<span class="ahelp__en" lang="en">Open the page in Safari or Chrome, not inside another app.</span></li>
+            <li>iPhoneは、側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。<span class="ahelp__en" lang="en">Turn off the silent switch on the side of the iPhone, then raise the media volume.</span></li>
+            <li>Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。<span class="ahelp__en" lang="en">Check your Wi-Fi or mobile data, then reload the page (for example, pull it down).</span></li>
+          </ol>
+          <p class="ahelp__note">
+            <strong>「音声準備中」と出るとき</strong>
+            <span>先生の録音がまだ入っていないページです。順次アップロードしていますので、しばらくしてからもう一度お試しください。</span>
+            <span class="ahelp__en" lang="en">“Audio Coming Soon” means the recording is not in yet — we are adding them one by one. Please try again later.</span>
+          </p>
+          <div class="ahelp__actions">
+            <a class="ahelp__btn ahelp__btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">LINEで質問（日本・韓国）</a>
+            <a class="ahelp__btn" href="index.html#audio-help">音声のFAQ ／ Audio FAQ</a>
+            <a class="ahelp__btn" href="mailto:levelupk.ssem@gmail.com">メールで質問（海外）</a>
+          </div>
+          <p class="ahelp__mail">LINEをお使いでない国・地域の方（アメリカなど）は、<b>教材名（ことばカード）と、巻・ページ、または単語</b>を添えてメールでお送りください。<span class="ahelp__en" lang="en">Outside Japan and Korea? Please email us the book, the volume and page (or the word).</span> <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a></p>
         </div>
       </section>
 
@@ -161,6 +186,8 @@ gtag('config', 'G-DQSEK3SPGJ');
     </div>
     <div class="site-footer__links">
       <a href="index.html">ホーム</a>
+      <a href="index.html#audio-help">音声のFAQ ／ Audio FAQ</a>
+      <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">LINE @256venqk</a>
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
     </div>
     <p class="site-footer__rights">© 2026 Level Up K with MiAe Ssem</p>

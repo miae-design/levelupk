@@ -4521,3 +4521,169 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .wb__vols { grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 7px; }
   .wb__spread { margin-top: 20px; }
 }
+
+/* =========================================================
+   2026-12-14 追加：音声のヘルプ（#audio-help ／ QR音声3ページ共通）
+   「音声が鳴らないとき」の自己点検と連絡先（公式LINE・メール・FAQ）。
+   QR音声ページでも同じ見た目で使うため、style.css に共通部品として置く。
+   ========================================================= */
+.ahelp {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--line);
+}
+.ahelp__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.5;
+}
+.ahelp__title svg { flex: 0 0 auto; color: var(--coral); }
+.ahelp__steps {
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.ahelp__steps li + li { margin-top: 4px; }
+.ahelp__steps b { color: var(--navy); font-weight: 800; }
+.ahelp__en {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ahelp__note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFF8E9;
+  border: 1px dashed #E3C489;
+  color: #7A5405;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.ahelp__note strong { display: block; font-weight: 900; margin-bottom: 2px; }
+.ahelp__note .ahelp__en { color: #8A6A24; }
+.ahelp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ahelp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(20, 40, 70, .16);
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.ahelp__btn:hover { transform: translateY(-2px); border-color: var(--navy); }
+.ahelp__btn--line {
+  background: #06884A;
+  border-color: #06884A;
+  color: #fff;
+}
+.ahelp__btn--line:hover { background: #056F3C; border-color: #056F3C; }
+.ahelp__btn--mail {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.ahelp__btn--mail:hover { background: #143c72; border-color: #143c72; }
+.ahelp__btn-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: .85;
+}
+.ahelp__mail {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: break-all;
+}
+.ahelp__mail a { color: var(--navy); font-weight: 800; }
+.ahelp__hint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ホームの #audio-help ページ用（少しゆったり） */
+.ahelp--page { margin-top: 0; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+.ahelp--page .ahelp__steps { font-size: 14.5px; line-height: 1.85; }
+.ahelp--page .ahelp__steps li + li { margin-top: 8px; }
+.ahelp--page .ahelp__note { font-size: 13.5px; padding: 13px 15px; }
+.ahelp--page .ahelp__title { font-size: 16px; margin-bottom: 10px; }
+.ahelp-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ahelp-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #E8E2D5;
+  background: #FCFAF5;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.ahelp-link:hover { border-color: var(--navy); background: #fff; transform: translateY(-2px); }
+.ahelp-link__label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--green);
+}
+.ahelp-link__value {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  word-break: break-all;
+}
+.ahelp-link__note {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ahelp-link--line { background: #EAF7F0; border-color: #B9DCC8; }
+.ahelp-link--line .ahelp-link__label { color: #06884A; }
+
+@media (max-width: 640px) {
+  .ahelp { padding: 14px 15px; }
+  .ahelp__actions { gap: 7px; }
+  .ahelp__btn { flex: 1 1 auto; padding: 10px 12px; font-size: 12.5px; }
+  .ahelp-links { grid-template-columns: 1fr; }
+  .ahelp--page { padding: 16px 16px; }
+  .ahelp--page .ahelp__steps { font-size: 13.5px; }
+}

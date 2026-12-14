@@ -2185,3 +2185,98 @@ window.I18N = {
     });
   });
 })();
+
+/* =========================================================
+   2026-12-14 追記：音声が鳴らないときのヘルプ（#audio-help）
+   教材QRの音声が鳴らない・「音声準備中」のときの確認事項と連絡先。
+   既存の文には手を触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      audioHelp: {
+        kicker: "音声のヘルプ",
+        title: "音声が鳴らないとき",
+        lead: "教材のQRコードから開いた音声が鳴らないときは、次の3つを順に確かめてください。それでも直らないときは、いちばん下の窓口へご連絡ください。",
+        checkTitle: "まず、この3つを確かめてください",
+        step1: "アプリ（LINE・Instagramなど）の中のブラウザではなく、Safari（iPhone・iPad）やChrome（Android・パソコン）など、端末の標準ブラウザで開き直してください。",
+        step2: "iPhoneは、側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。",
+        step3: "Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。",
+        noteTitle: "「音声準備中」と表示されるとき",
+        note: "録音がまだ入っていないページです。順次アップロードしていますので、しばらくしてからもう一度お試しください。すでに公開している教材の音声が鳴らないときは、お手数ですがご連絡ください。",
+        contactTitle: "お問い合わせ窓口",
+        contactLead: "どちらでも構いません。お使いの国・地域に合うほうへお送りください。",
+        lineLabel: "公式LINE（日本・韓国）",
+        lineNote: "日本・韓国のお客様は、LINEがいちばん早く届きます。",
+        lineCta: "LINEで相談する",
+        emailLabel: "メール（LINEをお使いでない国・地域の方）",
+        emailNote: "アメリカなど、LINEをお使いでない国・地域の方はメールでお送りください。教材名（ダイアリー Vol.1・ことばカード・聖句など）と、ページ番号または単語を添えてください。",
+        footerLink: "音声が鳴らないとき（ヘルプ）",
+        audioLink: "音声が鳴らないときは、こちら（ヘルプ）"
+      }
+    },
+    en: {
+      audioHelp: {
+        kicker: "Audio help",
+        title: "When the audio won't play",
+        lead: "If the audio you opened from a book's QR code won't play, please check these three points in order. Still stuck? Contact us using one of the two ways at the bottom of this page.",
+        checkTitle: "First, please check these three",
+        step1: "Open the page in your device's own browser — Safari on iPhone or iPad, Chrome on Android or a computer — rather than the browser inside an app such as LINE or Instagram.",
+        step2: "On iPhone, turn off the silent switch on the side of the phone, then raise the media volume with the volume buttons.",
+        step3: "Check that you have Wi-Fi or mobile data, then reload the page (for example, by pulling it down).",
+        noteTitle: "When it says “Audio coming soon”",
+        note: "The recording for that page is not in yet. We are uploading them one by one, so please try again later. If the audio for material that is already published won't play, please let us know.",
+        contactTitle: "Contact us",
+        contactLead: "Either way is fine — please use the one that suits your country or region.",
+        lineLabel: "Official LINE (Japan and Korea)",
+        lineNote: "For readers in Japan and Korea, LINE reaches us fastest.",
+        lineCta: "Chat on LINE",
+        emailLabel: "Email (if you don't use LINE)",
+        emailNote: "If you are outside Japan and Korea and don't use LINE (for example, in the U.S.), please email us. Tell us the book (Level Up K Diary Vol.1, Word Cards, the monthly verses and so on) and the page number or the word.",
+        footerLink: "Audio help",
+        audioLink: "If the audio won't play, see the help page"
+      }
+    },
+    ko: {
+      audioHelp: {
+        kicker: "음성 도움말",
+        title: "음성이 나오지 않을 때",
+        lead: "교재 QR 코드로 연 음성이 나오지 않으면 다음 세 가지를 차례로 확인해 주세요. 그래도 해결되지 않으면 이 페이지 맨 아래 창구로 연락해 주세요.",
+        checkTitle: "먼저 이 세 가지를 확인해 주세요",
+        step1: "LINE·인스타그램 등 앱 안의 브라우저가 아니라 iPhone·iPad의 Safari, Android·PC의 Chrome 등 기기 기본 브라우저에서 다시 열어 주세요.",
+        step2: "iPhone은 옆면의 무음 스위치(매너 모드)를 해제하고, 음량 버튼으로 미디어 음량을 올려 주세요.",
+        step3: "Wi-Fi나 모바일 통신이 잡히는지 확인하고, 페이지를 아래로 당기는 등 다시 읽어 주세요.",
+        noteTitle: "「음성 준비 중」으로 표시될 때",
+        note: "아직 녹음이 들어 있지 않은 페이지입니다. 차례로 업로드하고 있으니 잠시 후 다시 열어 주세요. 이미 공개된 교재의 음성이 나오지 않을 때는 번거로우시더라도 알려 주세요.",
+        contactTitle: "문의 창구",
+        contactLead: "어느 쪽이든 괜찮습니다. 계신 나라·지역에 맞는 쪽으로 보내 주세요.",
+        lineLabel: "공식 LINE (일본·한국)",
+        lineNote: "일본·한국 독자는 LINE이 가장 빠릅니다.",
+        lineCta: "LINE으로 문의",
+        emailLabel: "이메일 (LINE을 쓰지 않는 분)",
+        emailNote: "미국 등 LINE을 쓰지 않는 나라·지역에서는 이메일로 보내 주세요. 교재 이름(다이어리 Vol.1·낱말 카드·성구 등)과 페이지 번호 또는 단어를 적어 주세요.",
+        footerLink: "음성 안내(도움말)",
+        audioLink: "음성이 나오지 않을 때는 이쪽(도움말)"
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
