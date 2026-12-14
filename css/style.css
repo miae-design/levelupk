@@ -2839,6 +2839,97 @@ html[lang="ko"] .fee-pay__label { word-break: keep-all; overflow-wrap: break-wor
 }
 html[lang="ko"] .fee-pay__note { word-break: keep-all; overflow-wrap: break-word; }
 
+/* ---------- ご利用案内・よくあるご質問（#online / #sebome-fees） ---------- */
+.qfaq {
+  margin-top: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.qfaq__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.qfaq__icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #E8EEF6;
+  color: var(--navy);
+}
+.qfaq__text { min-width: 0; }
+.qfaq__text h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.qfaq__text p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.qfaq__list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.qfaq__item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+}
+.qfaq__q {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.qfaq__badge {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.qfaq__a {
+  margin: 7px 0 0 31px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--body);
+}
+.qfaq--green .qfaq__icon { background: #E4F1E8; color: var(--green); }
+.qfaq--green .qfaq__badge { background: var(--green); }
+.qfaq--green .qfaq__item { background: #F7FBF5; border-color: #DCEBD7; }
+html[lang="ja"] .qfaq__text p, html[lang="ja"] .qfaq__a { word-break: auto-phrase; line-break: strict; }
+html[lang="ko"] .qfaq__text p, html[lang="ko"] .qfaq__q, html[lang="ko"] .qfaq__a {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (max-width: 560px) {
+  .qfaq__a { margin-left: 0; }
+}
+
 html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
 
 .fee-panels {
