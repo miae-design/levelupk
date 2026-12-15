@@ -4940,7 +4940,8 @@ html[data-holiday="b"] .hero::before {
   z-index: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 999px) {
+  /* 1000px 未満は1段に保つ（タイトル＋ボタン）。副文は 1000px 以上で表示。 */
   .holiday-ribbon__sub { display: none; }
 }
 @media (max-width: 760px) {
