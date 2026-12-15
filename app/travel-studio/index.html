@@ -1017,7 +1017,8 @@ const K = {
   preview: "trv_preview", sub: "trv_sub", lang: "trv_lang", quiz: "trv_quiz_"
 };
 
-let currentLang = LS.getItem(K.lang) === "en" ? "en" : "ja";
+const urlLang = new URLSearchParams(location.search).get("lang");
+let currentLang = (urlLang === "en" || urlLang === "ja") ? urlLang : (LS.getItem(K.lang) === "en" ? "en" : "ja");
 function lang() { return currentLang; }
 /* 가격 문구는 언어별 i18n 키에서 읽는다（C-6: 영어 화면에 일본어 가격이 나오던 문제）
    본편 가격도 출시 특가(2026-12-31 まで) → 2027-01-01 00:00 JST 정가로 자동 전환한다. */
