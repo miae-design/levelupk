@@ -371,6 +371,10 @@
     $$(".view").forEach(function (view) {
       view.classList.toggle("is-active", view.getAttribute("data-view") === target);
     });
+    var subviewHomeBar = document.getElementById("subview-home-bar");
+    if (subviewHomeBar) {
+      subviewHomeBar.hidden = (target === "home");
+    }
 
     /* 2026-12-11：初回に #home などで開いたとき、ブラウザのアンカー移動が
        固定ヘッダーの下にヒーローを隠していたため、初回も先頭へ戻す。 */

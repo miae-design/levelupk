@@ -14,6 +14,7 @@ window.I18N = {
     },
     common: {
       back: "トップへ戻る",
+      backHome: "ホームへ戻る",
       skip: "メインコンテンツへ",
       logoAlt: "Level Up K with MiAe Ssem のロゴ",
       tokushoho: "特定商取引法に基づく表記",
@@ -693,6 +694,7 @@ window.I18N = {
     },
     common: {
       back: "Back to top",
+      backHome: "Back to Home",
       skip: "Skip to main content",
       logoAlt: "Level Up K with MiAe Ssem logo",
       tokushoho: "Specified Commercial Transactions Act notice",
@@ -1369,6 +1371,7 @@ window.I18N = {
     },
     common: {
       back: "처음으로",
+      backHome: "홈으로",
       skip: "본문으로 건너뛰기",
       logoAlt: "Level Up K with MiAe Ssem 로고",
       tokushoho: "특정상거래법에 따른 표기",
