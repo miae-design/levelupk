@@ -513,7 +513,7 @@ window.I18N = {
       onlineTag1: "ドン先生が担当",
       onlineTag3: "75分・月3回・税込・1人あたり",
       onlineNote: "※ オンラインクラスに教会割引はありません。グループも2人ペアも、表示はすべて1人あたりの月額です。",
-      teacherLine: "オンラインクラスの担当：ドン先生（イ・ドンソク）",
+      teacherLine: "オンラインクラスの担当：ドン先生（イ・ドンソク・ソウル在住）",
       rowGroup: "3〜6名グループ（1人あたり月額）",
       rowPair: "2人ペア（1人あたり月額）",
       rowOne: "1:1 個人（1人あたり月額・月3回）",
@@ -569,7 +569,7 @@ window.I18N = {
       monthNote: "毎月3回・税込・1人あたりの月謝です",
       teacherKicker: "オンライン専任講師",
       teacherName: "ドン先生（イ・ドンソク）",
-      teacherText: "オンラインクラスはすべて、オンライン専任のドン先生が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。",
+      teacherText: "オンラインクラスはすべて、オンライン専任のドン先生（ソウル在住）が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。",
       teacherCta: "講師プロフィールを見る",
       grpLabel: "3〜6名グループ・1人あたり",
       pairLabel: "2人ペア・1人あたり",
@@ -1189,7 +1189,7 @@ window.I18N = {
       onlineTag1: "Taught by Dong Ssem",
       onlineTag3: "75 min · 3 lessons · tax incl. · per person",
       onlineNote: "* Online classes have no church discount. Group and pair prices are both per person, per month.",
-      teacherLine: "Online classes: taught by Dong Ssem (Lee Dongseok)",
+      teacherLine: "Online classes: taught by Dong Ssem (Lee Dongseok, based in Seoul)",
       rowGroup: "Group (3–6), per person / month",
       rowPair: "Pair lesson (per person / month)",
       rowOne: "1:1 private, per person / month · 3 lessons",
@@ -1245,7 +1245,7 @@ window.I18N = {
       monthNote: "Three lessons a month, tax included, per person",
       teacherKicker: "Online class instructor",
       teacherName: "Dong Ssem (Lee Dongseok)",
-      teacherText: "Every online class is taught by Dong Ssem, who teaches online exclusively, using the same Level Up K materials and approach as the classroom, three lessons a month.",
+      teacherText: "Every online class is taught by Dong Ssem (based in Seoul), who teaches online exclusively, using the same Level Up K materials and approach as the classroom, three lessons a month.",
       teacherCta: "See the instructor profile",
       grpLabel: "Group (3–6), per person",
       pairLabel: "Pair, per person",
@@ -1865,7 +1865,7 @@ window.I18N = {
       onlineTag1: "동쌤 담당",
       onlineTag3: "75분·월 3회·세금 포함·1인당",
       onlineNote: "※ 온라인 클래스에는 교회 할인이 없습니다. 그룹도 2인 페어도 표시 금액은 모두 1인당 월액입니다.",
-      teacherLine: "온라인 클래스 담당: 동쌤(이동석)",
+      teacherLine: "온라인 클래스 담당: 동쌤(이동석·서울 거주)",
       rowGroup: "3~6인 그룹 (1인당 월액)",
       rowPair: "2인 페어 (1인당 월액)",
       rowOne: "1:1 개인 (1인당 월액·월 3회)",
@@ -1921,7 +1921,7 @@ window.I18N = {
       monthNote: "매월 3회·세금 포함·1인당 월액입니다",
       teacherKicker: "온라인 전담 강사",
       teacherName: "동쌤 (이동석)",
-      teacherText: "온라인 클래스는 모두 온라인 전담 동쌤이 맡습니다. 교실과 같은 Level Up K 교재와 방식으로 월 3회 진행합니다.",
+      teacherText: "온라인 클래스는 모두 온라인 전담 동쌤(서울 거주)이 맡습니다. 교실과 같은 Level Up K 교재와 방식으로 월 3회 진행합니다.",
       teacherCta: "강사 프로필 보기",
       grpLabel: "3~6인 그룹·1인당",
       pairLabel: "2인 페어·1인당",
@@ -2153,7 +2153,7 @@ window.I18N = {
         duoName1: "李 美愛 先生",
         duoRole1: "教室・教材担当",
         duoName2: "李 銅錫 先生",
-        duoRole2: "オンライン専任講師",
+        duoRole2: "オンライン専任講師・ソウル在住",
         duoCta: "プロフィール"
       },
       profile: {
@@ -2167,11 +2167,11 @@ window.I18N = {
         title: "李 銅錫",
         reading: "イ・ドンソク ／ 이동석 ／ Lee Dongseok",
         nick: "ドン先生（동쌤）",
-        lead: "韓国・ソウル出身。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室での研修を経て、いまはオンラインクラスを担当しています。",
-        chip1: "ソウル出身",
+        lead: "韓国・ソウル在住。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室での研修を経て、いまはオンラインクラスを担当しています。",
+        chip1: "ソウル在住",
         chip2: "JLPT N1",
         chip3: "ハングル学校教師認証",
-        bio1: "韓国・ソウル出身",
+        bio1: "韓国・ソウル出身（現在もソウル在住）",
         bio2: "ハングル学校教師認証課程 修了",
         bio3: "日本語能力試験（JLPT）N1 取得 ・ 日本留学1年",
         bio4: "日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（日本語では名前が呼びにくいため、当時お年寄りが親しみを込めて呼んだ「ドンちゃん」が「ドン先生」の呼び名の由来）",
@@ -2191,7 +2191,7 @@ window.I18N = {
         duoName1: "Miae Lee",
         duoRole1: "Classroom & materials",
         duoName2: "Dongseok Lee",
-        duoRole2: "Online class instructor",
+        duoRole2: "Online class instructor · Based in Seoul",
         duoCta: "Profile"
       },
       profile: {
@@ -2205,11 +2205,11 @@ window.I18N = {
         title: "Lee Dongseok",
         reading: "Lee Dongseok ／ 이동석",
         nick: "Dong Ssem (동쌤)",
-        lead: "Born in Seoul, Korea. He holds JLPT N1 and, after training at Korean classes in Japan, now teaches our online classes.",
-        chip1: "Seoul",
+        lead: "Based in Seoul, Korea. He holds JLPT N1 and, after training at Korean classes in Japan, now teaches our online classes.",
+        chip1: "Based in Seoul",
         chip2: "JLPT N1",
         chip3: "Hangul School Teacher Cert.",
-        bio1: "Born in Seoul, Korea",
+        bio1: "Born in Seoul, Korea — still based in Seoul",
         bio2: "Completed the Hangul School Teacher Certification Course",
         bio3: "JLPT N1 (Japanese-Language Proficiency Test, Level 1) · one year studying in Japan",
         bio4: "Experience teaching Korean language and culture through lesson observation and training exchanges at Korean classes in Japan (his name was hard to say in Japanese, so the friendly “Don-chan” that older students used became “Dong Ssem”)",
@@ -2229,7 +2229,7 @@ window.I18N = {
         duoName1: "이미애 쌤",
         duoRole1: "교실·교재 담당",
         duoName2: "이동석 쌤",
-        duoRole2: "온라인 클래스 전담 강사",
+        duoRole2: "온라인 클래스 전담 강사·서울 거주",
         duoCta: "프로필"
       },
       profile: {
@@ -2243,11 +2243,11 @@ window.I18N = {
         title: "이동석",
         reading: "이동석 ／ Lee Dongseok",
         nick: "동쌤 (ドン先生)",
-        lead: "한국 서울 출신. 일본어능력시험(JLPT) N1을 가지고 있으며, 일본의 한국어 교실에서 연수를 거쳐 지금은 온라인 클래스를 맡고 있습니다.",
-        chip1: "서울 출신",
+        lead: "한국 서울 거주. 일본어능력시험(JLPT) N1을 가지고 있으며, 일본의 한국어 교실에서 연수를 거쳐 지금은 온라인 클래스를 맡고 있습니다.",
+        chip1: "서울 거주",
         chip2: "JLPT N1",
         chip3: "한글학교 교사인증",
-        bio1: "한국 서울 출신",
+        bio1: "한국 서울 출신(현재도 서울 거주)",
         bio2: "한글학교 교사인증 과정 이수",
         bio3: "일본어능력시험(JLPT) 1급(N1) 소지 · 일본 유학 1년",
         bio4: "일본의 한국어 교실에서 수업을 참관하고 연수식으로 교류하며 한국어·문화 지도를 경험했습니다(일본어로 이름을 부르기 어려워 어르신들이 친근하게 부르던 '동짱'이 '동쌤'이 되었습니다).",
@@ -2354,6 +2354,63 @@ window.I18N = {
         emailNote: "미국 등 LINE을 쓰지 않는 나라·지역에서는 이메일로 보내 주세요. 교재 이름(다이어리 Vol.1·낱말 카드·성구 등)과 페이지 번호 또는 단어를 적어 주세요.",
         footerLink: "음성 안내(도움말)",
         audioLink: "음성이 나오지 않을 때는 이쪽(도움말)"
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
+
+/* =========================================================
+   2026-12-15 追加：ホリデー／年末の帯（上段バナー）の文言
+   - A：12/25 まで（クリスマス＋年末）／B：12/26〜12/31（年末）
+   - 期間の判定は index.html の head（window.LK_HOLIDAY）と js/app.js。
+     ここは文言だけを持つ（既存キーには触れない）。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      holiday: {
+        titleA: "🎄 ホリデー＆年末スペシャル（〜12/31）",
+        subA: "音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。すきま時間に、韓国語を。",
+        titleB: "✨ 年末スペシャル（〜12/31）",
+        subB: "音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。新しい年へ向けて、すきま時間に韓国語を。",
+        cta: "教材を見る"
+      }
+    },
+    en: {
+      holiday: {
+        titleA: "🎄 Holiday & Year-End Special (until Dec 31)",
+        subA: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean in your spare moments.",
+        titleB: "✨ Year-End Special (until Dec 31)",
+        subB: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean before the new year.",
+        cta: "See the books"
+      }
+    },
+    ko: {
+      holiday: {
+        titleA: "🎄 홀리데이 & 연말 특별 캠페인 (~12/31)",
+        subA: "음성 QR 교재 발매 기념 특별가(일본 국내)도 12월 31일까지. 틈새 시간에 한국어를.",
+        titleB: "✨ 연말 특별 캠페인 (~12/31)",
+        subB: "음성 QR 교재 발매 기념 특별가(일본 국내)도 12월 31일까지. 새해를 앞두고, 틈새 시간에 한국어를.",
+        cta: "교재 보기"
       }
     }
   };

@@ -250,6 +250,35 @@
     });
   }
 
+  /* ---------- ホリデー／年末の帯（2026-12-15） ----------
+     期間の判定は index.html の head だけで持つ（window.LK_HOLIDAY.phaseFor）。
+     ここは表示・文言の差し替えだけを担う。アニメーションは使わない。 */
+  function holidayPhaseNow() {
+    var api = window.LK_HOLIDAY;
+    if (api && typeof api.phaseFor === "function") return api.phaseFor(Date.now());
+    return document.documentElement.getAttribute("data-holiday") || "off";
+  }
+
+  function applyHoliday() {
+    var root = document.documentElement;
+    var state = holidayPhaseNow();
+    if (root.getAttribute("data-holiday") !== state) root.setAttribute("data-holiday", state);
+    var ribbon = document.getElementById("holiday-ribbon");
+    if (!ribbon) return;
+    if (state === "off") { ribbon.hidden = true; return; }
+    ribbon.hidden = false;
+    var suffix = state === "b" ? "B" : "A";
+    var title = document.getElementById("holiday-title");
+    var sub = document.getElementById("holiday-sub");
+    var cta = document.getElementById("holiday-cta");
+    var titleText = t("holiday.title" + suffix);
+    var subText = t("holiday.sub" + suffix);
+    var ctaText = t("holiday.cta");
+    if (title && typeof titleText === "string") title.textContent = titleText;
+    if (sub && typeof subText === "string") sub.textContent = subText;
+    if (cta && typeof ctaText === "string") cta.textContent = ctaText;
+  }
+
   /* ---------- language ---------- */
   function normalizeLang(value) {
     if (value === "en" || value === "ko" || value === "ja") return value;
@@ -318,6 +347,7 @@
       a.setAttribute("hreflang", lang);
     });
 
+    applyHoliday();
     updateTrackLabels();
 
     /* 2026-12-14：自動翻訳よけ。言語を切り替えたあとのテキストに固有名詞を包み直す */

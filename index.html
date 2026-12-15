@@ -37,7 +37,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261214f">
+<link rel="stylesheet" href="css/style.css?v=20261215a">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -67,6 +67,25 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     .brand__text { overflow: visible; }
   }
 </style>
+<script>
+/* 2026-12-15 追加：ホリデー／年末の帯の表示期間（すべて日本時間 JST）
+   - 2026-12-26 00:00 から年末向けの文言（B）に自動で切り替え
+   - 2026-12-31 23:59:59 を過ぎたら自動で非表示（＝2027-01-01 00:00 に終了）
+   描画前に決めて html[data-holiday] を付けることで、期間後のチラつきを防ぐ。
+   期間の判定はここだけで持ち、js/app.js は window.LK_HOLIDAY を読む。 */
+(function () {
+  var PHASE_B = Date.parse("2026-12-26T00:00:00+09:00");
+  var END = Date.parse("2026-12-31T23:59:59+09:00");
+  function phaseFor(t) {
+    if (t > END) return "off";
+    return t >= PHASE_B ? "b" : "a";
+  }
+  var now = Date.now();
+  var state = phaseFor(now);
+  document.documentElement.setAttribute("data-holiday", state);
+  window.LK_HOLIDAY = { phase: state, phaseFor: phaseFor, phaseB: PHASE_B, end: END };
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="common.skip">メインコンテンツへ</a>
@@ -91,6 +110,21 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     <button class="splash__skip" id="splash-skip" type="button" data-i18n="splash.skip">タップして入る →</button>
   </div>
 </div>
+
+<!-- ============ 2026 Holiday / Year-End ribbon（自動終了） ============ -->
+<!-- 12/26 00:00 JST で文言Bへ、2026-12-31 23:59:59 JST を過ぎると表示しない（js/app.js） -->
+<aside class="holiday-ribbon" id="holiday-ribbon">
+  <div class="wrap holiday-ribbon__inner">
+    <span class="holiday-ribbon__star" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.1l1.9 5.7 5.7 1.9-5.7 1.9L12 18.3l-1.9-5.7L4.4 10.7l5.7-1.9z"/><path d="M18.7 3.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>
+    </span>
+    <p class="holiday-ribbon__msg">
+      <span class="holiday-ribbon__title" id="holiday-title">🎄 ホリデー＆年末スペシャル（〜12/31）</span>
+      <span class="holiday-ribbon__sub" id="holiday-sub">音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。すきま時間に、韓国語を。</span>
+    </p>
+    <a class="holiday-ribbon__cta" id="holiday-cta" href="#books">教材を見る</a>
+  </div>
+</aside>
 
 <!-- ============ Header ============ -->
 <header class="site-header">
@@ -213,7 +247,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <a class="duo-person" href="#profile-dong">
               <img class="duo-person__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy">
               <span class="duo-person__name notranslate" translate="no" data-i18n="home.duoName2">李 銅錫 先生</span>
-              <span class="duo-person__role" data-i18n="home.duoRole2">オンライン専任講師</span>
+              <span class="duo-person__role" data-i18n="home.duoRole2">オンライン専任講師・ソウル在住</span>
               <span class="duo-person__cta" data-i18n="home.duoCta">プロフィール</span>
             </a>
           </div>
@@ -1524,7 +1558,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
           <div class="adult-teacher">
             <span class="adult-teacher__avatar adult-teacher__avatar--photo" aria-hidden="true"><img src="assets/teacher-dong.jpg?v=20261211i" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
-            <span class="adult-teacher__text" data-i18n="adult.teacherLine">オンラインクラスの担当：ドン先生（イ・ドンソク）</span>
+            <span class="adult-teacher__text" data-i18n="adult.teacherLine">オンラインクラスの担当：ドン先生（イ・ドンソク・ソウル在住）</span>
             <a class="adult-teacher__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span></a>
           </div>
 
@@ -1626,7 +1660,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="teacher-call__body">
               <p class="teacher-call__kicker" data-i18n="online.teacherKicker">オンライン専任講師</p>
               <p class="teacher-call__name notranslate" translate="no" data-i18n="online.teacherName">ドン先生（イ・ドンソク）</p>
-              <p class="teacher-call__text" data-i18n="online.teacherText">オンラインクラスはすべて、オンライン専任のドン先生が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。</p>
+              <p class="teacher-call__text" data-i18n="online.teacherText">オンラインクラスはすべて、オンライン専任のドン先生（ソウル在住）が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。</p>
               <a class="teacher-call__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </div>
           </article>
@@ -1888,9 +1922,9 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <h2 class="dhero__title notranslate" translate="no" tabindex="-1" data-i18n="dong.title">李 銅錫</h2>
             <p class="dhero__sub" data-i18n="dong.reading">イ・ドンソク ／ 이동석 ／ Lee Dongseok</p>
             <p class="dhero__sub" data-i18n="dong.nick">ドン先生（동쌤）</p>
-            <p class="dhero__lead" data-i18n="dong.lead">韓国・ソウル出身。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室の研修を経て、いまはオンラインクラスを担当しています。</p>
+            <p class="dhero__lead" data-i18n="dong.lead">韓国・ソウル在住。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室の研修を経て、いまはオンラインクラスを担当しています。</p>
             <ul class="dhero__chips">
-              <li data-i18n="dong.chip1">ソウル出身</li>
+              <li data-i18n="dong.chip1">ソウル在住</li>
               <li data-i18n="dong.chip2">JLPT N1</li>
               <li data-i18n="dong.chip3">ハングル学校教師認証</li>
             </ul>
@@ -2011,7 +2045,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261214m"></script>
-<script src="js/app.js?v=20261214c"></script>
+<script src="js/i18n.js?v=20261215a"></script>
+<script src="js/app.js?v=20261215a"></script>
 </body>
 </html>
