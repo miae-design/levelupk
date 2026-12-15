@@ -2397,9 +2397,9 @@ window.I18N = {
     },
     en: {
       holiday: {
-        titleA: "🎄 Holiday & Year-End Special (until Dec 31)",
+        titleA: "🎄 Holiday & Year-End Special (until\u00A0Dec\u00A031)",
         subA: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean in your spare moments.",
-        titleB: "✨ Year-End Special (until Dec 31)",
+        titleB: "✨ Year-End Special (until\u00A0Dec\u00A031)",
         subB: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean before the new year.",
         cta: "See the books"
       }
