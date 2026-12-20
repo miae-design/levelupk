@@ -1,0 +1,37 @@
+{
+  "name": "Level Up K with MiAe Ssem",
+  "short_name": "Level Up K",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "theme_color": "#C4431F",
+  "background_color": "#FFFDF9",
+  "lang": "ja",
+  "dir": "ltr",
+  "description": "セボメ韓国語教室・オンラインレッスン・オリジナル教材・1分レベルテスト・旅の韓国語12課スタジオをひとつにした Level Up K with MiAe Ssem のアプリ。",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "1分レベルテスト",
+      "short_name": "レベルテスト",
+      "description": "8問・約1分の韓国語レベルチェック",
+      "url": "./#/level-test",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "旅の韓国語 12課",
+      "short_name": "旅の韓国語",
+      "description": "旅でそのまま使える韓国語を12場面で",
+      "url": "./#/travel",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

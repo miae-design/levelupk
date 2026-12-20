@@ -803,6 +803,16 @@ button, input { font-family: inherit; }
 }
 .btn--soft:hover { background: #F1F7EF; }
 
+/* 2026-12-14：オンライン／教材の問い合わせカード（明るい背景）用のメールボタン。
+   .btn--outline は濃い背景用（白文字）なので、白地のカードではこちらを使う。 */
+.btn--mail {
+  background: #fff;
+  border-color: #BFD8C6;
+  color: #2C5B3D;
+  box-shadow: 0 8px 18px rgba(18, 35, 58, .08);
+}
+.btn--mail:hover { background: #F1F7EF; }
+
 /* ---------- Feature cards ---------- */
 .feature-grid {
   display: grid;
@@ -941,6 +951,16 @@ button, input { font-family: inherit; }
   font-weight: 900;
   letter-spacing: .06em;
 }
+/* 中・上級編 Vol.1（2026-12-13）— 表紙の紫の帯に合わせた差し色 */
+.diary--adv::before {
+  background: linear-gradient(90deg, #6B3F7A 0%, #A4689E 58%, #E9C46A 100%);
+}
+.diary--adv .diary__badge {
+  background: #F5ECF7;
+  border-color: #DDC7E3;
+  color: #6B3F7A;
+}
+.diary--adv .diary__sub { color: #6B3F7A; }
 .diary__title {
   margin: 10px 0 4px;
   font-size: clamp(1.35rem, 2.6vw, 1.75rem);
@@ -992,6 +1012,19 @@ button, input { font-family: inherit; }
   white-space: pre-line;
 }
 .diary__chips { margin: 14px 0 0; }
+.diary__launch {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border: 1.5px solid #E9B44C;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFF3D6 0%, #FFE1B8 100%);
+  color: #7A4A05;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  text-align: center;
+  letter-spacing: .1px;
+}
 .diary__buy {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1008,9 +1041,23 @@ button, input { font-family: inherit; }
   text-align: center;
 }
 .diary__btn--stores { grid-column: 1 / -1; }
+/* 2026-12-14 追加：添削チケット（4回分）など、2列の下に横いっぱいで置くオプション商品ボタン */
+.diary__btn--wide { grid-column: 1 / -1; }
+/* 2026-12-14 追加：デジタルPDF版（ダウンロード商品）。紙の本と見間違えないよう、淡い背景＋金色の枠で区別する。
+   STORES 特価ボタンと違い、英語画面でも（日本語版であることを明記して）表示する。 */
+.diary__btn--pdf {
+  grid-column: 1 / -1;
+  background: #FFFDF6;
+  color: var(--navy);
+  border-color: #C98A12;
+  box-shadow: 0 8px 18px rgba(201, 138, 18, .16);
+}
+.diary__btn--pdf:hover { background: #FFF6DF; box-shadow: 0 12px 24px rgba(201, 138, 18, .22); }
+.diary__btn--pdf .diary__btn-lang { color: #8A5D0B; opacity: 1; }
+.diary__btn--pdf .diary__btn-sub { color: #5E6D80; opacity: 1; }
 /* STORES 特別価格は日本語版・日本国内発送のみのため、英語（EN）画面では表示しない */
 html[lang="en"] .diary__btn--stores { display: none; }
-/* STORES 発売記念特価の注意書きも、日本語版・日本国内向けのため英語（EN）画面では表示しない */
+/* STORES 発売記念特価の注意書きは、韓国からの購入案内を含むため英語（EN）画面でも表示する */
 .diary__stores-notice {
   margin: 12px 0 0;
   padding: 9px 13px;
@@ -1022,7 +1069,6 @@ html[lang="en"] .diary__btn--stores { display: none; }
   line-height: 1.75;
   color: #2C5C39;
 }
-html[lang="en"] .diary__stores-notice { display: none; }
 .diary__btn-lang {
   font-size: 11.5px;
   font-weight: 800;
@@ -1046,6 +1092,37 @@ html[lang="en"] .diary__stores-notice { display: none; }
   line-height: 1.7;
   color: var(--muted);
 }
+/* 2026-12-14 追加：デジタルPDF版の注意書き（金色の細い線でボタンと対応させる） */
+.diary__note--pdf {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid #E9C77A;
+  color: #7A5C1B;
+}
+/* 2026-12-14 追加：紙の本の購入者向けデジタルPDF ¥300割引の案内（LINEで写真を送って申請） */
+.diary__coupon {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #F1FBF4;
+  border: 1px solid #C8E9D5;
+}
+.diary__coupon-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #1E6B3F;
+}
+.diary__coupon-link {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #06A94A;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.diary__coupon-link:hover { color: #057F38; }
 
 .diary__preview {
   display: grid;
@@ -2815,6 +2892,97 @@ html[lang="ko"] .fee-pay__label { word-break: keep-all; overflow-wrap: break-wor
 }
 html[lang="ko"] .fee-pay__note { word-break: keep-all; overflow-wrap: break-word; }
 
+/* ---------- ご利用案内・よくあるご質問（#online / #sebome-fees） ---------- */
+.qfaq {
+  margin-top: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.qfaq__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.qfaq__icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #E8EEF6;
+  color: var(--navy);
+}
+.qfaq__text { min-width: 0; }
+.qfaq__text h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.qfaq__text p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.qfaq__list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.qfaq__item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+}
+.qfaq__q {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.qfaq__badge {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.qfaq__a {
+  margin: 7px 0 0 31px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--body);
+}
+.qfaq--green .qfaq__icon { background: #E4F1E8; color: var(--green); }
+.qfaq--green .qfaq__badge { background: var(--green); }
+.qfaq--green .qfaq__item { background: #F7FBF5; border-color: #DCEBD7; }
+html[lang="ja"] .qfaq__text p, html[lang="ja"] .qfaq__a { word-break: auto-phrase; line-break: strict; }
+html[lang="ko"] .qfaq__text p, html[lang="ko"] .qfaq__q, html[lang="ko"] .qfaq__a {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (max-width: 560px) {
+  .qfaq__a { margin-left: 0; }
+}
+
 html[lang="ko"] .fcard p { word-break: keep-all; overflow-wrap: break-word; }
 
 .fee-panels {
@@ -3403,3 +3571,1467 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   2026-12-11 追加・修正（10専門家チェックの指摘対応）
+   ========================================================= */
+
+/* --- P0: モバイルで diary の強みカードが右で切れる --- */
+.diary__s-title,
+.diary__s-body { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .diary__strengths { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- P0: 360px で受講料ページが横にはみ出す --- */
+@media (max-width: 900px) {
+  .fee-panels { grid-template-columns: minmax(0, 1fr); }
+}
+.fee-panel { min-width: 0; }
+.fee-rules__total { flex-wrap: wrap; }
+.fee-rules__total strong { white-space: nowrap; }
+.fee-scope { min-width: 0; }
+.fee-scope span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* --- P0: ヘッダーのブランド名が消える（360/390px） --- */
+.brand { flex: 0 1 auto; }
+.brand__text { min-width: 0; }
+@media (max-width: 640px) {
+  /* ヘッダーは「ロゴ＋ブランド名＋言語」に絞る。
+     旅の韓国語スタジオはホームの教材カード／教材ページから開けます。 */
+  .hdr-travel { display: none; }
+  .site-header__inner { gap: 10px; }
+  .brand__text { font-size: 14.5px; }
+}
+
+/* --- 言語ボタン：タッチ領域 44px 以上（iOS 推奨） --- */
+.lang__btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 420px) {
+  .lang__btn { padding: 7px 8px; }
+}
+
+/* --- フッターの著作権表示：コントラスト 4.5:1 以上 --- */
+.site-footer__rights { color: rgba(255, 255, 255, .66); }
+
+/* --- 2×2 カード：本文を伸ばして CTA を下端に揃える --- */
+.card { align-items: stretch; }
+.card__icon,
+.card__photo { align-self: start; }
+.card__body { height: 100%; }
+.card__cta { margin-top: auto; }
+.card__tags { margin-bottom: 16px; }
+
+/* --- Hero：信頼要素とテキストリンク --- */
+.hero__trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.hero__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .9);
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.hero__trust li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F2B36B;
+  flex: 0 0 auto;
+}
+.hero__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  color: rgba(255, 255, 255, .88);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.hero__more:hover { color: #fff; }
+
+/* --- はじめの一歩（学習の入口） --- */
+.start {
+  margin: 6px 0 10px;
+  padding: clamp(18px, 3vw, 26px);
+  background: #FFFCF6;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.start__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--coral);
+}
+.start__title {
+  margin: 0;
+  font-size: clamp(1.22rem, 2.4vw, 1.5rem);
+  font-weight: 900;
+  color: var(--navy);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.start__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.start__steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.start__step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .05);
+  min-width: 0;
+}
+.start__no {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 900;
+}
+.start__step h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.start__step p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.start__step .btn {
+  margin-top: auto;
+  justify-content: center;
+  width: 100%;
+  font-size: 13.5px;
+  padding: 11px 14px;
+  white-space: normal;
+  text-align: center;
+}
+.start__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 14px 0 0;
+}
+.start__app-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.start__app-note { font-size: 12px; color: var(--muted); }
+html[lang="ko"] .start__step p,
+html[lang="ko"] .start__lead { word-break: keep-all; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .start__steps { grid-template-columns: 1fr; }
+}
+
+/* --- 初月の費用（受講料） --- */
+.fee-first {
+  margin-top: 14px;
+  padding: 13px 15px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 14px;
+}
+.fee-first__title {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.fee-first__text {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.8;
+  color: #33465E;
+}
+html[lang="ko"] .fee-first__text { word-break: keep-all; overflow-wrap: break-word; }
+
+/* --- お知らせバー：準備中（黄）→ 販売中を含むお知らせ（緑） --- */
+.notice-bar {
+  background: linear-gradient(135deg, #EEF7F0 0%, #E3F1E7 60%, #D8EBDD 100%);
+  border-bottom: 1px solid #BBDCC5;
+}
+.notice-bar__icon {
+  background: linear-gradient(135deg, #3F8C5C 0%, #2F7D4A 100%);
+  box-shadow: 0 6px 14px rgba(47, 125, 74, .26);
+}
+.notice-bar__label { background: #2F7D4A; }
+.notice-bar__title { color: #17492D; }
+.notice-bar__sub { color: #3C6B4E; }
+
+/* --- 韓国語の副题は韓国語画面では重複するので隠す --- */
+html[lang="ko"] .class-card__kr,
+html[lang="ko"] .fee-table__kr { display: none; }
+
+/* --- 音声ポータル：未公開トラック --- */
+.track.is-soon { opacity: .72; background: #FAF8F3; }
+.track.is-soon .track__play { background: #C3CBD6; cursor: default; }
+.track.is-soon .track__play:hover { background: #C3CBD6; transform: none; }
+
+/* --- 狭い画面ではボタンのラベルを折り返す（はみ出し防止） --- */
+@media (max-width: 420px) {
+  .btn { white-space: normal; text-align: center; }
+  .fee-cta .btn,
+  .fee-cta-row2 .btn { line-height: 1.35; }
+}
+
+/* --- お知らせバー：アイコンと文を横並びに（390pxで間延びしないように） --- */
+.notice-bar__inner { align-items: flex-start; gap: 10px; }
+.notice-bar__body { flex: 1 1 auto; min-width: 0; }
+.notice-bar__icon { margin-top: 1px; }
+@media (max-width: 760px) {
+  .notice-bar__inner { flex-wrap: nowrap; align-items: flex-start; }
+  .notice-bar__body { gap: 1px 8px; }
+  .notice-bar__title { font-size: 13px; line-height: 1.45; }
+  .notice-bar__sub { font-size: 11.3px; line-height: 1.55; }
+}
+
+/* --- アンカー移動時に固定ヘッダーが内容を隠さないように --- */
+:target { scroll-margin-top: 78px; }
+
+/* =========================================================
+   2026-12-11: 受講料の「1回あたり」目安・大人（対面）行・
+   オンライン（ドン先生担当）・オンライン専任講師プロフィール
+   ========================================================= */
+
+/* --- 受講料表：金額＋1回あたりの目安 --- */
+.fee-table__amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.25;
+}
+.fee-table__per {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #7A8798;
+  white-space: nowrap;
+}
+.fee-table__badge {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #FFF3E3;
+  border: 1px solid #F0DCBE;
+  color: #8A5A12;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: .02em;
+}
+.fee-table tbody tr.fee-row--adult .fee-table__name { color: #10385F; }
+
+/* --- 募集について --- */
+.recruit-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.recruit-item {
+  display: flex;
+  gap: 11px;
+  padding: 12px 15px;
+  border: 1px solid #E1EBDC;
+  border-radius: 14px;
+  background: #F8FBF4;
+}
+.recruit-item__no {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.recruit-item__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.recruit-item__text {
+  margin: 4px 0 0;
+  font-size: 12.8px;
+  line-height: 1.8;
+  color: #3F4F64;
+}
+.recruit-online {
+  margin: 11px 0 0;
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.75;
+  color: #1F5C39;
+}
+
+/* --- 講師コールアウト（#online） --- */
+.teacher-call {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  margin: 14px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid #DCE7F3;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #F3F8FF, #FFFFFF 78%);
+}
+.teacher-call__avatar {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2F5C8F, #1B3A5C);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .02em;
+}
+/* 写真アバター（ドン先生） */
+.teacher-call__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(24, 52, 83, .16);
+}
+.teacher-call__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.teacher-call__body { min-width: 0; }
+.teacher-call__kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: #2F5C8F;
+}
+.teacher-call__name {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.teacher-call__text {
+  margin: 4px 0 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: #3F4F64;
+}
+.teacher-call__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #2F5C8F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- 大人オンライン：担当の行 --- */
+.adult-teacher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 1px solid #DCE7F3;
+  border-radius: 14px;
+  background: #F6FAFF;
+}
+.adult-teacher__avatar {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1E3F66;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+/* 写真アバター（ドン先生） */
+.adult-teacher__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(24, 52, 83, .16);
+}
+.adult-teacher__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.adult-teacher__text {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.adult-teacher__link {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #2F5C8F;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- 講師プロフィール（オンライン専任） --- */
+.instructor { margin-top: 22px; }
+.instructor__head { margin-bottom: 10px; }
+.instructor__kicker {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #2F5C8F;
+}
+.instructor__head h3 {
+  margin: 2px 0 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.45;
+}
+.instructor__lead {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.teacher-card {
+  padding: 18px 20px 20px;
+  border: 1px solid #DCE7F3;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #F5FAFF, #FFFFFF 68%);
+  box-shadow: 0 6px 20px rgba(18, 35, 58, .05);
+}
+.teacher-card__head { display: flex; align-items: center; gap: 15px; }
+.teacher-card__avatar {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2F5C8F, #183453);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 18px rgba(24, 52, 83, .25);
+}
+/* 写真アバター（ドン先生） */
+.teacher-card__avatar--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #E6EEF8;
+  border: 3px solid #fff;
+}
+.teacher-card__avatar--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.teacher-card__id { min-width: 0; }
+.teacher-card__role {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  color: #2F5C8F;
+}
+.teacher-card__name {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.teacher-card__reading {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B7A8C;
+}
+.teacher-card__nick {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #EAF1FA;
+  border: 1px solid #D3E1F1;
+  color: #20456E;
+  font-size: 11.5px;
+  font-weight: 900;
+}
+.teacher-card__label {
+  margin: 16px 0 0;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  color: #2F5C8F;
+}
+.teacher-card__list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 7px 0 0;
+  padding: 0;
+}
+.teacher-card__list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #33465E;
+}
+.teacher-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: .66em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9CBFE0;
+}
+.teacher-card__strength {
+  margin-top: 16px;
+  padding: 12px 15px;
+  border: 1px solid #ECE6D9;
+  border-radius: 14px;
+  background: #FFFCF6;
+}
+.teacher-card__strength .teacher-card__label { margin-top: 0; }
+.teacher-card__strength p:last-child {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #3F4F64;
+}
+.teacher-card .btn { margin-top: 16px; }
+
+html[lang="ko"] .recruit-item__title,
+html[lang="ko"] .recruit-item__text,
+html[lang="ko"] .recruit-online,
+html[lang="ko"] .teacher-call__text,
+html[lang="ko"] .instructor__lead,
+html[lang="ko"] .adult-teacher__text,
+html[lang="ko"] .teacher-card__list li,
+html[lang="ko"] .teacher-card__strength p:last-child {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 760px) {
+  .fee-table__amount { align-items: flex-end; }
+  .fee-table__per { font-size: 11px; }
+  .fee-table__badge { margin-top: 4px; }
+  .recruit-item { padding: 11px 13px; }
+  .teacher-call { padding: 13px 14px; gap: 11px; }
+  .teacher-call__avatar { width: 46px; height: 46px; font-size: 14px; }
+  .teacher-card { padding: 16px 16px 18px; }
+  .teacher-card__head { gap: 12px; align-items: flex-start; }
+  .teacher-card__avatar { width: 60px; height: 60px; font-size: 19px; }
+  .teacher-card__name { font-size: 1.18rem; }
+  .teacher-card .btn { display: flex; justify-content: center; }
+  .adult-teacher__link { margin-left: 0; }
+}
+
+/* --- オンライン料金：3択をそろえて並べ、金額と1回あたりを2段で見せる --- */
+.price-opt--stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 13px 9px;
+}
+.price-opt--stack .price-opt__label {
+  font-size: 11.3px;
+  line-height: 1.45;
+  color: #6B7A8C;
+}
+.price-opt--stack .price-opt__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.price-opt--stack .price-opt__per { margin-left: 0; }
+.price-opt--stack .price-opt__unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7A8798;
+}
+.price-card--online .price-row__opts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.price-card--online .price-row {
+  grid-template-columns: minmax(0, 168px) minmax(0, 1fr);
+}
+.price-card--online .price-row__name { font-size: 14px; }
+
+@media (max-width: 900px) {
+  .price-card--online .price-row__opts { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .price-card--online .price-row { grid-template-columns: 1fr; }
+  .price-opt--stack { width: 100%; }
+}
+
+/* =========================================================
+   2026-12-11 追加：ホーム4枚目カード（講師2名）＋講師プロフィール2ページ化
+   - 4枚目のカードの中に、ミエ先生・ドン先生の2つの顔写真ボタンを並べる
+   - #profile（李 美愛）と #profile-dong（李 銅錫）を行き来する案内リンク
+   ========================================================= */
+.card-duo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.card-duo:hover,
+.card-duo:active { transform: none; box-shadow: var(--shadow); }
+
+.card-duo__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  color: #8A5C05;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.card-duo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1 1 auto;
+}
+
+.duo-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 14px 10px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FBF0D8 100%);
+  border: 1px solid #EBD9AC;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.duo-person:hover {
+  transform: translateY(-2px);
+  border-color: #D9B961;
+  box-shadow: 0 10px 22px rgba(18, 35, 58, .12);
+}
+.duo-person:active { transform: translateY(0); }
+.duo-person:focus-visible { outline: 3px solid #0E2B52; outline-offset: 2px; }
+
+.duo-person__photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .18);
+}
+
+.duo-person__name {
+  margin-top: 5px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.duo-person__role {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #7A6320;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.duo-person__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #2A1B00;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .14);
+}
+.duo-person__cta::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-left: 1px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* プロフィール間の案内リンク（#profile ⇄ #profile-dong） */
+.profile-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.profile-switch:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.profile-switch:focus-visible { outline: 3px solid #0E2B52; outline-offset: 2px; }
+
+.profile-switch__avatar {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #FBF0D8;
+  box-shadow: 0 4px 12px rgba(18, 35, 58, .14);
+}
+.profile-switch__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.profile-switch__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.profile-switch__kicker {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: #B07B0B;
+}
+.profile-switch__title {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.profile-switch__text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.profile-switch__cta {
+  flex: 0 0 auto;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #FBF0D8;
+  border: 1px solid #E7CE93;
+  color: #7A5300;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.profile-switch__cta::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dong-strength { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .card-duo { gap: 8px; }
+  .duo-person { padding: 12px 8px 10px; border-radius: 14px; }
+  .duo-person__photo { width: 64px; height: 64px; }
+  .duo-person__name { font-size: 14px; }
+  .profile-switch { padding: 13px 14px; }
+  .profile-switch__avatar { width: 48px; height: 48px; }
+  .profile-switch__cta { margin-left: 0; flex: 1 1 100%; justify-content: center; }
+}
+
+@media (max-width: 420px) {
+  .duo-person { padding: 11px 6px 10px; }
+  .duo-person__photo { width: 58px; height: 58px; }
+  .duo-person__name { font-size: 13.5px; }
+  .duo-person__role { font-size: 11px; }
+  .duo-person__cta { font-size: 11px; padding: 5px 10px; }
+}
+
+/* =========================================================
+   2026-12-14 追加：幼児 ハングル ことば・ぬりえブック（全25巻）
+   ========================================================= */
+/* 表紙の桃色と空色に合わせた差し色（ダイアリーの珊瑚色と区別） */
+.diary--wb::before {
+  background: linear-gradient(90deg, #E99578 0%, #F4C795 52%, #9CC6E2 100%);
+}
+.diary--wb .diary__badge {
+  background: #FFF2E6;
+  border-color: #F2D1B4;
+  color: #B4582C;
+}
+
+.wb__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 32px);
+  margin-top: 22px;
+}
+.wb__covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.wb__cover { margin: 0; }
+.wb__cover-link {
+  display: block;
+  border: 1px solid #E6DFD0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FBF8F1;
+  box-shadow: 0 12px 26px rgba(18, 35, 58, .13);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wb__cover-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(18, 35, 58, .19);
+}
+.wb__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wb__cover figcaption {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__info { min-width: 0; }
+
+.wb__spread { margin: 26px 0 0; }
+.wb__spread img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #E6DFD0;
+  background: #fff;
+}
+.wb__spread figcaption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 紹介動画（2026-12-14 追加）: 16:9 のレスポンシブ埋め込み */
+.wb__video {
+  margin: 30px 0 0;
+  text-align: center;
+}
+.wb__video > .diary__block-title {
+  margin-bottom: 0;
+  text-align: left;
+}
+.wb__video-frame {
+  position: relative;
+  max-width: 720px;
+  margin: 12px auto 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #E6DFD0;
+  background: #10202f;
+  box-shadow: 0 12px 26px rgba(18, 35, 58, .13);
+}
+.wb__video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wb__video-note {
+  max-width: 720px;
+  margin: 11px auto 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__video-link {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12.3px;
+  font-weight: 800;
+  color: var(--coral-dark);
+  text-decoration: none;
+  border-bottom: 1px solid #F0C3B2;
+}
+.wb__video-link:hover { color: var(--coral); }
+
+.wb__vols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+  gap: 8px;
+}
+.wb__vols li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #EDE7DA;
+  border-radius: 10px;
+  background: #FAF8F3;
+  color: var(--navy);
+  font-size: 12.3px;
+  font-weight: 800;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wb__vols li.is-live {
+  border-color: #EFC9A8;
+  background: #FFF6EC;
+}
+.wb__vol-no {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F2E2D2;
+  color: #A9552A;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+.wb__vols li.is-live .wb__vol-no {
+  background: var(--coral);
+  color: #fff;
+}
+.wb__vol-live {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FDECE6;
+  border: 1px solid #F6CDBD;
+  color: var(--coral-dark);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .wb__top { grid-template-columns: 1fr; }
+  .wb__covers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .wb__cover figcaption { font-size: 10.5px; }
+}
+
+@media (max-width: 600px) {
+  .wb__covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb__vols { grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 7px; }
+  .wb__spread { margin-top: 20px; }
+}
+
+/* =========================================================
+   2026-12-14 追加：音声のヘルプ（#audio-help ／ QR音声3ページ共通）
+   「音声が鳴らないとき」の自己点検と連絡先（公式LINE・メール・FAQ）。
+   QR音声ページでも同じ見た目で使うため、style.css に共通部品として置く。
+   ========================================================= */
+.ahelp {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid var(--line);
+}
+.ahelp__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.5;
+}
+.ahelp__title svg { flex: 0 0 auto; color: var(--coral); }
+.ahelp__steps {
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--body);
+}
+.ahelp__steps li + li { margin-top: 4px; }
+.ahelp__steps b { color: var(--navy); font-weight: 800; }
+.ahelp__en {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ahelp__note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #FFF8E9;
+  border: 1px dashed #E3C489;
+  color: #7A5405;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.ahelp__note strong { display: block; font-weight: 900; margin-bottom: 2px; }
+.ahelp__note .ahelp__en { color: #8A6A24; }
+.ahelp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ahelp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(20, 40, 70, .16);
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.ahelp__btn:hover { transform: translateY(-2px); border-color: var(--navy); }
+.ahelp__btn--line {
+  background: #06884A;
+  border-color: #06884A;
+  color: #fff;
+}
+.ahelp__btn--line:hover { background: #056F3C; border-color: #056F3C; }
+.ahelp__btn--mail {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.ahelp__btn--mail:hover { background: #143c72; border-color: #143c72; }
+.ahelp__btn-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: .85;
+}
+.ahelp__mail {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ahelp__mail a { color: var(--navy); font-weight: 800; }
+.ahelp__hint {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ホームの #audio-help ページ用（少しゆったり） */
+.ahelp--page { margin-top: 0; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+.ahelp--page .ahelp__steps { font-size: 14.5px; line-height: 1.85; }
+.ahelp--page .ahelp__steps li + li { margin-top: 8px; }
+.ahelp--page .ahelp__note { font-size: 13.5px; padding: 13px 15px; }
+.ahelp--page .ahelp__title { font-size: 16px; margin-bottom: 10px; }
+.ahelp-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.ahelp-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #E8E2D5;
+  background: #FCFAF5;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.ahelp-link:hover { border-color: var(--navy); background: #fff; transform: translateY(-2px); }
+.ahelp-link__label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--green);
+}
+.ahelp-link__value {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  word-break: break-all;
+}
+.ahelp-link__note {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ahelp-link--line { background: #EAF7F0; border-color: #B9DCC8; }
+.ahelp-link--line .ahelp-link__label { color: #06884A; }
+
+@media (max-width: 640px) {
+  .ahelp { padding: 14px 15px; }
+  .ahelp__actions { gap: 7px; }
+  .ahelp__btn { flex: 1 1 auto; padding: 10px 12px; font-size: 12.5px; }
+  .ahelp-links { grid-template-columns: 1fr; }
+  .ahelp--page { padding: 16px 16px; }
+  .ahelp--page .ahelp__steps { font-size: 13.5px; }
+}
+
+/* 2026-12-14：自動翻訳よけ（固有名詞）。
+   js/app.js が固有名詞を <x-np class="notranslate" translate="no"> で包む。
+   既存の「.xxx span」に当たらないよう span ではなく x-np を使い、表示は inline を明示。 */
+x-np.notranslate {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  white-space: inherit;
+}
+
+/* =========================================================
+   2026-12-15 追加：ホリデー／年末の帯と、金の星・雪の結晶のポイント
+   - JS アニメーションは使わず、静的な CSS（背景・データURI）だけ。
+   - 期間は日本時間。12/26 00:00 で文言B、2026-12-31 23:59:59 を
+     過ぎると html[data-holiday="off"] になり自動で非表示。
+     （判定は index.html の head と js/app.js）
+   - 価格・購入ボタンの可読性を優先し、帯は1段・装飾は低い不透明度。
+   ========================================================= */
+
+.holiday-ribbon {
+  position: relative;
+  isolation: isolate;
+  padding-top: env(safe-area-inset-top, 0px);
+  background:
+    radial-gradient(120% 180% at 88% 50%, rgba(201, 138, 18, .28) 0%, rgba(201, 138, 18, 0) 62%),
+    linear-gradient(100deg, #0A1E3B 0%, #0F2A52 55%, #0A1E3B 100%);
+  color: #FFF8E7;
+  border-bottom: 1px solid rgba(201, 138, 18, .55);
+}
+html[data-holiday="off"] .holiday-ribbon,
+.holiday-ribbon[hidden] { display: none !important; }
+
+.holiday-ribbon__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 7px 0;
+}
+.holiday-ribbon__star {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: #E7C46A;
+}
+.holiday-ribbon__star svg { display: block; }
+.holiday-ribbon__msg {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 10px;
+  min-width: 0;
+}
+.holiday-ribbon__title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.5;
+  color: #FFEDC2;
+  text-wrap: pretty;
+}
+.holiday-ribbon__sub {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(255, 248, 231, .76);
+}
+.holiday-ribbon__cta {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E9BE62 0%, #C98A12 100%);
+  color: #2A1A06;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(201, 138, 18, .28);
+}
+.holiday-ribbon__cta:hover { background: linear-gradient(135deg, #F2CB78 0%, #D5961C 100%); }
+
+/* --- ホームのヒーロー：右上に静的な金の星・雪の結晶（低い不透明度・文字には重ねない） --- */
+html[data-holiday="a"] .hero::before,
+html[data-holiday="b"] .hero::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 176px;
+  height: 104px;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 104'%3E%3Cg fill='%23E7C46A'%3E%3Cpath d='M132 6l2.7 7.6 7.6 2.7-7.6 2.7-2.7 7.6-2.7-7.6-7.6-2.7 7.6-2.7z' opacity='.92'/%3E%3Cpath d='M158 34l1.9 5.4 5.4 1.9-5.4 1.9-1.9 5.4-1.9-5.4-5.4-1.9 5.4-1.9z' opacity='.7'/%3E%3Cpath d='M118 56l1.5 4.2 4.2 1.5-4.2 1.5-1.5 4.2-1.5-4.2-4.2-1.5 4.2-1.5z' opacity='.5'/%3E%3C/g%3E%3Cg stroke='%23E7C46A' stroke-width='1.4' stroke-linecap='round' fill='none' opacity='.52'%3E%3Cg transform='translate(148 78)'%3E%3Cpath d='M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5'/%3E%3Cpath d='M0-9l-2.6 2.6M0-9l2.6 2.6M-7.8-4.5l-3.4 1.2M7.8 4.5l3.4-1.2'/%3E%3C/g%3E%3Cg transform='translate(104 22)'%3E%3Cpath d='M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") no-repeat right top / contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 999px) {
+  /* 1000px 未満は1段に保つ（タイトル＋ボタン）。副文は 1000px 以上で表示。 */
+  .holiday-ribbon__sub { display: none; }
+}
+@media (max-width: 760px) {
+  .holiday-ribbon__inner { gap: 8px; min-height: 40px; padding: 6px 0; }
+  .holiday-ribbon__title { font-size: 12.5px; }
+  .holiday-ribbon__cta { padding: 6px 12px; font-size: 12px; }
+  /* ヒーローは中央寄せで文字が端まで来るため、装飾は出さない */
+  html[data-holiday] .hero::before { display: none; }
+}
+@media (max-width: 430px) {
+  .holiday-ribbon__star { display: none; }
+  .holiday-ribbon__title { font-size: 12px; }
+  .holiday-ribbon__cta { padding: 5px 10px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .holiday-ribbon__inner { gap: 6px; }
+  .holiday-ribbon__title { font-size: 11.5px; }
+  .holiday-ribbon__cta { padding: 4px 8px; font-size: 10.5px; }
+}
+
+/* --- Subview Home Bar --- */
+.subview-home-bar[hidden] { display: none; }
+.subview-home-bar {
+  background: #F6F9FD;
+  border-bottom: 1px solid #E2EBF5;
+  padding: 10px 0;
+}
+.subview-home-bar__inner {
+  display: flex;
+  align-items: center;
+}
+.subview-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.5px solid #1E5F9E;
+  color: #1E5F9E;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(16, 56, 95, 0.07);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.subview-home-btn:hover,
+.subview-home-btn:focus-visible {
+  background: #1E5F9E;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(30, 95, 158, 0.22);
+  outline: none;
+}
+.subview-home-btn svg {
+  flex: 0 0 auto;
+}
+
+/* =========================================================
+   2026-12-21 追加：LINE 2アカウントの用途案内・サブアプリの言語案内・旅スタジオ画面プレビュー
+   ========================================================= */
+
+/* 旅の韓国語会話スタジオ：実際の学習画面（1カラムで大きく見せる） */
+.diary__preview--single { grid-template-columns: minmax(0, 1fr); }
+.diary__preview--single .diary__shot { max-width: 900px; margin-left: auto; margin-right: auto; }
+
+/* LINE 2アカウントの用途を一行で示す案内（フッター・お問合せカード・はじめの一歩） */
+.start__step .start__line-guide {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.line-card .line-card__guide {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.site-footer__line-guide {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .92);
+}
+
+/* 韓国語画面だけに出す「(일본어·영어 지원)」案内。日本語・英語画面では出さない */
+.subapp-lang-note { display: none; }
+html[lang="ko"] .subapp-lang-note { display: inline; }

@@ -18,30 +18,77 @@ gtag('js', new Date());
 gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 </script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Level Up K with MiAe Ssem">
+<meta property="og:title" content="Level Up K with MiAe Ssem｜韓国語教室・オンライン・オリジナル教材">
 <meta property="og:description" content="韓国語が、もっと楽しくなる。教室・オンライン・オリジナル教材&動画">
-<meta property="og:image" content="assets/logo.png">
+<meta property="og:url" content="https://miae-design.github.io/levelupk/">
+<meta property="og:site_name" content="Level Up K with MiAe Ssem">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://miae-design.github.io/levelupk/assets/og-home-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Level Up K with MiAe Ssem ロゴ">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Level Up K with MiAe Ssem｜韓国語教室・オンライン・オリジナル教材">
+<meta name="twitter:description" content="韓国語が、もっと楽しくなる。教室・オンライン・オリジナル教材&動画">
+<meta name="twitter:image" content="https://miae-design.github.io/levelupk/assets/og-home-1200x630.png">
+<link rel="canonical" href="https://miae-design.github.io/levelupk/">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261207g">
-<noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important}</style></noscript>
+<link rel="stylesheet" href="css/style.css?v=20261221a">
+<noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
 (function () {
   try {
     var hash = (location.hash || "").replace("#", "");
     var page = new URLSearchParams(location.search).get("page");
-    var skip = hash === "audio" || page === "audio" ||
+    var skip = hash === "audio" || hash === "audio-help" || page === "audio" ||
       sessionStorage.getItem("levelupk_splash_seen") === "1";
     if (skip) document.documentElement.className += " splash-skip";
   } catch (e) {}
 })();
 </script>
+<style>
+  /* 2026-12-10 追加：ヘッダーの「旅の韓国語会話スタジオ」 */
+  .hdr-travel {
+    margin-left: auto; margin-right: 10px; display: inline-flex; align-items: center;
+    border: 1.5px solid #C4431F; background: #fff; color: #C4431F; border-radius: 999px;
+    padding: 8px 15px; font-weight: 800; font-size: 13px; text-decoration: none; white-space: nowrap;
+    min-height: 40px;
+  }
+  .hdr-travel:hover { background: #FFF3EE; }
+  @media (max-width: 640px) {
+    /* 2026-12-11：360/390px でブランド名が潰れるため、ヘッダーでは非表示に。
+       旅の韓国語スタジオはホームの教材カード／教材ページから開けます。 */
+    .hdr-travel { display: none; }
+    .brand__text { overflow: visible; }
+  }
+</style>
+<script>
+/* 2026-12-15 追加：ホリデー／年末の帯の表示期間（すべて日本時間 JST）
+   - 2026-12-26 00:00 から年末向けの文言（B）に自動で切り替え
+   - 2026-12-31 23:59:59 を過ぎたら自動で非表示（＝2027-01-01 00:00 に終了）
+   描画前に決めて html[data-holiday] を付けることで、期間後のチラつきを防ぐ。
+   期間の判定はここだけで持ち、js/app.js は window.LK_HOLIDAY を読む。 */
+(function () {
+  var PHASE_B = Date.parse("2026-12-26T00:00:00+09:00");
+  var END = Date.parse("2026-12-31T23:59:59+09:00");
+  function phaseFor(t) {
+    if (t > END) return "off";
+    return t >= PHASE_B ? "b" : "a";
+  }
+  var now = Date.now();
+  var state = phaseFor(now);
+  document.documentElement.setAttribute("data-holiday", state);
+  window.LK_HOLIDAY = { phase: state, phaseFor: phaseFor, phaseB: PHASE_B, end: END };
+})();
+</script>
 </head>
 <body>
-<a class="skip-link" href="#main">メインコンテンツへ</a>
+<a class="skip-link" href="#main" data-i18n="common.skip">メインコンテンツへ</a>
 
 <!-- ============ Splash ============ -->
 <div id="splash" class="splash" role="presentation">
@@ -64,13 +111,29 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   </div>
 </div>
 
+<!-- ============ 2026 Holiday / Year-End ribbon（自動終了） ============ -->
+<!-- 12/26 00:00 JST で文言Bへ、2026-12-31 23:59:59 JST を過ぎると表示しない（js/app.js） -->
+<aside class="holiday-ribbon" id="holiday-ribbon">
+  <div class="wrap holiday-ribbon__inner">
+    <span class="holiday-ribbon__star" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.1l1.9 5.7 5.7 1.9-5.7 1.9L12 18.3l-1.9-5.7L4.4 10.7l5.7-1.9z"/><path d="M18.7 3.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>
+    </span>
+    <p class="holiday-ribbon__msg">
+      <span class="holiday-ribbon__title" id="holiday-title">🎄 ホリデー＆年末スペシャル（〜12/31）</span>
+      <span class="holiday-ribbon__sub" id="holiday-sub">音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。すきま時間に、韓国語を。</span>
+    </p>
+    <a class="holiday-ribbon__cta" id="holiday-cta" href="#books">教材を見る</a>
+  </div>
+</aside>
+
 <!-- ============ Header ============ -->
 <header class="site-header">
   <div class="wrap site-header__inner">
     <a class="brand" href="#home" aria-label="Level Up K with MiAe Ssem">
       <img class="brand__icon" src="assets/icon.png" alt="" width="256" height="256">
-      <span class="brand__text">Level Up K <em>with MiAe Ssem</em></span>
+      <span class="brand__text notranslate" translate="no">Level Up K <em>with MiAe Ssem</em></span>
     </a>
+    <a class="hdr-travel" href="app/travel-studio/" data-i18n="nav.travel">旅の韓国語会話スタジオ</a>
     <nav class="lang" aria-label="Language / 言語 / 언어">
       <button type="button" class="lang__btn is-active" data-lang="ja" aria-pressed="true">JP</button>
       <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
@@ -81,16 +144,26 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
 <main id="main">
 
+  <!-- ============ Subview Home Bar ============ -->
+  <div class="subview-home-bar" id="subview-home-bar" hidden>
+    <div class="wrap subview-home-bar__inner">
+      <a class="subview-home-btn" href="#home">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span data-i18n="common.backHome">ホームへ戻る</span>
+      </a>
+    </div>
+  </div>
+
   <!-- ============ Notice (Coming soon) ============ -->
   <aside class="notice-bar" aria-labelledby="notice-title">
     <div class="wrap notice-bar__inner">
       <span class="notice-bar__icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.4M12 7.6h.01"/></svg>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.6 14.6h.01M12 14.6h.01M15.4 14.6h.01M8.6 17.6h.01M12 17.6h.01"/></svg>
       </span>
       <div class="notice-bar__body">
         <p class="notice-bar__label" data-i18n="notice.label">お知らせ</p>
-        <p class="notice-bar__title" id="notice-title" data-i18n="notice.title">ただいまホームページ準備中です</p>
-        <p class="notice-bar__sub" data-i18n="notice.sub">2027年4月 開講予定 ／ 教室案内・教材・音声を少しずつ公開していきます。</p>
+        <p class="notice-bar__title" id="notice-title" data-i18n="notice.title">2027年4月 開講準備中 ／ オンライン教材は販売中</p>
+        <p class="notice-bar__sub" data-i18n="notice.sub">郡山の教室は2027年4月の開校へ向けて準備中です。旅の韓国語会話スタジオ・韓国語学習ダイアリーなど、オンライン教材は、音声・クイズ・発音練習がひとつになったデジタル学習教材です。今すぐご利用いただけます。</p>
       </div>
     </div>
   </aside>
@@ -101,16 +174,25 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__badge">
-          <img src="assets/logo.png" alt="Level Up K with MiAe Ssem ロゴ" width="700" height="700">
+          <img src="assets/logo.png" alt="Level Up K with MiAe Ssem ロゴ" width="700" height="700" fetchpriority="high">
         </div>
         <div class="hero__text">
           <h1 id="hero-title" class="hero__title" data-i18n="home.heroTitle">韓国語が、もっと楽しくなる。</h1>
           <p class="hero__sub" data-i18n="home.heroSub">教室・オンライン・オリジナル教材&amp;動画</p>
           <p class="hero__note" data-i18n="common.brandNote">Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。</p>
+          <ul class="hero__trust">
+            <li data-i18n="home.trust1">2011年から郡山で15年</li>
+            <li data-i18n="home.trust2">韓国語教員資格2級</li>
+            <li data-i18n="home.trust3">著書『韓国語学習ダイアリー』Amazon販売中</li>
+          </ul>
           <div class="hero__cta">
-            <a class="btn btn--ghost" href="#profile">
+            <a class="btn btn--coral" href="app/level-test.html">
+              <span data-i18n="home.ctaTest">1分レベルチェック</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#sebome">
               <span data-i18n="home.ctaContact">体験・お問合せ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </a>
+            <a class="hero__more" href="#sebome-fees"><span data-i18n="home.ctaFees">受講料を見る</span></a>
           </div>
         </div>
       </section>
@@ -127,7 +209,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <span class="card__body">
             <span class="card__title" data-i18n="home.card1.title">教材・音声・動画</span>
             <span class="card__tags">
-              <span data-i18n="home.card1.tag1">Amazon発売中</span><span data-i18n="home.card1.tag2">音声QR</span><span data-i18n="home.card1.tag3">録画セット</span>
+              <span data-i18n="home.card1.tag1">Amazon発売中</span><span data-i18n="home.card1.tag2">音声QR</span><span data-i18n="home.card1.tag3">録画セット</span><span data-i18n="home.card1.tag4">旅の韓国語12課</span>
             </span>
             <span class="card__cta" data-i18n="home.card1.cta">見てみる</span>
           </span>
@@ -161,18 +243,62 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </span>
         </a>
 
-        <a class="card card--gold card--photo" href="#profile">
-          <img class="card__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300" loading="lazy">
-          <span class="card__body">
-            <span class="card__title" data-i18n="home.card4.title">李 美愛 先生</span>
-            <span class="card__tags">
-              <span data-i18n="home.card4.tag1">韓国語教員資格2級</span><span data-i18n="home.card4.tag2">指導歴15年+</span>
-            </span>
-            <span class="card__cta" data-i18n="home.card4.cta">プロフィール</span>
-          </span>
-        </a>
+        <!-- 2026-12-11：4枚目カードを講師2名（ミエ先生・ドン先生）に分割。
+             それぞれの写真を押すと、各自のプロフィールページ（#profile / #profile-dong）へ。 -->
+        <div class="card card--gold card-duo">
+          <p class="card-duo__kicker" data-i18n="home.duoKicker">講師プロフィール</p>
+          <div class="card-duo__grid">
+            <a class="duo-person" href="#profile">
+              <img class="duo-person__photo" src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy">
+              <span class="duo-person__name notranslate" translate="no" data-i18n="home.duoName1">李 美愛 先生</span>
+              <span class="duo-person__role" data-i18n="home.duoRole1">教室・教材担当</span>
+              <span class="duo-person__cta" data-i18n="home.duoCta">プロフィール</span>
+            </a>
+            <a class="duo-person" href="#profile-dong">
+              <img class="duo-person__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy">
+              <span class="duo-person__name notranslate" translate="no" data-i18n="home.duoName2">李 銅錫 先生</span>
+              <span class="duo-person__role" data-i18n="home.duoRole2">オンライン専任講師・ソウル在住</span>
+              <span class="duo-person__cta" data-i18n="home.duoCta">プロフィール</span>
+            </a>
+          </div>
+        </div>
 
       </div>
+
+      <!-- ============ Start here ============ -->
+      <section class="start" aria-labelledby="start-title">
+        <div class="start__head">
+          <p class="start__kicker" data-i18n="start.kicker">はじめの一歩</p>
+          <h2 class="start__title" id="start-title" data-i18n="start.title">今日から始められます</h2>
+          <p class="start__lead" data-i18n="start.lead">レベルを知る → 体験する → 続ける。この順番でどうぞ。</p>
+        </div>
+        <ol class="start__steps">
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">1</span>
+            <h3 data-i18n="start.s1Title">1分レベルチェック</h3>
+            <p data-i18n="start.s1Text">いくつかの質問に答えるだけ。登録なしで、いまの韓国語のレベルがわかります。</p>
+            <a class="btn btn--coral" href="app/level-test.html"><span data-i18n="start.s1Cta">レベルテストを始める</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </li>
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">2</span>
+            <h3 data-i18n="start.s2Title">無料体験・相談</h3>
+            <p data-i18n="start.s2Text">教室は2027年4月開校。3月の無料体験レッスンも、教室・オンラインのご相談もLINEでどうぞ。</p>
+            <a class="btn btn--green" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="start.s2Cta">教室LINEで相談</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <p class="start__line-guide" data-i18n="common.lineGuide">教室・体験のご相談：@155sxowo ／ 教材・オンラインのお問合せ：@256venqk</p>
+          </li>
+          <li class="start__step">
+            <span class="start__no" aria-hidden="true">3</span>
+            <h3 data-i18n="start.s3Title">教材で自分のペースに</h3>
+            <p data-i18n="start.s3Text">韓国語学習ダイアリーと旅の韓国語会話スタジオは、今日からお使いいただけます。</p>
+            <a class="btn btn--navy" href="#books"><span data-i18n="start.s3Cta">教材を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </li>
+        </ol>
+        <p class="start__app">
+          <a class="start__app-link" href="app/"><span data-i18n="start.appCta">学習アプリを開く</span></a>
+          <span class="start__app-note" data-i18n="start.appNote">レベルテスト・教材・教室情報をひとつにまとめたアプリです。</span>
+          <span class="subapp-lang-note" data-i18n="common.subappLangNote">(일본어·영어 지원)</span>
+        </p>
+      </section>
     </div>
   </section>
 
@@ -203,10 +329,218 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </div>
       </header>
 
+      <!-- ============ 旅の韓国語会話スタジオ（2026-12-10 追加） ============ -->
+      <section class="diary" id="travel-studio" aria-labelledby="travel-studio-title">
+        <div class="diary__head">
+          <span class="diary__badge" data-i18n="books.trBadge">オンライン教材・販売中</span>
+          <h3 class="diary__title" id="travel-studio-title" data-i18n="books.trTitle">旅の韓国語会話スタジオ</h3>
+          <p class="diary__sub" data-i18n="books.trSub">空港から薬局まで、旅でそのまま使える韓国語を12課で。</p>
+        </div>
+
+        <div class="diary__top">
+          <figure class="diary__media">
+            <img class="diary__cover"
+                 src="app/travel-studio/og-image.png"
+                 width="1200" height="630" loading="lazy" decoding="async"
+                 alt="旅の韓国語会話スタジオ"
+                 data-i18n-alt="books.trCoverAlt">
+            <figcaption class="diary__figcap" data-i18n="books.trCoverCap">全12課／ミエ先生・スビン（子ども音声）・ドン先生（男性役）の3人の声／クイズ72問</figcaption>
+          </figure>
+
+          <div class="diary__info">
+            <p class="diary__lead" data-i18n="books.trLead">空港・入国審査から薬局まで、旅先で出会うかもしれない12の場面でそのまま使える韓国語を学べるオンライン教材です。音声はミエ先生・スビン（子ども音声）・ドン先生（男性役）の3人が担当し、旅先の会話をそのまま聴けます。クイズ・発音練習もひとつになったデジタル学習教材で、1〜2課は無料でお試しいただけます。購入者版は音声を内蔵した1つのファイルで、機内モードでも使えます。</p>
+            <ul class="chips chips--soft diary__chips">
+              <li data-i18n="books.trChip1">全12課</li>
+              <li data-i18n="books.trChip2">3人の声で120フレーズ</li>
+              <li data-i18n="books.trChip3">クイズ72問</li>
+              <li data-i18n="books.trChip4">1〜2課 無料</li>
+            </ul>
+            <p class="diary__launch" data-i18n="books.trLaunch">🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）</p>
+            <div class="diary__buy">
+              <a class="btn btn--green diary__btn" href="app/travel-studio/">
+                <span class="diary__btn-lang" data-i18n="books.trTrialLabel">まずは無料体験</span>
+                <span class="diary__btn-price" data-i18n="books.trTrialPrice">1〜2課 無料</span>
+                <span class="diary__btn-sub" data-i18n="books.trTrialSub">登録・カード不要</span>
+                <span class="diary__btn-sub subapp-lang-note" data-i18n="common.subappLangNote">(일본어·영어 지원)</span>
+              </a>
+              <a class="btn btn--coral diary__btn" href="https://levelupkwithmiaessem.stores.jp/items/6b1a45712bdf9943bc1ed88b" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.trBuyLabel">全12課 フルセット</span>
+                <span class="diary__btn-price">¥1,480</span>
+                <span class="diary__btn-sub" data-i18n="books.trBuySub">税込・通常 ¥1,980</span>
+              </a>
+              <!-- 2026-12-14 追加：LINE作文添削チケット（4回分） -->
+              <a class="btn btn--navy diary__btn diary__btn--wide" href="https://levelupkwithmiaessem.stores.jp/items/6b1a4616b13d1b2d81a56a88" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.trTicketLabel">LINE作文添削チケット（4回分）</span>
+                <span class="diary__btn-price">¥1,480</span>
+                <span class="diary__btn-sub" data-i18n="books.trTicketSub">税込・通常 ¥1,980 ／ 12月31日まで</span>
+              </a>
+            </div>
+            <p class="diary__note" data-i18n="books.trNote">※ 価格は税込です。最新の価格・内容は販売ページでご確認ください。購入者特典としてLINE作文添削1回がつきます。この添削1回も添削チケット（4回分）も、ミエ先生・ドン先生からご希望の先生をお選びいただけます。</p>
+          </div>
+        </div>
+
+        <!-- 2026-12-21 追加：実際の学習画面プレビュー（無料体験 第2課・実際の画面キャプチャ） -->
+        <div class="diary__preview diary__preview--single">
+          <figure class="diary__shot">
+            <img src="images/travel-studio-preview-ja.png"
+                 data-src-ja="images/travel-studio-preview-ja.png"
+                 data-src-en="images/travel-studio-preview-en.png"
+                 width="1025" height="750" loading="lazy" decoding="async"
+                 alt="旅の韓国語会話スタジオの学習画面（フレーズ・音声再生・発音チェック）"
+                 data-i18n-alt="books.trShotAlt">
+            <figcaption data-i18n="books.trShotCap">実際の学習画面（無料体験 第2課）：フレーズ・音声再生・発音チェック・クイズ</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============ Diary 中・上級編 Vol.1 (2026-12-13 追加) ============ -->
+      <section class="diary diary--adv" id="diary-adv1" aria-labelledby="diary-adv1-title">
+        <div class="diary__head">
+          <span class="diary__badge" data-i18n="books.advBadge">新刊 · Amazon販売中</span>
+          <h3 class="diary__title" id="diary-adv1-title" data-i18n="books.advTitle">韓国語学習ダイアリー 中・上級編 Vol.1</h3>
+          <p class="diary__sub" data-i18n="books.advSub">한국어로 생각하고, 한국어로 남기는 6개월（韓国語で考え、韓国語で残す6か月）</p>
+        </div>
+
+        <div class="diary__top">
+          <figure class="diary__media">
+            <img class="diary__cover"
+                 src="images/diary-adv-cover-ja.png?v=20261214b"
+                 data-src-ja="images/diary-adv-cover-ja.png?v=20261214b"
+                 data-src-en="images/diary-adv-cover-en.png?v=20261214b"
+                 width="800" height="1136" loading="lazy" decoding="async"
+                 alt="韓国語学習ダイアリー 中・上級編 Vol.1 の表紙"
+                 data-i18n-alt="books.advCoverAlt">
+            <figcaption class="diary__figcap" data-i18n="books.advCoverCap">A5判・96ページ・1月〜6月</figcaption>
+          </figure>
+
+          <div class="diary__info">
+            <p class="diary__lead" data-i18n="books.advLead">文法どおりに文は作れるのに、自然に聞こえない。ドラマの言い回しは分かるのに、自分では使えない。その一歩先へ進みたい人のための6か月ダイアリーです。
+
+毎週5行の韓国語日記と、翻訳だけでは伝わらない32の表現を、半年かけて交互に身につけます。学習ページは韓国語がメイン、日本語は意味。開くたびに韓国語が目に入ります。</p>
+            <ul class="chips chips--soft diary__chips">
+              <li data-i18n="books.advChip1">A5・96ページ</li>
+              <li data-i18n="books.advChip2">1〜6月 万年型</li>
+              <li data-i18n="books.advChip3">QR音声42本＋例文96本</li>
+              <li data-i18n="books.advChip4">カナ・ローマ字なし</li>
+            </ul>
+            <div class="diary__buy">
+              <a class="btn btn--green diary__btn diary__btn--stores" href="https://levelupkwithmiaessem.stores.jp/items/6b1eb96cc323c406afd53ea1" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.advStoresLabel">STORES 特別価格 ／ 日本語版</span>
+                <span class="diary__btn-price" data-i18n="books.advStoresPrice">¥1,200（税込）</span>
+                <span class="diary__btn-sub" data-i18n="books.advStoresSub">日本国内送料無料・クレジットカード／PayPay等対応</span>
+              </a>
+              <!-- 2026-12-14 追加：デジタルPDF版（ダウンロード商品・タップで音声再生） -->
+              <a class="btn diary__btn diary__btn--pdf" href="https://levelupkwithmiaessem.stores.jp/items/6b1fc1ad5a627e2022fbd238" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.advPdfLabel">デジタルPDF版 ／ 日本語版（ダウンロード）</span>
+                <span class="diary__btn-price" data-i18n="books.advPdfPrice">¥980（税込）</span>
+                <span class="diary__btn-sub" data-i18n="books.advPdfSub">12月31日まで・通常 ¥1,200 ／ 97ページ・本編音声42本＋例文96本</span>
+              </a>
+              <a class="btn btn--coral diary__btn" href="https://www.amazon.co.jp/dp/B0HVX5K8FN" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.advBuyJaLabel">日本語版 ／ Amazon.co.jp</span>
+                <span class="diary__btn-price" data-i18n="books.advBuyJaPrice">¥1,485（税込）</span>
+              </a>
+              <a class="btn btn--navy diary__btn" href="https://www.amazon.com/dp/B0HVXF8KXB" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.advBuyEnLabel">英語版 ／ Amazon.com</span>
+                <span class="diary__btn-price" data-i18n="books.advBuyEnPrice">$9.99</span>
+              </a>
+            </div>
+            <p class="diary__stores-notice" data-i18n="books.advStoresNotice">※ 発売記念特別価格（12月31日まで・日本国内限定）／年末のご注文は2027年1月中のお届け予定です。韓国からのご購入希望は levelupk.ssem@gmail.com までお問い合わせください。</p>
+            <p class="diary__note diary__note--pdf" data-i18n="books.advPdfNote">※ デジタルPDF版はダウンロード商品です（紙の本の配送はありません・返品・キャンセル不可）。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むか、印刷してご利用ください。</p>
+            <!-- 2026-12-14 追加：紙の本の購入者向けデジタルPDF ¥300割引（LINEで申請） -->
+            <div class="diary__coupon">
+              <p class="diary__coupon-text" data-i18n="books.advPdfCoupon">※ 紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きの¥680でお求めいただけます（お一人1回限り）。本文73ページと、今日の日付を書いたメモを一緒に撮った写真を公式LINE（@256venqk）へお送りください。割引コードをお伝えします。</p>
+              <a class="diary__coupon-link" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener noreferrer" data-i18n="books.pdfCouponCta">公式LINEで写真を送る</a>
+            </div>
+            <p class="diary__note" data-i18n="books.advBuyNote">※ 英語版は Amazon.co.jp でも ¥1,485（税込）でお求めいただけます。価格は2026年12月時点のものです。最新の価格・在庫は各販売ページでご確認ください。</p>
+          </div>
+        </div>
+
+        <div class="diary__preview">
+          <figure class="diary__shot">
+            <img src="images/diary-adv-month-ja.png?v=20261213a"
+                 data-src-ja="images/diary-adv-month-ja.png?v=20261213a"
+                 data-src-en="images/diary-adv-month-en.png?v=20261213a"
+                 width="720" height="511" loading="lazy" decoding="async"
+                 alt="月間ページと、その月の慣用句のページ"
+                 data-i18n-alt="books.advShotMonthAlt">
+            <figcaption data-i18n="books.advShotMonthCap">月間ページと今月の慣用句</figcaption>
+          </figure>
+          <figure class="diary__shot">
+            <img src="images/diary-adv-week-ja.png?v=20261213a"
+                 data-src-ja="images/diary-adv-week-ja.png?v=20261213a"
+                 data-src-en="images/diary-adv-week-en.png?v=20261213a"
+                 width="720" height="511" loading="lazy" decoding="async"
+                 alt="今週の表現・5行日記・習慣チェックがある週間ページ"
+                 data-i18n-alt="books.advShotWeekAlt">
+            <figcaption data-i18n="books.advShotWeekCap">週間ページと5行日記</figcaption>
+          </figure>
+        </div>
+
+        <div class="diary__block">
+          <h4 class="diary__block-title" data-i18n="books.advStrengthTitle">このダイアリーの強み</h4>
+          <ul class="diary__strengths">
+            <li class="diary__strength">
+              <span class="diary__num" aria-hidden="true">1</span>
+              <div class="diary__s-body-wrap">
+                <p class="diary__s-title" data-i18n="books.advS1Title">「文は作れる」人のための、自然さを加える6か月</p>
+                <p class="diary__s-body" data-i18n="books.advS1Body">文法は一通り終えたのに、どこか教科書っぽい。ドラマの言い回しは分かるのに、自分では使えない。初級編の次の一歩として、教室で見てきた「ここで止まる」をつぶす構成にしました。</p>
+              </div>
+            </li>
+            <li class="diary__strength">
+              <span class="diary__num" aria-hidden="true">2</span>
+              <div class="diary__s-body-wrap">
+                <p class="diary__s-title" data-i18n="books.advS2Title">慣用句とニュアンスを、毎月1つ・毎週1つ（32の表現）</p>
+                <p class="diary__s-body" data-i18n="books.advS2Body">작심삼일、어쩐지、-는 바람에 など、辞書の訳だけでは使いどころが分からない表現を32。1つずつ、意味・由来や語感・例文2つ・なぞり書き・書き込みの質問までを1ページに組んであるので、「知っている」で終わらず「使える」まで進めます。</p>
+              </div>
+            </li>
+            <li class="diary__strength">
+              <span class="diary__num" aria-hidden="true">3</span>
+              <div class="diary__s-body-wrap">
+                <p class="diary__s-title" data-i18n="books.advS3Title">毎週5行の韓国語日記（26週＝130行）</p>
+                <p class="diary__s-body" data-i18n="books.advS3Body">左ページでその週の表現を1つ覚え、右ページで自分のことばに置きかえて5行書きます。日本語は書きません。半年で短いエッセイ1本分の記録が残ります。</p>
+              </div>
+            </li>
+            <li class="diary__strength">
+              <span class="diary__num" aria-hidden="true">4</span>
+              <div class="diary__s-body-wrap">
+                <p class="diary__s-title" data-i18n="books.advS4Title">音声は講師本人の声。カナもローマ字も載せていません</p>
+                <p class="diary__s-body" data-i18n="books.advS4Body">読み方をカナで書くと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音に慣れてしまいます。ページのQRから講師本人の声を聞き、そのまま声に出す形にしました。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="diary__block">
+          <h4 class="diary__block-title" data-i18n="books.advFeatureTitle">半年をつづけるための4つの仕掛け</h4>
+          <div class="diary__features">
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">01</span>
+              <p class="diary__f-title" data-i18n="books.advF1Title">音声42本＋例文96本</p>
+              <p class="diary__f-body" data-i18n="books.advF1Body">月ごとの2人会話6本・毎週のミニエッセイ26本・実践の場面会話6本・付録の読み上げ4本（約19分40秒）。ページの例文とひとことは1文ずつ別クリップにしてあるので、聞きたい1文だけを何度でも聞き返せます。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">02</span>
+              <p class="diary__f-title" data-i18n="books.advF2Title">週の習慣チェックと予定欄</p>
+              <p class="diary__f-body" data-i18n="books.advF2Body">週の右ページに7行の予定欄と、5×7の習慣チェック（QRを聞く／5行書く／新しい単語3つ／表現を1つ使う／10分復習）。忙しい週も戻ってこられます。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">03</span>
+              <p class="diary__f-title" data-i18n="books.advF3Title">実践韓国語 6ページ</p>
+              <p class="diary__f-body" data-i18n="books.advF3Body">病院・薬局／銀行・役所・通信／美容室・不動産・宅配／食堂・カフェ・予約／電話・メール／暮らし・集まりの文化。核心表現5つ・語彙2組・短い会話・書き込み1行で、暮らす人と旅する人の両方に要る言葉を入れました。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">04</span>
+              <p class="diary__f-title" data-i18n="books.advF4Title">巻末付録 40・20・120・4</p>
+              <p class="diary__f-body" data-i18n="books.advF4Body">連結語尾・談話標記40（3ページ）／ニュアンスの違い20組／感情・状態の語彙120（4ページ・意味と例文つき）／レビュー4ページ。月ごとの色帯つきで、閉じたままでも開いた瞬間でも何月かが分かります。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ Diary Vol.1 (new release) ============ -->
       <section class="diary" id="diary-vol1" aria-labelledby="diary-vol1-title">
         <div class="diary__head">
-          <span class="diary__badge" data-i18n="books.dyBadge">新刊 · Amazon販売中</span>
+          <span class="diary__badge" data-i18n="books.dyBadge">Amazon販売中</span>
           <h3 class="diary__title" id="diary-vol1-title" data-i18n="books.dyTitle">韓国語学習ダイアリー Vol.1</h3>
           <p class="diary__sub" data-i18n="books.dySub">매일 조금씩, 한국어가 머무는 하루（毎日少しずつ、韓国語のある暮らし）</p>
         </div>
@@ -239,6 +573,12 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                 <span class="diary__btn-price" data-i18n="books.dyStoresPrice">¥1,200（税込）</span>
                 <span class="diary__btn-sub" data-i18n="books.dyStoresSub">日本国内送料無料・クレジットカード／PayPay等対応</span>
               </a>
+              <!-- 2026-12-14 追加：デジタルPDF版（ダウンロード商品・タップで音声再生） -->
+              <a class="btn diary__btn diary__btn--pdf" href="https://levelupkwithmiaessem.stores.jp/items/6b1fc16cb380b641878ce247" target="_blank" rel="noopener noreferrer">
+                <span class="diary__btn-lang" data-i18n="books.dyPdfLabel">デジタルPDF版 ／ 日本語版（ダウンロード）</span>
+                <span class="diary__btn-price" data-i18n="books.dyPdfPrice">¥980（税込）</span>
+                <span class="diary__btn-sub" data-i18n="books.dyPdfSub">12月31日まで・通常 ¥1,200 ／ 97ページ・タップで音声再生</span>
+              </a>
               <a class="btn btn--coral diary__btn" href="https://www.amazon.co.jp/dp/B0HTZZVTWC" target="_blank" rel="noopener">
                 <span class="diary__btn-lang" data-i18n="books.dyBuyJaLabel">日本語版 ／ Amazon.co.jp</span>
                 <span class="diary__btn-price" data-i18n="books.dyBuyJaPrice">¥1,485（税込）</span>
@@ -249,6 +589,12 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </a>
             </div>
             <p class="diary__stores-notice" data-i18n="books.dyStoresNotice">※ 発売記念特別価格（12月31日まで・日本国内限定）／年末のご注文は2027年1月中のお届け予定です。韓国からのご購入希望は levelupk.ssem@gmail.com までお問い合わせください。</p>
+            <p class="diary__note diary__note--pdf" data-i18n="books.dyPdfNote">※ デジタルPDF版はダウンロード商品です（紙の本の配送はありません・返品・キャンセル不可）。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むか、印刷してご利用ください。</p>
+            <!-- 2026-12-14 追加：紙の本の購入者向けデジタルPDF ¥300割引（LINEで申請） -->
+            <div class="diary__coupon">
+              <p class="diary__coupon-text" data-i18n="books.dyPdfCoupon">※ 紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きの¥680でお求めいただけます（お一人1回限り）。本文73ページと、今日の日付を書いたメモを一緒に撮った写真を公式LINE（@256venqk）へお送りください。割引コードをお伝えします。</p>
+              <a class="diary__coupon-link" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener noreferrer" data-i18n="books.pdfCouponCta">公式LINEで写真を送る</a>
+            </div>
             <p class="diary__note" data-i18n="books.dyBuyNote">※ 価格は2026年12月時点のものです。最新の価格・在庫は各販売ページでご確認ください。</p>
           </div>
         </div>
@@ -288,7 +634,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <span class="diary__num" aria-hidden="true">2</span>
               <div class="diary__s-body-wrap">
                 <p class="diary__s-title" data-i18n="books.dyS2Title">発音の練習をじゃまするカナ表記は思い切って省きました</p>
-                <p class="diary__s-body" data-i18n="books.dyS2Body">読み方をカナやローマ字で書いてしまうと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音が身についてしまいます。この本は、実際の発音のまま練習できるように、ページごとのQRコードから、ネイティブの母娘が2回ずつ読んだ音声（全36本）を聞いて、そのまま口に出します。子どもたちには子どもの声が親しみやすいので、子どもから大人まで幅広く使っていただけるようにしました。</p>
+                <p class="diary__s-body" data-i18n="books.dyS2Body">読み方をカナやローマ字で書いてしまうと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音に慣れてしまいます。この本は、実際の発音のまま練習できるように、ページごとのQRコードから、ネイティブの母娘が2回ずつ読んだ音声（全36本）を聞いて、そのまま口に出します。子どもたちには子どもの声が親しみやすいので、子どもから大人まで幅広く使っていただけるようにしました。</p>
               </div>
             </li>
             <li class="diary__strength">
@@ -301,8 +647,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <li class="diary__strength">
               <span class="diary__num" aria-hidden="true">4</span>
               <div class="diary__s-body-wrap">
-                <p class="diary__s-title" data-i18n="books.dyS4Title">お薬手帳としても使える</p>
-                <p class="diary__s-body" data-i18n="books.dyS4Body">日本語メインのお薬手帳ページを6ページ。基本情報・アレルギー・通院の記録・処方薬・服用チェックに加えて、病院で使う韓国語のひとことも入っています。実際に日本の薬局で使えるページとして作りました。</p>
+                <p class="diary__s-title" data-i18n="books.dyS4Title">健康記録のページも収録</p>
+                <p class="diary__s-body" data-i18n="books.dyS4Body">日本語メインのおくすりメモページを6ページ。基本情報・アレルギー・通院の記録・処方薬・服用チェックに加えて、病院で使う韓国語のひとことも入っています。実際に日本の薬局や病院で、症状や服用中の薬、持病などを参考として見せられるページとして作りました。</p>
               </div>
             </li>
           </ul>
@@ -335,6 +681,163 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </div>
       </section>
 
+      <!-- ============ 幼児 ハングル ことば・ぬりえブック 全25巻（2026-12-14 追加） ============ -->
+      <section class="diary diary--wb" id="wordbook" aria-labelledby="wordbook-title">
+        <div class="diary__head">
+          <span class="diary__badge" data-i18n="books.wbBadge">Amazon販売中・全25巻</span>
+          <h3 class="diary__title" id="wordbook-title" data-i18n="books.wbTitle">ハングル ことば・ぬりえブック</h3>
+          <p class="diary__sub" data-i18n="books.wbSub">한글 낱말·색칠 그림책 全25巻（4・5歳から）</p>
+        </div>
+
+        <div class="wb__top">
+          <div class="wb__covers">
+            <figure class="wb__cover">
+              <a class="wb__cover-link" href="https://www.amazon.co.jp/dp/B0HT7HYNDV" target="_blank" rel="noopener">
+                <img src="images/wordbook-vol1-ja.jpg?v=20261214a" width="1100" height="800" loading="lazy" decoding="async"
+                     alt="ハングル ことば・ぬりえブック 第1巻 どうぶつ1（日本語版）の表紙" data-i18n-alt="books.wbCover1JaAlt">
+              </a>
+              <figcaption data-i18n="books.wbCover1JaCap">第1巻 どうぶつ1・日本語版</figcaption>
+            </figure>
+            <figure class="wb__cover">
+              <a class="wb__cover-link" href="https://www.amazon.com/dp/B0HT7QCMGZ" target="_blank" rel="noopener">
+                <img src="images/wordbook-vol1-en.jpg?v=20261214a" width="1100" height="800" loading="lazy" decoding="async"
+                     alt="ハングル ことば・ぬりえブック 第1巻 どうぶつ1（英語版）の表紙" data-i18n-alt="books.wbCover1EnAlt">
+              </a>
+              <figcaption data-i18n="books.wbCover1EnCap">第1巻 どうぶつ1・英語版</figcaption>
+            </figure>
+            <figure class="wb__cover">
+              <a class="wb__cover-link" href="https://www.amazon.co.jp/dp/B0HT3WWM89" target="_blank" rel="noopener">
+                <img src="images/wordbook-vol3-ja.jpg?v=20261214a" width="1100" height="800" loading="lazy" decoding="async"
+                     alt="ハングル ことば・ぬりえブック 第3巻 のりもの（日本語版）の表紙" data-i18n-alt="books.wbCover3JaAlt">
+              </a>
+              <figcaption data-i18n="books.wbCover3JaCap">第3巻 のりもの・日本語版</figcaption>
+            </figure>
+            <figure class="wb__cover">
+              <a class="wb__cover-link" href="https://www.amazon.com/dp/B0HT3ZGKF5" target="_blank" rel="noopener">
+                <img src="images/wordbook-vol3-en.jpg?v=20261214a" width="1100" height="800" loading="lazy" decoding="async"
+                     alt="ハングル ことば・ぬりえブック 第3巻 のりもの（英語版）の表紙" data-i18n-alt="books.wbCover3EnAlt">
+              </a>
+              <figcaption data-i18n="books.wbCover3EnCap">第3巻 のりもの・英語版</figcaption>
+            </figure>
+          </div>
+
+          <div class="wb__info">
+            <p class="diary__lead" data-i18n="books.wbLead">4・5歳からはじめる、ハングルことばとぬりえの絵本です。カラーのページでことばを見て、となりのページで同じ絵と大きなハングルをぬって覚えます。1冊15語、シリーズは全25巻・375語。いまは第1巻「どうぶつ1」と第3巻「のりもの」の日本語版・英語版、4種類をAmazonで販売しています。</p>
+            <ul class="chips chips--soft diary__chips">
+              <li data-i18n="books.wbChip1">全25巻</li>
+              <li data-i18n="books.wbChip2">1冊15語・計375語</li>
+              <li data-i18n="books.wbChip3">音声QR（大人＋子どもの声）</li>
+              <li data-i18n="books.wbChip4">ぬりえ付き・36ページ</li>
+            </ul>
+            <div class="diary__buy">
+              <a class="btn btn--coral diary__btn" href="https://www.amazon.co.jp/dp/B0HT7HYNDV" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.wbBuy1Lang">第1巻 どうぶつ1・日本語版</span>
+                <span class="diary__btn-price" data-i18n="books.wbBuy1Price">¥1,100（税込）</span>
+                <span class="diary__btn-sub">Amazon.co.jp</span>
+              </a>
+              <a class="btn btn--coral diary__btn" href="https://www.amazon.co.jp/dp/B0HT3WWM89" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.wbBuy2Lang">第3巻 のりもの・日本語版</span>
+                <span class="diary__btn-price" data-i18n="books.wbBuy2Price">¥1,100（税込）</span>
+                <span class="diary__btn-sub">Amazon.co.jp</span>
+              </a>
+              <a class="btn btn--navy diary__btn" href="https://www.amazon.com/dp/B0HT7QCMGZ" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.wbBuy3Lang">Vol.1 Animals 1・英語版</span>
+                <span class="diary__btn-price" data-i18n="books.wbBuy3Price">$9.99</span>
+                <span class="diary__btn-sub">Amazon.com</span>
+              </a>
+              <a class="btn btn--navy diary__btn" href="https://www.amazon.com/dp/B0HT3ZGKF5" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.wbBuy4Lang">Vol.3 Vehicles・英語版</span>
+                <span class="diary__btn-price" data-i18n="books.wbBuy4Price">$9.99</span>
+                <span class="diary__btn-sub">Amazon.com</span>
+              </a>
+            </div>
+            <p class="diary__note" data-i18n="books.wbBuyNote">※ 価格は2026年12月時点のものです。英語版はAmazon.co.jpでも¥1,100（税込）でお求めいただけます。最新の価格・在庫は各販売ページでご確認ください。</p>
+          </div>
+        </div>
+
+        <figure class="wb__spread">
+          <img src="images/wordbook-spread-ja.jpg?v=20261214a"
+               data-src-ja="images/wordbook-spread-ja.jpg?v=20261214a"
+               data-src-en="images/wordbook-spread-en.jpg?v=20261214a"
+               width="1800" height="650" loading="lazy" decoding="async"
+               alt="カラーのページと、となりのぬりえページ（第3巻 のりもの）"
+               data-i18n-alt="books.wbSpreadAlt">
+          <figcaption data-i18n="books.wbSpreadCap">カラーのページと、となりのぬりえページ（第3巻 のりもの）</figcaption>
+        </figure>
+
+        <div class="wb__video">
+          <h4 class="diary__block-title" data-i18n="books.wbVideoTitle">30秒でみる、あそびかた</h4>
+          <div class="wb__video-frame">
+            <iframe data-video-ja="Y1ZMe4gEdCQ" data-video-en="64SdJ48NXe8" data-video-ko="1_D86BCudZ4"
+                    src="https://www.youtube.com/embed/Y1ZMe4gEdCQ?rel=0"
+                    title="Hangul Word &amp; Coloring Book — promo video"
+                    loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p class="wb__video-note" data-i18n="books.wbVideoNote">ことばを見て・聞いて、ぬりえやちぎり絵であそぶところ、ページのQRで音が聞けるところを、30秒の動画にまとめました。</p>
+          <a class="wb__video-link" data-video-ja="Y1ZMe4gEdCQ" data-video-en="64SdJ48NXe8" data-video-ko="1_D86BCudZ4"
+             href="https://youtu.be/Y1ZMe4gEdCQ" target="_blank" rel="noopener" data-i18n="books.wbVideoLink">YouTubeでも見られます（@levelupkssem）</a>
+        </div>
+
+        <div class="diary__block">
+          <h4 class="diary__block-title" data-i18n="books.wbFeatureTitle">この絵本の4つの工夫</h4>
+          <div class="diary__features">
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">01</span>
+              <p class="diary__f-title" data-i18n="books.wbF1Title">おとな1回・こども1回、2回のよみあげ</p>
+              <p class="diary__f-body" data-i18n="books.wbF1Body">ページのQRから、ネイティブのおとなの声と、こどもの声（スビン）で1回ずつ、あわせて2回聞けます。こどもはこどもの声をまねしやすいので、はじめてのことばにも親しみやすくなります。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">02</span>
+              <p class="diary__f-title" data-i18n="books.wbF2Title">カラーのページと、あそんで学ぶページ</p>
+              <p class="diary__f-body" data-i18n="books.wbF2Body">左のページはカラーの絵と大きなハングル、右のページは同じ絵のぬりえと大きなハングル。ぬりえやちぎり絵など自由に活用しながら、あそびを通してハングルの形に親しめます。見て・聞いて・あそびながら、1冊で15語を身につけます。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">03</span>
+              <p class="diary__f-title" data-i18n="books.wbF3Title">カナのよみかたは載せていません</p>
+              <p class="diary__f-body" data-i18n="books.wbF3Body">よみかたをカナやローマ字で書くと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音になじんでしまいます。ページのQRから本物の音を聞いて、そのまままねる形にしました。QRでは、ことばに合う実物の写真も見られます。</p>
+            </article>
+            <article class="diary__feature">
+              <span class="diary__f-no" aria-hidden="true">04</span>
+              <p class="diary__f-title" data-i18n="books.wbF4Title">全25巻・375語のシリーズ</p>
+              <p class="diary__f-body" data-i18n="books.wbF4Body">どうぶつ、のりもの、くだもの、いろ、からだ、かんこくりょうり、きょうりゅう、うちゅう、かぞくまで、全25巻。すきな巻からはじめられ、シリーズでことばをふやしていけます。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="diary__block">
+          <h4 class="diary__block-title" data-i18n="books.wbSeriesTitle">シリーズ全25巻</h4>
+          <ul class="wb__vols">
+            <li class="is-live"><span class="wb__vol-no">1</span><span data-i18n="books.wbV01">どうぶつ 1</span><span class="wb__vol-live" data-i18n="books.wbLive">販売中</span></li>
+            <li><span class="wb__vol-no">2</span><span data-i18n="books.wbV02">しょくぶつ・しき</span></li>
+            <li class="is-live"><span class="wb__vol-no">3</span><span data-i18n="books.wbV03">のりもの</span><span class="wb__vol-live" data-i18n="books.wbLive">販売中</span></li>
+            <li><span class="wb__vol-no">4</span><span data-i18n="books.wbV04">くだもの</span></li>
+            <li><span class="wb__vol-no">5</span><span data-i18n="books.wbV05">いろ</span></li>
+            <li><span class="wb__vol-no">6</span><span data-i18n="books.wbV06">からだ</span></li>
+            <li><span class="wb__vol-no">7</span><span data-i18n="books.wbV07">そら・じめん・うみ</span></li>
+            <li><span class="wb__vol-no">8</span><span data-i18n="books.wbV08">むし</span></li>
+            <li><span class="wb__vol-no">9</span><span data-i18n="books.wbV09">すうじ</span></li>
+            <li><span class="wb__vol-no">10</span><span data-i18n="books.wbV10">どうぶつ 2</span></li>
+            <li><span class="wb__vol-no">11</span><span data-i18n="books.wbV11">かんこくりょうり</span></li>
+            <li><span class="wb__vol-no">12</span><span data-i18n="books.wbV12">キッチンウェア</span></li>
+            <li><span class="wb__vol-no">13</span><span data-i18n="books.wbV13">ふく・かばん・くつ</span></li>
+            <li><span class="wb__vol-no">14</span><span data-i18n="books.wbV14">スポーツ</span></li>
+            <li><span class="wb__vol-no">15</span><span data-i18n="books.wbV15">がっき</span></li>
+            <li><span class="wb__vol-no">16</span><span data-i18n="books.wbV16">きょうりゅう</span></li>
+            <li><span class="wb__vol-no">17</span><span data-i18n="books.wbV17">うちゅう</span></li>
+            <li><span class="wb__vol-no">18</span><span data-i18n="books.wbV18">かぐ</span></li>
+            <li><span class="wb__vol-no">19</span><span data-i18n="books.wbV19">でんきせいひん</span></li>
+            <li><span class="wb__vol-no">20</span><span data-i18n="books.wbV20">びょういん・やっきょく</span></li>
+            <li><span class="wb__vol-no">21</span><span data-i18n="books.wbV21">しょくぎょう</span></li>
+            <li><span class="wb__vol-no">22</span><span data-i18n="books.wbV22">やさい</span></li>
+            <li><span class="wb__vol-no">23</span><span data-i18n="books.wbV23">ようちえん・ぶんぐ</span></li>
+            <li><span class="wb__vol-no">24</span><span data-i18n="books.wbV24">おもちゃ・ゆうぐ</span></li>
+            <li><span class="wb__vol-no">25</span><span data-i18n="books.wbV25">かぞく</span></li>
+          </ul>
+          <p class="diary__note" data-i18n="books.wbSeriesNote">※ 販売中は、第1巻「どうぶつ1」と第3巻「のりもの」の日本語版・英語版4種類です（上のボタンから）。ほかの巻は順次販売を広げていきます。</p>
+        </div>
+      </section>
+
       <div class="detail detail--tight">
         <div class="feature-grid">
           <article class="fcard">
@@ -350,15 +853,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </ul>
             <div class="fcard__actions">
               <a class="btn btn--coral" href="https://www.amazon.com/author/levelupk" target="_blank" rel="noopener"><span data-i18n="books.amazonAuthorCta">Amazon 著者ページを見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V7.5A1.5 1.5 0 015 6h4.5"/></svg></a>
-            </div>
-            <div class="amz">
-              <p class="amz__title" data-i18n="books.amzTitle">販売中のワークブック</p>
-              <ul class="amz__list">
-                <li><a class="amz__link" href="https://www.amazon.co.jp/dp/B0HT7HYNDV" target="_blank" rel="noopener"><span data-i18n="books.amz1Ja">第1巻 どうぶつ1（日本語版）</span></a></li>
-                <li><a class="amz__link" href="https://www.amazon.co.jp/dp/B0HT7QCMGZ" target="_blank" rel="noopener"><span data-i18n="books.amz1En">第1巻 どうぶつ1（英語版）</span></a></li>
-                <li><a class="amz__link" href="https://www.amazon.co.jp/dp/B0HT3WWM89" target="_blank" rel="noopener"><span data-i18n="books.amz3Ja">第3巻 のりもの（日本語版）</span></a></li>
-                <li><a class="amz__link" href="https://www.amazon.co.jp/dp/B0HT3ZGKF5" target="_blank" rel="noopener"><span data-i18n="books.amz3En">第3巻 のりもの（英語版）</span></a></li>
-              </ul>
             </div>
           </article>
 
@@ -391,7 +885,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="pay-head">
             <p class="pay-head__kicker" data-i18n="pay.kicker">お支払い</p>
             <h3 id="pay-title" data-i18n="pay.title">お支払い方法</h3>
-            <p data-i18n="pay.lead">オンラインレッスン・動画講座（録画セット）のお支払いに限り、ご利用いただけます。対面レッスンは原則、現金でのお支払いとなります。</p>
+            <p data-i18n="pay.lead">対面レッスンは原則、現金でのお支払いです。オンラインレッスン・動画講座（録画セット）の料金は、お申し込み後にメールまたはLINEでご案内します。教材・旅行スタジオなどSTORESの商品は、STORESの商品ページでクレジットカード・PayPayをお使いいただけます。</p>
           </div>
           <div class="pay-grid">
             <article class="pay-card">
@@ -400,21 +894,12 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                   <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>
                 </span>
                 <div>
-                  <h4 data-i18n="pay.onlineTitle">オンライン決済</h4>
+                  <h4 data-i18n="pay.onlineTitle">オンライン決済（準備中）</h4>
                   <p class="pay-tags"><span>PayPay</span><span data-i18n="pay.cardTag">クレジットカード</span></p>
                 </div>
               </div>
-              <p data-i18n="pay.onlineText">オンラインレッスンと動画のご購入は、スマートフォンからその場でお支払いいただけます。</p>
-              <div class="pay-online">
-                <div class="pay-qr" data-qr-box>
-                  <span class="pay-qr__mark" aria-hidden="true">QR</span>
-                  <span class="pay-qr__text" data-i18n="pay.qrShort">準備中</span>
-                </div>
-                <div class="pay-online__cta">
-                  <a class="btn btn--coral" id="checkout-link" href="#"><span data-i18n="pay.checkout">決済ページへ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-                  <p class="small" data-i18n="pay.checkoutNote">※ 決済リンクは準備中です。お急ぎの場合はメールでご連絡ください。</p>
-                </div>
-              </div>
+              <p data-i18n="pay.onlineText">オンラインレッスン・動画講座の料金は、お申し込み後にメールまたはLINEでご案内します。レッスン料のクレジットカード・PayPayでのお支払いは準備中です。</p>
+              <a class="btn btn--coral" href="mailto:levelupk.ssem@gmail.com?subject=Level%20Up%20K%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AE%E3%81%94%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF"><span data-i18n="pay.applyMail">メールで申し込む</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
             </article>
 
             <article class="pay-card">
@@ -485,6 +970,71 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </section>
 
         <p class="privacy"><span class="privacy__lock"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/></svg></span> <span data-i18n="audio.privacy">このページでは、氏名・メールアドレスなどの個人情報を入力・収集しません。</span></p>
+
+        <div class="ahelp__actions">
+          <a class="ahelp__btn" href="#audio-help"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 114.3 1.8c-.8.8-1.9 1.2-1.9 2.4M12 16.8h.01"/></svg><span data-i18n="audioHelp.audioLink">音声が鳴らないときは、こちら（ヘルプ）</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Audio help（2026-12-14 追加） ============ -->
+  <section class="view" id="audio-help" data-view="audio-help">
+    <div class="wrap">
+      <header class="dhero dhero--coral dhero--compact">
+        <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
+        <div class="dhero__content">
+          <span class="dhero__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+          </span>
+          <div class="dhero__text">
+            <p class="dhero__kicker" data-i18n="audioHelp.kicker">音声のヘルプ</p>
+            <h2 class="dhero__title" tabindex="-1" data-i18n="audioHelp.title">音声が鳴らないとき</h2>
+            <p class="dhero__lead" data-i18n="audioHelp.lead">教材のQRコードから開いた音声が鳴らないときは、次の3つを順に確かめてください。それでも直らないときは、いちばん下の窓口へご連絡ください。</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="detail detail--tight detail--narrow">
+        <section class="ahelp ahelp--page" aria-labelledby="ahelp-check-title">
+          <h3 class="ahelp__title" id="ahelp-check-title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5L9.5 17 4 11.5"/></svg>
+            <span data-i18n="audioHelp.checkTitle">まず、この3つを確かめてください</span>
+          </h3>
+          <ol class="ahelp__steps">
+            <li data-i18n="audioHelp.step1">アプリ（LINE・Instagramなど）の中のブラウザではなく、Safari（iPhone・iPad）やChrome（Android・パソコン）など、端末の標準ブラウザで開き直してください。</li>
+            <li data-i18n="audioHelp.step2">iPhoneは、側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。</li>
+            <li data-i18n="audioHelp.step3">Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。</li>
+          </ol>
+          <p class="ahelp__note">
+            <strong data-i18n="audioHelp.noteTitle">「音声準備中」と表示されるとき</strong>
+            <span data-i18n="audioHelp.note">録音がまだ入っていないページです。順次アップロードしていますので、しばらくしてからもう一度お試しください。すでに公開している教材の音声が鳴らないときは、お手数ですがご連絡ください。</span>
+          </p>
+        </section>
+
+        <section class="ahelp ahelp--page" aria-labelledby="ahelp-contact-title">
+          <h3 class="ahelp__title" id="ahelp-contact-title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"/></svg>
+            <span data-i18n="audioHelp.contactTitle">お問い合わせ窓口</span>
+          </h3>
+          <p class="ahelp__hint" data-i18n="audioHelp.contactLead">どちらでも構いません。お使いの国・地域に合うほうへお送りください。</p>
+          <div class="ahelp-links">
+            <a class="ahelp-link ahelp-link--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
+              <span class="ahelp-link__label" data-i18n="audioHelp.lineLabel">公式LINE（日本・韓国）</span>
+              <span class="ahelp-link__value">@256venqk</span>
+              <span class="ahelp-link__note" data-i18n="audioHelp.lineNote">日本・韓国のお客様は、LINEがいちばん早く届きます。</span>
+            </a>
+            <a class="ahelp-link" href="mailto:levelupk.ssem@gmail.com">
+              <span class="ahelp-link__label" data-i18n="audioHelp.emailLabel">メール（LINEをお使いでない国・地域の方）</span>
+              <span class="ahelp-link__value">levelupk.ssem@gmail.com</span>
+              <span class="ahelp-link__note" data-i18n="audioHelp.emailNote">アメリカなど、LINEをお使いでない国・地域の方はメールでお送りください。教材名（ダイアリー Vol.1・ことばカード・聖句など）と、ページ番号または単語を添えてください。</span>
+            </a>
+          </div>
+          <div class="ahelp__actions">
+            <a class="ahelp__btn ahelp__btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="audioHelp.lineCta">LINEで相談する</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <a class="ahelp__btn" href="#audio"><span data-i18n="audio.title">教材・書籍 音声ポータル</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -502,11 +1052,11 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <p class="dhero__kicker" data-i18n="sebome.kicker">教室</p>
             <h2 class="dhero__title" tabindex="-1" data-i18n="sebome.title">セボメ韓国語教室</h2>
             <p class="dhero__sub" data-i18n="sebome.sub">새봄에 한국어 교실 ／ Sebome Korean Class</p>
-            <p class="dhero__lead" data-i18n="sebome.lead">2027年4月、福島県郡山市に開きます。月3回・1クラス5〜6名の少人数制です。</p>
+            <p class="dhero__lead" data-i18n="sebome.lead">2027年4月、福島県郡山市に開きます。月3回・1クラス3〜6名の少人数制です。</p>
             <ul class="dhero__chips">
               <li data-i18n="sebome.chip1">2027.4 開講</li>
               <li data-i18n="sebome.chip2">月3回</li>
-              <li data-i18n="sebome.chip3">1クラス5〜6名</li>
+              <li data-i18n="sebome.chip3">1クラス3〜6名</li>
               <li data-i18n="sebome.chip4">郡山市</li>
             </ul>
           </div>
@@ -536,7 +1086,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="fact-grid">
           <div class="fact"><span class="fact__label" data-i18n="sebome.i1Label">開講</span><strong class="fact__value" data-i18n="sebome.i1Value">2027年4月</strong></div>
           <div class="fact"><span class="fact__label" data-i18n="sebome.i3Label">回数</span><strong class="fact__value" data-i18n="sebome.i3Value">月3回</strong></div>
-          <div class="fact"><span class="fact__label" data-i18n="sebome.i4Label">定員</span><strong class="fact__value" data-i18n="sebome.i4Value">1クラス5〜6名</strong></div>
+          <div class="fact"><span class="fact__label" data-i18n="sebome.i4Label">定員</span><strong class="fact__value" data-i18n="sebome.i4Value">1クラス3〜6名</strong></div>
           <div class="fact"><span class="fact__label" data-i18n="sebome.i5Label">対象</span><strong class="fact__value" data-i18n="sebome.i5Value">幼児クラス・小学校下学年・小学校上学年／中高生クラス／大人</strong></div>
         </div>
 
@@ -578,7 +1128,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="class-card class-card--kids">
               <span class="class-card__dot" aria-hidden="true"></span>
               <h4 data-i18n="sebome.c1Name">アイジョア キッズクラス</h4>
-              <p class="class-card__kr" data-i18n="sebome.c1Kr">아이좋아 키즈 클래스</p>
+              <p class="class-card__kr notranslate" translate="no" lang="ko" data-i18n="sebome.c1Kr">아이좋아 키즈 클래스</p>
               <p class="class-card__target" data-i18n="sebome.c1Target">幼児クラス・小学校下学年・小学校上学年</p>
               <p data-i18n="sebome.c1Text">歌や絵本、からだを動かす遊びを交えながら、ハングルの文字と音に親しみます。</p>
               <p class="class-card__support" data-i18n="sebome.c1Support">歌やダンス・ゲームは、日韓バイリンガルの中学生アシスタントもサポートします。</p>
@@ -586,14 +1136,14 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="class-card class-card--junior">
               <span class="class-card__dot" aria-hidden="true"></span>
               <h4 data-i18n="sebome.c2Name">キウミ ジュニアクラス</h4>
-              <p class="class-card__kr" data-i18n="sebome.c2Kr">키우미 주니어 클래스</p>
+              <p class="class-card__kr notranslate" translate="no" lang="ko" data-i18n="sebome.c2Kr">키우미 주니어 클래스</p>
               <p class="class-card__target" data-i18n="sebome.c2Target">中高生クラス</p>
               <p data-i18n="sebome.c2Text">学校や将来につながる力を、文法と会話の両方から育てます。</p>
             </div>
           </div>
 
           <div class="adult-note-row">
-            <p class="adult-note" data-i18n="sebome.adultNote">※ 大人の方は、ご相談のうえ曜日と時間を決定します。大人のオンラインレッスンは別にご用意しています。</p>
+            <p class="adult-note" data-i18n="sebome.adultNote">※ 幼児・小学生・中高生クラスを優先して募集しています。大人の対面クラスは、土曜日の教会の予定がすでにいっぱいで新しくクラスを増やすことがむずかしいため、ご希望の方には個別にご相談のうえ、いま担当しているほかのクラスとの時間を調整してご案内します。オンラインクラスはオンライン専任のドン先生が担当します。</p>
             <a class="btn btn--soft" href="#sebome-fees"><span data-i18n="sebome.feeBtnInline">受講料のご案内</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </div>
 
@@ -601,7 +1151,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="fee-cta__text">
               <p class="fee-cta__kicker" data-i18n="sebome.feeKicker">受講料</p>
               <h4 data-i18n="sebome.feeTitle">クラス別の受講料をご案内しています</h4>
-              <p data-i18n="sebome.feeText">月謝制（月3回・税込）。4つのクラスの月謝、割引制度、2人ペアレッスン、1:1個人レッスンをまとめてご覧いただけます。大人の方は個別相談のうえでご案内します。</p>
+              <p data-i18n="sebome.feeText">月謝制（月3回・税込）。幼児・小学生・中高生の4クラスと大人の対面クラスの月謝、割引制度、2人ペアレッスン、1:1 個人レッスンをまとめてご覧いただけます。金額は1人あたりの月額で、1回あたりの目安も添えています。大人の対面クラスは個別相談のうえでご案内します。</p>
             </div>
             <a class="btn btn--green" href="#sebome-fees"><span data-i18n="sebome.feeCta">受講料のご案内へ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -609,15 +1159,37 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <p class="small" data-i18n="sebome.note">時間割や体験レッスンなどの詳細は、LINE公式アカウントまたはメールでお問い合わせください。</p>
         </article>
 
+        <article class="panel recruit-panel" aria-labelledby="recruit-title">
+          <h3 id="recruit-title" data-i18n="sebome.recruitTitle">募集について</h3>
+          <ul class="recruit-list">
+            <li class="recruit-item">
+              <span class="recruit-item__no" aria-hidden="true">1</span>
+              <div>
+                <p class="recruit-item__title" data-i18n="sebome.recruit1Title">幼児・小学生・中高生クラスを優先して募集します</p>
+                <p class="recruit-item__text" data-i18n="sebome.recruit1Text">2027年4月の開講に向けて、アイジョア キッズクラス（幼児・小学生）とキウミ ジュニアクラス（中高生）を先に募集します。</p>
+              </div>
+            </li>
+            <li class="recruit-item">
+              <span class="recruit-item__no" aria-hidden="true">2</span>
+              <div>
+                <p class="recruit-item__title" data-i18n="sebome.recruit2Title">大人の対面クラスは個別相談</p>
+                <p class="recruit-item__text" data-i18n="sebome.recruit2Text">土曜日の教会の予定がすでにいっぱいで、対面クラスを新しく増やすことがむずかしいため、大人の対面クラスはご希望の方と個別に相談しています。いま担当しているほかのクラスとの時間を調整しながら、曜日と時間を決めてご案内します。</p>
+              </div>
+            </li>
+          </ul>
+          <p class="recruit-online" data-i18n="sebome.recruit3Text">オンラインクラスは、オンライン専任のドン先生（イ・ドンソク）が担当します。</p>
+        </article>
+
         <article class="line-card">
           <div class="line-card__body">
             <h3 data-i18n="sebome.lineTitle">LINE公式アカウント</h3>
             <p data-i18n="sebome.lineText">友だち追加して、体験レッスンや教室のことをお気軽にご質問ください。</p>
             <p class="line-card__id" data-i18n="sebome.lineId">@155sxowo</p>
+            <p class="line-card__guide" data-i18n="common.lineGuide">教室・体験のご相談：@155sxowo ／ 教材・オンラインのお問合せ：@256venqk</p>
             <a class="btn btn--line" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="sebome.lineCta">LINEで友だち追加</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </div>
           <a class="line-card__qr" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener">
-            <img src="assets/line-qr.png" alt="LINE公式アカウント @155sxowo のQRコード" width="360" height="360" loading="lazy">
+            <img src="assets/line-qr.png" alt="LINE公式アカウント @155sxowo のQRコード" data-i18n-alt="common.qrClassAlt" width="360" height="360" loading="lazy">
           </a>
         </article>
       </div>
@@ -637,7 +1209,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <p class="dhero__kicker" data-i18n="fees.kicker">受講料</p>
             <h2 class="dhero__title" tabindex="-1" data-i18n="fees.title">受講料のご案内</h2>
             <p class="dhero__sub" data-i18n="fees.sub">새봄에 한국어 교실 ／ 月謝制・月3回</p>
-            <p class="dhero__lead" data-i18n="fees.lead">4つのクラスの月謝、割引制度、2人ペアレッスンの料金をまとめました。表示はすべてお一人様あたりの月額（月3回・税込）です。</p>
+            <p class="dhero__lead" data-i18n="fees.lead">幼児・小学生・中高生の4クラスと大人の対面クラスの月謝、割引制度、2人ペア・1:1 個人レッスンの料金をまとめました。表示はすべてお一人様あたりの月額（月3回・税込）で、1回あたりの目安も添えています。</p>
             <ul class="dhero__chips">
               <li data-i18n="fees.chip1">月謝制・月3回</li>
               <li data-i18n="fees.chip2">最大 −3,500円割引</li>
@@ -692,7 +1264,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="price-head">
             <p class="price-head__kicker" data-i18n="fees.tableKicker">クラス別</p>
             <h3 id="fee-title" data-i18n="fees.tableTitle">クラス別 受講料</h3>
-            <p data-i18n="fees.tableLead">すべて税込・お一人様あたりの月額（月3回）です。</p>
+            <p data-i18n="fees.tableLead">すべて税込・お一人様あたりの月額（月3回）です。金額の下の「1回あたり」は、月謝を3回で割った目安です。</p>
           </div>
 
           <div class="fee-table-wrap">
@@ -715,57 +1287,71 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                 <tr>
                   <th scope="col" data-i18n="fees.thClass">クラス</th>
                   <th scope="col" data-i18n="fees.thTime">時間</th>
-                  <th scope="col" class="fee-grp__col fee-grp__col--start" data-i18n="fees.thPrice">通常月謝</th>
+                  <th scope="col" class="fee-grp__col fee-grp__col--start" data-i18n="fees.thPrice">通常月謝（月3回）</th>
                   <th scope="col" class="fee-grp__col fee-grp__col--end" data-i18n="fees.thOff">割引後（最大）</th>
-                  <th scope="col"><span data-i18n="fees.thPair">2人ペア</span><span data-i18n="fees.thPairUnit">1人あたり月額</span></th>
+                  <th scope="col"><span data-i18n="fees.thPair">2人ペア</span><span data-i18n="fees.thPairUnit">1人あたり月額（月3回）</span></th>
                   <th scope="col"><span data-i18n="fees.thOne">1:1個人</span><span data-i18n="fees.thOneUnit">月額・月3回</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c1Name">幼児クラス</span><span class="fee-table__kr" data-i18n="fees.c1Kr">유아반</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c1Name">幼児クラス</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c1Kr">유아반</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c1Time">30分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c1Off">1,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c1Pair">6,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c1One">8,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝（月3回）</span><span class="fee-table__amount"><span class="fee-table__price" data-i18n="fees.c1Price">4,500円</span><span class="fee-table__per" data-i18n="fees.c1Per">1回あたり約1,500円</span></span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--off" data-i18n="fees.c1Off">1,000円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c1Pair">6,000円</span><span class="fee-table__per" data-i18n="fees.c1PairPer">1回あたり約2,000円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--one" data-i18n="fees.c1One">8,000円</span><span class="fee-table__per" data-i18n="fees.c1OnePer">1回あたり約2,667円</span></span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" data-i18n="fees.c2Kr">초등 저학년</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c2Name">小学校下学年</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c2Kr">초등 저학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c2Time">45分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c2Off">2,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c2Pair">7,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c2One">10,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝（月3回）</span><span class="fee-table__amount"><span class="fee-table__price" data-i18n="fees.c2Price">5,500円</span><span class="fee-table__per" data-i18n="fees.c2Per">1回あたり約1,833円</span></span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--off" data-i18n="fees.c2Off">2,000円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c2Pair">7,000円</span><span class="fee-table__per" data-i18n="fees.c2PairPer">1回あたり約2,333円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--one" data-i18n="fees.c2One">10,000円</span><span class="fee-table__per" data-i18n="fees.c2OnePer">1回あたり約3,333円</span></span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" data-i18n="fees.c3Kr">초등 고학년</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c3Name">小学校上学年</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c3Kr">초등 고학년</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c3Time">50分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c3Off">2,500円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c3Pair">8,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c3One">11,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝（月3回）</span><span class="fee-table__amount"><span class="fee-table__price" data-i18n="fees.c3Price">6,000円</span><span class="fee-table__per" data-i18n="fees.c3Per">1回あたり約2,000円</span></span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--off" data-i18n="fees.c3Off">2,500円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c3Pair">8,000円</span><span class="fee-table__per" data-i18n="fees.c3PairPer">1回あたり約2,667円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--one" data-i18n="fees.c3One">11,000円</span><span class="fee-table__per" data-i18n="fees.c3OnePer">1回あたり約3,667円</span></span></td>
                 </tr>
                 <tr>
-                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c4Name">中高生クラス（キウミ）</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c4Kr">중고등부（키우미）</span></th>
                   <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c4Time">60分</span></td>
                   <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝</span><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span></td>
-                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__price fee-table__price--off" data-i18n="fees.c4Off">3,500円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c4Pair">9,000円</span></td>
-                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__price fee-table__price--one" data-i18n="fees.c4One">12,000円</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝（月3回）</span><span class="fee-table__amount"><span class="fee-table__price" data-i18n="fees.c4Price">7,000円</span><span class="fee-table__per" data-i18n="fees.c4Per">1回あたり約2,333円</span></span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--off" data-i18n="fees.c4Off">3,500円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c4Pair">9,000円</span><span class="fee-table__per" data-i18n="fees.c4PairPer">1回あたり約3,000円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--one" data-i18n="fees.c4One">12,000円</span><span class="fee-table__per" data-i18n="fees.c4OnePer">1回あたり約4,000円</span></span></td>
+                </tr>
+                <tr class="fee-row--adult">
+                  <th scope="row"><span class="fee-table__name" data-i18n="fees.c5Name">大人（対面）</span><span class="fee-table__kr" lang="ko" data-i18n="fees.c5Kr">성인(대면)</span><span class="fee-table__badge" data-i18n="fees.c5Badge">個別相談</span></th>
+                  <td><span class="fee-table__label" data-i18n="fees.thTime">時間</span><span class="fee-table__time" data-i18n="fees.c5Time">75分</span></td>
+                  <td class="fee-grp__card"><span data-i18n="fees.groupSpan">3〜6名グループ</span></td>
+                  <td class="fee-grp__cell fee-grp__cell--start"><span class="fee-table__label" data-i18n="fees.thPrice">通常月謝（月3回）</span><span class="fee-table__amount"><span class="fee-table__price" data-i18n="fees.c5Price">8,000円</span><span class="fee-table__per" data-i18n="fees.c5Per">1回あたり約2,667円</span></span></td>
+                  <td class="fee-grp__cell fee-grp__cell--end"><span class="fee-table__label" data-i18n="fees.thOff">割引後（最大）</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--off" data-i18n="fees.c5Off">4,500円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thPair">2人ペア</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--pair" data-i18n="fees.c5Pair">10,000円</span><span class="fee-table__per" data-i18n="fees.c5PairPer">1回あたり約3,333円</span></span></td>
+                  <td><span class="fee-table__label" data-i18n="fees.thOne">1:1個人</span><span class="fee-table__amount"><span class="fee-table__price fee-table__price--one" data-i18n="fees.c5One">14,000円</span><span class="fee-table__per" data-i18n="fees.c5OnePer">1回あたり約4,667円</span></span></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <p class="fee-note fee-note--tax" data-i18n="fees.taxNote">※ 表示価格はすべて税込です。</p>
-          <p class="fee-note fee-note--panel" data-i18n="fees.adultNote">※ 大人の方は、ご相談のうえ曜日と時間を決定します。</p>
+          <p class="fee-note fee-note--panel" data-i18n="fees.adultNote">※ 幼児・小学生・中高生クラスを優先して募集しています。大人の対面クラスは、土曜日の教会の予定がすでにいっぱいで新しくクラスを増やすことがむずかしいため、ご希望の方には個別にご相談のうえ、いま担当しているほかのクラスとの時間を調整してご案内します。</p>
           <p class="fee-note" data-i18n="fees.offNote">※「割引後（最大）」は、イベント3つすべてのご参加 −1,500円・教会メンバーのご家族 −1,000円・ご家族同時受講 −1,000円をすべて重ねた金額です。</p>
           <p class="fee-note" data-i18n="fees.example">例）幼児クラス：イベント1つ −500円 → 4,000円 ／ イベント3つすべて −1,500円 → 3,000円 ／ 教会メンバーのご家族・ご家族同時受講も重ねて最大 −3,500円 → 1,000円</p>
+
+          <div class="fee-first">
+            <p class="fee-first__title" data-i18n="fees.firstMonthTitle">初月の費用</p>
+            <p class="fee-first__text" data-i18n="fees.firstMonthText">初月は「月謝＋入会金＋教材費」です。入会金は通常3,000円（税込）で、2027年4・5月ご入学の方は無料。教材費はクラスにより異なり、4・5月ご入学の方は半額になります。教材費の金額は、お問い合わせの際にお伝えします。</p>
+          </div>
 
           <div class="fee-pay">
             <p class="fee-pay__title"><span class="fee-pay__icon" aria-hidden="true">¥</span><span data-i18n="fees.payTitle">お支払い方法</span></p>
@@ -773,7 +1359,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <li><span class="fee-pay__label" data-i18n="fees.payGroupLabel">グループレッスン・2人ペアレッスン</span><span class="fee-pay__value" data-i18n="fees.payGroupValue">3回分の料金を前払い</span></li>
               <li><span class="fee-pay__label" data-i18n="fees.payOneLabel">1:1個人レッスン</span><span class="fee-pay__value" data-i18n="fees.payOneValue">毎回、レッスン開始前にお支払い</span></li>
             </ul>
-            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンのお支払いは、原則として現金でお願いいたします。ホームページのオンライン決済は、オンラインレッスン・動画（録画セット）のご購入に限ります。</p>
+            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンは原則、現金でのお支払いです。オンラインレッスン・動画（録画セット）の料金は、お申し込み後にメールまたはLINEでご案内します。教材・旅行スタジオなどSTORESの商品は、STORESの商品ページでクレジットカード・PayPayでお支払いいただけます。</p>
           </div>
 
         </section>
@@ -826,7 +1412,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </span>
               <h3 data-i18n="fees.oneTitle">大人・1:1 個人レッスン</h3>
             </div>
-            <p data-i18n="fees.oneText">※ 1:1個人レッスンも別に募集することはなく、グループレッスンにお申し込みの方がお一人だけの場合に、上の表の「1:1個人」の料金（お一人あたりの月額・月3回・税込）が適用されます。大人の方、および教室のクラスとは別にご希望いただくオンライン・対面の個人レッスンは、個別にご相談のうえで内容と時間を決め、料金をご案内します（下のボタンから「個人・オンラインの料金」もご覧いただけます）。</p>
+            <p data-i18n="fees.oneText">※ 1:1 個人レッスンも別に募集することはなく、グループレッスンにお申し込みの方がお一人だけの場合に、上の表の「1:1 個人」の料金（お一人あたりの月額・月3回・税込）が適用されます。大人の対面クラスは、幼児・小学生・中高生クラスを優先して募集しているため、ご希望の方には個別にご相談のうえ、いま担当しているほかのクラスとの時間を調整して曜日と時間を決めます。教室のクラスとは別にご希望いただくオンライン・対面の個人レッスンも、内容と時間を相談して決めます（下のボタンから「個人・オンラインの料金」もご覧いただけます）。</p>
             <p class="fee-note fee-note--panel" data-i18n="fees.oneDiscountNote">※ 1:1個人レッスンにも、上記の割引制度が同じように適用されます（最大 −3,500円）。</p>
             <div class="fee-cta-row2">
               <a class="btn btn--navy" href="#online"><span data-i18n="fees.oneCta">個人・オンラインの料金を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -834,6 +1420,33 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </div>
           </article>
         </div>
+
+        <!-- 欠席・振替・ご利用について（2026-12-14：対面・未成年の特性に合わせて作成） -->
+        <section class="qfaq qfaq--green" aria-labelledby="fees-attend-title">
+          <div class="qfaq__head">
+            <span class="qfaq__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M9.2 14.9l2 2 3.8-3.8"/></svg>
+            </span>
+            <div class="qfaq__text">
+              <h3 id="fees-attend-title" data-i18n="fees.attendTitle">欠席・振替・ご利用について</h3>
+              <p data-i18n="fees.attendLead">教室での対面レッスンについて、費用・欠席・振替のことをまとめました。ご不明な点は公式LINEでお尋ねください。</p>
+            </div>
+          </div>
+          <ul class="qfaq__list">
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="fees.aq1">月謝のほかに費用はかかりますか？</span></p>
+              <p class="qfaq__a" data-i18n="fees.aa1">キャンセル料・休会費・冷暖房費などはいただきません。かかるのは月謝と、入会金（通常3,000円・税込／2027年4・5月ご入学の方は無料）、教材費（お一人1冊・4・5月ご入学の方は半額）です。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="fees.aq2">欠席したとき、振替はできますか？</span></p>
+              <p class="qfaq__a" data-i18n="fees.aa2">グループレッスンはほかの生徒さんと一緒に進めるため、個別の振替は行いません。欠席されたときは、その日の進んだ内容と宿題、教材のQR音声での復習をご案内しますので、その回は月3回のうち1回分の受講として数えます。お子さまの肖像権とプライバシーを守るため、授業の録画は行いません。2人ペア・1:1個人レッスンは、レッスン開始の24時間前までにご連絡いただければ日程を調整し、振替を1回行います（振替後の再変更はできません）。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="fees.aq3">遅刻やお休みの連絡、先生の都合で休むときは？</span></p>
+              <p class="qfaq__a" data-i18n="fees.aa3">遅れて始めても終了時刻は変わりません。お子さまの安全のため、遅刻・欠席がわかった時点で保護者の方からご連絡をお願いします。先生や教会の都合でお休みになるときは、必ず振替を行います。</p>
+            </li>
+          </ul>
+        </section>
 
         <div class="cta-row fee-foot">
           <a class="back" href="#sebome"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="fees.back">教室案内へ戻る</span></a>
@@ -856,7 +1469,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <p class="dhero__kicker" data-i18n="adult.kicker">大人クラス</p>
             <h2 class="dhero__title" tabindex="-1" data-i18n="adult.title">大人クラス（教会・オンライン）受講料</h2>
             <p class="dhero__sub" data-i18n="adult.sub">새봄에 한국어 교실 ／ 75分・月3回</p>
-            <p class="dhero__lead" data-i18n="adult.lead">教会での対面クラスとオンラインクラスの受講料です。75分・月3回・税込で、表示はお一人様あたりの月額です。曜日と時間はご相談のうえ決めます。</p>
+            <p class="dhero__lead" data-i18n="adult.lead">大人クラスの受講料です。75分・月3回・税込・1人あたりの月額です。対面は幼児・小学生・中高生クラスを優先して募集し、大人の対面クラスは個別相談で曜日と時間を決めます。オンラインはオンライン専任のドン先生が担当し、教会割引はありません。</p>
             <ul class="dhero__chips">
               <li data-i18n="adult.chip1">75分</li>
               <li data-i18n="adult.chip2">月3回</li>
@@ -917,6 +1530,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </div>
           </div>
 
+          <p class="fee-note fee-note--panel" data-i18n="adult.faceNote">※ 幼児・小学生・中高生クラスを優先して募集しているため、大人の対面クラスはご希望の方と個別にご相談してご案内します。土曜日の教会の予定がすでにいっぱいで、対面クラスを新しく増やすことがむずかしいため、いま担当しているほかのクラスとの時間を調整して曜日と時間を決めます。</p>
           <p class="fee-note fee-note--panel" data-i18n="adult.offNote">※「割引後（最大）」は、割引制度をすべて適用した金額です（最大 −3,500円）。適用条件は下記をご確認ください。</p>
         </section>
 
@@ -925,12 +1539,12 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="price-head">
             <p class="price-head__kicker" data-i18n="adult.onlineKicker">オンライン</p>
             <h3 id="adult-online-title" data-i18n="adult.onlineTitle">オンラインクラス（大人）</h3>
-            <p data-i18n="adult.onlineLead">ビデオ通話（Zoom・LINE）で受ける大人のオンラインクラスです。教会に通わずとも受けられ、内容と先生は対面と同じです。</p>
+            <p data-i18n="adult.onlineLead">ビデオ通話（Zoom・LINE）で受ける大人のオンラインクラスです。オンラインクラスはすべて、オンライン専任のドン先生（イ・ドンソク）が担当します。表示は1人あたりの月額（月3回・税込）で、教会割引はありません。</p>
           </div>
 
           <div class="adult-badges">
-            <span class="adult-badge adult-badge--soft" data-i18n="adult.onlineTag2">対面より月500円お得</span>
-            <span class="adult-badge adult-badge--soft" data-i18n="adult.onlineTag3">75分・月3回・税込</span>
+            <span class="adult-badge adult-badge--soft" data-i18n="adult.onlineTag1">ドン先生が担当</span>
+            <span class="adult-badge adult-badge--soft" data-i18n="adult.onlineTag3">75分・月3回・税込・1人あたり</span>
           </div>
 
           <div class="price-card">
@@ -946,33 +1560,35 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
             <div class="price-rows">
               <div class="price-row">
-                <p class="price-row__name" data-i18n="adult.rowGroup">3〜6名グループ</p>
+                <p class="price-row__name" data-i18n="adult.rowGroup">3〜6名グループ（1人あたり月額）</p>
                 <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="adult.stdLabel">通常</span><span class="price-opt__value" data-i18n="adult.oGroup">7,500円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
-                  <span class="price-opt price-opt--off"><span class="price-opt__label" data-i18n="adult.offLabel">割引後（最大）</span><span class="price-opt__value" data-i18n="adult.oGroupOff">4,000円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
+                  <span class="price-opt price-opt--month price-opt--stack"><span class="price-opt__amount"><span class="price-opt__value" data-i18n="adult.oGroup">4,000円</span><span class="price-opt__per price-opt__per--month" data-i18n="adult.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="adult.oGroupPer">1回あたり約1,333円</span></span>
                 </div>
               </div>
               <div class="price-row">
                 <p class="price-row__name" data-i18n="adult.rowPair">2人ペア（1人あたり月額）</p>
                 <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="adult.stdLabel">通常</span><span class="price-opt__value" data-i18n="adult.oPair">9,500円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
-                  <span class="price-opt price-opt--off"><span class="price-opt__label" data-i18n="adult.offLabel">割引後（最大）</span><span class="price-opt__value" data-i18n="adult.oPairOff">6,000円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
+                  <span class="price-opt price-opt--month price-opt--stack"><span class="price-opt__amount"><span class="price-opt__value" data-i18n="adult.oPair">6,000円</span><span class="price-opt__per price-opt__per--month" data-i18n="adult.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="adult.oPairPer">1回あたり約2,000円</span></span>
                 </div>
               </div>
               <div class="price-row">
-                <p class="price-row__name" data-i18n="adult.rowOne">1:1個人（月額・月3回）</p>
+                <p class="price-row__name" data-i18n="adult.rowOne">1:1 個人（1人あたり月額・月3回）</p>
                 <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="adult.stdLabel">通常</span><span class="price-opt__value" data-i18n="adult.oOne">13,500円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
-                  <span class="price-opt price-opt--off"><span class="price-opt__label" data-i18n="adult.offLabel">割引後（最大）</span><span class="price-opt__value" data-i18n="adult.oOneOff">10,000円</span><span class="price-opt__unit" data-i18n="adult.perMonthUnit">／月</span></span>
+                  <span class="price-opt price-opt--month price-opt--stack"><span class="price-opt__amount"><span class="price-opt__value" data-i18n="adult.oOne">10,000円</span><span class="price-opt__per price-opt__per--month" data-i18n="adult.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="adult.oOnePer">1回あたり約3,333円</span></span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="adult-call">
-            <p class="adult-call__title" data-i18n="adult.onlineCallTitle">対面より月額500円お得</p>
-            <p class="adult-call__text" data-i18n="adult.onlineCallText">オンラインはご自宅から受講でき、教会での対面クラスより各コース月額500円お安くなります。</p>
+          <p class="fee-note fee-note--panel" data-i18n="adult.onlineNote">※ オンラインクラスに教会割引はありません。グループも2人ペアも、表示はすべて1人あたりの月額です。</p>
+          <p class="fee-note" data-i18n="online.minStudentsNote">※ グループレッスンのお申し込みが3名に満たない場合は、2名なら2人ペアの料金、お一人なら1:1個人の料金に切り替えてご案内します。</p>
+
+          <div class="adult-teacher">
+            <span class="adult-teacher__avatar adult-teacher__avatar--photo" aria-hidden="true"><img src="assets/teacher-dong.jpg?v=20261211i" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+            <span class="adult-teacher__text" data-i18n="adult.teacherLine">オンラインクラスの担当：ドン先生（イ・ドンソク・ソウル在住）</span>
+            <a class="adult-teacher__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span></a>
           </div>
+
         </section>
 
         <!-- -------- 割引の条件・教会以外の場所・お支払い -------- -->
@@ -981,7 +1597,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <span class="panel__icon panel__icon--gold" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11.2v5.4M12 7.6h.01"/></svg>
             </span>
-            <h3 id="adult-cond-title" data-i18n="adult.condTitle">割引の適用条件・教会以外の場所・お支払い</h3>
+            <h3 id="adult-cond-title" data-i18n="adult.condTitle">対面レッスンの割引条件・教会以外の場所・お支払い</h3>
           </div>
 
           <p class="fee-panel__lead" data-i18n="adult.condLead">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。クリスチャンでない方もお気軽にご参加ください。</p>
@@ -990,10 +1606,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <article class="adult-cond__item">
               <p class="adult-cond__label" data-i18n="adult.condFaceTitle">対面レッスンの割引</p>
               <p data-i18n="adult.condFaceText">レッスンの場所が教会（郡山グレースガーデンチャペル）の場合に限り、割引制度（最大 −3,500円）が適用されます。</p>
-            </article>
-            <article class="adult-cond__item">
-              <p class="adult-cond__label" data-i18n="adult.condOnlineTitle">オンラインレッスンの割引</p>
-              <p data-i18n="adult.condOnlineText">教会を通じてセボメ韓国語教室のご案内を受けた方に限り、割引制度（最大 −3,500円）が適用されます。</p>
             </article>
             <article class="adult-cond__item adult-cond__item--warn">
               <p class="adult-cond__label" data-i18n="adult.condOutsideTitle">教会以外の場所でのレッスン</p>
@@ -1016,7 +1628,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <li><span class="fee-pay__label" data-i18n="fees.payGroupLabel">グループレッスン・2人ペアレッスン</span><span class="fee-pay__value" data-i18n="fees.payGroupValue">3回分の料金を前払い</span></li>
               <li><span class="fee-pay__label" data-i18n="fees.payOneLabel">1:1個人レッスン</span><span class="fee-pay__value" data-i18n="fees.payOneValue">毎回、レッスン開始前にお支払い</span></li>
             </ul>
-            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンのお支払いは、原則として現金でお願いいたします。ホームページのオンライン決済は、オンラインレッスン・動画（録画セット）のご購入に限ります。</p>
+            <p class="fee-pay__note" data-i18n="fees.payCashNote">※ 対面レッスンは原則、現金でのお支払いです。オンラインレッスン・動画（録画セット）の料金は、お申し込み後にメールまたはLINEでご案内します。教材・旅行スタジオなどSTORESの商品は、STORESの商品ページでクレジットカード・PayPayでお支払いいただけます。</p>
           </div>
 
           <div class="adult-cond__notes">
@@ -1043,8 +1655,9 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </span>
           <div class="dhero__text">
             <p class="dhero__kicker" data-i18n="online.kicker">オンライン</p>
-            <h2 class="dhero__title" tabindex="-1" data-i18n="online.title">オンラインレッスン</h2>
-            <p class="dhero__lead" data-i18n="online.lead">ビデオ通話で、どこからでも。日本時間（JST）を基準に時間を決めます。</p>
+            <h2 class="dhero__title" tabindex="-1" data-i18n="online.title">オンラインクラス</h2>
+            <p class="dhero__sub" data-i18n="online.sub">オンライン専任・ドン先生が担当 ／ 月3回・月謝制</p>
+            <p class="dhero__lead" data-i18n="online.lead">オンラインクラスは、教室と同じ Level Up K の教材と教え方で、オンライン専任のドン先生（イ・ドンソク）が担当します。月3回・税込・1人あたりの月額です。</p>
             <ul class="dhero__chips">
               <li data-i18n="home.card3.tag1">個人</li>
               <li data-i18n="home.card3.tag2">グループ</li>
@@ -1055,7 +1668,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="dhero__actions">
           <a class="btn btn--white" href="mailto:levelupk.ssem@gmail.com?subject=Level%20Up%20K%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><span data-i18n="online.cta">メールで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--kakao ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--kakao ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </header>
 
@@ -1065,120 +1678,85 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <section class="price-section" aria-labelledby="price-title">
           <div class="price-head">
             <p class="price-head__kicker" data-i18n="online.priceKicker">料金</p>
-            <h3 id="price-title" data-i18n="online.priceTitle">レッスン料金</h3>
-            <p data-i18n="online.priceLead">オンライン（Zoom・LINE）も対面も、内容と先生は同じです。表示価格はすべて税込です。</p>
+            <h3 id="price-title" data-i18n="online.priceTitle">オンラインクラス料金</h3>
+            <p data-i18n="online.priceLead">すべて月額（月3回・税込）・1人あたりの料金です。教会割引はなく、どなたも同じ月謝です。金額の下に1回あたりの目安を添えています。</p>
           </div>
 
-          <div class="price-card">
+          <article class="teacher-call">
+            <span class="teacher-call__avatar teacher-call__avatar--photo" aria-hidden="true"><img src="assets/teacher-dong.jpg?v=20261211i" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+            <div class="teacher-call__body">
+              <p class="teacher-call__kicker" data-i18n="online.teacherKicker">オンライン専任講師</p>
+              <p class="teacher-call__name notranslate" translate="no" data-i18n="online.teacherName">ドン先生（イ・ドンソク）</p>
+              <p class="teacher-call__text" data-i18n="online.teacherText">オンラインクラスはすべて、オンライン専任のドン先生（ソウル在住）が担当します。教室と同じ Level Up K の教材と教え方で、月3回進めます。</p>
+              <a class="teacher-call__link" href="#profile-dong"><span data-i18n="online.teacherCta">講師プロフィールを見る</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <div class="price-card price-card--online">
             <div class="price-card__head">
               <span class="price-card__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><path d="M8.5 21h7M12 17.5V21"/></svg>
               </span>
               <div>
-                <h4 data-i18n="online.priceAdultTitle">オンライン（大人・一般）</h4>
-                <p class="price-card__tags"><span data-i18n="online.adultTag1">1:1</span><span data-i18n="online.adultTag2">友達割</span><span data-i18n="online.adultTag3">グループ</span></p>
+                <h4 data-i18n="online.priceCardTitle">月額（月3回・税込・1人あたり）</h4>
+                <p class="price-card__tags"><span data-i18n="online.cardTag1">グループ</span><span data-i18n="online.cardTag2">2人ペア</span><span data-i18n="online.cardTag3">1:1個人</span></p>
               </div>
             </div>
 
             <div class="price-rows">
-              <div class="price-group price-group--per">
-                <p class="price-group__head">
-                  <span class="price-group__badge price-group__badge--per" data-i18n="online.groupPerBadge">1回あたり</span>
-                  <span class="price-group__note" data-i18n="online.groupPerNote">1回ごとのお支払い</span>
-                </p>
-                <div class="price-row">
-                  <p class="price-row__name" data-i18n="online.p1Name">個人レッスン</p>
-                  <div class="price-row__opts">
-                    <span class="price-opt"><span class="price-opt__label" data-i18n="online.p1aLabel">30分</span><span class="price-opt__value" data-i18n="online.p1aPrice">3,000円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span></span>
-                    <span class="price-opt"><span class="price-opt__label" data-i18n="online.p1bLabel">60分</span><span class="price-opt__value" data-i18n="online.p1bPrice">4,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span></span>
-                  </div>
-                </div>
-
-                <div class="price-row">
-                  <p class="price-row__name" data-i18n="online.p2Name">友達割レッスン（60分）</p>
-                  <div class="price-row__opts">
-                    <span class="price-opt"><span class="price-opt__label" data-i18n="online.p2aLabel">3名まで</span><span class="price-opt__value" data-i18n="online.p2aPrice">3,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                    <span class="price-opt"><span class="price-opt__label" data-i18n="online.p2bLabel">4名以上</span><span class="price-opt__value" data-i18n="online.p2bPrice">3,000円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  </div>
-                </div>
-              </div>
-
               <div class="price-group price-group--month">
                 <p class="price-group__head">
-                  <span class="price-group__badge price-group__badge--month" data-i18n="online.groupMonthBadge">月額・月4〜5回</span>
-                  <span class="price-group__note" data-i18n="online.groupMonthNote">月ごとのお支払い（1コマ70分）</span>
+                  <span class="price-group__badge price-group__badge--month" data-i18n="online.monthBadge">月額・月3回・1人あたり</span>
+                  <span class="price-group__note" data-i18n="online.monthNote">毎月3回・税込・1人あたりの月謝です</span>
                 </p>
                 <div class="price-row">
-                  <p class="price-row__name" data-i18n="online.p3Name">5名以上グループレッスン</p>
+                  <p class="price-row__name" data-i18n="online.adultName">大人（75分）</p>
                   <div class="price-row__opts">
-                    <span class="price-opt price-opt--month"><span class="price-opt__label" data-i18n="online.p3aLabel">月4回</span><span class="price-opt__value" data-i18n="online.p3aPrice">12,000円</span><span class="price-opt__per price-opt__per--month" data-i18n="online.perMonthUnit">／月</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                    <span class="price-opt price-opt--month"><span class="price-opt__label" data-i18n="online.p3bLabel">月5回</span><span class="price-opt__value" data-i18n="online.p3bPrice">15,000円</span><span class="price-opt__per price-opt__per--month" data-i18n="online.perMonthUnit">／月</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.grpLabel">3〜6名グループ・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.adultG">4,000円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.adultGPer">1回あたり約1,333円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.pairLabel">2人ペア・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.adultP">6,000円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.adultPPer">1回あたり約2,000円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.oneLabel">1:1個人・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.adultO">10,000円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.adultOPer">1回あたり約3,333円</span></span>
                   </div>
-                  <p class="price-row__note" data-i18n="online.p3Note">回数は月によって4回・5回と変わります。</p>
+                </div>
+                <div class="price-row">
+                  <p class="price-row__name" data-i18n="online.jrName">中高生（60分）</p>
+                  <div class="price-row__opts">
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.grpLabel">3〜6名グループ・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.jrG">3,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.jrGPer">1回あたり約1,167円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.pairLabel">2人ペア・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.jrP">5,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.jrPPer">1回あたり約1,833円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.oneLabel">1:1個人・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.jrO">8,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.jrOPer">1回あたり約2,833円</span></span>
+                  </div>
+                </div>
+                <div class="price-row">
+                  <p class="price-row__name" data-i18n="online.euName">小学校上学年（50分）</p>
+                  <div class="price-row__opts">
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.grpLabel">3〜6名グループ・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.euG">2,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.euGPer">1回あたり約833円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.pairLabel">2人ペア・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.euP">4,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.euPPer">1回あたり約1,500円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.oneLabel">1:1個人・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.euO">7,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.euOPer">1回あたり約2,500円</span></span>
+                  </div>
+                </div>
+                <div class="price-row">
+                  <p class="price-row__name" data-i18n="online.elName">小学校下学年（45分）</p>
+                  <div class="price-row__opts">
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.grpLabel">3〜6名グループ・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.elG">2,000円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.elGPer">1回あたり約667円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.pairLabel">2人ペア・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.elP">3,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.elPPer">1回あたり約1,167円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.oneLabel">1:1個人・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.elO">6,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.elOPer">1回あたり約2,167円</span></span>
+                  </div>
+                </div>
+                <div class="price-row">
+                  <p class="price-row__name" data-i18n="online.kidName">幼児（30分）</p>
+                  <div class="price-row__opts">
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.grpLabel">3〜6名グループ・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.kidG">1,000円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.kidGPer">1回あたり約333円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.pairLabel">2人ペア・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.kidP">2,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.kidPPer">1回あたり約833円</span></span>
+                    <span class="price-opt price-opt--stack"><span class="price-opt__label" data-i18n="online.oneLabel">1:1個人・1人あたり</span><span class="price-opt__amount"><span class="price-opt__value" data-i18n="online.kidO">4,500円</span><span class="price-opt__per" data-i18n="online.perMonthUnit">／月</span></span><span class="price-opt__unit" data-i18n="online.kidOPer">1回あたり約1,500円</span></span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="price-card price-card--kids">
-            <div class="price-card__head">
-              <span class="price-card__icon price-card__icon--coral" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V16l10.5-10.5a2.1 2.1 0 013 3L7 19H4z"/><path d="M13.5 7.5l3 3"/><path d="M4 22h16"/></svg>
-              </span>
-              <div>
-                <h4 data-i18n="online.priceKidsTitle">オンライン（幼児・小学生・中高生）</h4>
-                <p class="price-card__tags"><span data-i18n="online.kidsTag1">幼児 30分</span><span data-i18n="online.kidsTag2">小学生 45分</span><span data-i18n="online.kidsTag3">中高生 60分</span></p>
-              </div>
-            </div>
-
-            <div class="price-rows">
-              <div class="price-row">
-                <p class="price-row__name" data-i18n="online.kid1Name">幼児（30分）</p>
-                <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid1aLabel">1:1</span><span class="price-opt__value" data-i18n="online.kid1aPrice">2,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid1bLabel">少人数（2〜4名）</span><span class="price-opt__value" data-i18n="online.kid1bPrice">2,000円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid1cLabel">5名以上</span><span class="price-opt__value" data-i18n="online.kid1cPrice">1,800円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                </div>
-              </div>
-
-              <div class="price-row">
-                <p class="price-row__name" data-i18n="online.kid2Name">小学生（45分）</p>
-                <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid2aLabel">1:1</span><span class="price-opt__value" data-i18n="online.kid2aPrice">3,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid2bLabel">少人数（2〜4名）</span><span class="price-opt__value" data-i18n="online.kid2bPrice">2,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                </div>
-              </div>
-
-              <div class="price-row">
-                <p class="price-row__name" data-i18n="online.kid3Name">中高生（60分）</p>
-                <div class="price-row__opts">
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid3aLabel">1:1</span><span class="price-opt__value" data-i18n="online.kid3aPrice">4,000円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid3bLabel">少人数（3名まで）</span><span class="price-opt__value" data-i18n="online.kid3bPrice">3,000円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                  <span class="price-opt"><span class="price-opt__label" data-i18n="online.kid3cLabel">4名以上</span><span class="price-opt__value" data-i18n="online.kid3cPrice">2,500円</span><span class="price-opt__per" data-i18n="online.perLessonUnit">／1回</span><span class="price-opt__unit" data-i18n="online.perPerson">1人あたり</span></span>
-                </div>
-              </div>
-            </div>
-            <p class="price-card__note" data-i18n="online.kidsNote">※ 幼児・小学生・中高生の料金は、すべて1人あたり・1回ごとの料金です。</p>
-          </div>
-
-          <div class="price-card price-card--face">
-            <div class="price-card__head">
-              <span class="price-card__icon price-card__icon--green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-              </span>
-              <div>
-                <h4 data-i18n="online.faceTitle">対面レッスン</h4>
-                <p class="price-card__tags"><span data-i18n="online.faceArea">郡山近郊など</span></p>
-              </div>
-            </div>
-            <div class="price-face">
-              <span class="price-face__main" data-i18n="online.faceMain">オンラインレッスンの各料金 ＋500円</span>
-            </div>
-            <p class="price-face__note" data-i18n="online.faceNote">場所により、お茶代などの実費を別途いただく場合があります。お支払いは原則、現金でお願いしています。</p>
-          </div>
-
+          <p class="fee-note fee-note--panel" data-i18n="online.onlineNote">※ オンラインクラスに教会割引はありません。グループも2人ペアも、表示はすべて1人あたりの月額です。</p>
+          <p class="fee-note" data-i18n="online.minStudentsNote">※ グループレッスンのお申し込みが3名に満たない場合は、2名なら2人ペアの料金、お一人なら1:1個人の料金に切り替えてご案内します。</p>
           <p class="fee-note fee-note--tax" data-i18n="online.priceTaxNote">※ 表示価格はすべて税込です。</p>
-          <p class="fee-note" data-i18n="online.payNote">※ オンラインレッスンのお支払いは、オンライン決済（準備中）またはお振込みで承ります。対面レッスンは原則、現金でのお支払いです。なお、お振込みの際の手数料はお客様のご負担にてお願いいたします。</p>
+          <p class="fee-note" data-i18n="online.payNote">※ オンラインレッスンのお支払いは、お振込みで承ります（クレジットカード・PayPayでのお支払いは準備中です）。対面レッスンは原則、現金でのお支払いです。なお、お振込みの際の手数料はお客様のご負担にてお願いいたします。教材・旅行スタジオなどSTORESの商品は、STORESの商品ページでクレジットカード・PayPayでお支払いいただけます。</p>
         </section>
 
         <div class="course-grid">
@@ -1189,30 +1767,67 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </article>
           <article class="course">
             <span class="course__no">02</span>
-            <h3 data-i18n="online.cr2Title">少人数グループ</h3>
-            <p data-i18n="online.cr2Text">家族や友だちと一緒に。会話の練習をたっぷりと。</p>
+            <h3 data-i18n="online.cr2Title">2人ペアレッスン</h3>
+            <p data-i18n="online.cr2Text">ご家族やお友だちと一緒に楽しく学びながら、グループレッスンに比べて質問や会話の練習時間をしっかり確保できます。</p>
           </article>
           <article class="course">
             <span class="course__no">03</span>
             <h3 data-i18n="online.cr3Title">TOPIK・ハングル能力検定対策</h3>
-            <p data-i18n="online.cr3Text">試験の形式に沿って、過去問と弱点の補強を中心に進めます。</p>
+            <p data-i18n="online.cr3Text">試験形式に沿って過去問を解き、苦手な部分を集中的に補います。</p>
           </article>
           <article class="course">
             <span class="course__no">04</span>
             <h3 data-i18n="online.cr4Title">キッズ・中高生</h3>
-            <p data-i18n="online.cr4Text">子どものペースに合わせて、短い時間から始められます。</p>
+            <p data-i18n="online.cr4Text">お子さまの成長に合わせて、同年代の子どもたちと楽しく韓国語を身につけます。</p>
           </article>
         </div>
         <p class="small center" data-i18n="online.note">※ 時間・回数・内容は、ご希望に合わせてご相談のうえ決めます。</p>
 
+        <!-- ご利用案内・よくあるご質問（2026-12-14：でき韓ONLINE FAQ 10項目の検討から、オンラインクラスに合う5項目を採用） -->
+        <section class="qfaq" aria-labelledby="online-guide-title">
+          <div class="qfaq__head">
+            <span class="qfaq__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3.5 20.5l1.4-4.9A8.5 8.5 0 1121 11.5z"/><path d="M9.8 9.5a2.3 2.3 0 113.9 1.8c-.7.7-1.7 1.1-1.7 2.2M12 16.6h.01"/></svg>
+            </span>
+            <div class="qfaq__text">
+              <h3 id="online-guide-title" data-i18n="online.guideTitle">ご利用案内・よくあるご質問</h3>
+              <p data-i18n="online.guideLead">オンラインクラスの受講について、よくいただくご質問をまとめました。ここにないことは、メールかLINEでお気軽にお尋ねください。</p>
+            </div>
+          </div>
+          <ul class="qfaq__list">
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="online.gq1">受講料のほかに費用はかかりますか？</span></p>
+              <p class="qfaq__a" data-i18n="online.ga1">かかりません。入会金・キャンセル料・休会費などの費用はなく、かかるのは月謝（月3回・税込）と、必要なときの教材費だけです。教材はレッスンの内容に応じて個別にご案内しますが、できましたら「Level Up K」の教材をお使いいただけますとありがたく存じます。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="online.gq2">月謝はいつまでに払えばいいですか？</span></p>
+              <p class="qfaq__a" data-i18n="online.ga2">レッスン開始の2日前までに、前もってお振込みください。お振込みを確認したうえで受講いただけます。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="online.gq3">予約や日程の変更、振替はできますか？</span></p>
+              <p class="qfaq__a" data-i18n="online.ga3">次回のレッスン日は、毎回のレッスンの終わりに先生と相談して決めます。ご都合が悪いときは、レッスン開始の24時間前までにご連絡いただければ、別の日への振替が1回できます（振替日は当月または翌月のなかで調整します）。ただし、振替したレッスンをもう一度変更することはできず、当日のキャンセルやご連絡なしの欠席は1回分の受講として数えます。グループレッスンを欠席されたときは、個別の振替の代わりに、その日の復習内容と宿題、授業の録画（録画がある場合）をご案内しますので、その回は月3回のうち1回分の受講として数えます。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="online.gq4">遅刻したとき、先生の都合でレッスンができないときは？</span></p>
+              <p class="qfaq__a" data-i18n="online.ga4">先生はレッスン開始から15分までお待ちします。それまでにご連絡がない場合は、その日のレッスンは1回分として数えます。遅れて始めても終了時刻は変わりません。先生の都合や通信の不具合でレッスンが遅れたり実施できなかったりした場合は、無料で延長するか、振替を行います。</p>
+            </li>
+            <li class="qfaq__item">
+              <p class="qfaq__q"><span class="qfaq__badge" aria-hidden="true">Q</span><span data-i18n="online.gq5">どのツールを使いますか？ 子どもや高齢者、海外からでも受けられますか？</span></p>
+              <p class="qfaq__a" data-i18n="online.ga5">Zoomを中心に使います。ご希望があればLINEやGoogle Meetなどもご相談ください。初めてのときは、こちらから接続方法を前もってご案内します。お子さま、シニアの方、海外在住の方も受講できます。海外から受講される場合は、時差をふまえて日時を相談して決めます。</p>
+            </li>
+          </ul>
+        </section>
+
         <article class="line-card">
           <div class="line-card__body">
             <h3 data-i18n="common.lineTitle">Level Up K 公式LINE</h3>
-            <p data-i18n="common.lineText">教材やオンラインレッスンのことなど、LINEでお気軽にご相談ください。</p>
+            <p data-i18n="common.lineText">教材やオンラインレッスンについてのご質問は、LINEまたはメールでお気軽にお問い合わせください。</p>
             <p class="line-card__id" data-i18n="common.lineId">@256venqk</p>
+            <p class="line-card__guide" data-i18n="common.lineGuide">教室・体験のご相談：@155sxowo ／ 教材・オンラインのお問合せ：@256venqk</p>
             <div class="line-card__actions">
               <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-              <a class="btn btn--kakao ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--kakao ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener"><span data-i18n="common.kakaoCta">카카오톡 채널 추가</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--mail" href="mailto:levelupk.ssem@gmail.com"><span data-i18n="common.mailCta">メールで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></a>
             </div>
           </div>
           <a class="line-card__qr" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
@@ -1229,10 +1844,10 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
       <header class="dhero dhero--gold">
         <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
         <div class="dhero__content">
-          <img class="dhero__photo" src="assets/teacher.jpg" alt="李 美愛（イ・ミエ）" width="300" height="300">
+          <img class="dhero__photo" src="assets/teacher.jpg" alt="" width="300" height="300">
           <div class="dhero__text">
             <p class="dhero__kicker" data-i18n="profile.kicker">講師</p>
-            <h2 class="dhero__title" tabindex="-1" data-i18n="profile.title">李 美愛</h2>
+            <h2 class="dhero__title notranslate" translate="no" tabindex="-1" data-i18n="profile.title">李 美愛</h2>
             <p class="dhero__sub" data-i18n="profile.reading">イ・ミエ ／ 이미애 ／ Lee Miae</p>
             <p class="dhero__lead" data-i18n="profile.lead">韓国・ソウル出身。2008年に来日し、福島県に住んでいます。</p>
             <ul class="dhero__chips">
@@ -1257,6 +1872,17 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="bio-card"><span class="bio-card__num">05</span><p data-i18n="profile.bio5">2011年〜 個人レッスンおよび各種グループレッスン（日韓友好会、福島民団、でき韓オンライン、funSTEP）</p></div>
           <div class="bio-card"><span class="bio-card__num">06</span><p data-i18n="profile.bio6">2027年4月 セボメ韓国語教室 開講予定</p></div>
         </div>
+
+        <!-- 2026-12-11：ドン先生は専用ページ（#profile-dong）へ分離。ここは案内リンクのみ。 -->
+        <a class="profile-switch" href="#profile-dong">
+          <span class="profile-switch__avatar" aria-hidden="true"><img src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+          <span class="profile-switch__body">
+            <span class="profile-switch__kicker" data-i18n="profile.dongSwitchKicker">オンライン専任講師</span>
+            <span class="profile-switch__title" data-i18n="profile.dongSwitchTitle">ドン先生（李 銅錫）のプロフィール</span>
+            <span class="profile-switch__text" data-i18n="profile.dongSwitchText">オンラインクラスは、オンライン専任のドン先生が担当します。</span>
+          </span>
+          <span class="profile-switch__cta" data-i18n="profile.dongSwitchCta">プロフィールを見る</span>
+        </a>
 
         <article class="now-card" aria-labelledby="now-title">
           <div class="now-card__head">
@@ -1285,7 +1911,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <span class="now-item__tag" data-i18n="profile.nowTag3">コラボ・教材監修</span>
             </li>
           </ul>
-          <p class="now-card__note" data-i18n="profile.nowNote">福島民団やオンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンライン担当講座・教材監修でご一緒しています。</p>
+          <p class="now-card__note" data-i18n="profile.nowNote">福島民団やでき韓オンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンライン担当講座・教材監修でご一緒しています。</p>
         </article>
 
         <article class="contact-panel">
@@ -1302,7 +1928,83 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               <span class="contact__label" data-i18n="profile.lineLabel">LINE公式</span>
               <span class="contact__value">@256venqk</span>
             </a>
-            <a class="contact ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
+            <a class="contact ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
+              <span class="contact__label" data-i18n="profile.kakaoLabel">カカオトーク</span>
+              <span class="contact__value">Level Up K · levelupk</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Profile — DongSeok（2026-12-11 新規） ============ -->
+  <section class="view" id="profile-dong" data-view="profile-dong">
+    <div class="wrap">
+      <header class="dhero dhero--gold">
+        <a class="back back--on" href="#home"><svg class="back__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg> <span data-i18n="common.back">トップへ戻る</span></a>
+        <div class="dhero__content">
+          <img class="dhero__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300">
+          <div class="dhero__text">
+            <p class="dhero__kicker" data-i18n="dong.kicker">オンライン専任講師</p>
+            <h2 class="dhero__title notranslate" translate="no" tabindex="-1" data-i18n="dong.title">李 銅錫</h2>
+            <p class="dhero__sub" data-i18n="dong.reading">イ・ドンソク ／ 이동석 ／ Lee Dongseok</p>
+            <p class="dhero__sub" data-i18n="dong.nick">ドン先生（동쌤）</p>
+            <p class="dhero__lead" data-i18n="dong.lead">韓国・ソウル在住。日本語能力試験（JLPT）N1を取得し、日本での韓国語教室の研修を経て、いまはオンラインクラスを担当しています。</p>
+            <ul class="dhero__chips">
+              <li data-i18n="dong.chip1">ソウル在住</li>
+              <li data-i18n="dong.chip2">JLPT N1</li>
+              <li data-i18n="dong.chip3">ハングル学校教師認証</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dhero__actions">
+          <a class="btn btn--white" href="#online"><span data-i18n="profile.dongCta">オンラインクラスを見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline" href="#profile"><span data-i18n="dong.ctaMiae">李 美愛のプロフィール</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </header>
+
+      <div class="detail detail--tight">
+        <div class="bio-grid">
+          <div class="bio-card"><span class="bio-card__num">01</span><p data-i18n="dong.bio1">韓国・ソウル出身</p></div>
+          <div class="bio-card"><span class="bio-card__num">02</span><p data-i18n="dong.bio2">ハングル学校教師認証課程 修了</p></div>
+          <div class="bio-card"><span class="bio-card__num">03</span><p data-i18n="dong.bio3">日本語能力試験（JLPT）N1 取得 ・ 日本留学1年</p></div>
+          <div class="bio-card"><span class="bio-card__num">04</span><p data-i18n="dong.bio4">日本での韓国語教室の授業参観と研修交流を通じた、韓国語・文化の指導経験（日本語では名前が呼びにくいため、当時お年寄りが親しみを込めて呼んだ「ドンちゃん」が「ドン先生」の呼び名の由来）</p></div>
+          <div class="bio-card"><span class="bio-card__num">05</span><p data-i18n="dong.bio5">韓国・中央大学校 赤十字看護大学 卒業（コンピュータ専攻で入学後、看護師として勤務。機械設計の専攻・実務を経て、現在は放送通信大学で社会福祉学を履修中）</p></div>
+        </div>
+
+        <article class="panel dong-strength">
+          <h3 data-i18n="dong.strengthTitle">指導の強み</h3>
+          <p data-i18n="dong.strength">さまざまな分野の学びと実務、外国語の試験を自ら突破してきた経験から、「どうすればうまく身につくか」を丁寧にお伝えします。外国語を学ぶ難しさを誰よりも知っているからこそ、誠実に、やさしく指導します。</p>
+        </article>
+
+        <a class="profile-switch" href="#profile">
+          <span class="profile-switch__avatar" aria-hidden="true"><img src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+          <span class="profile-switch__body">
+            <span class="profile-switch__kicker" data-i18n="dong.switchKicker">教室・教材担当</span>
+            <span class="profile-switch__title" data-i18n="dong.switchTitle">李 美愛（イ・ミエ）のプロフィール</span>
+            <span class="profile-switch__text" data-i18n="dong.switchText">教室と教材は、李 美愛が担当しています。</span>
+          </span>
+          <span class="profile-switch__cta" data-i18n="dong.switchCta">プロフィールを見る</span>
+        </a>
+
+        <!-- 2026-12-11：いま教えている場所カードは李 美愛（#profile）のみに掲載。ドン先生（#profile-dong）からは削除。 -->
+
+        <article class="contact-panel">
+          <div class="contact-panel__head">
+            <h3 data-i18n="profile.contactTitle">お問合せ</h3>
+            <p data-i18n="profile.contactText">オンラインレッスンや教材についてのご質問は、メールでお送りください。（郡山教室はセボメ教室ページへ）</p>
+          </div>
+          <div class="contact-grid">
+            <a class="contact" href="mailto:levelupk.ssem@gmail.com">
+              <span class="contact__label" data-i18n="profile.emailLabel">メール</span>
+              <span class="contact__value">levelupk.ssem@gmail.com</span>
+            </a>
+            <a class="contact" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">
+              <span class="contact__label" data-i18n="profile.lineLabel">LINE公式</span>
+              <span class="contact__value">@256venqk</span>
+            </a>
+            <a class="contact ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">
               <span class="contact__label" data-i18n="profile.kakaoLabel">カカオトーク</span>
               <span class="contact__value">Level Up K · levelupk</span>
             </a>
@@ -1318,14 +2020,18 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
       <img src="assets/icon.png" alt="" width="256" height="256" loading="lazy">
-      <p><strong>Level Up K</strong> with MiAe Ssem<br><span data-i18n="footer.brandLine">教室・オンライン・オリジナル教材</span></p>
+      <p><strong class="notranslate" translate="no">Level Up K</strong> with MiAe Ssem<br><span data-i18n="footer.brandLine">教室・オンライン・オリジナル教材</span></p>
     </div>
     <div class="site-footer__links">
+      <p class="site-footer__line-guide" data-i18n="common.lineGuide">教室・体験のご相談：@155sxowo ／ 教材・オンラインのお問合せ：@256venqk</p>
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
-      <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">LINE @256venqk</a>
-      <a class="ko-only" href="http://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
+      <a href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener" data-i18n="common.footerLineClass">LINE @155sxowo（教室・体験）</a>
+      <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener" data-i18n="common.footerLineOnline">LINE @256venqk（教材・オンライン）</a>
+      <a href="#audio-help" data-i18n="audioHelp.footerLink">音声が鳴らないとき（ヘルプ）</a>
+      <a href="https://levelupkwithmiaessem.stores.jp/tokushoho" target="_blank" rel="noopener" data-i18n="common.tokushoho">特定商取引法に基づく表記</a>
+      <a class="ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
     </div>
-    <p class="site-footer__rights" data-i18n="footer.rights">© 2026 Level Up K with MiAe Ssem</p>
+    <p class="site-footer__rights notranslate" translate="no" data-i18n="footer.rights">© 2026 Level Up K with MiAe Ssem</p>
   </div>
 </footer>
 
@@ -1335,6 +2041,9 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   "@type": "EducationalOrganization",
   "name": "Level Up K with MiAe Ssem",
   "alternateName": "새봄에 한국어 교실 (セボメ韓国語教室)",
+  "url": "https://miae-design.github.io/levelupk/",
+  "logo": "https://miae-design.github.io/levelupk/assets/logo.png",
+  "image": "https://miae-design.github.io/levelupk/assets/og-home-1200x630.png",
   "description": "福島県郡山市の韓国語教室「セボメ韓国語教室」とオンラインレッスン、Amazonで販売中のオリジナル教材を提供しています。",
   "email": "levelupk.ssem@gmail.com",
   "address": {
@@ -1343,15 +2052,29 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
     "addressRegion": "福島県",
     "addressCountry": "JP"
   },
+  "areaServed": { "@type": "City", "name": "郡山市" },
+  "sameAs": [
+    "https://levelupkwithmiaessem.stores.jp",
+    "https://www.amazon.com/author/levelupk"
+  ],
   "founder": {
     "@type": "Person",
     "name": "李 美愛",
-    "alternateName": "이미애"
+    "alternateName": "이미애",
+    "jobTitle": "韓国語講師",
+    "url": "https://miae-design.github.io/levelupk/#profile"
+  },
+  "employee": {
+    "@type": "Person",
+    "name": "李 銅錫",
+    "alternateName": "이동석",
+    "jobTitle": "韓国語講師（オンラインクラス担当）",
+    "url": "https://miae-design.github.io/levelupk/#profile-dong"
   }
 }
 </script>
 
-<script src="js/i18n.js?v=20261213a"></script>
-<script src="js/app.js?v=20261207a"></script>
+<script src="js/i18n.js?v=20261221a"></script>
+<script src="js/app.js?v=20261221a"></script>
 </body>
 </html>

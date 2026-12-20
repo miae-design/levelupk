@@ -381,6 +381,18 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   color: var(--muted);
   font-weight: 600;
 }
+.wplayer__fallback {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFF3EC;
+  border: 1px dashed #E5A585;
+  color: #9A3B12;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.wplayer__fallback[hidden] { display: none; }
 
 .wnotice {
   display: flex;
@@ -401,6 +413,17 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   font-size: 12.5px;
   font-weight: 600;
   color: #8A6A24;
+}
+
+/* 2026-12-14 追加： 「音声準備中」の中から音声ヘルプ（#audio-help）へ */
+.wnotice__link {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9A3B12;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .wmiss {
@@ -616,4 +639,23 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   body.cards-page { background: #fff; }
   .wcard, .chero { box-shadow: none; }
   .wphoto { break-inside: avoid; }
+}
+
+/* =========================================================
+   Tap targets（2026-12-14）
+   指で押す端末（iPhone / Android / iPad）で押しやすい当たり判定を確保する。
+   見た目・配置は変えず、::after で判定だけ 44px に広げる。
+   ========================================================= */
+@media (pointer: coarse) {
+  .vhead__link, .langtoggle__btn, .wmore__btn { position: relative; }
+  .vhead__link::after,
+  .langtoggle__btn::after,
+  .wmore__btn::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  .wplayer__audio { min-height: 44px; }
 }

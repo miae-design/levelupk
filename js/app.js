@@ -11,26 +11,40 @@
     /* 결제: Stripe/STORES 결제 링크와 QR 이미지 */
     checkoutUrl: "",   /* 예: "https://buy.stripe.com/xxxx" 또는 STORES 상품 URL */
     checkoutQr: "",    /* 예: "assets/payment-qr.png" */
+    /* 2026-12-11 修正：
+       - 実在する音声だけを再生対象にする（lesson01〜03.mp3 は 404 だった）
+       - 未公開の課は comingSoon:true にして、リクエストを出さずに「準備中」と表示する
+       - 制作用の「（プレーヤーの動作確認用）」というラベルを外す */
     tracks: [
       {
         src: "audio/sample.wav",
         sample: true,
         title: {
-          ja: "サンプル音声（プレーヤーの動作確認用）",
-          en: "Sample audio (to test the player)",
-          ko: "샘플 음원 (재생 확인용)"
+          ja: "サンプル音声",
+          en: "Sample audio",
+          ko: "샘플 음원"
         }
       },
-      { src: "audio/lesson01.mp3", title: { ja: "第1課", en: "Lesson 1", ko: "제1과" } },
-      { src: "audio/lesson02.mp3", title: { ja: "第2課", en: "Lesson 2", ko: "제2과" } },
-      { src: "audio/lesson03.mp3", title: { ja: "第3課", en: "Lesson 3", ko: "제3과" } }
+      { comingSoon: true, title: { ja: "第1課（準備中）", en: "Lesson 1 (coming soon)", ko: "제1과 (준비 중)" } },
+      { comingSoon: true, title: { ja: "第2課（準備中）", en: "Lesson 2 (coming soon)", ko: "제2과 (준비 중)" } },
+      { comingSoon: true, title: { ja: "第3課（準備中）", en: "Lesson 3 (coming soon)", ko: "제3과 (준비 중)" } }
     ]
   };
 
   var LANG_KEY = "levelupk_lang";
   var SPLASH_KEY = "levelupk_splash_seen";
   var AUDIO_KEY = "levelupk_audio_ok_2027";
-  var VIEWS = ["home", "books", "audio", "sebome", "sebome-fees", "sebome-adult", "online", "profile"];
+  var VIEWS = ["home", "books", "audio", "audio-help", "sebome", "sebome-fees", "sebome-adult", "online", "profile", "profile-dong"];
+
+  /* 2026-12-14：教材画面（#books）の中のカードへ直接リンクされたとき（例：#diary-vol1 /
+     #diary-adv1 / #travel-studio / #wordbook）、home に戻さずに教材画面を開いて
+     そのカードまで移動する。 */
+  var SECTION_VIEWS = {
+    "travel-studio": "books",
+    "diary-adv1": "books",
+    "diary-vol1": "books",
+    "wordbook": "books"
+  };
 
   var lang = "ja";
   var currentTrack = -1;
@@ -55,6 +69,214 @@
   }
   function safeSet(store, key, value) {
     try { store.setItem(key, value); } catch (e) {}
+  }
+
+  /* ---------- 自動翻訳よけ（固有名詞） 2026-12-14 ----------
+     ブラウザの自動翻訳（Chrome / Google 翻訳 / Safari）が、教室名・ブランド名・
+     先生の名前まで訳してしまわないように、画面上のテキストノードのうち
+     固有名詞だけを <x-np class="notranslate" translate="no"> で包む。
+     ・span ではなく x-np を使うのは、「.card__tags span」「.appbar__brand span」の
+       ような既存の子孫セレクタに当たらないようにするため（表示は CSS で inline を明示）。
+     ・textContent を innerHTML で置き換えるのではなく、テキストノードを分割するだけなので、
+       すでにある要素・イベント・CSS には触れない。
+     ・言語を切り替えたときは、先に自分の包みを外してから包み直す（二重包みの防止）。 */
+  var PN_TERMS = [
+    /* ブランド */
+    "Level Up K with MiAe Ssem",
+    "Level Up K",
+    "LEVEL UP K with MiAe Ssem",
+    "LEVEL UP K",
+    "MiAe Ssem",
+    "MiAe Lee",
+    "Lee Miae",
+    "MiAe",
+    "Dong Ssem",
+    "DongSeok Lee",
+    "Lee Dongseok",
+    "Dongseok",
+    /* 教室名 */
+    "Sebome Korean Classroom",
+    "Sebome Korean Class",
+    "Sebome",
+    "セボメ韓国語教室",
+    "セボメ",
+    "새봄에 한국어 교실",
+    "새봄에",
+    /* 先生の名前 */
+    "李 美愛",
+    "李美愛",
+    "李 銅錫",
+    "李銅錫",
+    "이미애",
+    "이동석",
+    "미애쌤",
+    "미애 쌤",
+    "동쌤",
+    "동 쌤",
+    "ミエ先生",
+    "ドン先生",
+    "イ・ミエ",
+    "イ・ドンソク",
+    /* 教室名・会場・クラス名 */
+    "郡山グレースガーデンチャペル",
+    "グレースガーデンチャペル",
+    "Koriyama Grace Garden Chapel",
+    "아이좋아",
+    "키우미",
+    "アイジョア",
+    "キウミ",
+    "Aijoa",
+    "Kiumi",
+    "スビン",
+    "Subin",
+    /* その他のサービス名 */
+    "funSTEP",
+    "STORES",
+    "LINE"
+  ];
+
+  var PN_RULES = PN_TERMS.map(function (term) {
+    var body = term.split(/[\s\u00a0]+/).map(function (part) {
+      return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("[\\s\\u00a0]+");
+    return {
+      re: new RegExp(body, "g"),
+      /* 英字を含む語は前後が英数字なら別の語の一部とみなす（ONLINE の中の LINE など） */
+      latin: /[A-Za-z]/.test(term)
+    };
+  });
+
+  function pnRanges(text) {
+    var ranges = [];
+    PN_RULES.forEach(function (rule) {
+      var m;
+      rule.re.lastIndex = 0;
+      while ((m = rule.re.exec(text)) !== null) {
+        if (!m[0]) { rule.re.lastIndex += 1; continue; }
+        var start = m.index;
+        var end = start + m[0].length;
+        if (rule.latin) {
+          var before = start > 0 ? text.charAt(start - 1) : "";
+          var after = end < text.length ? text.charAt(end) : "";
+          if (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_]/.test(after)) continue;
+        }
+        ranges.push({ start: start, end: end });
+      }
+    });
+    if (!ranges.length) return ranges;
+    /* 同じ位置から始まるものは長いほうを優先（「Level Up K」より「Level Up K with MiAe Ssem」） */
+    ranges.sort(function (a, b) { return a.start - b.start || b.end - a.end; });
+    var picked = [];
+    var last = -1;
+    ranges.forEach(function (r) {
+      if (r.start < last) return;
+      picked.push(r);
+      last = r.end;
+    });
+    return picked;
+  }
+
+  var PN_SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|TITLE|OPTION|CODE|PRE|KBD|SAMP|IFRAME)$/;
+
+  function pnBlocked(node) {
+    var el = node.parentNode;
+    while (el && el.nodeType === 1) {
+      var tag = el.tagName;
+      if (PN_SKIP_TAGS.test(tag) || tag === "svg" || tag === "SVG" || tag === "MATH") return true;
+      if (el.getAttribute("translate") === "no") return true;
+      if (el.classList && el.classList.contains("notranslate")) return true;
+      if (el === document.body) return false;
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  /* フレックス／グリッドの直下のテキストは、テキストノードを分けると
+     境界の空白が落ちて見た目が変わる（例：「Taught by Dong Ssem」が「byDong」）。
+     その場合は分けずに、短い要素なら要素ごと翻訳しない扱いにする。 */
+  function pnFlexish(el) {
+    if (!el || el.nodeType !== 1) return false;
+    try {
+      var d = window.getComputedStyle(el).display || "";
+      return d.indexOf("flex") !== -1 || d.indexOf("grid") !== -1;
+    } catch (e) { return false; }
+  }
+
+  function pnUnwrap(root) {
+    var wraps = root.querySelectorAll("x-np");
+    for (var i = wraps.length - 1; i >= 0; i--) {
+      var el = wraps[i];
+      var parent = el.parentNode;
+      if (!parent) continue;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    }
+  }
+
+  function pnApply(root) {
+    root = root || document.body;
+    if (!root) return;
+    pnUnwrap(root);
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text || !/[\S]/.test(text)) return;
+      if (pnBlocked(node)) return;
+      var ranges = pnRanges(text);
+      if (!ranges.length) return;
+      var parentEl = node.parentNode;
+      if (pnFlexish(parentEl)) {
+        if ((parentEl.textContent || "").length <= 80 && !parentEl.hasAttribute("translate")) {
+          parentEl.setAttribute("translate", "no");
+          parentEl.classList.add("notranslate");
+        }
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      var pos = 0;
+      ranges.forEach(function (r) {
+        if (r.start > pos) frag.appendChild(document.createTextNode(text.slice(pos, r.start)));
+        var span = document.createElement("x-np");
+        span.className = "notranslate";
+        span.setAttribute("translate", "no");
+        span.textContent = text.slice(r.start, r.end);
+        frag.appendChild(span);
+        pos = r.end;
+      });
+      if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  /* ---------- ホリデー／年末の帯（2026-12-15） ----------
+     期間の判定は index.html の head だけで持つ（window.LK_HOLIDAY.phaseFor）。
+     ここは表示・文言の差し替えだけを担う。アニメーションは使わない。 */
+  function holidayPhaseNow() {
+    var api = window.LK_HOLIDAY;
+    if (api && typeof api.phaseFor === "function") return api.phaseFor(Date.now());
+    return document.documentElement.getAttribute("data-holiday") || "off";
+  }
+
+  function applyHoliday() {
+    var root = document.documentElement;
+    var state = holidayPhaseNow();
+    if (root.getAttribute("data-holiday") !== state) root.setAttribute("data-holiday", state);
+    var ribbon = document.getElementById("holiday-ribbon");
+    if (!ribbon) return;
+    if (state === "off") { ribbon.hidden = true; return; }
+    ribbon.hidden = false;
+    var suffix = state === "b" ? "B" : "A";
+    var title = document.getElementById("holiday-title");
+    var sub = document.getElementById("holiday-sub");
+    var cta = document.getElementById("holiday-cta");
+    var titleText = t("holiday.title" + suffix);
+    var subText = t("holiday.sub" + suffix);
+    var ctaText = t("holiday.cta");
+    if (title && typeof titleText === "string") title.textContent = titleText;
+    if (sub && typeof subText === "string") sub.textContent = subText;
+    if (cta && typeof ctaText === "string") cta.textContent = ctaText;
   }
 
   /* ---------- language ---------- */
@@ -91,6 +313,20 @@
       if (src && el.getAttribute("src") !== src) el.setAttribute("src", src);
     });
 
+    /* 2026-12-14：こどば・ぬりえブックの紹介動画。data-video-ja / -en / -ko に YouTube の動画IDを入れると、
+       言語に合わせて iframe の src かリンクの href を差し替える */
+    $$("[data-video-ja], [data-video-en], [data-video-ko]").forEach(function (el) {
+      var id = el.getAttribute("data-video-" + lang) || el.getAttribute("data-video-ja");
+      if (!id) return;
+      if (el.tagName === "IFRAME") {
+        var vsrc = "https://www.youtube.com/embed/" + id + "?rel=0";
+        if (el.getAttribute("src") !== vsrc) el.setAttribute("src", vsrc);
+      } else if (el.tagName === "A") {
+        var vhref = "https://youtu.be/" + id;
+        if (el.getAttribute("href") !== vhref) el.setAttribute("href", vhref);
+      }
+    });
+
     if (dict.meta) {
       document.title = dict.meta.title;
       var desc = $('meta[name="description"]');
@@ -103,7 +339,49 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
+    /* 2026-12-11：レベルテストは、いま選んでいる言語で開く（?lang=ja|en|ko）
+       2026-12-21：旅の韓国語会話スタジオと学習アプリのリンクにも ?lang= を付ける。
+       - レベルテストは ja / en / ko
+       - 旅の韓国語会話スタジオ・学習アプリは ja / en のみ対応（ko のときは ja で開く）
+       ヘッダー・教材カード・「学習アプリを開く」など、該当リンクすべてが対象。 */
+    function setAppLangHref(a, code) {
+      var href = a.getAttribute("href") || "";
+      var hashAt = href.indexOf("#");
+      var hash = hashAt !== -1 ? href.slice(hashAt) : "";
+      var base = (hashAt !== -1 ? href.slice(0, hashAt) : href).split("?")[0];
+      a.setAttribute("href", base + "?lang=" + code + hash);
+      a.setAttribute("hreflang", code);
+    }
+    var subAppLang = lang === "en" ? "en" : "ja";
+    $$('a[href*="app/level-test.html"]').forEach(function (a) {
+      setAppLangHref(a, lang);
+    });
+    $$('a[href*="app/travel-studio/"]').forEach(function (a) {
+      setAppLangHref(a, subAppLang);
+    });
+    $$('a[href^="app/"], a[href^="./app/"], a[href^="/levelupk/app/"]').forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("app/travel-studio/") !== -1 || href.indexOf("app/level-test.html") !== -1) return;
+      setAppLangHref(a, subAppLang);
+    });
+
+    /* 2026-12-21：韓国語画面では、日本語・英語のみ対応のサブアプリへのリンクに
+       ツールチップの案内を添える（ヘッダーの旅スタジオ・ボタン） */
+    var hdrTravel = $(".hdr-travel");
+    if (hdrTravel) {
+      if (lang === "ko") {
+        var subNoteTitle = t("common.subappLangTitle");
+        if (typeof subNoteTitle === "string") hdrTravel.setAttribute("title", subNoteTitle);
+      } else {
+        hdrTravel.removeAttribute("title");
+      }
+    }
+
+    applyHoliday();
     updateTrackLabels();
+
+    /* 2026-12-14：自動翻訳よけ。言語を切り替えたあとのテキストに固有名詞を包み直す */
+    pnApply(document.body);
 
     if (!opts || !opts.silent) safeSet(window.localStorage, LANG_KEY, lang);
   }
@@ -111,7 +389,9 @@
   /* ---------- routing ---------- */
   function currentView() {
     var hash = (location.hash || "").replace("#", "");
-    return VIEWS.indexOf(hash) !== -1 ? hash : "home";
+    if (VIEWS.indexOf(hash) !== -1) return hash;
+    if (SECTION_VIEWS[hash]) return SECTION_VIEWS[hash];
+    return "home";
   }
 
   var initialRoute = true;
@@ -121,10 +401,14 @@
     $$(".view").forEach(function (view) {
       view.classList.toggle("is-active", view.getAttribute("data-view") === target);
     });
-
-    if (!initialRoute) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+    var subviewHomeBar = document.getElementById("subview-home-bar");
+    if (subviewHomeBar) {
+      subviewHomeBar.hidden = (target === "home");
     }
+
+    /* 2026-12-11：初回に #home などで開いたとき、ブラウザのアンカー移動が
+       固定ヘッダーの下にヒーローを隠していたため、初回も先頭へ戻す。 */
+    window.scrollTo({ top: 0, behavior: "auto" });
 
     if (focusHeading) {
       var heading = $('#' + target + ' h2[tabindex="-1"], #' + target + ' h1');
@@ -134,6 +418,15 @@
     }
     initialRoute = false;
 
+    /* 2026-12-14：セクションへの直接リンクは、開いたあとそのカードまで移動する */
+    var sectionId = (location.hash || "").replace("#", "");
+    if (SECTION_VIEWS[sectionId] === target) {
+      var section = document.getElementById(sectionId);
+      if (section) {
+        try { section.scrollIntoView({ block: "start" }); } catch (e) { section.scrollIntoView(); }
+      }
+    }
+
     trackView(target);
   }
 
@@ -142,7 +435,7 @@
   }
 
   /* ---------- analytics (GA4) ---------- */
-  /* 画面（#sebome / #sebome-fees / #sebome-adult / #online / #books / #audio / #profile）ごとに
+  /* 画面（#sebome / #sebome-fees / #sebome-adult / #online / #books / #audio / #profile / #profile-dong）ごとに
      page_view を送る。GA4 は初期表示の page_location から #より後ろを落とすため、
      page_location と page_title を画面名つきで上書きして「セクション別」に見られるようにする。
      同じ画面が連続で来たときは送らない（重複発火の防止）。 */
@@ -152,11 +445,13 @@
     home: "meta.title",
     books: "books.title",
     audio: "audio.title",
+    "audio-help": "audioHelp.title",
     sebome: "sebome.title",
     "sebome-fees": "fees.title",
     "sebome-adult": "adult.title",
     online: "online.title",
-    profile: "profile.title"
+    profile: "profile.title",
+    "profile-dong": "dong.title"
   };
   var lastTrackedView = null;
   var lastTrackedAt = 0;
@@ -291,6 +586,12 @@
       btn.className = "track__play";
       btn.setAttribute("aria-label", t("audio.playLabel"));
       btn.innerHTML = iconPlay();
+      if (track.comingSoon) {
+        li.dataset.state = "error";
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        li.classList.add("is-soon");
+      }
 
       var main = document.createElement("div");
       main.className = "track__main";
@@ -319,7 +620,7 @@
       meta.className = "track__meta";
       var time = document.createElement("span");
       time.className = "track__time";
-      time.textContent = "0:00";
+      time.textContent = track.comingSoon ? "" : "0:00";
       var state = document.createElement("span");
       state.className = "track__state";
       meta.appendChild(time);
@@ -330,11 +631,14 @@
       li.appendChild(meta);
       list.appendChild(li);
 
-      btn.addEventListener("click", function () { toggleTrack(index); });
+      if (!track.comingSoon) {
+        btn.addEventListener("click", function () { toggleTrack(index); });
+      }
       player.rows.push({ li: li, btn: btn, name: titleText, badge: badge || null, fill: fill, time: time, state: state });
     });
 
     updateTrackLabels();
+    pnApply(document.body);
   }
 
   function updateTrackLabels() {
@@ -344,7 +648,11 @@
       if (!row) return;
       row.name.textContent = track.title[lang] || track.title.ja;
       if (row.badge) row.badge.textContent = t("audio.sample") || "Sample";
-      if (row.li.dataset.state === "error") row.state.textContent = t("audio.ready") || "Coming soon";
+      if (track.comingSoon) {
+        row.state.textContent = t("audio.ready") || "Coming soon";
+      } else if (row.li.dataset.state === "error") {
+        row.state.textContent = t("audio.ready") || "Coming soon";
+      }
       row.btn.setAttribute("aria-label", t("audio.playLabel") || "Play");
     });
   }
@@ -481,6 +789,14 @@
   function initCheckout() {
     var link = $("#checkout-link");
     var box = document.querySelector("[data-qr-box]");
+    var online = document.querySelector(".pay-online");
+
+    if (!CONFIG.checkoutUrl && !CONFIG.checkoutQr) {
+      /* 2026-12-11：決済リンク未設定のあいだは、押しても何も起きない
+         ボタンと「準備中」QR を画面から外す（メール申込に一本化）。 */
+      if (online) online.setAttribute("hidden", "");
+      return;
+    }
 
     if (box && CONFIG.checkoutQr) {
       var img = document.createElement("img");
@@ -491,20 +807,10 @@
       box.classList.add("has-img");
     }
 
-    if (!link) return;
-    if (CONFIG.checkoutUrl) {
+    if (link && CONFIG.checkoutUrl) {
       link.setAttribute("href", CONFIG.checkoutUrl);
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener");
-    } else {
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-        var note = link.parentNode.querySelector(".small");
-        if (note) {
-          note.classList.add("is-on");
-          window.setTimeout(function () { note.classList.remove("is-on"); }, 2200);
-        }
-      });
     }
   }
 
@@ -515,6 +821,12 @@
     if (langParam && ["ja", "en", "ko"].indexOf(langParam) === -1) langParam = null;
     var saved = safeGet(window.localStorage, LANG_KEY);
     applyLang(langParam || saved || "ja", { silent: Boolean(langParam) });
+
+    /* 2026-12-21：年末バナーの自動終了を、ページを開いたまま年を越しても
+       確実に反映する（1分ごとに時刻を再判定。2026-12-31 23:59:59 JST を過ぎたら非表示）。 */
+    if (window.LK_HOLIDAY && !window.LK_HOLIDAY._tick) {
+      window.LK_HOLIDAY._tick = setInterval(applyHoliday, 60000);
+    }
 
     $$(".lang__btn").forEach(function (btn) {
       btn.addEventListener("click", function () {

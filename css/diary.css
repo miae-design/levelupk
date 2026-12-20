@@ -375,6 +375,18 @@ body.diary-page {
   color: var(--muted);
   font-weight: 600;
 }
+.dplayer__fallback {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFF3EC;
+  border: 1px dashed #E5A585;
+  color: #9A3B12;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.dplayer__fallback[hidden] { display: none; }
 
 .dnotice {
   display: flex;
@@ -396,6 +408,17 @@ body.diary-page {
   font-size: 12.5px;
   font-weight: 600;
   color: #8A6A24;
+}
+
+/* 2026-12-14 追加： 「音声準備中」の中から音声ヘルプ（#audio-help）へ */
+.dnotice__link {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9A3B12;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ---------- Prev / next ---------- */
@@ -791,4 +814,33 @@ body.diary-page {
   .dex__kr, .dscript__kr { font-size: 14.5px; }
   .dex__item { padding: 10px; gap: 9px; }
   .dex__play { width: 32px; height: 32px; }
+}
+
+/* =========================================================
+   Tap targets（2026-12-14）
+   指で押す端末（iPhone / Android / iPad）で押しやすい当たり判定を確保する。
+   見た目・配置は変えず、::after で判定だけ 44px に広げる
+   （iOS/Android のガイドライン 44pt/48dp に合わせる）。
+   ========================================================= */
+@media (pointer: coarse) {
+  .dhead__link { position: relative; }
+  .dhead__link::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  /* 中・上級編「例文を1本ずつ再生」ボタン（32–34px） */
+  .dex__play { position: relative; }
+  .dex__play::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 44px; height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+  /* 端末標準の再生バーは少し高さを確保する */
+  .dplayer__audio { min-height: 44px; }
 }

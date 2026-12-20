@@ -22,8 +22,8 @@ gtag('config', 'G-DQSEK3SPGJ');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/diary.css">
+<link rel="stylesheet" href="css/style.css?v=20261214b">
+<link rel="stylesheet" href="css/diary.css?v=20261214a">
 </head>
 <body class="diary-page">
 <a class="skip-link" href="#diary-main" data-i18n="skip">メインコンテンツへ</a>
@@ -99,19 +99,44 @@ gtag('config', 'G-DQSEK3SPGJ');
             <svg class="dplay__pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
           </button>
           <div class="dplayer__body">
-            <audio class="dplayer__audio" id="d-audio" controls preload="none"></audio>
+            <audio class="dplayer__audio" id="d-audio" controls preload="metadata"></audio>
             <p class="dplayer__hint" data-i18n="playHint">大きな音で聞くときは、端末の音量にご注意ください。</p>
+            <p class="dplayer__fallback" id="d-play-fallback" role="status" aria-live="polite" data-i18n="playFallback" hidden>再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。</p>
           </div>
         </div>
 
-        <div class="dnotice" id="d-pending">
+        <div class="dnotice" id="d-pending" hidden>
           <span class="dnotice__ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2M12 16.2h.01"/></svg>
           </span>
           <p id="d-pending-text">
             <span class="dtip" data-i18n="pendingTitle">音声準備中（まもなく公開）</span>
             <span class="dsub" data-i18n="pendingSub">음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。</span>
+            <a class="dnotice__link" href="index.html#audio-help" data-i18n="pendingLink">音声が出ないときの確認・お問い合わせはこちら</a>
           </p>
+        </div>
+
+        <!-- 2026-12-14 追加：音声が鳴らないときの確認と連絡先（公式LINE・FAQ・メール） -->
+        <div class="ahelp">
+          <h3 class="ahelp__title">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+            <span data-i18n="helpTitle">音声が鳴らないときは</span>
+          </h3>
+          <ol class="ahelp__steps">
+            <li data-i18n="help1">アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。</li>
+            <li data-i18n="help2">iPhoneは側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。</li>
+            <li data-i18n="help3">Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。</li>
+          </ol>
+          <p class="ahelp__note">
+            <strong data-i18n="pendingTitle">音声準備中（まもなく公開）</strong>
+            <span data-i18n="helpNote">「音声準備中」は、録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。</span>
+          </p>
+          <div class="ahelp__actions">
+            <a class="ahelp__btn ahelp__btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="helpLine">LINEで質問</span> @256venqk</a>
+            <a class="ahelp__btn" href="index.html#audio-help" data-i18n="helpFaq">音声のFAQ</a>
+            <a class="ahelp__btn" href="mailto:levelupk.ssem@gmail.com" data-i18n="helpMail">メールで質問</a>
+          </div>
+          <p class="ahelp__mail"><span data-i18n="helpMailNote">LINEをお使いでない国・地域の方（アメリカなど）は、教材名（ダイアリー Vol.1など）とページ番号、または単語を添えてメールでお送りください。</span> <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a></p>
         </div>
       </section>
       <!-- 例文（中・上級編 Vol.1） — 1本ずつ再生 -->
@@ -121,7 +146,7 @@ gtag('config', 'G-DQSEK3SPGJ');
           <span class="dex__hint" id="d-ex-hint">1本ずつ聞けます</span>
         </div>
         <ol class="dex__list" id="d-ex-list"></ol>
-        <audio id="d-ex-audio" preload="none" hidden></audio>
+        <audio id="d-ex-audio" preload="metadata" hidden></audio>
       </section>
 
       <!-- 台本（中・上級編 Vol.1） — 音声に入っている対話・エッセイ -->
@@ -147,7 +172,9 @@ gtag('config', 'G-DQSEK3SPGJ');
 
     <div class="dnext">
       <a class="btn btn--navy" href="index.html" data-i18n="back">教室サイトへ戻る</a>
-      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com" data-i18n="contact">お問い合わせ</a>
+      <a class="btn btn--ghost" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="helpLine">LINEで質問</span> @256venqk</a>
+      <a class="btn btn--ghost" href="index.html#audio-help" data-i18n="helpFaq">音声のFAQ</a>
+      <a class="btn btn--ghost" href="mailto:levelupk.ssem@gmail.com" data-i18n="contact">メールでお問い合わせ</a>
     </div>
 
   </div>
@@ -1370,14 +1397,26 @@ var UI = {
   "audioTitle": "音声で聞く ／ 듣기",
   "captionSuffix": "の音声",
   "playHint": "大きな音で聞くときは、端末の音量にご注意ください。",
+  "playFallback": "再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。",
+  "exFailHint": "再生できないときは、もう一度押すか、Safariで開き直してお試しください。",
   "pendingTitle": "音声準備中（まもなく公開）",
   "pendingSub": "음성 준비 중 (곧 공개됩니다) — 先生の録音が入ると、ここから聞けます。",
   "howtoTitle": "つかいかた",
   "howto1": "手帳の QR コードを読み取ると、このページがそのページのことばで開きます。",
   "howto2": "「音声準備中」と出るときは、先生の録音がまだ入っていません。少し待ってください。",
   "howto3": "韓国語の下にカナの読みはつけていません。まず音を聞いて、声に出してまねしてみましょう。",
+  "helpTitle": "音声が鳴らないときは",
+  "help1": "アプリの中のブラウザではなく、Safari（iPhone・iPad）やChromeなど、端末の標準ブラウザで開き直してください。",
+  "help2": "iPhoneは側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。",
+  "help3": "Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。",
+  "helpNote": "録音がまだ入っていないページです。順次公開していますので、しばらくしてからもう一度お試しください。",
+  "helpFaq": "音声のFAQ",
+  "helpLine": "LINEで質問",
+  "helpMail": "メールで質問",
+  "helpMailNote": "LINEをお使いでない国・地域の方（アメリカなど）は、教材名（ダイアリーなど）とページ番号、または単語を添えてメールでお送りください。",
+  "pendingLink": "音声が出ないときの確認・お問い合わせはこちら",
   "back": "教室サイトへ戻る",
-  "contact": "お問い合わせ",
+  "contact": "メールでお問い合わせ",
   "footerHome": "ホーム",
   "footerSub": "教室・オンライン・オリジナル教材",
   "play": "再生",
@@ -1397,14 +1436,26 @@ var UI = {
   "audioTitle": "Listen",
   "captionSuffix": " audio",
   "playHint": "Take care with your device volume when you listen at a high level.",
+  "playFallback": "If it will not play, try the play bar below (▶) or reopen this page in Safari. Check the volume and the silent switch too.",
+  "exFailHint": "If it will not play, tap once more or reopen this page in Safari.",
   "pendingTitle": "Audio coming soon",
   "pendingSub": "음성 준비 중 — the recording will be added here once the teacher has recorded it.",
   "howtoTitle": "How to use",
   "howto1": "Scan the QR code in the diary and this page opens at that page's words.",
   "howto2": "“Audio coming soon” means the teacher's recording is not in yet — please check back.",
   "howto3": "No reading aid is printed under the Korean. Listen first, then imitate it aloud.",
+  "helpTitle": "If the audio won't play",
+  "help1": "Open the page again in your device's own browser — Safari on iPhone or iPad, Chrome on Android or a computer — not inside another app.",
+  "help2": "On iPhone, turn off the silent switch on the side of the phone, then raise the media volume with the volume buttons.",
+  "help3": "Check that you have Wi-Fi or mobile data, then reload the page (for example, by pulling it down).",
+  "helpNote": "The recording for that page is not in yet. We are adding them one by one, so please try again later.",
+  "helpFaq": "Audio FAQ",
+  "helpLine": "Ask on LINE",
+  "helpMail": "Email us",
+  "helpMailNote": "Outside Japan and Korea (for example, in the U.S.)? Email us the book name (Level Up K Diary and so on) and the page number or the word.",
+  "pendingLink": "Checks and contact if the audio won't play",
   "back": "Back to class site",
-  "contact": "Contact",
+  "contact": "Email us",
   "footerHome": "Home",
   "footerSub": "Class · Online · Original materials",
   "play": "Play",
@@ -3439,7 +3490,10 @@ var VOL2_UI = {
   var ORDER = (VOL === "2") ? VOL2 : ITEMS;
   var current = 0;
   var token = 0;
-  var probeCache = {};
+  var currentAudioUrl = "";
+  var currentAudioCertain = true;  /* 音声の存在をサーバーで確認できたか */
+  var probeCache = {};             /* true=あり／false=なしが確定。判定できなかったものは入れない */
+  var probeUncertain = false;      /* 直前の確認が通信の都合で判定できなかったか */
   var audioEl = document.getElementById("d-audio");
   var playerBox = document.getElementById("dplayer");
   var playBtn = document.getElementById("d-play");
@@ -3523,6 +3577,11 @@ var VOL2_UI = {
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    /* 2026-12-14 追加：音声ヘルプ（ホームの #audio-help）を、いま見ている言語で開く。
+       ホーム側は日本語が初期値なので、英語で読んでいる人には ?lang=en を付ける。 */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="index.html"][href*="audio-help"]'), function (a) {
+      a.setAttribute("href", isEn() ? "index.html?lang=en#audio-help" : "index.html#audio-help");
+    });
     document.title = T("baseTitle");
     setPlayLabel(audioEl.paused);
   }
@@ -3539,16 +3598,78 @@ var VOL2_UI = {
     select(ORDER[current].id);
   }
 
-  /* ---------- audio probe ---------- */
+  /* ---------- audio probe ----------
+     iOS 26 Safari では、ユーザー操作のない new Audio().load() に loadedmetadata が来ず、
+     6秒のタイムアウトで「音声準備中」に落ちていました。まず HEAD リクエストで存在を確かめ、
+     判定できないときだけ従来の Audio プローブを使います。
+     通信が不安定なときの結果は覚えません。一度の失敗を記憶してしまうと、そのページを
+     開いている間ずっと「音声準備中」に固定され、電波が戻っても聞けなくなるためです。
+     はっきり「無い」と分かったとき（404 など）だけ記憶します。 */
   function probe(url) {
-    if (probeCache[url] !== undefined) return Promise.resolve(probeCache[url]);
+    if (probeCache[url] !== undefined) {
+      probeUncertain = false;
+      return Promise.resolve(probeCache[url]);
+    }
+    return probeByFetch(url).then(function (state) {
+      if (state === "yes") { probeCache[url] = true; probeUncertain = false; return true; }
+      if (state === "no") { probeCache[url] = false; probeUncertain = false; return false; }
+      if (state === "timeout") {
+        /* 応答が返らない回線: これ以上待たせず、再生ボタンで試してもらう */
+        probeUncertain = true;
+        return true;
+      }
+      /* HEAD を使えないブラウザ・アプリ内ブラウザ: 従来の Audio 確認へ */
+      return probeByAudio(url).then(function (ok) {
+        if (ok === true) { probeCache[url] = true; probeUncertain = false; return true; }
+        /* Audio のエラーは「ファイルが無い」と「通信の失敗」の区別がつかないので、
+           ここでは決めつけず再生ボタンを出す（再生できなければ error で戻す） */
+        probeUncertain = true;
+        return true;
+      });
+    });
+  }
+
+  /* "yes"=あり／"no"=なし（404 など）／"blocked"=HEAD 不可／"timeout"=応答なし */
+  function probeByFetch(url) {
+    if (typeof fetch !== "function" || typeof AbortController !== "function") {
+      return Promise.resolve("blocked");
+    }
+    return new Promise(function (resolve) {
+      var ctrl = new AbortController();
+      var done = false;
+      var timer = window.setTimeout(function () {
+        try { ctrl.abort(); } catch (e) {}
+        if (!done) { done = true; resolve("timeout"); }
+      }, 4000);
+      function finish(v) {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        resolve(v);
+      }
+      try {
+        fetch(url, { method: "HEAD", cache: "no-store", signal: ctrl.signal }).then(function (res) {
+          if (res && res.ok) return finish("yes");
+          var st = res ? res.status : 0;
+          if (st === 404 || st === 410) return finish("no");
+          /* 405・501・403・429・5xx・通信断は「判定できず」→ Audio プローブへ */
+          finish("blocked");
+        }).catch(function () { finish("blocked"); });
+      } catch (e) {
+        finish("blocked");
+      }
+    });
+  }
+
+  function probeByAudio(url) {
     return new Promise(function (resolve) {
       var el = new Audio();
       var settled = false;
+      var timer = 0;
       function finish(ok) {
         if (settled) return;
         settled = true;
-        probeCache[url] = ok;
+        window.clearTimeout(timer);
         el.removeAttribute("src");
         try { el.load(); } catch (e) {}
         resolve(ok);
@@ -3556,7 +3677,7 @@ var VOL2_UI = {
       el.preload = "metadata";
       el.addEventListener("loadedmetadata", function () { finish(true); });
       el.addEventListener("error", function () { finish(false); });
-      window.setTimeout(function () { finish(false); }, 6000);
+      timer = window.setTimeout(function () { finish(false); }, 5000);
       el.src = url;
       try { el.load(); } catch (e) { finish(false); }
     });
@@ -3567,9 +3688,12 @@ var VOL2_UI = {
     return (VOL === "2" ? "audio/diary/v2/" : AUDIO_DIR) + id + ".mp3" + (VOL === "2" ? "?v=3" : "?v=1");
   }
 
-  function resetPlayer() {
+  /* keepPendingHidden=true のときは「音声準備中」を出さずに待つ（存在確認が終わってから出す） */
+  function resetPlayer(keepPendingHidden) {
+    currentAudioUrl = "";
     playerBox.hidden = true;
-    pendingBox.hidden = false;
+    pendingBox.hidden = !!keepPendingHidden;
+    hidePlayFallback();
     playBtn.classList.remove("is-playing");
     setPlayLabel(true);
     try {
@@ -3585,10 +3709,16 @@ var VOL2_UI = {
     probe(url).then(function (ok) {
       if (mine !== token) return;
       if (!ok) { resetPlayer(); return; }
+      currentAudioUrl = url;
+      currentAudioCertain = !probeUncertain;
+      /* src を入れるだけで読み込みが始まります（preload="metadata"）。
+         操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
       playerBox.hidden = false;
       pendingBox.hidden = true;
-      try { audioEl.load(); } catch (e) {}
+      hidePlayFallback();
+      /* 通信の都合で存在を確認できなかったときは、再生できない場合の案内を先に出しておく */
+      if (probeUncertain) showPlayFallback();
     });
   }
 
@@ -3787,16 +3917,35 @@ var VOL2_UI = {
     var btn = node && node.closest ? node.closest(".dex__play") : null;
     if (!btn) return;
     var src = btn.getAttribute("data-src");
+    if (!src) return;
     if (exAudio.getAttribute("src") === src && !exAudio.paused) { stopEx(); return; }
     resetExButtons();
     try { exAudio.pause(); } catch (e) {}
     try { audioEl.pause(); } catch (e) {}
+    armAudioSession();
+    hidePlayFallback();
+    $("d-ex-hint").textContent = T("exHint");
+    exAudio.preload = "auto";
     exAudio.src = src;
     btn.classList.add("is-playing");
     btn.innerHTML = ICON_PAUSE;
     btn.setAttribute("aria-pressed", "true");
+    function retryEx() {
+      try {
+        exAudio.src = src;
+        exAudio.load();
+      } catch (e) {}
+      var q = exAudio.play();
+      if (q && typeof q.catch === "function") {
+        q.catch(function (err) {
+          warnAudio("d-ex-audio", err);
+          stopEx();
+          $("d-ex-hint").textContent = T("exFailHint");
+        });
+      }
+    }
     var p = exAudio.play();
-    if (p && typeof p.catch === "function") p.catch(function () { stopEx(); });
+    if (p && typeof p.catch === "function") p.catch(retryEx);
   });
   exAudio.addEventListener("ended", stopEx);
   exAudio.addEventListener("error", function () {
@@ -3852,23 +4001,75 @@ var VOL2_UI = {
     renderExamples(item);
     renderScript(item);
 
-    resetPlayer();
+    resetPlayer(true);
     loadAudio(item.id);
   }
 
   /* ---------- events ---------- */
-  playBtn.addEventListener("click", function () {
-    if (!audioEl.getAttribute("src")) return;
-    if (audioEl.paused) {
-      var p = audioEl.play();
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    } else {
-      audioEl.pause();
+  /* ---------- 再生（iOS 26 対策） ---------- */
+  function armAudioSession() {
+    /* iOS 17.4+ Safari: マナーモード中でも再生できるよう playback を指定 */
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  }
+  function showPlayFallback() {
+    var el = $("d-play-fallback");
+    if (el) el.hidden = false;
+  }
+  function hidePlayFallback() {
+    var el = $("d-play-fallback");
+    if (el) el.hidden = true;
+  }
+
+  function warnAudio(where, err) {
+    try {
+      console.warn("[" + where + "] play failed: " + (err && err.name ? err.name + " " : "") + (err && err.message ? err.message : ""));
+    } catch (e) {}
+  }
+
+  function startMain() {
+    if (!currentAudioUrl) return;
+    armAudioSession();
+    hidePlayFallback();
+    audioEl.preload = "auto";
+    if (!audioEl.currentSrc || audioEl.readyState === 0) {
+      audioEl.src = currentAudioUrl;
+      try { audioEl.load(); } catch (e) {}
     }
+    var p;
+    try {
+      p = audioEl.play();
+    } catch (e) {
+      warnAudio("d-audio", e);
+      showPlayFallback();
+      return;
+    }
+    if (p && typeof p.catch === "function") {
+      p.catch(function (err) {
+        /* 一度だけ src を入れ直して再試行し、だめなら短い案内を出す */
+        try {
+          audioEl.src = currentAudioUrl;
+          audioEl.load();
+        } catch (e) {}
+        var q = audioEl.play();
+        if (q && typeof q.catch === "function") {
+          q.catch(function (err2) {
+            warnAudio("d-audio", err2 || err);
+            showPlayFallback();
+          });
+        }
+      });
+    }
+  }
+
+  playBtn.addEventListener("click", function () {
+    if (!currentAudioUrl) return;
+    if (audioEl.paused) startMain();
+    else audioEl.pause();
   });
   audioEl.addEventListener("play", function () {
     playBtn.classList.add("is-playing");
     setPlayLabel(false);
+    hidePlayFallback();
     stopEx();
   });
   audioEl.addEventListener("pause", function () {
@@ -3881,7 +4082,18 @@ var VOL2_UI = {
     audioEl.currentTime = 0;
   });
   audioEl.addEventListener("error", function () {
-    if (audioEl.getAttribute("src")) resetPlayer();
+    if (!audioEl.getAttribute("src")) return;
+    /* 存在が確認できている音声のエラーは通信の一時的な失敗であることが多い。
+       プレーヤーを消さずに案内を出し、もう一度押せば再試行できるようにする。 */
+    if (currentAudioCertain) { showPlayFallback(); return; }
+    resetPlayer();
+  });
+
+  /* Android の「戻る」などでページが復元されたとき、ボタンの表示を実際の再生状態に合わせる */
+  window.addEventListener("pageshow", function (ev) {
+    if (!ev || !ev.persisted) return;
+    playBtn.classList.toggle("is-playing", !audioEl.paused);
+    setPlayLabel(audioEl.paused);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll(".lang__btn"), function (btn) {
