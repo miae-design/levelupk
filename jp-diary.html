@@ -7495,7 +7495,16 @@ var TRACKS = {
       if (panel) panel.hidden = !on;
     });
     if (updateUrl) {
-      try { history.replaceState(null, "", "?vol=" + volKey); } catch (e) {}
+      /* 2026-12-21：utm_* など、ほかのクエリは残したまま vol だけを更新する */
+      var nextSearch;
+      try {
+        var vp = new URLSearchParams(location.search);
+        vp.set("vol", volKey);
+        nextSearch = "?" + vp.toString();
+      } catch (e) {
+        nextSearch = "?vol=" + volKey;
+      }
+      try { history.replaceState(null, "", nextSearch); } catch (e) {}
     }
   }
 

@@ -1422,8 +1422,17 @@ var VOLUMES = [
   }
 
   function setUrl(slug) {
-    var next = "?w=" + encodeURIComponent(slug);
-    if (volume && slugCount(slug) > 1) next += "&v=" + volume.id;
+    /* 2026-12-21：utm_* や lang など、ほかのクエリは残したまま w / v だけを更新する */
+    var next;
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set("w", slug);
+      if (volume && slugCount(slug) > 1) params.set("v", volume.id); else params.delete("v");
+      next = "?" + params.toString();
+    } catch (e) {
+      next = "?w=" + encodeURIComponent(slug);
+      if (volume && slugCount(slug) > 1) next += "&v=" + volume.id;
+    }
     if (location.search === next) return;
     try { history.replaceState(null, "", location.pathname + next); } catch (e) {}
   }
@@ -1858,7 +1867,16 @@ var VOLUMES = [
   }
 
   function setUrlSpecial(kind, id) {
-    var next = "?w=" + kind + "&v=" + id;
+    /* 2026-12-21：utm_* や lang など、ほかのクエリは残したまま w / v だけを更新する */
+    var next;
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set("w", kind);
+      params.set("v", id);
+      next = "?" + params.toString();
+    } catch (e) {
+      next = "?w=" + kind + "&v=" + id;
+    }
     if (location.search === next) return;
     try { history.replaceState(null, "", location.pathname + next); } catch (e) {}
   }

@@ -455,7 +455,6 @@
   };
   var lastTrackedView = null;
   var lastTrackedAt = 0;
-  var firstRoute = true;
 
   /* page_title は表示言語に関係なく日本語で固定する（同じセクションが言語ごとに
      別の行へ分かれないようにするため）。表示言語は language パラメータで送る。 */
@@ -469,16 +468,15 @@
   function trackView(view) {
     if (typeof window.gtag !== "function") return;
 
-    /* #main のような画面ではないアンカーはページビューに数えない */
+    /* #main のような画面ではないアンカーはページビューに数えない
+       （#diary-vol1 など教材画面内のカードへの直接リンクは SECTION_VIEWS の画面として数える） */
     var hash = (location.hash || "").replace("#", "");
-    if (hash && VIEWS.indexOf(hash) === -1) return;
+    if (hash && VIEWS.indexOf(hash) === -1 && !SECTION_VIEWS[hash]) return;
 
-    /* 初回の home は gtag の自動 page_view（ページロード計測）が「/」で数えるので重ねて送らない */
-    if (firstRoute) {
-      firstRoute = false;
-      if (view === "home") return;
-    }
-
+    /* 2026-12-21：index.html は send_page_view:false（自動 page_view を止める）で、
+       画面ごとの page_view はこの trackView() がすべて送る。初回表示（home を含む）も
+       ここで送ることで、UTM 付き URL の着地が GA4 に1回だけ記録される。
+       page_location には location.search（utm_* を含む）をそのまま残す。 */
     var now = Date.now();
     if (view === lastTrackedView && now - lastTrackedAt < 1500) return;
     lastTrackedView = view;
@@ -837,7 +835,15 @@
     var page = null;
     try { page = new URLSearchParams(location.search).get("page"); } catch (e) {}
     if (page === "audio" && location.hash !== "#audio") {
-      try { history.replaceState(null, "", location.pathname + "#audio"); } catch (e) { location.hash = "audio"; }
+      /* 2026-12-21：?page=audio を #audio に直すとき、utm_* や lang など他のクエリは残す */
+      try {
+        var audioParams = new URLSearchParams(location.search);
+        audioParams.delete("page");
+        var audioQs = audioParams.toString();
+        history.replaceState(null, "", location.pathname + (audioQs ? "?" + audioQs : "") + "#audio");
+      } catch (e) {
+        try { history.replaceState(null, "", location.pathname + (location.search || "") + "#audio"); } catch (e2) { location.hash = "audio"; }
+      }
     }
 
     window.addEventListener("hashchange", function () { route(true); });

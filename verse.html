@@ -343,7 +343,15 @@ var VERSES = [
   }
 
   function setUrl(month) {
-    var next = "?m=" + month;
+    /* 2026-12-21：utm_* や lang など、ほかのクエリは残したまま m だけを更新する */
+    var next;
+    try {
+      var params = new URLSearchParams(location.search);
+      params.set("m", month);
+      next = "?" + params.toString();
+    } catch (e) {
+      next = "?m=" + month;
+    }
     if (location.search === next) return;
     try {
       history.replaceState(null, "", location.pathname + next + location.hash);

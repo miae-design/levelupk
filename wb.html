@@ -362,7 +362,17 @@ gtag('config', 'G-DQSEK3SPGJ');
       b.setAttribute("aria-current", x.n === L.n ? "true" : "false");
       b.addEventListener("click", function(){
         var q = (x.n === 0) ? "0" : String(x.n);
-        history.replaceState(null, "", "?c=" + code + "&l=" + q);
+        /* 2026-12-21：utm_* など、ほかのクエリは残したまま c / l だけを更新する */
+        var nextSearch;
+        try {
+          var wp = new URLSearchParams(location.search);
+          wp.set("c", code);
+          wp.set("l", q);
+          nextSearch = "?" + wp.toString();
+        } catch (e) {
+          nextSearch = "?c=" + code + "&l=" + q;
+        }
+        history.replaceState(null, "", nextSearch);
         render(x.n);
       });
       elNav.appendChild(b);
