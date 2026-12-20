@@ -336,6 +336,52 @@
     pnApply(document.body);
   }
 
+  /* ---------------- analytics (GA4) ---------------- */
+  /* ホームページ（js/app.js の trackView）と同じ考え方。
+     ・ルート（#/home / #/study / #/classroom / #/books / #/contact）が変わったら page_view を送る。
+     ・page_location には location.search（?lang= や utm_*）をそのまま残し、#/ルート を付ける。
+     ・初回の home はページロード時に GA4 拡張計測が送る自動 page_view（location.href＝?lang=・utm_* 込み）
+       が数えるので、ここでは重ねて送らない。
+     ・ツール（#/level-test・#/travel）は iframe の中の level-test.html・travel-studio/index.html が
+       それぞれ自分の GA4 タグで page_view を送るので、ここでは重ねて送らない。 */
+  var GA_MEASUREMENT_ID = "G-DQSEK3SPGJ";
+  var BRAND = "Level Up K with MiAe Ssem";
+  var lastTrackedRoute = null;
+  var lastTrackedAt = 0;
+  var firstRoute = true;
+
+  function trackView(route) {
+    if (typeof window.gtag !== "function") return;
+    var r = ROUTES[route];
+    if (!r) return;
+
+    if (firstRoute) {
+      firstRoute = false;
+      if (route === "home") return;
+    }
+
+    /* ツール（#/level-test・#/travel）は iframe の中の各ページが自分の GA4 タグで page_view を送る */
+    if (r.tool) return;
+
+    var now = Date.now();
+    if (route === lastTrackedRoute && now - lastTrackedAt < 1500) return;
+    lastTrackedRoute = route;
+    lastTrackedAt = now;
+
+    /* page_title は表示言語に関係なく日本語で固定する（同じ画面が言語ごとに
+       別の行へ分かれないようにするため）。表示言語は content_language で送る。 */
+    var label = (r.title && r.title.ja) || route;
+    var path = location.pathname + (location.search || "") + "#/" + route;
+    window.gtag("event", "page_view", {
+      send_to: GA_MEASUREMENT_ID,
+      page_location: location.origin + path,
+      page_title: label + "｜" + BRAND,
+      section: route,
+      /* GA4 の予約パラメータ「language」は送れないため content_language にする */
+      content_language: state.lang
+    });
+  }
+
   /* ---------------- ルート ---------------- */
   function parseHash() {
     var raw = (location.hash || "").replace(/^#\/?/, "");
@@ -429,6 +475,8 @@
       var el = document.getElementById(jump[1]);
       if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     }
+
+    trackView(route);
   }
 
   function pauseTools(exceptRoute) {

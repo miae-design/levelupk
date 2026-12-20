@@ -8,6 +8,16 @@
 <meta name="theme-color" content="#C4431F">
 <meta name="robots" content="noindex, follow"><!-- アプリ画面。検索結果は公式サイト本体へ -->
 <meta name="color-scheme" content="light">
+<!-- Google tag (gtag.js) — GA4（ホームページと同じ測定ID。画面ごとの page_view は assets/app.js の trackView() が
+     画面名・タイトル付きで送る。初回ロード時の自動 page_view は GA4 拡張計測が location.href＝?lang=・utm_* 込みで1回数えるので、
+     ここでは重ねて送らない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQSEK3SPGJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -1185,6 +1195,6 @@
   </div>
 </div>
 
-<script src="assets/app.js?v=20261221a" defer></script>
+<script src="assets/app.js?v=20261221b" defer></script>
 </body>
 </html>

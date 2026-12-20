@@ -5,7 +5,10 @@
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
 const VERSION = "1.0.37";
-const CACHE = "luk-app-v" + VERSION;
+/* 表示するアプリのバージョン（VERSION）はそのままに、キャッシュだけを更新的するためのリビジョン。
+   2026-12-21: GA4 タグ追加（index.html・app.js）に伴い、古い HTML / app.js がキャッシュから使われないようにする。 */
+const CACHE_REV = "20261221ga4";
+const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
 /* アプリの核になるファイル（index.html からの相対） */
@@ -13,7 +16,7 @@ const CORE = [
   "./",
   "./index.html",
   "./assets/app.css",
-  "./assets/app.js?v=20261221a",
+  "./assets/app.js?v=20261221b",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",
