@@ -37,7 +37,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261221a">
+<link rel="stylesheet" href="css/style.css?v=20261221b">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -211,6 +211,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <span class="card__tags">
               <span data-i18n="home.card1.tag1">Amazon発売中</span><span data-i18n="home.card1.tag2">音声QR</span><span data-i18n="home.card1.tag3">録画セット</span><span data-i18n="home.card1.tag4">旅の韓国語12課</span>
             </span>
+            <span class="card__desc" data-i18n="home.card1.desc">幼児から大人まで／レベル別の音声QR教材</span>
             <span class="card__cta" data-i18n="home.card1.cta">見てみる</span>
           </span>
         </a>
@@ -224,6 +225,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <span class="card__tags">
               <span data-i18n="home.card2.tag1">2027.4 郡山開講</span><span data-i18n="home.card2.tag2">月3回</span><span data-i18n="home.card2.tag3">少人数クラス</span>
             </span>
+            <span class="card__desc" data-i18n="home.card2.desc">郡山市の対面教室／1クラス3〜6名の少人数制</span>
             <span class="card__cta" data-i18n="home.card2.cta">教室案内</span>
           </span>
         </a>
@@ -239,6 +241,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <span class="card__tags">
               <span data-i18n="home.card3.tag1">個人</span><span data-i18n="home.card3.tag2">グループ</span><span data-i18n="home.card3.tag3">TOPIK対策</span>
             </span>
+            <span class="card__desc" data-i18n="home.card3.desc">大人・中高生・キッズ／オンライン専任のドン先生が担当</span>
             <span class="card__cta" data-i18n="home.card3.cta">コース一覧</span>
           </span>
         </a>
@@ -282,8 +285,11 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <li class="start__step">
             <span class="start__no" aria-hidden="true">2</span>
             <h3 data-i18n="start.s2Title">無料体験・相談</h3>
-            <p data-i18n="start.s2Text">教室は2027年4月開校。3月の無料体験レッスンも、教室・オンラインのご相談もLINEでどうぞ。</p>
-            <a class="btn btn--green" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="start.s2Cta">教室LINEで相談</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            <p data-i18n="start.s2Text">教室は2027年4月開校。3月の無料体験レッスンと教室のご相談は教室LINE、オンライン・教材のご相談は教材LINEへどうぞ。</p>
+            <div class="start__actions">
+              <a class="btn btn--green" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="start.s2CtaClass">教室・3月無料体験 LINE（@155sxowo）</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="start.s2CtaOnline">オンライン・教材 LINE（@256venqk）</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </div>
             <p class="start__line-guide" data-i18n="common.lineGuide">教室・体験のご相談：@155sxowo ／ 教材・オンラインのお問合せ：@256venqk</p>
           </li>
           <li class="start__step">
@@ -293,8 +299,9 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <a class="btn btn--navy" href="#books"><span data-i18n="start.s3Cta">教材を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </li>
         </ol>
+        <p class="start__gap" data-i18n="start.gapNote">1〜2月は、オンラインレッスンと教材（ダイアリー・旅の韓国語会話スタジオ）で先に始められます。3月の無料体験レッスンの事前相談も受け付けています。</p>
         <p class="start__app">
-          <a class="start__app-link" href="app/"><span data-i18n="start.appCta">学習アプリを開く</span></a>
+          <a class="start__app-link" href="app/"><svg class="start__app-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span data-i18n="start.appCta">学習アプリを開く</span></a>
           <span class="start__app-note" data-i18n="start.appNote">レベルテスト・教材・教室情報をひとつにまとめたアプリです。</span>
           <span class="subapp-lang-note" data-i18n="common.subappLangNote">(일본어·영어 지원)</span>
         </p>
@@ -328,6 +335,28 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <a class="btn btn--line" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span data-i18n="common.lineCta">LINEで相談する</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </header>
+
+      <aside class="sns-card sns-card--books">
+        <div class="sns-card__head">
+          <span class="sns-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+          </span>
+          <div>
+            <h3 data-i18n="common.snsTitle">SNSでも発信中</h3>
+            <p data-i18n="common.snsLead">レッスンの様子や教材の紹介を、InstagramとYouTubeでお届けしています。</p>
+          </div>
+        </div>
+        <div class="sns-card__links">
+          <a class="sns-btn sns-btn--ig" href="https://www.instagram.com/levelupk_ssem/" target="_blank" rel="noopener noreferrer">
+            <svg class="sns-btn__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+            <span>Instagram <span class="notranslate" translate="no">@levelupk_ssem</span></span>
+          </a>
+          <a class="sns-btn sns-btn--yt" href="https://www.youtube.com/@levelupkssem" target="_blank" rel="noopener noreferrer">
+            <svg class="sns-btn__ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+            <span>YouTube <span class="notranslate" translate="no">@levelupkssem</span></span>
+          </a>
+        </div>
+      </aside>
 
       <!-- ============ 旅の韓国語会話スタジオ（2026-12-10 追加） ============ -->
       <section class="diary" id="travel-studio" aria-labelledby="travel-studio-title">
@@ -1178,6 +1207,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </li>
           </ul>
           <p class="recruit-online" data-i18n="sebome.recruit3Text">オンラインクラスは、オンライン専任のドン先生（イ・ドンソク）が担当します。</p>
+          <p class="recruit-gap" data-i18n="sebome.gapNote">2027年4月の開校を待たずに、1〜2月からオンラインレッスンと教材（韓国語学習ダイアリー・旅の韓国語会話スタジオ）で先に始められます。3月の無料体験レッスンの事前相談も、教室LINEで受け付けています。</p>
         </article>
 
         <article class="line-card">
@@ -1192,6 +1222,28 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <img src="assets/line-qr.png" alt="LINE公式アカウント @155sxowo のQRコード" data-i18n-alt="common.qrClassAlt" width="360" height="360" loading="lazy">
           </a>
         </article>
+
+        <aside class="sns-card">
+          <div class="sns-card__head">
+            <span class="sns-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="common.snsTitle">SNSでも発信中</h3>
+              <p data-i18n="common.snsLead">レッスンの様子や教材の紹介を、InstagramとYouTubeでお届けしています。</p>
+            </div>
+          </div>
+          <div class="sns-card__links">
+            <a class="sns-btn sns-btn--ig" href="https://www.instagram.com/levelupk_ssem/" target="_blank" rel="noopener noreferrer">
+              <svg class="sns-btn__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+              <span>Instagram <span class="notranslate" translate="no">@levelupk_ssem</span></span>
+            </a>
+            <a class="sns-btn sns-btn--yt" href="https://www.youtube.com/@levelupkssem" target="_blank" rel="noopener noreferrer">
+              <svg class="sns-btn__ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+              <span>YouTube <span class="notranslate" translate="no">@levelupkssem</span></span>
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -1834,6 +1886,28 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <img src="assets/line-qr-levelupk.png" alt="Level Up K 公式LINE @256venqk のQRコード" data-i18n-alt="common.lineQrAlt" width="360" height="360" loading="lazy">
           </a>
         </article>
+
+        <aside class="sns-card">
+          <div class="sns-card__head">
+            <span class="sns-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+            </span>
+            <div>
+              <h3 data-i18n="common.snsTitle">SNSでも発信中</h3>
+              <p data-i18n="common.snsLead">レッスンの様子や教材の紹介を、InstagramとYouTubeでお届けしています。</p>
+            </div>
+          </div>
+          <div class="sns-card__links">
+            <a class="sns-btn sns-btn--ig" href="https://www.instagram.com/levelupk_ssem/" target="_blank" rel="noopener noreferrer">
+              <svg class="sns-btn__ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+              <span>Instagram <span class="notranslate" translate="no">@levelupk_ssem</span></span>
+            </a>
+            <a class="sns-btn sns-btn--yt" href="https://www.youtube.com/@levelupkssem" target="_blank" rel="noopener noreferrer">
+              <svg class="sns-btn__ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+              <span>YouTube <span class="notranslate" translate="no">@levelupkssem</span></span>
+            </a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -2027,6 +2101,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
       <a href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener" data-i18n="common.footerLineClass">LINE @155sxowo（教室・体験）</a>
       <a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener" data-i18n="common.footerLineOnline">LINE @256venqk（教材・オンライン）</a>
+      <a href="https://www.instagram.com/levelupk_ssem/" target="_blank" rel="noopener noreferrer" data-i18n="common.footerInstagram">Instagram @levelupk_ssem（レッスンの様子・教材）</a>
+      <a href="https://www.youtube.com/@levelupkssem" target="_blank" rel="noopener noreferrer" data-i18n="common.footerYouTube">YouTube @levelupkssem（動画）</a>
       <a href="#audio-help" data-i18n="audioHelp.footerLink">音声が鳴らないとき（ヘルプ）</a>
       <a href="https://levelupkwithmiaessem.stores.jp/tokushoho" target="_blank" rel="noopener" data-i18n="common.tokushoho">特定商取引法に基づく表記</a>
       <a class="ko-only" href="https://pf.kakao.com/_DAxoeX" target="_blank" rel="noopener">카카오톡 levelupk</a>
@@ -2054,6 +2130,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   },
   "areaServed": { "@type": "City", "name": "郡山市" },
   "sameAs": [
+    "https://www.instagram.com/levelupk_ssem/",
+    "https://www.youtube.com/@levelupkssem",
     "https://levelupkwithmiaessem.stores.jp",
     "https://www.amazon.com/author/levelupk"
   ],
@@ -2074,7 +2152,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261221a"></script>
+<script src="js/i18n.js?v=20261221b"></script>
 <script src="js/app.js?v=20261221a"></script>
 </body>
 </html>

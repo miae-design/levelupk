@@ -3764,12 +3764,43 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
 .start__app-link {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   min-height: 44px;
-  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #C9D8E8;
+  background: #fff;
+  font-size: 13.5px;
   font-weight: 800;
-  color: var(--coral);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--navy);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(18, 35, 58, .06);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.start__app-link:hover { border-color: var(--navy); background: #F7FAFF; transform: translateY(-1px); }
+.start__app-ico { flex: 0 0 auto; color: var(--coral); }
+/* はじめの一歩：2つ目のボタン（教室LINE／教材LINE）を縦に並べる */
+.start__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+.start__actions .btn { margin-top: 0; }
+/* 1〜2月の空白期間に、オンラインレッスン・教材で先に始められる案内 */
+.start__gap {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 14px;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: #33465E;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .start__app-note { font-size: 12px; color: var(--muted); }
 html[lang="ko"] .start__step p,
@@ -5035,3 +5066,102 @@ html[data-holiday="b"] .hero::before {
 /* 韓国語画面だけに出す「(일본어·영어 지원)」案内。日本語・英語画面では出さない */
 .subapp-lang-note { display: none; }
 html[lang="ko"] .subapp-lang-note { display: inline; }
+
+/* =========================================================
+   2026-12-21：SNS（Instagram・YouTube）リンク、メニューカードの要約、
+   教室案内の1〜2月の案内
+   ========================================================= */
+.card__desc {
+  margin-top: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #43556C;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.recruit-gap {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 14px;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: #33465E;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.sns-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: clamp(16px, 2.6vw, 22px) clamp(18px, 3vw, 28px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.sns-card--books { margin-top: 0; margin-bottom: 16px; }
+.sns-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.sns-card__icon {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #FDF2EC;
+  color: var(--coral);
+}
+.sns-card h3 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--navy);
+}
+.sns-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.sns-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.sns-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.sns-btn:hover { transform: translateY(-2px); background: #FAF8F3; }
+.sns-btn__ico { flex: 0 0 auto; }
+.sns-btn--ig .sns-btn__ico { color: #C13584; }
+.sns-btn--yt .sns-btn__ico { color: #E22B24; }
+.sns-btn--ig:hover { border-color: #C13584; }
+.sns-btn--yt:hover { border-color: #E22B24; }

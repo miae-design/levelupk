@@ -2500,3 +2500,97 @@ window.I18N = {
     });
   });
 })();
+
+/* =========================================================
+   2026-12-21 追記②：SNS（Instagram・YouTube）リンク、
+   はじめの一歩の2ボタン化・1〜2月の案内、メニューカードの要約、フッターSNSリンク
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      common: {
+        footerInstagram: "Instagram @levelupk_ssem（レッスンの様子・教材）",
+        footerYouTube: "YouTube @levelupkssem（動画）",
+        snsTitle: "SNSでも発信中",
+        snsLead: "レッスンの様子や教材の紹介を、InstagramとYouTubeでお届けしています。"
+      },
+      home: {
+        card1: { desc: "幼児から大人まで／レベル別の音声QR教材" },
+        card2: { desc: "郡山市の対面教室／1クラス3〜6名の少人数制" },
+        card3: { desc: "大人・中高生・キッズ／オンライン専任のドン先生が担当" }
+      },
+      start: {
+        s2Text: "教室は2027年4月開校。3月の無料体験レッスンと教室のご相談は教室LINE、オンライン・教材のご相談は教材LINEへどうぞ。",
+        s2CtaClass: "教室・3月無料体験 LINE（@155sxowo）",
+        s2CtaOnline: "オンライン・教材 LINE（@256venqk）",
+        gapNote: "1〜2月は、オンラインレッスンと教材（ダイアリー・旅の韓国語会話スタジオ）で先に始められます。3月の無料体験レッスンの事前相談も受け付けています。"
+      },
+      sebome: {
+        gapNote: "2027年4月の開校を待たずに、1〜2月からオンラインレッスンと教材（韓国語学習ダイアリー・旅の韓国語会話スタジオ）で先に始められます。3月の無料体験レッスンの事前相談も、教室LINEで受け付けています。"
+      }
+    },
+    en: {
+      common: {
+        footerInstagram: "Instagram @levelupk_ssem (lessons & books)",
+        footerYouTube: "YouTube @levelupkssem (videos)",
+        snsTitle: "Follow us on social media",
+        snsLead: "Lesson snapshots and new materials are also on Instagram and YouTube."
+      },
+      home: {
+        card1: { desc: "From toddlers to adults / level-based books with audio QR" },
+        card2: { desc: "In-person classes in Koriyama / small groups of 3–6" },
+        card3: { desc: "Adults, teens & kids / taught by Teacher Dong" }
+      },
+      start: {
+        s2Text: "The classroom opens in April 2027. Ask the class LINE about the free March trial lesson and the classroom, and the materials LINE about online lessons and books.",
+        s2CtaClass: "Classroom & March trial LINE (@155sxowo)",
+        s2CtaOnline: "Online & books LINE (@256venqk)",
+        gapNote: "In January and February, you can get started with online lessons and study materials (the Korean Study Diary and the Travel Korean Studio). Early questions about the March free trial lessons are welcome too."
+      },
+      sebome: {
+        gapNote: "You don't have to wait until the classroom opens in April 2027: from January and February you can start with online lessons and study materials (the Korean Study Diary and the Travel Korean Studio). You can also ask about the March free trial lessons in advance on the class LINE."
+      }
+    },
+    ko: {
+      common: {
+        footerInstagram: "Instagram @levelupk_ssem (수업·교재 소식)",
+        footerYouTube: "YouTube @levelupkssem (영상)",
+        snsTitle: "SNS에서도 소식을 전해요",
+        snsLead: "수업 모습과 교재 소개를 Instagram과 YouTube에서도 전하고 있습니다."
+      },
+      home: {
+        card1: { desc: "유아부터 성인까지 / 수준별 음성 QR 교재" },
+        card2: { desc: "고리야마시 대면 교실 / 3~6명 소그룹" },
+        card3: { desc: "성인·중고생·키즈 / 온라인 전담 동쌤" }
+      },
+      start: {
+        s2Text: "교실은 2027년 4월 개교. 3월 무료 체험 레슨과 교실 상담은 교실 LINE, 온라인·교재 상담은 교재 LINE으로.",
+        s2CtaClass: "교실·3월 무료 체험 LINE (@155sxowo)",
+        s2CtaOnline: "온라인·교재 LINE (@256venqk)",
+        gapNote: "1~2월에도 온라인 레슨과 교재(다이어리·여행 한국어 회화 스튜디오)로 먼저 시작하실 수 있습니다. 3월 무료 체험 레슨 사전 문의도 받고 있습니다."
+      },
+      sebome: {
+        gapNote: "2027년 4월 개교를 기다리지 않고 1~2월부터 온라인 레슨과 교재(한국어 학습 다이어리·여행 한국어 회화 스튜디오)로 먼저 시작하실 수 있습니다. 3월 무료 체험 레슨 사전 문의도 교실 LINE에서 받고 있습니다."
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
