@@ -12,10 +12,10 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-/* GA4: セクション別（#sebome / #sebome-fees / #online など）の page_view は、
-   初回表示（home を含む）も含めて js/app.js の trackView() が画面名・タイトル付きで送る。
-   ここで自動送信すると page_view が重複するので止めておく。
-   trackView() の page_location は location.search（utm_* を含む）をそのまま使う。 */
+/* GA4: セクション別（#sebome / #sebome-fees / #online など）の page_view は
+   js/app.js の trackView() が画面名・タイトル付きで送る。
+   ここで送ると初回ロードの page_view が重複するので止めておく（初回の home は
+   ページロード時の自動 page_view が location.href＝utm_* 込みで1回数える）。 */
 gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 </script>
 <meta property="og:type" content="website">
@@ -2154,6 +2154,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 </script>
 
 <script src="js/i18n.js?v=20261221b"></script>
-<script src="js/app.js?v=20261221b"></script>
+<script src="js/app.js?v=20261221c"></script>
 </body>
 </html>

@@ -455,6 +455,7 @@
   };
   var lastTrackedView = null;
   var lastTrackedAt = 0;
+  var firstRoute = true;
 
   /* page_title は表示言語に関係なく日本語で固定する（同じセクションが言語ごとに
      別の行へ分かれないようにするため）。表示言語は language パラメータで送る。 */
@@ -473,15 +474,20 @@
     var hash = (location.hash || "").replace("#", "");
     if (hash && VIEWS.indexOf(hash) === -1 && !SECTION_VIEWS[hash]) return;
 
-    /* 2026-12-21：index.html は send_page_view:false（自動 page_view を止める）で、
-       画面ごとの page_view はこの trackView() がすべて送る。初回表示（home を含む）も
-       ここで送ることで、UTM 付き URL の着地が GA4 に1回だけ記録される。
-       page_location には location.search（utm_* を含む）をそのまま残す。 */
+    /* 初回の home は、ページロード時に GA4（拡張計測）が送る自動 page_view が
+       location.href（utm_* を含む）で数えるので、ここでは重ねて送らない。
+       （実測：send_page_view:false でもロード時に自動 page_view が1回送られる） */
+    if (firstRoute) {
+      firstRoute = false;
+      if (view === "home") return;
+    }
+
     var now = Date.now();
     if (view === lastTrackedView && now - lastTrackedAt < 1500) return;
     lastTrackedView = view;
     lastTrackedAt = now;
 
+    /* page_location には location.search（utm_* を含む）をそのまま残す */
     var path = location.pathname + (location.search || "") + (view === "home" ? "" : "#" + view);
     window.gtag("event", "page_view", {
       send_to: GA_MEASUREMENT_ID,
