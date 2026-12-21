@@ -6,9 +6,10 @@
    ========================================================= */
 const VERSION = "1.0.38";
 /* VERSION は画面に出すアプリのバージョン、CACHE_REV はキャッシュだけを更新的するためのリビジョン。
-   2026-12-21: 経歴年数・西暦の自動計算（index.html・app.js・level-test.html）と v1.0.38 に伴い、
+   2026-12-21: 経歴年数・西暦の自動計算（index.html・app.js・level-test.html）と v1.0.38、
+   オープン特典（教材費半額＝第1学期〔4〜6月〕のみ対象）の文言修正に伴い、
    古い HTML / app.js がキャッシュから使われないようにする。 */
-const CACHE_REV = "20261221years";
+const CACHE_REV = "20261221offer";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

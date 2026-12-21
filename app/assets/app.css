@@ -468,6 +468,10 @@ html[lang="en"] .sect-more--instr .sect-more__label::after { content: ": "; }
 .offer__label { font-size: 13px; font-weight: 900; color: var(--navy); }
 .offer__sub { font-size: 11px; color: var(--muted); }
 .offer__value { margin-left: auto; text-align: right; font-size: 15px; font-weight: 900; color: var(--coral); }
+/* 2026-12-21：教材費の補足（第1学期〔4〜6月〕のみ対象）が長くなっても読みやすいよう、
+   ラベルと補足の間隔をあけ、右側の値（半額 / Half price）は折り返さない */
+.offer__sub { margin-left: 6px; }
+.offer__value { white-space: nowrap; flex: 0 0 auto; }
 .offer__value small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
 
 /* 割引計算機 */
