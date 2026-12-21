@@ -334,7 +334,7 @@ gtag('config', 'G-DQSEK3SPGJ');
 <footer>
   <div class="wrap">
     <p>セボメ韓国語教室 ・ 郡山グレースガーデンチャペル 韓国語教室</p>
-    <p>© 2026 Level Up K with MiAe Ssem</p>
+    <p>© <span data-current-year>2026</span> Level Up K with MiAe Ssem</p>
   </div>
 </footer>
 
@@ -405,6 +405,21 @@ gtag('config', 'G-DQSEK3SPGJ');
   }else{
     init();
   }
+})();
+</script>
+<script>
+/* 2026-12-21：コピーライトの西暦は「いまの年」から自動計算（ホームページと同じ data-current-year 規約）
+   ページを開いたまま年を越しても、1分ごとに再判定して切り替える */
+(function () {
+  function applyCurrentYear() {
+    var y = String(new Date().getFullYear());
+    Array.prototype.forEach.call(document.querySelectorAll("[data-current-year]"), function (el) {
+      el.setAttribute("data-current-year", y);
+      if (el.textContent !== y) el.textContent = y;
+    });
+  }
+  applyCurrentYear();
+  window.setInterval(applyCurrentYear, 60000);
 })();
 </script>
 </body>
