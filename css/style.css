@@ -5243,3 +5243,35 @@ html[lang="ko"] .duo-person__rec-part,
 html[lang="ko"] .holiday-ribbon__title,
 html[lang="ko"] .notice-bar__title,
 html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-word; }
+
+/* =========================================================
+   2026-12-21：メニューの3カード（教材・教室・オンライン）を
+   デスクトップで3列1行にそろえ、講師プロフィールカードはその下に中央寄せ
+   ========================================================= */
+/* 6列のグリッドを3枚のカードが2列ずつ使い、講師カードは中央の4列（2枚分の幅）を占める */
+.cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cards > .card:not(.card-duo) { grid-column: span 2; }
+.card-duo { grid-column: 2 / 6; }
+
+@media (min-width: 1001px) {
+  /* 3列では1枚の幅がこれまでより狭くなるため、見出しを少し小さくし、日本語は文節で折り返す */
+  .cards > .card:not(.card-duo) .card__title {
+    font-size: clamp(1.08rem, 1.72vw, 1.42rem);
+    text-wrap: balance;
+  }
+  .cards > .card:not(.card-duo) .card__title,
+  .cards > .card:not(.card-duo) .card__desc { word-break: auto-phrase; overflow-wrap: anywhere; }
+}
+
+/* タブレット（761〜1000px）は2列：1・2枚目が1行目、3枚目と講師カードが2行目 */
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card-duo { grid-column: span 2; }
+}
+
+/* スマートフォン（〜760px）は1列 */
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; }
+  .cards > .card:not(.card-duo),
+  .card-duo { grid-column: auto; }
+}

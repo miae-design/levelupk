@@ -3908,7 +3908,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     <div class="site-footer__links">
       <a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a>
     </div>
-    <p class="site-footer__rights" data-t="footer.rights">© 2026 Level Up K with MiAe Ssem</p>
+    <p class="site-footer__rights" data-t="footer.rights" data-current-year>© {year} Level Up K with MiAe Ssem</p>
   </div>
 </footer>
 
@@ -3976,7 +3976,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.note": "※ このテストは めやすです。くわしいレベルは 体験レッスンで いっしょに 確認できます。",
       "result.levelWord": "レベル",
       "footer.brandLine": "教室・オンライン・オリジナル教材",
-      "footer.rights": "© 2026 Level Up K with MiAe Ssem"
+      "footer.rights": "© {year} Level Up K with MiAe Ssem"
     },
     en: {
       docTitle: "1-Minute Korean Level Test｜Level Up K with MiAe Ssem",
@@ -4018,7 +4018,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.note": "This test is only a guide. We’ll confirm your level together in a trial lesson.",
       "result.levelWord": "Level",
       "footer.brandLine": "Class · Online · Original materials",
-      "footer.rights": "© 2026 Level Up K with MiAe Ssem"
+      "footer.rights": "© {year} Level Up K with MiAe Ssem"
     },
     ko: {
       docTitle: "1분 한국어 레벨 테스트｜Level Up K with MiAe Ssem",
@@ -4060,7 +4060,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.note": "※ 이 테스트는 참고용입니다. 자세한 레벨은 체험 레슨에서 함께 확인합니다.",
       "result.levelWord": "레벨",
       "footer.brandLine": "교실 · 온라인 · 자체 교재",
-      "footer.rights": "© 2026 Level Up K with MiAe Ssem"
+      "footer.rights": "© {year} Level Up K with MiAe Ssem"
     }
   };
 
@@ -4468,10 +4468,23 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
   var state = { lang: "ja", track: null, qi: 0, answers: [], answered: false };
 
   var $ = function (id) { return document.getElementById(id); };
+  /* 2026-12-21：経歴年数・西暦を「いまの年」から自動計算する（公式サイト js/app.js と同じ考え方）
+     - 経歴年数 = 西暦 − 2011（例：2026年 → 15年、2027年 → 16年）
+     - 辞書に書いた {years} / {year} を置き換える */
+  var EXP_START_YEAR = 2011;
+  function expYears() {
+    return Math.max(1, new Date().getFullYear() - EXP_START_YEAR);
+  }
+  function fillYears(s) {
+    if (typeof s !== "string") return s;
+    return s
+      .replace(/\{years\}/g, String(expYears()))
+      .replace(/\{year\}/g, String(new Date().getFullYear()));
+  }
   var t = function (key, vars) {
     var s = (UI[state.lang] && UI[state.lang][key]) || UI.ja[key] || key;
     if (vars) { Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); }); }
-    return s;
+    return fillYears(s);
   };
   var L = function (obj) { return obj[state.lang] || obj.ja; };
 

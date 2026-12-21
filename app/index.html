@@ -79,7 +79,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <p class="hero__lead" data-en="Classes · Online lessons · Original books &amp; video">教室・オンライン・オリジナル教材&amp;動画</p>
           <ul class="hero__chips">
             <li data-en="Teacher cert. Lv.2">韓国語教員資格2級</li>
-            <li data-en="15+ years teaching">指導歴15年+</li>
+            <li data-en="{years}+ years teaching" data-exp-years>指導歴{years}年+</li>
             <li data-en="From Seoul">ソウル出身</li>
           </ul>
           <p class="hero__note" data-en="Ssem (쌤) is a casual abbreviation of “seonsaengnim” (teacher) in Korean — an affectionate nickname students often use for teachers they feel close to.">Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。</p>
@@ -166,7 +166,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                 <p class="profile__reading" lang="ko" data-en="이미애 ／ Lee Miae">이미애 ／ イ・ミエ ／ Lee Miae</p>
                 <div class="profile__chips">
                   <span class="tag tag--green" data-en="Teacher cert. Lv.2">韓国語教員資格2級</span>
-                  <span class="tag" data-en="15+ years">指導歴15年+</span>
+                  <span class="tag" data-en="{years}+ years" data-exp-years>指導歴{years}年+</span>
                   <span class="tag tag--gold" data-en="From Seoul">ソウル出身</span>
                 </div>
               </div>
@@ -236,8 +236,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="foot">
           <p class="foot__brand notranslate" translate="no">Level Up K with MiAe Ssem</p>
           <p data-en="Classes · Online · Original materials">教室・オンライン・オリジナル教材</p>
-          <p class="notranslate" translate="no" data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
-          <p class="foot__ver" id="appVersion">v1.0.37</p>
+          <p class="notranslate" translate="no" data-en="© {year} Level Up K with MiAe Ssem" data-current-year>© {year} Level Up K with MiAe Ssem</p>
+          <p class="foot__ver" id="appVersion">v1.0.38</p>
         </div>
       </div>
     </section>
@@ -763,7 +763,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <img src="assets/diary-cover.jpg" alt="韓国語学習ダイアリー Vol.1 の表紙" width="800" height="1136" data-en-aria="Cover of Korean Learning Diary Vol.1" loading="lazy">
             <figcaption>A5判・96ページ・1月〜6月</figcaption>
           </figure>
-          <p class="card__body" data-en="A diary made by a working Korean teacher of fifteen years, in the hope that the parts students find hard can be worked through a little more enjoyably. Every Korean word carries its meaning in Japanese and English, so a line a day is an easy place to start.">現役15年の韓国語講師が、学習者のみなさんが難しいと感じるところも少しでも楽しく解きほぐせたらという思いで作ったダイアリーです。韓国語の単語には日本語／英語で意味を添えてあります。開くたびに韓国語が目に入るので、1日1行から気軽に始められます。</p>
+          <p class="card__body" data-en="A diary made by a working Korean teacher with {years} years of experience, in the hope that the parts students find hard can be worked through a little more enjoyably. Every Korean word carries its meaning in Japanese and English, so a line a day is an easy place to start." data-exp-years>現役{years}年の韓国語講師が、学習者のみなさんが難しいと感じるところも少しでも楽しく解きほぐせたらという思いで作ったダイアリーです。韓国語の単語には日本語／英語で意味を添えてあります。開くたびに韓国語が目に入るので、1日1行から気軽に始められます。</p>
           <div class="card__cta" style="flex-direction:column;align-items:stretch">
             <a class="btn btn--green btn--buy" href="https://levelupkwithmiaessem.stores.jp/items/6b1567a29d587210547ad0a7" data-ext>
               <span class="btn__label"><span data-en="STORES special price">STORES 特別価格</span><small data-en="Japanese edition · free shipping in Japan">日本語版・国内送料無料</small></span>
@@ -846,7 +846,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <h2 class="sect-title" data-en="The strengths of this diary">このダイアリーの強み</h2>
           </div>
           <details class="acc" open>
-            <summary><span data-en="1. Made by a working teacher of fifteen years">1. 現役15年の講師が制作</span></summary>
+            <summary><span data-en="1. Made by a working teacher with {years} years' experience" data-exp-years>1. 現役{years}年の講師が制作</span></summary>
             <div class="acc__body" data-en="A working teacher who has taught Korean in Koriyama, Fukushima since 2011 (Korean Language Teacher, Grade 2) gathered what students get stuck on, and what makes them enjoy carrying on, straight from the classroom.">2011年から福島県郡山市で韓国語を教えてきた現役講師（韓国語教員資格2級）が、学習者がどこでつまずき、何があれば楽しく続けられるのかを、教室の経験そのままに形にしました。</div>
           </details>
           <details class="acc">
@@ -1112,7 +1112,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="foot">
           <p class="foot__brand notranslate" translate="no">Level Up K with MiAe Ssem</p>
           <p><a href="https://miae-design.github.io/levelupk/" data-ext data-en="Website">ホームページ</a></p>
-          <p class="notranslate" translate="no" data-en="© 2026 Level Up K with MiAe Ssem">© 2026 Level Up K with MiAe Ssem</p>
+          <p class="notranslate" translate="no" data-en="© {year} Level Up K with MiAe Ssem" data-current-year>© {year} Level Up K with MiAe Ssem</p>
         </div>
       </div>
     </section>
@@ -1195,6 +1195,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   </div>
 </div>
 
-<script src="assets/app.js?v=20261221b" defer></script>
+<script src="assets/app.js?v=20261221c" defer></script>
 </body>
 </html>

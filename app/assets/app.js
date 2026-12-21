@@ -6,8 +6,25 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.37";
+  var APP_VERSION = "1.0.38";
   var STORE_KEY = "luk-app-lang";
+
+  /* 2026-12-21：経歴年数・西暦を「いまの年」から自動計算する（公式サイト js/app.js と同じ考え方）
+     - 経歴年数 = 西暦 − 2011（例：2026年 → 15年、2027年 → 16年）
+     - 画面の data-en / data-ja に書いた {years} / {year} を置き換える */
+  var EXP_START_YEAR = 2011;
+  function expYears() {
+    return Math.max(1, new Date().getFullYear() - EXP_START_YEAR);
+  }
+  function currentYear() {
+    return new Date().getFullYear();
+  }
+  function fillYears(value) {
+    if (typeof value !== "string") return value;
+    return value
+      .replace(/\{years\}/g, String(expYears()))
+      .replace(/\{year\}/g, String(currentYear()));
+  }
 
   /* ---------------- ルート定義 ---------------- */
   var ROUTES = {
@@ -283,15 +300,22 @@
     document.documentElement.lang = lang;
     $$("[data-en]").forEach(function (el) {
       var ja = el.getAttribute("data-ja");
-      el.innerHTML = en ? el.getAttribute("data-en") : (ja === null ? el.innerHTML : ja);
+      el.innerHTML = fillYears(en ? el.getAttribute("data-en") : (ja === null ? el.innerHTML : ja));
     });
     $$("[data-en-aria]").forEach(function (el) {
       var v = en ? el.getAttribute("data-en-aria") : el.getAttribute("data-ja-aria");
-      if (v) el.setAttribute("aria-label", v);
+      if (v) el.setAttribute("aria-label", fillYears(v));
     });
     $$("[data-en-title]").forEach(function (el) {
       var v = en ? el.getAttribute("data-en-title") : el.getAttribute("data-ja-title");
-      if (v) el.setAttribute("title", v);
+      if (v) el.setAttribute("title", fillYears(v));
+    });
+    /* 2026-12-21：経歴年数・西暦を DOM にも一貫して反映（公式サイト js/app.js と同じ data-exp-years / data-current-year） */
+    $$("[data-exp-years]").forEach(function (el) {
+      el.setAttribute("data-exp-years", String(expYears()));
+    });
+    $$("[data-current-year]").forEach(function (el) {
+      el.setAttribute("data-current-year", String(currentYear()));
     });
     /* 2026-12-14：ことば・ぬりえブック紹介動画（言語ごとに動画IDを差し替え） */
     $$("[data-video-ja], [data-video-en]").forEach(function (el) {
@@ -843,6 +867,14 @@
 
     var ver = $("#appVersion");
     if (ver) ver.textContent = "v" + APP_VERSION;
+
+    /* 2026-12-21：ページを開いたまま年を越しても、経歴年数・西暦を新しい年に切り替える（1分ごとに確認） */
+    var lastYear = currentYear();
+    setInterval(function () {
+      if (currentYear() === lastYear) return;
+      lastYear = currentYear();
+      applyLang(state.lang, { skipTool: true });
+    }, 60000);
 
     /* 外部リンクは新しいタブで */
     $$('a[data-ext]').forEach(function (a) {

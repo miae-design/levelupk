@@ -4,10 +4,11 @@
    ・旅の韓国語スタジオの音声は初回に取り込み、Range 要求にも応答
    ・バージョンが変わったら古いキャッシュを掃除
    ========================================================= */
-const VERSION = "1.0.37";
-/* 表示するアプリのバージョン（VERSION）はそのままに、キャッシュだけを更新的するためのリビジョン。
-   2026-12-21: GA4 タグ追加（index.html・app.js）に伴い、古い HTML / app.js がキャッシュから使われないようにする。 */
-const CACHE_REV = "20261221ga4";
+const VERSION = "1.0.38";
+/* VERSION は画面に出すアプリのバージョン、CACHE_REV はキャッシュだけを更新的するためのリビジョン。
+   2026-12-21: 経歴年数・西暦の自動計算（index.html・app.js・level-test.html）と v1.0.38 に伴い、
+   古い HTML / app.js がキャッシュから使われないようにする。 */
+const CACHE_REV = "20261221years";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -16,7 +17,7 @@ const CORE = [
   "./",
   "./index.html",
   "./assets/app.css",
-  "./assets/app.js?v=20261221b",
+  "./assets/app.js?v=20261221c",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",
