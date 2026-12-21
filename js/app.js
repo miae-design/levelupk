@@ -71,6 +71,20 @@
     try { store.setItem(key, value); } catch (e) {}
   }
 
+  /* 2026-12-21：経歴年数・西暦を「いまの年」から自動計算する
+     - 経歴年数 = 西暦 − 2011（例：2026年 → 15年、2027年 → 16年）
+     - i18n 文の {years} / {year} を置き換え、data-exp-years / data-current-year にも値を入れる */
+  var EXP_START_YEAR = 2011;
+  function expYears() {
+    return Math.max(1, new Date().getFullYear() - EXP_START_YEAR);
+  }
+  function fillYears(value) {
+    if (typeof value !== "string") return value;
+    return value
+      .replace(/\{years\}/g, String(expYears()))
+      .replace(/\{year\}/g, String(new Date().getFullYear()));
+  }
+
   /* ---------- 自動翻訳よけ（固有名詞） 2026-12-14 ----------
      ブラウザの自動翻訳（Chrome / Google 翻訳 / Safari）が、教室名・ブランド名・
      先生の名前まで訳してしまわないように、画面上のテキストノードのうち
@@ -279,6 +293,30 @@
     if (cta && typeof ctaText === "string") cta.textContent = ctaText;
   }
 
+  /* ---------- メニューカードの高さそろえ（2026-12-21） ----------
+     3つのメニューカードはタグの数が違う（1枚目は4つ）ため、狭い幅ではタグだけが
+     2〜3行になり、説明文の位置がずれる。2列表示のときは、いちばん高いタグ欄に
+     合わせて高さをそろえ、説明文・ボタンの位置を横一列で合わせる。 */
+  function balanceCards() {
+    var cards = $$(".cards > .card:not(.card-duo)");
+    if (!cards.length) return;
+    var boxes = [];
+    cards.forEach(function (c) {
+      var tags = $(".card__tags", c);
+      if (tags) { tags.style.minHeight = ""; boxes.push(tags); }
+    });
+    if (!boxes.length) return;
+    var sideBySide = window.matchMedia ? window.matchMedia("(min-width: 761px)").matches : window.innerWidth >= 761;
+    if (!sideBySide) return;
+    if (!cards[0].offsetParent) return;
+    var max = 0;
+    boxes.forEach(function (tags) {
+      var h = Math.ceil(tags.getBoundingClientRect().height);
+      if (h > max) max = h;
+    });
+    if (max > 0) boxes.forEach(function (tags) { tags.style.minHeight = max + "px"; });
+  }
+
   /* ---------- language ---------- */
   function normalizeLang(value) {
     if (value === "en" || value === "ko" || value === "ja") return value;
@@ -294,7 +332,15 @@
 
     $$("[data-i18n]").forEach(function (el) {
       var value = t(el.getAttribute("data-i18n"));
-      if (typeof value === "string") el.textContent = value;
+      if (typeof value === "string") el.textContent = fillYears(value);
+    });
+
+    /* 2026-12-21：経歴年数・西暦を DOM にも一貫して反映（data-exp-years / data-current-year） */
+    $$("[data-exp-years]").forEach(function (el) {
+      el.setAttribute("data-exp-years", String(expYears()));
+    });
+    $$("[data-current-year]").forEach(function (el) {
+      el.setAttribute("data-current-year", String(new Date().getFullYear()));
     });
 
     $$("[data-i18n-placeholder]").forEach(function (el) {
@@ -383,6 +429,9 @@
     /* 2026-12-14：自動翻訳よけ。言語を切り替えたあとのテキストに固有名詞を包み直す */
     pnApply(document.body);
 
+    /* 2026-12-21：言語を切り替えるとタグの折り返しも変わるため、カードの高さをそろえ直す */
+    balanceCards();
+
     if (!opts || !opts.silent) safeSet(window.localStorage, LANG_KEY, lang);
   }
 
@@ -428,6 +477,7 @@
     }
 
     trackView(target);
+    if (target === "home") balanceCards();
   }
 
   function route(focusHeading) {
@@ -829,7 +879,24 @@
     /* 2026-12-21：年末バナーの自動終了を、ページを開いたまま年を越しても
        確実に反映する（1分ごとに時刻を再判定。2026-12-31 23:59:59 JST を過ぎたら非表示）。 */
     if (window.LK_HOLIDAY && !window.LK_HOLIDAY._tick) {
-      window.LK_HOLIDAY._tick = setInterval(applyHoliday, 60000);
+      window.LK_HOLIDAY._tick = setInterval(function () {
+        applyHoliday();
+        /* 2026-12-21：ページを開いたまま年を越しても、経歴年数・西暦を新しい年に切り替える */
+        var yEls = $$("[data-exp-years]");
+        if (yEls.length && yEls[0].getAttribute("data-exp-years") !== String(expYears())) {
+          applyLang(lang, { silent: true });
+        }
+      }, 60000);
+    }
+
+    /* 2026-12-21：画面幅が変わったとき、フォント読み込み後にもカードの高さをそろえ直す */
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(balanceCards, 120);
+    });
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { balanceCards(); });
     }
 
     $$(".lang__btn").forEach(function (btn) {

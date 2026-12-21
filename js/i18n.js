@@ -32,8 +32,8 @@ window.I18N = {
       brandNote: "Ssem（쌤）は、韓国語で「先生（ソンセンニム）」を縮めた言葉。親しみを感じる先生に対して、生徒たちがよく使う愛称です。"
     },
     notice: {
-      title: "2027年4月 開講準備中 ／ オンライン教材は販売中",
-      sub: "郡山の教室は2027年4月の開校へ向けて準備中です。旅の韓国語会話スタジオ・韓国語学習ダイアリーなど、オンライン教材は、音声・クイズ・発音練習がひとつになったデジタル学習教材です。今すぐご利用いただけます。",
+      title: "2027年4月 郡山に対面教室 開校準備中 ／ レッスンは継続・オンライン教材は販売中",
+      sub: "いま続けているレッスンはこれまでどおり。長年いただいてきた子どもクラスのご要望を形にする対面教室「セボメ韓国語教室」を2027年4月に郡山で開く準備を進めています。旅の韓国語会話スタジオ・韓国語学習ダイアリーなど、音声・クイズ・発音練習がひとつになったオンライン教材は今すぐご利用いただけます。",
       label: "お知らせ"
     },
     home: {
@@ -44,10 +44,10 @@ window.I18N = {
       card1: { title: "教材・音声・動画", tag1: "Amazon発売中", tag2: "音声QR", tag3: "録画セット", cta: "見てみる" },
       card2: { title: "セボメ韓国語教室", tag1: "2027.4 郡山開講", tag2: "月3回", tag3: "少人数クラス", cta: "教室案内" },
       card3: { title: "オンラインレッスン", tag1: "個人", tag2: "グループ", tag3: "TOPIK対策", cta: "コース一覧" },
-      card4: { title: "李 美愛 先生", tag1: "韓国語教員資格2級", tag2: "指導歴15年+", cta: "プロフィール" },
+      card4: { title: "李 美愛 先生", tag1: "韓国語教員資格2級", tag2: "指導歴{years}年+", cta: "プロフィール" },
       ctaTest: "1分レベルチェック",
       ctaFees: "受講料を見る",
-      trust1: "2011年から郡山で15年",
+      trust1: "2011年から郡山で{years}年",
       trust2: "韓国語教員資格2級",
       trust3: "著書『韓国語学習ダイアリー』Amazon販売中"
     },
@@ -96,7 +96,7 @@ window.I18N = {
       dyBadge: "Amazon販売中",
       dyTitle: "韓国語学習ダイアリー Vol.1",
       dySub: "매일 조금씩, 한국어가 머무는 하루（毎日少しずつ、韓国語のある暮らし）",
-      dyLead: "現役15年の韓国語講師が、学習者のみなさんが難しいと感じるところも少しでも楽しく解きほぐせたらという思いで作ったダイアリーです。\n\n韓国語の単語には日本語／英語で意味を添えてあります。開くたびに韓国語が目に入るので、1日1行から気軽に始められます。",
+      dyLead: "現役{years}年の韓国語講師が、学習者のみなさんが難しいと感じるところも少しでも楽しく解きほぐせたらという思いで作ったダイアリーです。\n\n韓国語の単語には日本語／英語で意味を添えてあります。開くたびに韓国語が目に入るので、1日1行から気軽に始められます。",
       dyChip1: "A5・96ページ",
       dyChip2: "1〜6月 万年型",
       dyChip3: "QR音声36本",
@@ -123,7 +123,7 @@ window.I18N = {
       dyShotWeekAlt: "今週の韓国語・習慣チェック・1行日記がある週間ページ",
       dyShotWeekCap: "週間ページと習慣チェック",
       dyStrengthTitle: "このダイアリーの強み",
-      dyS1Title: "現役15年の講師が制作",
+      dyS1Title: "現役{years}年の講師が制作",
       dyS1Body: "2011年から福島県郡山市で韓国語を教えてきた現役講師（韓国語教員資格2級）が、学習者がどこでつまずき、何があれば楽しく続けられるのかを、教室の経験そのままに形にしました。",
       dyS2Title: "発音の練習をじゃまするカナ表記は思い切って省きました",
       dyS2Body: "読み方をカナやローマ字で書いてしまうと、日本語の音に引っぱられて、実際に聞こえる音とは違う発音に慣れてしまいます。この本は、実際の発音のまま練習できるように、ページごとのQRコードから、ネイティブの母娘が2回ずつ読んだ音声（全36本）を聞いて、そのまま口に出します。子どもたちには子どもの声が親しみやすいので、子どもから大人まで幅広く使っていただけるようにしました。",
@@ -301,7 +301,7 @@ window.I18N = {
       kicker: "教室",
       title: "セボメ韓国語教室",
       sub: "새봄에 한국어 교실 ／ Sebome Korean Class",
-      lead: "2027年4月、福島県郡山市に開きます。月3回・1クラス3〜6名の少人数制です。",
+      lead: "いま続けているレッスンはそのままに、2027年4月、福島県郡山市に新しい対面教室を開きます。月3回・1クラス3〜6名の少人数制です。",
       chip1: "2027.4 開講",
       chip2: "月3回",
       chip3: "1クラス3〜6名",
@@ -634,7 +634,7 @@ window.I18N = {
       reading: "イ・ミエ ／ 이미애 ／ Lee Miae",
       lead: "韓国・ソウル出身。2008年に来日し、福島県に住んでいます。",
       chip1: "韓国語教員資格2級",
-      chip2: "指導歴15年+",
+      chip2: "指導歴{years}年+",
       chip3: "ソウル出身",
       bioTitle: "プロフィール",
       bio1: "韓国・ソウル出身",
@@ -677,7 +677,7 @@ window.I18N = {
     },
     footer: {
       brandLine: "教室・オンライン・オリジナル教材",
-      rights: "© 2026 Level Up K with MiAe Ssem"
+      rights: "© {year} Level Up K with MiAe Ssem"
     }
   },
 
@@ -712,8 +712,8 @@ window.I18N = {
       brandNote: "Ssem (쌤) is a casual abbreviation of “seonsaengnim” (teacher) in Korean—an affectionate nickname students often use for teachers they feel close to."
     },
     notice: {
-      title: "Opening April 2027 — Online Study Materials on sale now",
-      sub: "Our classroom in Koriyama opens in April 2027. The Travel Korean Studio, the Korean Study Diary and our other online study materials are available now — interactive digital study materials with audio, quizzes & pronunciation practice.",
+      title: "In-person classroom in Koriyama, opening April 2027 ／ Lessons continue · Online books on sale",
+      sub: "My current lessons carry on as before. While I prepare to open the Sebome Korean Class in Koriyama in April 2027 — the in-person classroom shaped by years of requests for children's classes — the Travel Korean Conversation Studio, the Korean Learning Diary and our other online books with audio, quizzes and pronunciation practice are available now.",
       label: "Notice"
     },
     home: {
@@ -724,10 +724,10 @@ window.I18N = {
       card1: { title: "Books, Audio & Video", tag1: "On Amazon", tag2: "Audio QR", tag3: "Video set", cta: "Explore" },
       card2: { title: "Sebome Korean Class", tag1: "Apr 2027 · Koriyama", tag2: "3 lessons/month", tag3: "Small groups", cta: "Class info" },
       card3: { title: "Online Lessons", tag1: "1:1", tag2: "Group", tag3: "TOPIK prep", cta: "See courses" },
-      card4: { title: "Miae Lee", tag1: "Korean teacher cert. Level 2", tag2: "15+ Years Teaching", cta: "Profile" },
+      card4: { title: "Miae Lee", tag1: "Korean teacher cert. Level 2", tag2: "{years}+ Years Teaching", cta: "Profile" },
       ctaTest: "1-minute level check",
       ctaFees: "See fees",
-      trust1: "Teaching in Koriyama since 2011",
+      trust1: "Teaching in Koriyama since 2011 ({years} years)",
       trust2: "Certified Korean teacher (Level 2)",
       trust3: "Author of the Korean Study Diary (on Amazon)"
     },
@@ -776,7 +776,7 @@ window.I18N = {
       dyBadge: "In stock on Amazon",
       dyTitle: "Korean Learning Diary Vol.1",
       dySub: "A little Korean, every day.",
-      dyLead: "A diary made by a working Korean teacher of fifteen years, in the hope that the parts students find hard can be worked through a little more enjoyably.\n\nEvery Korean word carries its meaning in Japanese and English, and Korean meets your eyes each time you open the book, so a line a day is an easy place to start.",
+      dyLead: "A diary made by a working Korean teacher with {years} years of experience, in the hope that the parts students find hard can be worked through a little more enjoyably.\n\nEvery Korean word carries its meaning in Japanese and English, and Korean meets your eyes each time you open the book, so a line a day is an easy place to start.",
       dyChip1: "A5 · 96 pages",
       dyChip2: "Undated · Jan–Jun",
       dyChip3: "36 QR audio tracks",
@@ -803,7 +803,7 @@ window.I18N = {
       dyShotWeekAlt: "The weekly page with the week's Korean, habit check and one-line diary",
       dyShotWeekCap: "Weekly page and habit check",
       dyStrengthTitle: "The strengths of this diary",
-      dyS1Title: "Made by a working teacher of fifteen years",
+      dyS1Title: "Made by a working teacher with {years} years' experience",
       dyS1Body: "A working teacher who has taught Korean in Koriyama, Fukushima since 2011 (Korean Language Teacher, Grade 2) gathered what students get stuck on, and what makes them enjoy carrying on, straight from the classroom.",
       dyS2Title: "The kana readings that get in the way of practice are gone",
       dyS2Body: "Write a word out in kana or romaji and the sounds of Japanese pull you away from what it really sounds like, until you are used to a pronunciation that is not the one you hear. So that you practise the actual sound, this book has you scan the QR code on each page, hear a native mother and daughter read the line twice (36 tracks in all), and say it back as you hear it. Children find a child’s voice familiar, so we made it something to use widely, from children to adults.",
@@ -978,7 +978,7 @@ window.I18N = {
       kicker: "Class",
       title: "Sebome Korean Class",
       sub: "새봄에 한국어 교실 ／ Sebome Korean Class",
-      lead: "Opening in April 2027 in Koriyama, Fukushima. Three lessons a month, three to six students per class.",
+      lead: "While my current lessons continue as before, I will open a new in-person classroom in Koriyama, Fukushima in April 2027. Three lessons a month, three to six students per class.",
       chip1: "Apr 2027",
       chip2: "3 lessons/month",
       chip3: "3–6 students",
@@ -1311,7 +1311,7 @@ window.I18N = {
       reading: "Lee Miae ／ 이미애",
       lead: "Born in Seoul, Korea. Came to Japan in 2008 and lives in Fukushima.",
       chip1: "Korean teacher cert. Level 2",
-      chip2: "15+ Years Teaching",
+      chip2: "{years}+ Years Teaching",
       chip3: "Seoul",
       bioTitle: "Profile",
       bio1: "Born in Seoul, Korea",
@@ -1354,7 +1354,7 @@ window.I18N = {
     },
     footer: {
       brandLine: "Classes · Online · Original materials",
-      rights: "© 2026 Level Up K with MiAe Ssem"
+      rights: "© {year} Level Up K with MiAe Ssem"
     }
   },
 
@@ -1389,8 +1389,8 @@ window.I18N = {
       brandNote: "Ssem(쌤)은 '선생님'을 줄여 부르는 말로, 학생들이 친근한 선생님을 부를 때 자주 쓰는 정다운 호칭입니다."
     },
     notice: {
-      title: "2027년 4월 개강 준비 중 ／ 온라인 교재는 판매 중",
-      sub: "고리야마 교실은 2027년 4월 개교를 준비하고 있습니다. 여행 한국어 회화 스튜디오·한국어 학습 다이어리 등 온라인 교재는 음성·퀴즈·발음 연습이 함께 들어 있는 디지털 학습 교재입니다. 지금 바로 이용하실 수 있습니다.",
+      title: "2027년 4월 고리야마에 대면 교실 개원 준비 중 ／ 기존 수업 계속 · 온라인 교재 판매 중",
+      sub: "지금 하고 있는 한국어 수업은 그대로 이어갑니다. 수년간 이어져 온 어린이 수업 요청을 바탕으로 마련한 대면 교실 '새봄에 한국어 교실'을 2027년 4월 고리야마에 열 준비 중입니다. 여행 한국어 회화 스튜디오·한국어 학습 다이어리 등 온라인 교재는 음성·퀴즈·발음 연습이 함께 들어 있는 디지털 학습 교재로, 지금 바로 이용하실 수 있습니다.",
       label: "안내"
     },
     home: {
@@ -1401,10 +1401,10 @@ window.I18N = {
       card1: { title: "교재·음원·영상", tag1: "Amazon 판매 중", tag2: "음원 QR", tag3: "녹화 세트", cta: "살펴보기" },
       card2: { title: "새봄에 한국어 교실", tag1: "2027.4 고리야마", tag2: "월 3회", tag3: "소그룹", cta: "교실 안내" },
       card3: { title: "온라인 레슨", tag1: "개인", tag2: "그룹", tag3: "TOPIK 대비", cta: "과정 보기" },
-      card4: { title: "이미애 선생님", tag1: "한국어교원자격 2급", tag2: "지도 경력 15년+", cta: "프로필" },
+      card4: { title: "이미애 선생님", tag1: "한국어교원자격 2급", tag2: "지도 경력 {years}년+", cta: "프로필" },
       ctaTest: "1분 레벨 체크",
       ctaFees: "수강료 보기",
-      trust1: "2011년부터 고리야마에서 15년",
+      trust1: "2011년부터 고리야마에서 {years}년",
       trust2: "한국어교원자격 2급",
       trust3: "저서 『한국어 학습 다이어리』 아마존 판매 중"
     },
@@ -1453,7 +1453,7 @@ window.I18N = {
       dyBadge: "Amazon 판매 중",
       dyTitle: "한국어 학습 다이어리 Vol.1",
       dySub: "매일 조금씩, 한국어가 머무는 하루",
-      dyLead: "15년 경력 현직 강사가 학생분들이 어려워하는 부분들을 조금이라도 즐겁게 풀어갈 수 있기를 바라는 마음에 제작한 다이어리입니다.\n\n한국어 어휘에 일본어/영어로 뜻이 적혀 있고, 펼칠 때마다 한국어가 눈에 들어와 하루 한 줄씩 가볍게 시작할 수 있습니다.",
+      dyLead: "{years}년 경력 현직 강사가 학생분들이 어려워하는 부분들을 조금이라도 즐겁게 풀어갈 수 있기를 바라는 마음에 제작한 다이어리입니다.\n\n한국어 어휘에 일본어/영어로 뜻이 적혀 있고, 펼칠 때마다 한국어가 눈에 들어와 하루 한 줄씩 가볍게 시작할 수 있습니다.",
       dyChip1: "A5·96쪽",
       dyChip2: "1~6월 만년형",
       dyChip3: "음성 QR 36개",
@@ -1480,7 +1480,7 @@ window.I18N = {
       dyShotWeekAlt: "이번 주 한국어·습관 체크·한 줄 일기가 있는 주간 페이지",
       dyShotWeekCap: "주간 페이지와 습관 체크",
       dyStrengthTitle: "이 다이어리의 강점",
-      dyS1Title: "15년 경력 현직 강사가 제작",
+      dyS1Title: "{years}년 경력 현직 강사가 제작",
       dyS1Body: "2011년부터 후쿠시마 고리야마시에서 한국어를 가르쳐 온 현직 강사가, 학습자가 어디서 막히고 무엇이 있으면 즐거워하는지를 교실 경험 그대로 담았습니다.",
       dyS2Title: "발음 연습을 방해하는 가나 표기는 과감하게 버렸습니다.",
       dyS2Body: "가나나 로마자로 읽는 법을 적어 두면 일본어 발음에 끌려, 실제로 들리는 소리와 다른 발음에 익숙해집니다. 이 책은 실제 발음 그대로 연습할 수 있도록, 페이지마다 QR 코드로 원어민 모녀가 두 번씩 읽은 음성(36개)을 듣고 그대로 따라 말합니다. 아이들에게는 아이의 목소리가 친근하게 다가오기 때문에 아이부터 어른까지 폭 넓게 사용할 수 있도록 했습니다.",
@@ -1655,7 +1655,7 @@ window.I18N = {
       kicker: "교실",
       title: "새봄에 한국어 교실",
       sub: "새봄에 한국어 교실 ／ Sebome Korean Class",
-      lead: "2027년 4월, 후쿠시마현 고리야마시에 문을 엽니다. 월 3회, 반당 3~6명의 소그룹입니다.",
+      lead: "지금 하고 있는 수업은 그대로 이어가면서, 2027년 4월 후쿠시마현 고리야마시에 새로운 대면 교실을 엽니다. 월 3회, 반당 3~6명의 소그룹입니다.",
       chip1: "2027.4 개강",
       chip2: "월 3회",
       chip3: "3~6명",
@@ -1988,7 +1988,7 @@ window.I18N = {
       reading: "이미애 ／ Lee Miae",
       lead: "한국 서울 출신. 2008년에 일본에 와서 후쿠시마현에 살고 있습니다.",
       chip1: "한국어교원자격 2급",
-      chip2: "지도 경력 15년+",
+      chip2: "지도 경력 {years}년+",
       chip3: "서울 출신",
       bioTitle: "프로필",
       bio1: "한국 서울 출신",
@@ -2031,7 +2031,7 @@ window.I18N = {
     },
     footer: {
       brandLine: "교실 · 온라인 · 오리지널 교재",
-      rights: "© 2026 Level Up K with MiAe Ssem"
+      rights: "© {year} Level Up K with MiAe Ssem"
     }
   }
 };
@@ -2391,28 +2391,28 @@ window.I18N = {
   var add = {
     ja: {
       holiday: {
-        titleA: "🎄 ホリデー＆年末スペシャル（〜12/31）",
-        subA: "音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。すきま時間に、韓国語を。",
-        titleB: "✨ 年末スペシャル（〜12/31）",
-        subB: "音声QRつき教材の発売記念特別価格（日本国内）も12月31日まで。新しい年へ向けて、すきま時間に韓国語を。",
+        titleA: "🎄 ダイアリー・旅の韓国語会話スタジオ 年末特別価格（〜12/31）",
+        subA: "韓国語学習ダイアリーと旅の韓国語会話スタジオが、12月31日まで特別価格（日本国内）。すきま時間に、韓国語を。",
+        titleB: "✨ ダイアリー・旅の韓国語会話スタジオ 年末特別価格（〜12/31）",
+        subB: "韓国語学習ダイアリーと旅の韓国語会話スタジオが、12月31日まで特別価格（日本国内）。新しい年へ向けて、すきま時間に韓国語を。",
         cta: "教材を見る"
       }
     },
     en: {
       holiday: {
-        titleA: "🎄 Holiday & Year-End Special (until\u00A0Dec\u00A031)",
-        subA: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean in your spare moments.",
-        titleB: "✨ Year-End Special (until\u00A0Dec\u00A031)",
-        subB: "The launch special price on our audio-QR books (Japan only) runs to Dec 31 too. A little Korean before the new year.",
+        titleA: "🎄 Diary & Travel Korean Conversation Studio — Year-End Special (until\u00A0Dec\u00A031)",
+        subA: "The Korean Learning Diary and Travel Korean Conversation Studio are at special prices until Dec 31 (Japan only). A little Korean in your spare moments.",
+        titleB: "✨ Diary & Travel Korean Conversation Studio — Year-End Special (until\u00A0Dec\u00A031)",
+        subB: "The Korean Learning Diary and Travel Korean Conversation Studio are at special prices until Dec 31 (Japan only). A little Korean before the new year.",
         cta: "See the books"
       }
     },
     ko: {
       holiday: {
-        titleA: "🎄 홀리데이 & 연말 특별 캠페인 (~12/31)",
-        subA: "음성 QR 교재 발매 기념 특별가(일본 국내)도 12월 31일까지. 틈새 시간에 한국어를.",
-        titleB: "✨ 연말 특별 캠페인 (~12/31)",
-        subB: "음성 QR 교재 발매 기념 특별가(일본 국내)도 12월 31일까지. 새해를 앞두고, 틈새 시간에 한국어를.",
+        titleA: "🎄 다이어리·여행 한국어 회화 스튜디오 연말 특별가 (~12/31)",
+        subA: "한국어 학습 다이어리와 여행 한국어 회화 스튜디오가 12월 31일까지 특별가(일본 국내). 틈새 시간에 한국어를.",
+        titleB: "✨ 다이어리·여행 한국어 회화 스튜디오 연말 특별가 (~12/31)",
+        subB: "한국어 학습 다이어리와 여행 한국어 회화 스튜디오가 12월 31일까지 특별가(일본 국내). 새해를 앞두고, 틈새 시간에 한국어를.",
         cta: "교재 보기"
       }
     }
@@ -2572,6 +2572,64 @@ window.I18N = {
       },
       sebome: {
         gapNote: "2027년 4월 개교를 기다리지 않고 1~2월부터 온라인 레슨과 교재(한국어 학습 다이어리·여행 한국어 회화 스튜디오)로 먼저 시작하실 수 있습니다. 3월 무료 체험 레슨 사전 문의도 교실 LINE에서 받고 있습니다."
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
+
+/* =========================================================
+   2026-12-21 追記③：経歴・開校の文脈、講師カードの推薦対象、{years}/{year} の自動計算
+   - home.context：ヒーローに置く「これまでのレッスンは続けながら…」の説明
+   - home.duoRec1 / duoRec2：講師プロフィールカードの推薦対象（一行）
+   - i18n 文中の {years} は js/app.js が「西暦 − 2011」に、
+     {year} は現在の西暦に置き換える（要素に data-exp-years / data-current-year を付ける）
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      home: {
+        context: "2011年から続けてきたレッスンは、これからもそのまま続けます。長年いただいてきた子どもクラスのご要望をきっかけに、子どもクラスを新しく企画し、個人ブランド「Level Up K with MiAe Ssem」とオリジナル教材を立ち上げました。2027年4月には、郡山で対面教室「セボメ韓国語教室」を開く準備をしています。",
+        duoRec1a: "幼児・キッズ〜大人／",
+        duoRec1b: "対面教室・オリジナル教材",
+        duoRec2a: "日常会話・旅行・TOPIK対策／",
+        duoRec2b: "オンライン専門"
+      }
+    },
+    en: {
+      home: {
+        context: "The lessons I have taught since 2011 will carry on as before. Years of requests for children's classes led me to plan kids' classes, launch my own brand, Level Up K with MiAe Ssem, with original study materials, and prepare the in-person Sebome Korean Class, opening in Koriyama in April 2027.",
+        duoRec1a: "Toddlers & kids to adults /",
+        duoRec1b: "in-person classes & original books",
+        duoRec2a: "Daily conversation, travel & TOPIK prep /",
+        duoRec2b: "online specialist"
+      }
+    },
+    ko: {
+      home: {
+        context: "2011년부터 이어 온 수업은 앞으로도 그대로 계속합니다. 수년간 이어져 온 어린이 수업의 요청을 계기로 어린이 클래스를 기획하고, 개인 브랜드 'Level Up K with MiAe Ssem'과 자체 교재를 새로 내고 있으며, 2027년 4월에는 고리야마에 대면 교실 '새봄에 한국어 교실'을 열 준비를 하고 있습니다.",
+        duoRec1a: "유아·키즈~성인 /",
+        duoRec1b: "대면 교실·자체 교재",
+        duoRec2a: "일상회화·여행·TOPIK 대비 /",
+        duoRec2b: "온라인 전문"
       }
     }
   };

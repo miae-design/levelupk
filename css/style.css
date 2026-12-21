@@ -5165,3 +5165,81 @@ html[lang="ko"] .subapp-lang-note { display: inline; }
 .sns-btn--yt .sns-btn__ico { color: #E22B24; }
 .sns-btn--ig:hover { border-color: #C13584; }
 .sns-btn--yt:hover { border-color: #E22B24; }
+
+/* =========================================================
+   2026-12-21：経歴・開校の文脈（ヒーロー）、講師カードの推薦対象、
+   フッターのヘルプ／法務リンク分離、年末バナーの対象明記
+   ========================================================= */
+.hero__context {
+  margin: 10px 0 0;
+  max-width: 36em;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .92);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* タグの数が少ないカードでも、タグ欄を高さそろえしたときにピルが縦に伸びないように */
+.card__tags { align-content: flex-start; }
+
+.duo-person__rec {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .2em;
+  margin-top: 2px;
+  font-size: 10.8px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #6D5B2E;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.duo-person__rec-part { display: inline; }
+
+/* フッター：お問合せ（メール・LINE・SNS）と、ヘルプ・法務リンクを分けて見せる */
+.site-footer__meta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.site-footer__meta a {
+  color: rgba(255, 255, 255, .72);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, .32);
+  text-underline-offset: 3px;
+}
+.site-footer__meta a:hover { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); }
+
+@media (max-width: 760px) {
+  .hero__context { font-size: 12.3px; line-height: 1.75; }
+  .duo-person__rec { font-size: 10.2px; line-height: 1.45; }
+  .site-footer__meta { gap: 2px 16px; margin-top: 4px; padding-top: 12px; }
+  .site-footer__meta a { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .duo-person__rec { font-size: 9.4px; }
+}
+
+/* 日本語は文節単位で折り返す（ヒーロー説明・年末バナー・教室カードの推薦対象） */
+html[lang="ja"] .hero__context,
+html[lang="ja"] .holiday-ribbon__title,
+html[lang="ja"] .notice-bar__title { word-break: auto-phrase; line-break: strict; }
+html[lang="ja"] .duo-person__rec-part { word-break: auto-phrase; line-break: strict; }
+
+/* 韓国語は単語の途中で折り返さない（語の間にスペースが無い語も overflow-wrap で逃がす） */
+html[lang="ko"] .hero__context,
+html[lang="ko"] .duo-person__rec-part,
+html[lang="ko"] .holiday-ribbon__title,
+html[lang="ko"] .notice-bar__title,
+html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-word; }
