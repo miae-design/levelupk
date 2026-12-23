@@ -1,13 +1,13 @@
 /* =========================================================
    Level Up K with MiAe Ssem — style.css
-   Colors: navy #0E2B52 / coral #E8613C / green #2F7D4A / gold #C98A12
+   Colors: navy #0E2B52 / coral #C0451E / green #2F7D4A / gold #C98A12
    ========================================================= */
 
 :root {
   --navy: #0E2B52;
   --navy-deep: #0A1E3B;
-  --coral: #E8613C;
-  --coral-dark: #D14E2B;
+  --coral: #C0451E;
+  --coral-dark: #A93A18;
   --green: #2F7D4A;
   --gold: #C98A12;
   --cream: #F6F2EA;
@@ -1118,11 +1118,11 @@ html[lang="en"] .diary__btn--stores { display: none; }
   margin-top: 7px;
   font-size: 11.5px;
   font-weight: 900;
-  color: #06A94A;
+  color: #046D30;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.diary__coupon-link:hover { color: #057F38; }
+.diary__coupon-link:hover { color: #035A27; }
 
 .diary__preview {
   display: grid;
@@ -3684,7 +3684,7 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
   font-size: 11.5px;
   font-weight: 900;
   letter-spacing: .12em;
-  color: var(--coral);
+  color: #B84A24;
 }
 .start__title {
   margin: 0;
@@ -5626,6 +5626,8 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   display: grid;
   place-items: center;
   padding: 18px;
+  touch-action: none;
+  overscroll-behavior: contain;
 }
 .lightbox[hidden] { display: none; }
 .lightbox__backdrop {
@@ -5670,8 +5672,8 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
 }
 .lightbox__close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -6139,7 +6141,7 @@ html[lang="ko"] .lightbox__cap {
   .phowto__step:not(:last-child)::after { display: none; }
   .pbonus__grid { grid-template-columns: 1fr; gap: 12px; }
   .lightbox { padding: 12px; }
-  .lightbox__close { top: 10px; right: 10px; padding: 7px 14px; }
+  .lightbox__close { top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); padding: 7px 14px; }
 }
 /* モバイル（<=700px）：FAQは最初の3問だけ見せ、「残りの質問を見る」で4問目以降を開く。
    あわせてギャラリー・パディング・余白を詰めて、下のCTA（今日から始められます）に早く届くようにする。 */

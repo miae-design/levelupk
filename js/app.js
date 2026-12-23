@@ -43,7 +43,8 @@
     "travel-studio": "books",
     "diary-adv1": "books",
     "diary-vol1": "books",
-    "wordbook": "books"
+    "wordbook": "books",
+    "wordcards": "books"
   };
 
   var lang = "ja";
@@ -474,6 +475,11 @@
       a.setAttribute("href", base + "?lang=" + code + hash);
       a.setAttribute("hreflang", code);
     }
+    /* 2026-12-23：プライバシーポリシーは、いま表示している言語のまま開く */
+    $$('a[href*="privacy.html"]').forEach(function (a) {
+      var base = (a.getAttribute("href") || "").split("?")[0];
+      if (base) a.setAttribute("href", base + "?lang=" + lang);
+    });
     var subAppLang = lang === "en" ? "en" : "ja";
     $$('a[href*="app/level-test.html"]').forEach(function (a) {
       setAppLangHref(a, lang);
@@ -603,12 +609,13 @@
     var hash = (location.hash || "").replace("#", "");
     if (hash && VIEWS.indexOf(hash) === -1 && !SECTION_VIEWS[hash]) return;
 
-    /* 初回の home は、ページロード時に GA4（拡張計測）が送る自動 page_view が
+    /* 初回のルートは、ページロード時に GA4（拡張計測）が送る自動 page_view が
        location.href（utm_* を含む）で数えるので、ここでは重ねて送らない。
+       #books / #sebome などセクションへの直接ランディングでも同じく重ねない（2026-12-23 重複防止）。
        （実測：send_page_view:false でもロード時に自動 page_view が1回送られる） */
     if (firstRoute) {
       firstRoute = false;
-      if (view === "home") return;
+      return;
     }
 
     var now = Date.now();
