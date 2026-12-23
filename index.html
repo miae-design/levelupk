@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261221d">
+<link rel="stylesheet" href="css/style.css?v=20261223a">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -272,6 +272,137 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
       </div>
 
+      <!-- ============ 2026-12-23 追加：教材の中身（数字・信頼バッジ・実ページプレビュー・デジタル教材FAQ） ============ -->
+      <section class="peek" aria-labelledby="peek-title">
+        <div class="peek__head">
+          <p class="peek__kicker" data-i18n="peek.kicker">教材の中身</p>
+          <h2 class="peek__title" id="peek-title" data-i18n="peek.title">数字と、実際のページで確かめられます</h2>
+          <p class="peek__lead" data-i18n="peek.lead">韓国語学習ダイアリー、旅の韓国語会話スタジオ、ハングル ことば・ぬりえブック。ページ数や音声の数は、いま販売中の教材のものです。</p>
+        </div>
+
+        <!-- 1) 具体的な数字 + 短い信頼バッジ3つ -->
+        <div class="pnum">
+          <ul class="pnum__stats">
+            <li class="pnum__stat">
+              <span class="pnum__num" data-i18n="peek.stat1Num">96ページ</span>
+              <span class="pnum__label" data-i18n="peek.stat1Label">韓国語学習ダイアリー（A5・6か月・万年型）</span>
+            </li>
+            <li class="pnum__stat">
+              <span class="pnum__num" data-i18n="peek.stat2Num">QR音声 36本</span>
+              <span class="pnum__label" data-i18n="peek.stat2Label">ダイアリー Vol.1（中・上級編は42本＋例文96本）</span>
+            </li>
+            <li class="pnum__stat">
+              <span class="pnum__num" data-i18n="peek.stat3Num">12課・120フレーズ</span>
+              <span class="pnum__label" data-i18n="peek.stat3Label">旅の韓国語会話スタジオ（クイズ72問）</span>
+            </li>
+          </ul>
+          <ul class="pnum__badges">
+            <li data-i18n="peek.badge1">📩 すぐ使える</li>
+            <li data-i18n="peek.badge2">💳 買い切り（サブスクなし）</li>
+            <li data-i18n="peek.badge3">🖨️ 印刷・スマホ対応</li>
+          </ul>
+          <p class="pnum__note" data-i18n="peek.badgeNote">※ デジタルPDF版は印刷してご利用いただけます。旅の韓国語会話スタジオと音声QRは、iPhone・Android のスマホでもお使いいただけます。</p>
+        </div>
+
+        <!-- 3) 実際のページ・画面プレビュー（押すと拡大） -->
+        <div class="pgallery" id="peek-gallery">
+          <div class="pgallery__head">
+            <h3 class="pgallery__title" data-i18n="peek.galTitle">実際のページ・画面プレビュー</h3>
+            <p class="pgallery__hint" data-i18n="peek.galHint">画像を押すと大きく表示されます。</p>
+          </div>
+          <ul class="pgallery__grid">
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/travel-studio-preview-ja.png" data-src-ja="images/travel-studio-preview-ja.png" data-src-en="images/travel-studio-preview-en.png" width="1025" height="750" loading="lazy" decoding="async" alt="旅の韓国語会話スタジオの学習画面（無料体験 第2課）" data-i18n-alt="books.trShotAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal1Cap">旅の韓国語会話スタジオ：実際の学習画面（無料体験 第2課）</span>
+              </button>
+            </li>
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/diary-adv-month-ja.png?v=20261213a" data-src-ja="images/diary-adv-month-ja.png?v=20261213a" data-src-en="images/diary-adv-month-en.png?v=20261213a" width="720" height="511" loading="lazy" decoding="async" alt="月間ページと、その月の慣用句のページ" data-i18n-alt="books.advShotMonthAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal2Cap">韓国語学習ダイアリー 中・上級編 Vol.1：月間ページと今月の慣用句</span>
+              </button>
+            </li>
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/diary-adv-week-ja.png?v=20261213a" data-src-ja="images/diary-adv-week-ja.png?v=20261213a" data-src-en="images/diary-adv-week-en.png?v=20261213a" width="720" height="511" loading="lazy" decoding="async" alt="今週の表現・5行日記・習慣チェックがある週間ページ" data-i18n-alt="books.advShotWeekAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal3Cap">韓国語学習ダイアリー 中・上級編 Vol.1：週間ページと5行日記</span>
+              </button>
+            </li>
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/diary-month-ja.png" data-src-ja="images/diary-month-ja.png" data-src-en="images/diary-month-en.png" width="720" height="511" loading="lazy" decoding="async" alt="1月の月間ページと「今月の韓国語」ページ" data-i18n-alt="books.dyShotMonthAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal4Cap">韓国語学習ダイアリー Vol.1：月間ページと今月の韓国語</span>
+              </button>
+            </li>
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/diary-spread-ja.png" data-src-ja="images/diary-spread-ja.png" data-src-en="images/diary-spread-en.png" width="720" height="511" loading="lazy" decoding="async" alt="今週の韓国語・習慣チェック・1行日記がある週間ページ" data-i18n-alt="books.dyShotWeekAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal5Cap">韓国語学習ダイアリー Vol.1：週間ページと習慣チェック</span>
+              </button>
+            </li>
+            <li class="pgallery__cell">
+              <button type="button" class="pgallery__btn" data-lightbox>
+                <span class="pgallery__frame">
+                  <img src="images/wordbook-spread-ja.jpg?v=20261214a" data-src-ja="images/wordbook-spread-ja.jpg?v=20261214a" data-src-en="images/wordbook-spread-en.jpg?v=20261214a" width="1800" height="650" loading="lazy" decoding="async" alt="カラーのページと、となりのぬりえページ（第3巻 のりもの）" data-i18n-alt="books.wbSpreadAlt">
+                  <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
+                </span>
+                <span class="pgallery__cap" data-i18n="peek.gal6Cap">ハングル ことば・ぬりえブック：カラーのページと、となりのぬりえページ</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 6) デジタル教材FAQ（折りたたみ） -->
+        <div class="pfaq" id="peek-faq">
+          <div class="pfaq__head">
+            <h3 class="pfaq__title" data-i18n="peek.faqTitle">デジタル教材 よくある質問</h3>
+            <p class="pfaq__hint" data-i18n="peek.faqHint">質問を押すと、回答が開きます。</p>
+          </div>
+          <div class="pfaq__list">
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq1">月額のサブスクや、追加料金はありますか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa1">サブスク（月額）はありません。紙の本・デジタルPDF版・旅の韓国語会話スタジオは、いずれも買い切りのお支払いです。購入後に追加で月額料金がかかることはありません。</p>
+            </details>
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq2">印刷できますか？スマホでも使えますか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa2">デジタルPDF版は、印刷してご利用いただけます。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むこともできます。旅の韓国語会話スタジオはブラウザで開く教材で、iPhone・Android のスマホでもお使いいただけます。購入者版は音声を内蔵した1つのファイルなので、機内モードやWi-Fiのない場所でも再生できます。</p>
+            </details>
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq3">ハングルが読めなくても、大丈夫ですか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa3">はい。ダイアリーとことばブックは、読み方をカナやローマ字で載せず、ページのQRコードからネイティブの音声を聞いて、そのまま声に出す形にしています。ダイアリーは1日1行から、ことばブックは1冊15語から始められます。</p>
+            </details>
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq4">紙の本と、デジタル版の違いは何ですか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa4">紙の本はA5・96ページで、ページのQRコードから音声を聞きます。デジタルPDF版（97ページ・日本語版）はダウンロード商品で、ページをタップして音声を再生でき、印刷もできます。紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きでお求めいただけます（お一人1回限り・公式LINEで申請）。</p>
+            </details>
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq5">まずはお試しできますか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa5">旅の韓国語会話スタジオは、1〜2課を無料でお試しいただけます（登録・カード不要）。ことば・ぬりえブックは、30秒の紹介動画をYouTubeで見られます。1分レベルチェックは、登録なしでお試しいただけます。</p>
+            </details>
+            <details class="pfaq__item">
+              <summary class="pfaq__q"><span data-i18n="peek.fq6">返品・キャンセルや、お問い合わせはどうすればよいですか？</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa6">デジタルPDF版はダウンロード商品のため、返品・キャンセルはお受けできません。内容やご注文についてご不明な点は、公式LINE（@256venqk）またはメール（levelupk.ssem@gmail.com）までお問い合わせください。紙の本の返品については、各販売ページの規定をご確認ください。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ Start here ============ -->
       <section class="start" aria-labelledby="start-title">
         <div class="start__head">
@@ -360,6 +491,60 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </a>
         </div>
       </aside>
+
+      <!-- ============ 2026-12-23 追加：学習者のお悩み共感 → 教材での工夫（教材画面） ============ -->
+      <section class="pintro" aria-labelledby="pintro-title">
+        <div class="pintro__head">
+          <p class="pintro__kicker" data-i18n="pintro.kicker">教材を手に取る前に</p>
+          <h3 class="pintro__title" id="pintro-title" data-i18n="pintro.title">「こんなお悩みはありませんか？」</h3>
+          <p class="pintro__lead" data-i18n="pintro.lead">教室で見てきた、よくあるつまずきです。Level Up K の教材では、一つずつ次のように工夫しました。</p>
+        </div>
+        <ul class="pintro__list">
+          <li class="pintro__item">
+            <p class="pintro__pain"><span class="pintro__mark" data-i18n="pintro.painTag">お悩み</span><span data-i18n="pintro.p1">カナ表記に頼ってしまい、音が身につかない</span></p>
+            <p class="pintro__fix"><span class="pintro__arrow" aria-hidden="true">→</span><span data-i18n="pintro.f1">読み方をカナで書かず、ページのQRでネイティブの声を聞いて、そのまま声に出す</span></p>
+          </li>
+          <li class="pintro__item">
+            <p class="pintro__pain"><span class="pintro__mark" data-i18n="pintro.painTag">お悩み</span><span data-i18n="pintro.p2">日付入りの手帳は、休んだぶんだけ空白が残って続かない</span></p>
+            <p class="pintro__fix"><span class="pintro__arrow" aria-hidden="true">→</span><span data-i18n="pintro.f2">年は空欄、月と曜日は印刷済み、日付は書き込み式の万年型（1〜6月の6か月分）</span></p>
+          </li>
+          <li class="pintro__item">
+            <p class="pintro__pain"><span class="pintro__mark" data-i18n="pintro.painTag">お悩み</span><span data-i18n="pintro.p3">旅行先で、とっさに一言が出てこない</span></p>
+            <p class="pintro__fix"><span class="pintro__arrow" aria-hidden="true">→</span><span data-i18n="pintro.f3">空港から薬局まで12の場面で、そのまま使える120フレーズを音声・クイズ・発音チェックで練習</span></p>
+          </li>
+          <li class="pintro__item">
+            <p class="pintro__pain"><span class="pintro__mark" data-i18n="pintro.painTag">お悩み</span><span data-i18n="pintro.p4">教材がバラバラで、どれをどう続ければいいか分からない</span></p>
+            <p class="pintro__fix"><span class="pintro__arrow" aria-hidden="true">→</span><span data-i18n="pintro.f4">本と音声とクイズがひとつにつながり、ダイアリーは1日1行から</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 2026-12-23 追加：使い方3ステップ（教材画面） ============ -->
+      <section class="phowto" aria-labelledby="phowto-title">
+        <div class="phowto__head">
+          <p class="phowto__kicker" data-i18n="phowto.kicker">はじめかた</p>
+          <h3 class="phowto__title" id="phowto-title" data-i18n="phowto.title">使い方は、3ステップだけ。</h3>
+          <p class="phowto__lead" data-i18n="phowto.lead">むずかしい準備はいりません。選んで、聞いて、声に出す。1日数分からで大丈夫です。</p>
+        </div>
+        <ol class="phowto__steps">
+          <li class="phowto__step">
+            <span class="phowto__no" aria-hidden="true">STEP 1</span>
+            <p class="phowto__t" data-i18n="phowto.s1Title">選ぶ・開く</p>
+            <p class="phowto__b" data-i18n="phowto.s1Body">レベルや目的に合わせて、本かデジタル教材を選びます。届いた本、または購入したファイルを、まずは開いてみましょう。</p>
+          </li>
+          <li class="phowto__step">
+            <span class="phowto__no" aria-hidden="true">STEP 2</span>
+            <p class="phowto__t" data-i18n="phowto.s2Title">QRで聞く</p>
+            <p class="phowto__b" data-i18n="phowto.s2Body">ページのQRコードを読み取ると、ネイティブの音声が流れます。聞こえたとおりに、声に出してみましょう。</p>
+          </li>
+          <li class="phowto__step">
+            <span class="phowto__no" aria-hidden="true">STEP 3</span>
+            <p class="phowto__t" data-i18n="phowto.s3Title">1行メモ・声に出す</p>
+            <p class="phowto__b" data-i18n="phowto.s3Body">ダイアリーに1行書く。旅の韓国語なら、フレーズを声に出して練習する。できた日は、ページの習慣チェックに印をつけます。</p>
+          </li>
+        </ol>
+        <p class="phowto__note" data-i18n="phowto.note">※ 旅の韓国語会話スタジオは、ページを開いて音声を聞き、クイズと発音チェックで練習する流れです。</p>
+      </section>
 
       <!-- ============ 旅の韓国語会話スタジオ（2026-12-10 追加） ============ -->
       <section class="diary" id="travel-studio" aria-labelledby="travel-studio-title">
@@ -868,6 +1053,36 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </ul>
           <p class="diary__note" data-i18n="books.wbSeriesNote">※ 販売中は、第1巻「どうぶつ1」と第3巻「のりもの」の日本語版・英語版4種類です（上のボタンから）。ほかの巻は順次販売を広げていきます。</p>
         </div>
+      </section>
+
+      <!-- ============ 2026-12-23 追加：本編と、無料で試せるもの・購入者特典（教材画面） ============ -->
+      <section class="pbonus" aria-labelledby="pbonus-title">
+        <div class="pbonus__head">
+          <p class="pbonus__kicker" data-i18n="pbonus.kicker">本編と特典</p>
+          <h3 class="pbonus__title" id="pbonus-title" data-i18n="pbonus.title">本編と、無料で試せるもの・購入者特典</h3>
+          <p class="pbonus__lead" data-i18n="pbonus.lead">いま販売中の教材と、追加料金なしでお使いいただけるものをまとめました。実際にお使いいただけるものだけを載せています。</p>
+        </div>
+        <div class="pbonus__grid">
+          <div class="pbonus__col">
+            <h4 class="pbonus__col-title" data-i18n="pbonus.mainTitle">本編（販売中の教材）</h4>
+            <ul class="pbonus__list pbonus__list--main">
+              <li><a href="#travel-studio"><span class="pbonus__name" data-i18n="pbonus.m1">旅の韓国語会話スタジオ</span><span class="pbonus__desc" data-i18n="pbonus.m1d">全12課・120フレーズ・クイズ72問（デジタル）</span></a></li>
+              <li><a href="#diary-adv1"><span class="pbonus__name" data-i18n="pbonus.m2">韓国語学習ダイアリー 中・上級編 Vol.1</span><span class="pbonus__desc" data-i18n="pbonus.m2d">A5・96ページ・QR音声42本＋例文96本</span></a></li>
+              <li><a href="#diary-vol1"><span class="pbonus__name" data-i18n="pbonus.m3">韓国語学習ダイアリー Vol.1</span><span class="pbonus__desc" data-i18n="pbonus.m3d">A5・96ページ・QR音声36本</span></a></li>
+              <li><a href="#wordbook"><span class="pbonus__name" data-i18n="pbonus.m4">ハングル ことば・ぬりえブック</span><span class="pbonus__desc" data-i18n="pbonus.m4d">全25巻・1冊15語（第1巻・第3巻 販売中）</span></a></li>
+            </ul>
+          </div>
+          <div class="pbonus__col">
+            <h4 class="pbonus__col-title" data-i18n="pbonus.freeTitle">無料で試せるもの・購入者特典</h4>
+            <ul class="pbonus__list pbonus__list--free">
+              <li><span class="pbonus__tag" data-i18n="pbonus.tagTrial">無料体験</span><span class="pbonus__name" data-i18n="pbonus.f1">旅の韓国語会話スタジオ 1〜2課</span><span class="pbonus__desc" data-i18n="pbonus.f1d">登録・カード不要。フレーズ・音声・発音チェック・クイズを試せます</span></li>
+              <li><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f2">LINE作文添削 1回</span><span class="pbonus__desc" data-i18n="pbonus.f2d">旅の韓国語会話スタジオの購入者特典。ミエ先生・ドン先生から選べます</span></li>
+              <li><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f3">デジタルPDF版 ¥300引き</span><span class="pbonus__desc" data-i18n="pbonus.f3d">紙の本（Amazon・STORES）の購入者限定。お一人1回限り・公式LINEで申請</span></li>
+              <li><span class="pbonus__tag" data-i18n="pbonus.tagFree">登録なし</span><span class="pbonus__name" data-i18n="pbonus.f4">1分レベルチェック</span><span class="pbonus__desc" data-i18n="pbonus.f4d">いまの韓国語のレベルがわかります。登録は不要です</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pbonus__note" data-i18n="pbonus.note">※ 価格・特典の最新情報は、各販売ページでご確認ください。</p>
       </section>
 
       <div class="detail detail--tight">
@@ -2116,6 +2331,18 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   </div>
 </footer>
 
+<!-- ============ 2026-12-23 追加：実ページプレビューの拡大表示（ライトボックス） ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-cap" hidden>
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" id="lightbox-img" alt="">
+    <figcaption class="lightbox__cap" id="lightbox-cap"></figcaption>
+  </figure>
+  <button type="button" class="lightbox__close" data-lightbox-close>
+    <span class="lightbox__close-x" aria-hidden="true">×</span><span data-i18n="peek.lbClose">閉じる</span>
+  </button>
+</div>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2157,7 +2384,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261221f"></script>
-<script src="js/app.js?v=20261221e"></script>
+<script src="js/i18n.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223a"></script>
 </body>
 </html>

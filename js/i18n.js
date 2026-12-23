@@ -2652,3 +2652,315 @@ window.I18N = {
     });
   });
 })();
+
+
+/* =========================================================
+   2026-12-23 追記：教材の中身（数字・信頼バッジ・実ページプレビュー・デジタル教材FAQ）と、
+   教材画面のお悩み共感・使い方3ステップ・本編と特典
+   既存の文には手を触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      peek: {
+        kicker: "教材の中身",
+        title: "数字と、実際のページで確かめられます",
+        lead: "韓国語学習ダイアリー、旅の韓国語会話スタジオ、ハングル ことば・ぬりえブック。ページ数や音声の数は、いま販売中の教材のものです。",
+        stat1Num: "96ページ",
+        stat1Label: "韓国語学習ダイアリー（A5・6か月・万年型）",
+        stat2Num: "QR音声 36本",
+        stat2Label: "ダイアリー Vol.1（中・上級編は42本＋例文96本）",
+        stat3Num: "12課・120フレーズ",
+        stat3Label: "旅の韓国語会話スタジオ（クイズ72問）",
+        badge1: "📩 すぐ使える",
+        badge2: "💳 買い切り（サブスクなし）",
+        badge3: "🖨️ 印刷・スマホ対応",
+        badgeNote: "※ デジタルPDF版は印刷してご利用いただけます。旅の韓国語会話スタジオと音声QRは、iPhone・Android のスマホでもお使いいただけます。",
+        galTitle: "実際のページ・画面プレビュー",
+        galHint: "画像を押すと大きく表示されます。",
+        zoom: "拡大",
+        gal1Cap: "旅の韓国語会話スタジオ：実際の学習画面（無料体験 第2課）",
+        gal2Cap: "韓国語学習ダイアリー 中・上級編 Vol.1：月間ページと今月の慣用句",
+        gal3Cap: "韓国語学習ダイアリー 中・上級編 Vol.1：週間ページと5行日記",
+        gal4Cap: "韓国語学習ダイアリー Vol.1：月間ページと今月の韓国語",
+        gal5Cap: "韓国語学習ダイアリー Vol.1：週間ページと習慣チェック",
+        gal6Cap: "ハングル ことば・ぬりえブック：カラーのページと、となりのぬりえページ",
+        faqTitle: "デジタル教材 よくある質問",
+        faqHint: "質問を押すと、回答が開きます。",
+        fq1: "月額のサブスクや、追加料金はありますか？",
+        fa1: "サブスク（月額）はありません。紙の本・デジタルPDF版・旅の韓国語会話スタジオは、いずれも買い切りのお支払いです。購入後に追加で月額料金がかかることはありません。",
+        fq2: "印刷できますか？スマホでも使えますか？",
+        fa2: "デジタルPDF版は、印刷してご利用いただけます。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むこともできます。旅の韓国語会話スタジオはブラウザで開く教材で、iPhone・Android のスマホでもお使いいただけます。購入者版は音声を内蔵した1つのファイルなので、機内モードやWi-Fiのない場所でも再生できます。",
+        fq3: "ハングルが読めなくても、大丈夫ですか？",
+        fa3: "はい。ダイアリーとことばブックは、読み方をカナやローマ字で載せず、ページのQRコードからネイティブの音声を聞いて、そのまま声に出す形にしています。ダイアリーは1日1行から、ことばブックは1冊15語から始められます。",
+        fq4: "紙の本と、デジタル版の違いは何ですか？",
+        fa4: "紙の本はA5・96ページで、ページのQRコードから音声を聞きます。デジタルPDF版（97ページ・日本語版）はダウンロード商品で、ページをタップして音声を再生でき、印刷もできます。紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きでお求めいただけます（お一人1回限り・公式LINEで申請）。",
+        fq5: "まずはお試しできますか？",
+        fa5: "旅の韓国語会話スタジオは、1〜2課を無料でお試しいただけます（登録・カード不要）。ことば・ぬりえブックは、30秒の紹介動画をYouTubeで見られます。1分レベルチェックは、登録なしでお試しいただけます。",
+        fq6: "返品・キャンセルや、お問い合わせはどうすればよいですか？",
+        fa6: "デジタルPDF版はダウンロード商品のため、返品・キャンセルはお受けできません。内容やご注文についてご不明な点は、公式LINE（@256venqk）またはメール（levelupk.ssem@gmail.com）までお問い合わせください。紙の本の返品については、各販売ページの規定をご確認ください。",
+        lbClose: "閉じる"
+      },
+      pintro: {
+        kicker: "教材を手に取る前に",
+        title: "「こんなお悩みはありませんか？」",
+        lead: "教室で見てきた、よくあるつまずきです。Level Up K の教材では、一つずつ次のように工夫しました。",
+        painTag: "お悩み",
+        p1: "カナ表記に頼ってしまい、音が身につかない",
+        f1: "読み方をカナで書かず、ページのQRでネイティブの声を聞いて、そのまま声に出す",
+        p2: "日付入りの手帳は、休んだぶんだけ空白が残って続かない",
+        f2: "年は空欄、月と曜日は印刷済み、日付は書き込み式の万年型（1〜6月の6か月分）",
+        p3: "旅行先で、とっさに一言が出てこない",
+        f3: "空港から薬局まで12の場面で、そのまま使える120フレーズを音声・クイズ・発音チェックで練習",
+        p4: "教材がバラバラで、どれをどう続ければいいか分からない",
+        f4: "本と音声とクイズがひとつにつながり、ダイアリーは1日1行から"
+      },
+      phowto: {
+        kicker: "はじめかた",
+        title: "使い方は、3ステップだけ。",
+        lead: "むずかしい準備はいりません。選んで、聞いて、声に出す。1日数分からで大丈夫です。",
+        s1Title: "選ぶ・開く",
+        s1Body: "レベルや目的に合わせて、本かデジタル教材を選びます。届いた本、または購入したファイルを、まずは開いてみましょう。",
+        s2Title: "QRで聞く",
+        s2Body: "ページのQRコードを読み取ると、ネイティブの音声が流れます。聞こえたとおりに、声に出してみましょう。",
+        s3Title: "1行メモ・声に出す",
+        s3Body: "ダイアリーに1行書く。旅の韓国語なら、フレーズを声に出して練習する。できた日は、ページの習慣チェックに印をつけます。",
+        note: "※ 旅の韓国語会話スタジオは、ページを開いて音声を聞き、クイズと発音チェックで練習する流れです。"
+      },
+      pbonus: {
+        kicker: "本編と特典",
+        title: "本編と、無料で試せるもの・購入者特典",
+        lead: "いま販売中の教材と、追加料金なしでお使いいただけるものをまとめました。実際にお使いいただけるものだけを載せています。",
+        mainTitle: "本編（販売中の教材）",
+        m1: "旅の韓国語会話スタジオ",
+        m1d: "全12課・120フレーズ・クイズ72問（デジタル）",
+        m2: "韓国語学習ダイアリー 中・上級編 Vol.1",
+        m2d: "A5・96ページ・QR音声42本＋例文96本",
+        m3: "韓国語学習ダイアリー Vol.1",
+        m3d: "A5・96ページ・QR音声36本",
+        m4: "ハングル ことば・ぬりえブック",
+        m4d: "全25巻・1冊15語（第1巻・第3巻 販売中）",
+        freeTitle: "無料で試せるもの・購入者特典",
+        tagTrial: "無料体験",
+        f1: "旅の韓国語会話スタジオ 1〜2課",
+        f1d: "登録・カード不要。フレーズ・音声・発音チェック・クイズを試せます",
+        tagGift: "購入者特典",
+        f2: "LINE作文添削 1回",
+        f2d: "旅の韓国語会話スタジオの購入者特典。ミエ先生・ドン先生から選べます",
+        f3: "デジタルPDF版 ¥300引き",
+        f3d: "紙の本（Amazon・STORES）の購入者限定。お一人1回限り・公式LINEで申請",
+        tagFree: "登録なし",
+        f4: "1分レベルチェック",
+        f4d: "いまの韓国語のレベルがわかります。登録は不要です",
+        note: "※ 価格・特典の最新情報は、各販売ページでご確認ください。"
+      }
+    },
+    en: {
+      peek: {
+        kicker: "Inside the books",
+        title: "See the numbers and the real pages for yourself",
+        lead: "Korean Learning Diary, Travel Korean Conversation Studio and the Hangul Word & Coloring Book. The page counts and audio totals are from the books on sale now.",
+        stat1Num: "96 pages",
+        stat1Label: "Korean Learning Diary (A5 · 6 months · undated)",
+        stat2Num: "36 QR audio tracks",
+        stat2Label: "Diary Vol.1 (Intermediate–Advanced: 42 tracks + 96 example sentences)",
+        stat3Num: "12 lessons · 120 phrases",
+        stat3Label: "Travel Korean Conversation Studio (72 quiz questions)",
+        badge1: "📩 Ready to use",
+        badge2: "💳 One-time payment (no subscription)",
+        badge3: "🖨️ Print & phone friendly",
+        badgeNote: "* The digital PDF can be printed. The Travel Korean Conversation Studio and the QR audio work on iPhone and Android phones, too.",
+        galTitle: "Real pages & screen previews",
+        galHint: "Tap an image to enlarge it.",
+        zoom: "Enlarge",
+        gal1Cap: "Travel Korean Conversation Studio: the actual lesson screen (free trial, Lesson 2)",
+        gal2Cap: "Korean Study Diary — Intermediate–Advanced Vol.1: monthly page and this month's idiom",
+        gal3Cap: "Korean Study Diary — Intermediate–Advanced Vol.1: weekly page and 5-line diary",
+        gal4Cap: "Korean Learning Diary Vol.1: monthly page and this month's Korean",
+        gal5Cap: "Korean Learning Diary Vol.1: weekly page and habit tracker",
+        gal6Cap: "Hangul Word & Coloring Book: the colour page and the colouring page beside it",
+        faqTitle: "Digital books — frequently asked questions",
+        faqHint: "Tap a question to open the answer.",
+        fq1: "Is it a monthly subscription? Are there extra charges?",
+        fa1: "There is no subscription. The printed books, the digital PDF and the Travel Korean Conversation Studio are all one-time purchases. Nothing extra is charged afterwards.",
+        fq2: "Can I print it? Can I use it on my phone?",
+        fa2: "The digital PDF can be printed, and it can also be opened in a note app such as GoodNotes on an iPad or tablet. The Travel Korean Conversation Studio is a browser-based book that works on iPhone and Android phones as well. The buyer's edition is a single file with all the audio built in, so it plays in airplane mode or without Wi-Fi.",
+        fq3: "I can't read Hangul yet — is that okay?",
+        fa3: "Yes. The Diary and the Word Book do not show pronunciation in katakana or romaji; instead you scan the QR code on each page, listen to a native speaker and repeat aloud. The Diary starts from one line a day, and the Word Book from 15 words per volume.",
+        fq4: "What is the difference between the printed book and the digital version?",
+        fa4: "The printed book is A5, 96 pages, with QR codes on the pages for the audio. The digital PDF (97 pages, Japanese edition) is a download: tap a page to play the audio, and it can be printed. If you bought the printed book (Amazon or STORES), you can get the digital PDF for ¥300 off (once per person; apply on our official LINE).",
+        fq5: "Can I try it first?",
+        fa5: "Lessons 1–2 of the Travel Korean Conversation Studio are free to try (no sign-up or card needed). For the Hangul Word & Coloring Book you can watch a 30-second introduction on YouTube. The 1-minute level check needs no sign-up either.",
+        fq6: "What about returns, cancellations and questions?",
+        fa6: "Because the digital PDF is a download, returns and cancellations are not accepted. If you have a question about the content or an order, please contact us on official LINE (@256venqk) or by email (levelupk.ssem@gmail.com). For returns of printed books, please see the policy on the sales page where you purchased it.",
+        lbClose: "Close"
+      },
+      pintro: {
+        kicker: "Before you pick up a book",
+        title: "Does any of this sound familiar?",
+        lead: "These are the stumbling blocks we see most often in class. Here is how each Level Up K book is made to help.",
+        painTag: "Worry",
+        p1: "Relying on katakana readings, so the real sounds never stick",
+        f1: "No katakana readings: scan the QR code on the page, hear a native speaker and repeat it aloud",
+        p2: "A dated planner leaves a blank page for every day you miss, so it's hard to keep going",
+        f2: "Undated: the year is blank, months and weekdays are printed, and you fill in the date (6 months, January–June)",
+        p3: "When you are travelling, the right phrase won't come out",
+        f3: "12 everyday situations from the airport to the pharmacy, with 120 ready-to-use phrases practised through audio, quizzes and a pronunciation check",
+        p4: "So many separate materials that you don't know what to keep up with",
+        f4: "Book, audio and quizzes linked in one place, and the Diary starts with one line a day"
+      },
+      phowto: {
+        kicker: "How to start",
+        title: "Just three steps",
+        lead: "No complicated setup. Choose, listen and say it aloud — a few minutes a day is enough.",
+        s1Title: "Choose & open",
+        s1Body: "Pick the book or digital title that fits your level and goal. When the book arrives — or right after you download the file — open it up.",
+        s2Title: "Listen with the QR code",
+        s2Body: "Scan the QR code on the page and a native speaker's voice plays. Repeat it aloud just as you hear it.",
+        s3Title: "One line & say it aloud",
+        s3Body: "Write one line in the Diary. With Travel Korean, practise saying the phrases aloud. When you have done it, tick the habit tracker on the page.",
+        note: "* The Travel Korean Conversation Studio works the same way: open the page, listen to the audio, then practise with the quizzes and pronunciation check."
+      },
+      pbonus: {
+        kicker: "Main books & extras",
+        title: "The books, plus free things to try and buyer extras",
+        lead: "Everything on sale now, together with what you can use at no extra charge. We have listed only what you actually receive.",
+        mainTitle: "The books (on sale now)",
+        m1: "Travel Korean Conversation Studio",
+        m1d: "12 lessons · 120 phrases · 72 quiz questions (digital)",
+        m2: "Korean Study Diary — Intermediate–Advanced Vol.1",
+        m2d: "A5 · 96 pages · 42 QR audio tracks + 96 example sentences",
+        m3: "Korean Learning Diary Vol.1",
+        m3d: "A5 · 96 pages · 36 QR audio tracks",
+        m4: "Hangul Word & Coloring Book",
+        m4d: "25 volumes · 15 words per book (Vol.1 & Vol.3 on sale)",
+        freeTitle: "Free to try · Buyer extras",
+        tagTrial: "Free trial",
+        f1: "Travel Korean Conversation Studio, Lessons 1–2",
+        f1d: "No sign-up or card needed. Try the phrases, audio, pronunciation check and quizzes.",
+        tagGift: "Buyer extra",
+        f2: "One LINE writing correction",
+        f2d: "Included with the Travel Korean Conversation Studio. Choose MiAe Ssem or Dong Ssem.",
+        f3: "¥300 off the digital PDF",
+        f3d: "For buyers of the printed book (Amazon / STORES). Once per person; apply on official LINE.",
+        tagFree: "No sign-up",
+        f4: "1-minute level check",
+        f4d: "See your current Korean level — no sign-up needed.",
+        note: "* Prices and extras are current as of December 2026. Please check each sales page for the latest information."
+      }
+    },
+    ko: {
+      peek: {
+        kicker: "교재 속 들여다보기",
+        title: "숫자와 실제 페이지로 직접 확인해 보세요",
+        lead: "한국어 학습 다이어리, 여행 한국어 회화 스튜디오, 한글 낱말·색칠북. 페이지 수와 음성 개수는 지금 판매 중인 교재 기준입니다.",
+        stat1Num: "96쪽",
+        stat1Label: "한국어 학습 다이어리 (A5·6개월·만년형)",
+        stat2Num: "QR 음성 36개",
+        stat2Label: "다이어리 Vol.1 (중·상급편은 42개＋예문 96개)",
+        stat3Num: "12과·120문장",
+        stat3Label: "여행 한국어 회화 스튜디오 (퀴즈 72문항)",
+        badge1: "📩 바로 사용",
+        badge2: "💳 일시불 (구독 없음)",
+        badge3: "🖨️ 인쇄·스마트폰 지원",
+        badgeNote: "※ 디지털 PDF는 인쇄해서 사용할 수 있습니다. 여행 한국어 회화 스튜디오와 QR 음성은 iPhone·Android 스마트폰에서도 사용할 수 있습니다.",
+        galTitle: "실제 페이지·화면 미리보기",
+        galHint: "이미지를 누르면 크게 볼 수 있습니다.",
+        zoom: "확대",
+        gal1Cap: "여행 한국어 회화 스튜디오: 실제 학습 화면 (무료 체험 제2과)",
+        gal2Cap: "한국어 학습 다이어리 중·상급편 Vol.1: 월간 페이지와 이달의 관용구",
+        gal3Cap: "한국어 학습 다이어리 중·상급편 Vol.1: 주간 페이지와 5줄 일기",
+        gal4Cap: "한국어 학습 다이어리 Vol.1: 월간 페이지와 이달의 한국어",
+        gal5Cap: "한국어 학습 다이어리 Vol.1: 주간 페이지와 습관 체크",
+        gal6Cap: "한글 낱말·색칠북: 컬러 페이지와 옆의 색칠 페이지",
+        faqTitle: "디지털 교재 자주 묻는 질문",
+        faqHint: "질문을 누르면 답변이 열립니다.",
+        fq1: "월 구독이나 추가 요금이 있나요?",
+        fa1: "구독(월정액)은 없습니다. 종이책·디지털 PDF·여행 한국어 회화 스튜디오 모두 한 번 결제하는 일시불 상품입니다. 구매 후에 추가로 월 요금이 청구되지 않습니다.",
+        fq2: "인쇄할 수 있나요? 스마트폰에서도 볼 수 있나요?",
+        fa2: "디지털 PDF는 인쇄해서 사용할 수 있고, iPad·태블릿의 필기 앱(GoodNotes 등)에 넣어도 됩니다. 여행 한국어 회화 스튜디오는 브라우저로 여는 교재라 iPhone·Android 스마트폰에서도 사용할 수 있습니다. 구매자용은 음성이 들어 있는 파일 하나라 비행기 모드나 Wi-Fi가 없는 곳에서도 재생됩니다.",
+        fq3: "한글을 읽을 줄 몰라도 괜찮나요?",
+        fa3: "네. 다이어리와 낱말 그림책에는 읽는 법을 가나나 로마자로 적지 않고, 페이지의 QR 코드로 원어민 음성을 들어 그대로 따라 말하는 방식입니다. 다이어리는 하루 한 줄부터, 낱말 그림책은 한 권에 15개 낱말부터 시작할 수 있습니다.",
+        fq4: "종이책과 디지털판은 무엇이 다른가요?",
+        fa4: "종이책은 A5·96쪽이고, 페이지의 QR 코드로 음성을 듣습니다. 디지털 PDF(97쪽·일본어판)는 다운로드 상품으로, 페이지를 누르면 음성이 재생되고 인쇄도 됩니다. 종이책(Amazon·STORES)을 구매하신 분은 디지털 PDF를 ¥300 할인된 가격으로 받으실 수 있습니다(1인 1회 한정·공식 LINE으로 신청).",
+        fq5: "먼저 맛볼 수 있나요?",
+        fa5: "여행 한국어 회화 스튜디오는 제1~2과를 무료로 체험해 보실 수 있습니다(등록·카드 불필요). 한글 낱말·색칠북은 30초 소개 영상을 YouTube에서 볼 수 있고, 1분 레벨 체크도 가입 없이 해 보실 수 있습니다.",
+        fq6: "반품·취소나 문의는 어떻게 하나요?",
+        fa6: "디지털 PDF는 다운로드 상품이라 반품·취소는 받지 않습니다. 내용이나 주문에 대해 궁금한 점은 공식 LINE(@256venqk) 또는 메일(levelupk.ssem@gmail.com)로 문의해 주세요. 종이책 반품은 구매하신 판매 페이지의 규정을 확인해 주세요.",
+        lbClose: "닫기"
+      },
+      pintro: {
+        kicker: "교재를 펴 보기 전에",
+        title: "혹시 이런 고민 있으신가요?",
+        lead: "수업 현장에서 자주 보아 온 걸림돌입니다. Level Up K 교재는 하나씩 이렇게 풀어 보았습니다.",
+        painTag: "고민",
+        p1: "가나 표기에 의지하다 보니 발음이 몸에 붙지 않는다",
+        f1: "읽는 법을 가나로 적지 않고, 페이지 QR로 원어민 음성을 들어 그대로 따라 말한다",
+        p2: "날짜가 적힌 수첩은 쉬면 빈칸만 남아 이어 가기 어렵다",
+        f2: "연도는 비워 두고 월·요일은 인쇄, 날짜는 직접 쓰는 만년형 (1~6월 6개월 분량)",
+        p3: "여행지에서 막상 한마디가 나오지 않는다",
+        f3: "공항부터 약국까지 12개 장면에서 바로 쓰는 120문장을 음성·퀴즈·발음 체크로 연습",
+        p4: "교재가 여기저기 흩어져 뭘 어떻게 이어야 할지 모르겠다",
+        f4: "책·음성·퀴즈가 하나로 이어지고, 다이어리는 하루 한 줄부터"
+      },
+      phowto: {
+        kicker: "시작하는 방법",
+        title: "사용법은 3단계뿐",
+        lead: "복잡한 준비는 필요 없습니다. 고르고, 듣고, 소리 내어 말하기. 하루 몇 분이면 충분합니다.",
+        s1Title: "고르고 펼치기",
+        s1Body: "레벨과 목적에 맞춰 책이나 디지털 교재를 고릅니다. 받은 책, 또는 구매한 파일을 먼저 펼쳐 보세요.",
+        s2Title: "QR로 듣기",
+        s2Body: "페이지의 QR 코드를 찍으면 원어민 음성이 나옵니다. 들린 그대로 소리 내어 따라 해 봅니다.",
+        s3Title: "한 줄 메모·소리 내어 말하기",
+        s3Body: "다이어리에 한 줄 쓰고, 여행 한국어는 문장을 소리 내어 연습합니다. 해낸 날은 페이지의 습관 체크에 표시합니다.",
+        note: "※ 여행 한국어 회화 스튜디오는 페이지를 열어 음성을 듣고, 퀴즈와 발음 체크로 연습하는 흐름입니다."
+      },
+      pbonus: {
+        kicker: "본편과 혜택",
+        title: "본편과, 무료로 체험할 수 있는 것·구매자 특전",
+        lead: "지금 판매 중인 교재와 추가 요금 없이 사용할 수 있는 내용을 모았습니다. 실제로 드리는 것만 그대로 적었습니다.",
+        mainTitle: "본편 (판매 중인 교재)",
+        m1: "여행 한국어 회화 스튜디오",
+        m1d: "전 12과·120문장·퀴즈 72문항 (디지털)",
+        m2: "한국어 학습 다이어리 중·상급편 Vol.1",
+        m2d: "A5·96쪽·QR 음성 42개＋예문 96개",
+        m3: "한국어 학습 다이어리 Vol.1",
+        m3d: "A5·96쪽·QR 음성 36개",
+        m4: "한글 낱말·색칠북",
+        m4d: "전 25권·한 권에 15개 낱말 (제1권·제3권 판매 중)",
+        freeTitle: "무료 체험·구매자 특전",
+        tagTrial: "무료 체험",
+        f1: "여행 한국어 회화 스튜디오 제1~2과",
+        f1d: "등록·카드 불필요. 문장·음성·발음 체크·퀴즈를 체험할 수 있습니다",
+        tagGift: "구매자 특전",
+        f2: "LINE 작문 첨삭 1회",
+        f2d: "여행 한국어 회화 스튜디오 구매자 특전. 미애쌤·동쌤 중에서 선택할 수 있습니다",
+        f3: "디지털 PDF ¥300 할인",
+        f3d: "종이책(Amazon·STORES) 구매자 한정. 1인 1회·공식 LINE으로 신청",
+        tagFree: "가입 불필요",
+        f4: "1분 레벨 체크",
+        f4d: "가입 없이 지금의 한국어 레벨을 알 수 있습니다",
+        note: "※ 가격·혜택의 최신 정보는 각 판매 페이지에서 확인해 주세요."
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();

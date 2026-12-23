@@ -435,6 +435,9 @@
     balanceCards();
 
     if (!opts || !opts.silent) safeSet(window.localStorage, LANG_KEY, lang);
+
+    /* 2026-12-23：画像プレビュー（ライトボックス）が開いていたら閉じる（言語切り替え時の文言ずれ防止） */
+    if (typeof window.LK_CLOSE_LIGHTBOX === "function") window.LK_CLOSE_LIGHTBOX();
   }
 
   /* ---------- routing ---------- */
@@ -870,6 +873,59 @@
     }
   }
 
+
+  /* ---------- preview gallery lightbox (2026-12-23) ---------- */
+  function initLightbox() {
+    var box = $("#lightbox");
+    if (!box) return;
+    var img = $("#lightbox-img");
+    var cap = $("#lightbox-cap");
+    var closeBtn = $(".lightbox__close", box);
+    var lastFocus = null;
+
+    function open(btn) {
+      var thumb = btn.querySelector("img");
+      var caption = btn.querySelector(".pgallery__cap");
+      if (!thumb || !img || !cap) return;
+      lastFocus = btn;
+      img.setAttribute("src", thumb.getAttribute("src") || "");
+      img.setAttribute("alt", thumb.getAttribute("alt") || "");
+      cap.textContent = caption ? caption.textContent : "";
+      box.removeAttribute("hidden");
+      document.body.classList.add("lightbox-open");
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+      }
+    }
+
+    function close() {
+      if (box.hidden) return;
+      box.setAttribute("hidden", "");
+      document.body.classList.remove("lightbox-open");
+      if (img) { img.setAttribute("src", ""); img.setAttribute("alt", ""); }
+      if (lastFocus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+        lastFocus = null;
+      }
+    }
+
+    window.LK_CLOSE_LIGHTBOX = close;
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      var opener = target.closest("[data-lightbox]");
+      if (opener) { event.preventDefault(); open(opener); return; }
+      if (!box.hidden && target.closest("[data-lightbox-close]")) close();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (box.hidden) return;
+      if (event.key === "Escape" || event.key === "Esc") { event.preventDefault(); close(); return; }
+      if (event.key === "Tab") { event.preventDefault(); if (closeBtn) closeBtn.focus(); }
+    });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var langParam = null;
@@ -927,6 +983,7 @@
     initSplash();
     initAudio();
     initCheckout();
+    initLightbox();
 
     var brand = $(".brand");
     if (brand) {

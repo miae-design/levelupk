@@ -5275,3 +5275,802 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   .cards > .card:not(.card-duo),
   .card-duo { grid-column: auto; }
 }
+
+
+/* =========================================================
+   2026-12-23：教材の数字・信頼バッジ／実ページプレビュー（ライトボックス）／
+   デジタル教材FAQ／お悩み共感／使い方3ステップ／本編と特典
+   （メインホーム：.peek / 教材画面：.pintro・.phowto・.pbonus）
+   ========================================================= */
+
+/* ---------- メインホーム：教材の中身 ---------- */
+.peek {
+  position: relative;
+  margin: 24px 0 8px;
+  padding: clamp(20px, 3.2vw, 34px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.peek::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy) 0%, #4C79B4 58%, #E9C46A 100%);
+}
+.peek__head { min-width: 0; }
+.peek__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--coral);
+}
+.peek__title {
+  margin: 0;
+  font-size: clamp(1.22rem, 2.4vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.peek__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* 1) 数字 + 信頼バッジ */
+.pnum { margin-top: 18px; }
+.pnum__stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pnum__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 15px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 16px;
+  min-width: 0;
+}
+.pnum__num {
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--navy);
+  letter-spacing: .01em;
+  overflow-wrap: break-word;
+}
+.pnum__label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #3E5068;
+  overflow-wrap: break-word;
+}
+.pnum__badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.pnum__badges li {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  background: #FFFCF6;
+  border: 1px solid #EADFC8;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: #3A4B63;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.pnum__note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* 3) 実際のページ・画面プレビュー */
+.pgallery {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+.pgallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.pgallery__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.pgallery__hint {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pgallery__grid {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.pgallery__cell { min-width: 0; }
+.pgallery__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  border-radius: 12px;
+}
+.pgallery__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #E6DFD0;
+  background: #FBF8F1;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 4px 12px rgba(18, 35, 58, .06);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.pgallery__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+.pgallery__btn:hover .pgallery__frame,
+.pgallery__btn:focus-visible .pgallery__frame {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+.pgallery__btn:hover .pgallery__frame img { transform: scale(1.03); }
+.pgallery__zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(14, 43, 82, .82);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.pgallery__cap {
+  display: block;
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #4A5B71;
+  overflow-wrap: break-word;
+}
+
+/* 6) デジタル教材FAQ（折りたたみ） */
+.pfaq {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+.pfaq__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.pfaq__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.pfaq__hint {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.pfaq__list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pfaq__item {
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pfaq__item[open] {
+  background: #FFFFFF;
+  border-color: #D9D0BD;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .06);
+}
+.pfaq__q {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.55;
+  color: var(--navy);
+  user-select: none;
+  overflow-wrap: break-word;
+}
+.pfaq__q::-webkit-details-marker { display: none; }
+.pfaq__q > span { flex: 1 1 auto; min-width: 0; }
+.pfaq__q::after {
+  content: "＋";
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E8EEF6;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+.pfaq__item[open] .pfaq__q::after {
+  content: "−";
+  background: var(--navy);
+  color: #fff;
+}
+.pfaq__q:focus-visible { outline: 3px solid #2E7DD1; outline-offset: -3px; border-radius: 12px; }
+.pfaq__a {
+  margin: 0;
+  padding: 0 14px 14px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+
+/* 3) ライトボックス（拡大表示） */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 20, 38, .84);
+}
+.lightbox__figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: min(1120px, 94vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(88vh - 64px);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  object-fit: contain;
+}
+.lightbox__cap {
+  margin: 0;
+  max-width: 100%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.lightbox__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+}
+.lightbox__close:hover { background: #F1F5FA; }
+.lightbox__close-x { font-size: 17px; line-height: 1; }
+body.lightbox-open { overflow: hidden; }
+
+/* ---------- 教材画面：お悩み共感（2） ---------- */
+.pintro {
+  margin: 16px 0 0;
+  padding: clamp(18px, 3vw, 28px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+.pintro__head { min-width: 0; }
+.pintro__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--coral);
+}
+.pintro__title {
+  margin: 0;
+  font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.pintro__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.pintro__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pintro__item {
+  padding: 13px 14px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+  border-radius: 16px;
+  min-width: 0;
+}
+.pintro__pain,
+.pintro__fix {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.pintro__pain {
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+}
+.pintro__mark {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #E8EEF6;
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.pintro__fix {
+  margin-top: 7px;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: #2C5C39;
+}
+.pintro__arrow {
+  flex: 0 0 auto;
+  font-weight: 900;
+  color: var(--green);
+}
+
+/* ---------- 教材画面：使い方3ステップ（5） ---------- */
+.phowto {
+  margin: 16px 0 0;
+  padding: clamp(18px, 3vw, 28px);
+  background: #F7FBF5;
+  border: 1px solid #DCEBD7;
+  border-radius: 24px;
+}
+.phowto__head { min-width: 0; }
+.phowto__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--green);
+}
+.phowto__title {
+  margin: 0;
+  font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.phowto__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.phowto__steps {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.phowto__step {
+  position: relative;
+  padding: 15px 15px 16px;
+  background: #fff;
+  border: 1px solid #DCEBD7;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .05);
+  min-width: 0;
+}
+.phowto__step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.phowto__no {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  line-height: 1.6;
+}
+.phowto__t {
+  margin: 9px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.phowto__b {
+  margin: 6px 0 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+.phowto__note {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 教材画面：本編と、無料で試せるもの・購入者特典（4） ---------- */
+.pbonus {
+  position: relative;
+  margin: 24px 0 6px;
+  padding: clamp(20px, 3.2vw, 34px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.pbonus::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--green) 0%, #6BB083 58%, #E9C46A 100%);
+}
+.pbonus__head { min-width: 0; }
+.pbonus__kicker {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--green);
+}
+.pbonus__title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.46rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.pbonus__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.pbonus__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.pbonus__col {
+  min-width: 0;
+  padding: 15px 16px 16px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+  border-radius: 18px;
+}
+.pbonus__col:last-child {
+  background: #F7FBF5;
+  border-color: #DCEBD7;
+}
+.pbonus__col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.pbonus__col-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.pbonus__col:last-child .pbonus__col-title::before { background: var(--green); }
+.pbonus__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pbonus__list--main a {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #EDE7DA;
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.pbonus__list--main a:hover {
+  border-color: var(--coral);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .08);
+}
+.pbonus__name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.pbonus__desc {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.pbonus__list--free li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 9px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #DCEBD7;
+}
+.pbonus__tag {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin-top: 1px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E4F1E8;
+  color: #1E6B3F;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .03em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.pbonus__list--free .pbonus__name { grid-column: 2; grid-row: 1; }
+.pbonus__list--free .pbonus__desc { grid-column: 2; grid-row: 2; }
+.pbonus__note {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 言語別の折り返し（日本語は文節、韓国語は語の途中で折らない） ---------- */
+html[lang="ja"] .peek__title,
+html[lang="ja"] .peek__lead,
+html[lang="ja"] .pnum__label,
+html[lang="ja"] .pnum__note,
+html[lang="ja"] .pgallery__cap,
+html[lang="ja"] .pfaq__q,
+html[lang="ja"] .pfaq__a,
+html[lang="ja"] .pintro__title,
+html[lang="ja"] .pintro__lead,
+html[lang="ja"] .pintro__pain,
+html[lang="ja"] .pintro__fix,
+html[lang="ja"] .phowto__title,
+html[lang="ja"] .phowto__lead,
+html[lang="ja"] .phowto__t,
+html[lang="ja"] .phowto__b,
+html[lang="ja"] .phowto__note,
+html[lang="ja"] .pbonus__title,
+html[lang="ja"] .pbonus__lead,
+html[lang="ja"] .pbonus__col-title,
+html[lang="ja"] .pbonus__name,
+html[lang="ja"] .pbonus__desc,
+html[lang="ja"] .pbonus__note,
+html[lang="ja"] .lightbox__cap {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+html[lang="ko"] .peek__title,
+html[lang="ko"] .peek__lead,
+html[lang="ko"] .pnum__label,
+html[lang="ko"] .pnum__note,
+html[lang="ko"] .pgallery__cap,
+html[lang="ko"] .pfaq__q,
+html[lang="ko"] .pfaq__a,
+html[lang="ko"] .pintro__title,
+html[lang="ko"] .pintro__lead,
+html[lang="ko"] .pintro__pain,
+html[lang="ko"] .pintro__fix,
+html[lang="ko"] .phowto__title,
+html[lang="ko"] .phowto__lead,
+html[lang="ko"] .phowto__t,
+html[lang="ko"] .phowto__b,
+html[lang="ko"] .phowto__note,
+html[lang="ko"] .pbonus__title,
+html[lang="ko"] .pbonus__lead,
+html[lang="ko"] .pbonus__col-title,
+html[lang="ko"] .pbonus__name,
+html[lang="ko"] .pbonus__desc,
+html[lang="ko"] .pbonus__note,
+html[lang="ko"] .lightbox__cap {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 999px) {
+  .pgallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .pnum__stats { grid-template-columns: 1fr; }
+  .pnum__stat {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    padding: 10px 12px;
+  }
+  .pnum__num { flex: 0 0 auto; font-size: 1.05rem; }
+  .pnum__label { flex: 1 1 170px; font-size: 11.5px; }
+  .pnum__badges li { font-size: 12px; padding: 6px 12px; }
+  .pintro__list { grid-template-columns: 1fr; }
+  .phowto__steps { grid-template-columns: 1fr; gap: 10px; }
+  .phowto__step:not(:last-child)::after { display: none; }
+  .pbonus__grid { grid-template-columns: 1fr; gap: 12px; }
+  .lightbox { padding: 12px; }
+  .lightbox__close { top: 10px; right: 10px; padding: 7px 12px; }
+}
+@media (max-width: 560px) {
+  .pgallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgallery__frame,
+  .pgallery__frame img,
+  .pbonus__list--main a { transition: none; }
+  .pgallery__btn:hover .pgallery__frame { transform: none; }
+  .pgallery__btn:hover .pgallery__frame img { transform: none; }
+}
