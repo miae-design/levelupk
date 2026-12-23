@@ -319,6 +319,76 @@
     if (max > 0) boxes.forEach(function (tags) { tags.style.minHeight = max + "px"; });
   }
 
+  /* ---------- 2026-12-23：新セクションのDOM仕上げ ---------- */
+  /* デジタル教材FAQの回答（peek.fa6）の中の LINE ID とメールアドレスを、
+     textContent のままDOMノードで安全にリンク化する（innerHTMLは使わない）。
+     言語を切り替えるたびに data-i18n が textContent を入れ直すので、
+     そのつど呼び直す。 */
+  function enhancePeekContactLinks() {
+    var el = document.querySelector('.pfaq__a[data-i18n="peek.fa6"]');
+    if (!el) return;
+    var text = el.textContent || "";
+    var tokens = [
+      { find: "@256venqk", href: "https://line.me/R/ti/p/@256venqk", external: true },
+      { find: "levelupk.ssem@gmail.com", href: "mailto:levelupk.ssem@gmail.com", external: false }
+    ];
+    var frag = document.createDocumentFragment();
+    var pos = 0;
+    while (pos < text.length) {
+      var best = -1;
+      var hit = null;
+      tokens.forEach(function (tk) {
+        var i = text.indexOf(tk.find, pos);
+        if (i !== -1 && (best === -1 || i < best)) { best = i; hit = tk; }
+      });
+      if (best === -1 || !hit) break;
+      if (best > pos) frag.appendChild(document.createTextNode(text.slice(pos, best)));
+      var a = document.createElement("a");
+      a.setAttribute("href", hit.href);
+      a.textContent = hit.find;
+      if (hit.external) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+      frag.appendChild(a);
+      pos = best + hit.find.length;
+    }
+    if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    el.textContent = "";
+    el.appendChild(frag);
+  }
+
+  /* ギャラリーのボタン名を「キャプション＋拡大」の1つにそろえ、
+     中のキャプション・拡大バッジの重複読み上げを防ぐ。 */
+  function syncGalleryAria() {
+    var zoom = t("peek.zoom");
+    var openParen = document.documentElement.lang === "en" ? " (" : "（";
+    var closeParen = document.documentElement.lang === "en" ? ")" : "）";
+    $$(".pgallery__btn").forEach(function (btn) {
+      var cap = btn.querySelector(".pgallery__cap");
+      var zoomEl = btn.querySelector(".pgallery__zoom");
+      if (zoomEl) zoomEl.setAttribute("aria-hidden", "true");
+      if (cap) {
+        cap.setAttribute("aria-hidden", "true");
+        var label = (cap.textContent || "").trim();
+        if (typeof zoom === "string" && zoom) {
+          label = label ? label + openParen + zoom + closeParen : zoom;
+        }
+        btn.setAttribute("aria-label", label);
+      }
+    });
+  }
+
+  /* モバイル（<=700px）のFAQ「残りの質問を見る」トグル。
+     表示・非表示はCSSのメディアクエリ側で切り替える（デスクトップは常に全件表示）。 */
+  function initPeekFaqMore() {
+    var btn = document.getElementById("peek-faq-more");
+    var list = document.getElementById("peek-faq-list");
+    if (!btn || !list) return;
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      list.classList.toggle("is-expanded", next);
+    });
+  }
+
   /* ---------- language ---------- */
   function normalizeLang(value) {
     if (value === "en" || value === "ko" || value === "ja") return value;
@@ -354,6 +424,10 @@
       var value = t(el.getAttribute("data-i18n-alt"));
       if (typeof value === "string") el.setAttribute("alt", value);
     });
+
+    /* 2026-12-23：新セクションのDOM仕上げ（問い合わせ先のリンク化・ギャラリーのアクセシブルネーム） */
+    enhancePeekContactLinks();
+    syncGalleryAria();
 
     /* 言語ごとに差し替える画像（表紙など）: data-src-ja / data-src-en / data-src-ko */
     $$("[data-src-ja], [data-src-en], [data-src-ko]").forEach(function (el) {
@@ -882,6 +956,30 @@
     var cap = $("#lightbox-cap");
     var closeBtn = $(".lightbox__close", box);
     var lastFocus = null;
+    var bgEls = [];
+
+    /* モーダルを開いている間、背景（body直下のメイン内容・ヘッダー・フッター）を
+       inert＋aria-hidden にして、読み上げ・フォーカスをモーダル内に閉じ込める。 */
+    function setBackgroundInert(on) {
+      if (on) {
+        bgEls = [];
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (el === box) return;
+          if (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/i.test(el.tagName)) return;
+          if (el.inert) return;
+          bgEls.push({ el: el, ariaHidden: el.getAttribute("aria-hidden") });
+          el.inert = true;
+          el.setAttribute("aria-hidden", "true");
+        });
+      } else {
+        bgEls.forEach(function (rec) {
+          rec.el.inert = false;
+          if (rec.ariaHidden === null) rec.el.removeAttribute("aria-hidden");
+          else rec.el.setAttribute("aria-hidden", rec.ariaHidden);
+        });
+        bgEls = [];
+      }
+    }
 
     function open(btn) {
       var thumb = btn.querySelector("img");
@@ -893,6 +991,7 @@
       cap.textContent = caption ? caption.textContent : "";
       box.removeAttribute("hidden");
       document.body.classList.add("lightbox-open");
+      setBackgroundInert(true);
       if (closeBtn) {
         try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
       }
@@ -902,6 +1001,7 @@
       if (box.hidden) return;
       box.setAttribute("hidden", "");
       document.body.classList.remove("lightbox-open");
+      setBackgroundInert(false);
       if (img) { img.setAttribute("src", ""); img.setAttribute("alt", ""); }
       if (lastFocus) {
         try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
@@ -984,6 +1084,7 @@
     initAudio();
     initCheckout();
     initLightbox();
+    initPeekFaqMore();
 
     var brand = $(".brand");
     if (brand) {

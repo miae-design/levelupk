@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261223a">
+<link rel="stylesheet" href="css/style.css?v=20261223b">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -297,22 +297,23 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </li>
           </ul>
           <ul class="pnum__badges">
-            <li data-i18n="peek.badge1">📩 すぐ使える</li>
+            <li data-i18n="peek.badge1">📩 すぐ始められる</li>
             <li data-i18n="peek.badge2">💳 買い切り（サブスクなし）</li>
             <li data-i18n="peek.badge3">🖨️ 印刷・スマホ対応</li>
           </ul>
-          <p class="pnum__note" data-i18n="peek.badgeNote">※ デジタルPDF版は印刷してご利用いただけます。旅の韓国語会話スタジオと音声QRは、iPhone・Android のスマホでもお使いいただけます。</p>
+          <p class="pnum__scope" data-i18n="peek.badgeScope">デジタルは購入後すぐ、紙の本はお届け日をご確認ください。</p>
+          <p class="pnum__note" data-i18n="peek.badgeNote">※ デジタルPDF版は印刷してご利用いただけます。旅の韓国語会話スタジオと音声QRは、iPhone・Androidのスマホでもお使いいただけます。</p>
         </div>
 
-        <!-- 3) 実際のページ・画面プレビュー（押すと拡大） -->
+        <!-- 3) 実際のページ・画面のプレビュー（押すと拡大） -->
         <div class="pgallery" id="peek-gallery">
           <div class="pgallery__head">
-            <h3 class="pgallery__title" data-i18n="peek.galTitle">実際のページ・画面プレビュー</h3>
+            <h3 class="pgallery__title" data-i18n="peek.galTitle">実際のページ・画面のプレビュー</h3>
             <p class="pgallery__hint" data-i18n="peek.galHint">画像を押すと大きく表示されます。</p>
           </div>
           <ul class="pgallery__grid">
             <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/travel-studio-preview-ja.png" data-src-ja="images/travel-studio-preview-ja.png" data-src-en="images/travel-studio-preview-en.png" width="1025" height="750" loading="lazy" decoding="async" alt="旅の韓国語会話スタジオの学習画面（無料体験 第2課）" data-i18n-alt="books.trShotAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -321,7 +322,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </button>
             </li>
             <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/diary-adv-month-ja.png?v=20261213a" data-src-ja="images/diary-adv-month-ja.png?v=20261213a" data-src-en="images/diary-adv-month-en.png?v=20261213a" width="720" height="511" loading="lazy" decoding="async" alt="月間ページと、その月の慣用句のページ" data-i18n-alt="books.advShotMonthAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -330,7 +331,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </button>
             </li>
             <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/diary-adv-week-ja.png?v=20261213a" data-src-ja="images/diary-adv-week-ja.png?v=20261213a" data-src-en="images/diary-adv-week-en.png?v=20261213a" width="720" height="511" loading="lazy" decoding="async" alt="今週の表現・5行日記・習慣チェックがある週間ページ" data-i18n-alt="books.advShotWeekAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -339,7 +340,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </button>
             </li>
             <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/diary-month-ja.png" data-src-ja="images/diary-month-ja.png" data-src-en="images/diary-month-en.png" width="720" height="511" loading="lazy" decoding="async" alt="1月の月間ページと「今月の韓国語」ページ" data-i18n-alt="books.dyShotMonthAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -348,7 +349,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </button>
             </li>
             <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/diary-spread-ja.png" data-src-ja="images/diary-spread-ja.png" data-src-en="images/diary-spread-en.png" width="720" height="511" loading="lazy" decoding="async" alt="今週の韓国語・習慣チェック・1行日記がある週間ページ" data-i18n-alt="books.dyShotWeekAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -356,8 +357,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
                 <span class="pgallery__cap" data-i18n="peek.gal5Cap">韓国語学習ダイアリー Vol.1：週間ページと習慣チェック</span>
               </button>
             </li>
-            <li class="pgallery__cell">
-              <button type="button" class="pgallery__btn" data-lightbox>
+            <li class="pgallery__cell pgallery__cell--wide">
+              <button type="button" class="pgallery__btn" data-lightbox aria-haspopup="dialog">
                 <span class="pgallery__frame">
                   <img src="images/wordbook-spread-ja.jpg?v=20261214a" data-src-ja="images/wordbook-spread-ja.jpg?v=20261214a" data-src-en="images/wordbook-spread-en.jpg?v=20261214a" width="1800" height="650" loading="lazy" decoding="async" alt="カラーのページと、となりのぬりえページ（第3巻 のりもの）" data-i18n-alt="books.wbSpreadAlt">
                   <span class="pgallery__zoom" data-i18n="peek.zoom">拡大</span>
@@ -374,32 +375,46 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <h3 class="pfaq__title" data-i18n="peek.faqTitle">デジタル教材 よくある質問</h3>
             <p class="pfaq__hint" data-i18n="peek.faqHint">質問を押すと、回答が開きます。</p>
           </div>
-          <div class="pfaq__list">
+          <div class="pfaq__list" id="peek-faq-list">
             <details class="pfaq__item">
               <summary class="pfaq__q"><span data-i18n="peek.fq1">月額のサブスクや、追加料金はありますか？</span></summary>
-              <p class="pfaq__a" data-i18n="peek.fa1">サブスク（月額）はありません。紙の本・デジタルPDF版・旅の韓国語会話スタジオは、いずれも買い切りのお支払いです。購入後に追加で月額料金がかかることはありません。</p>
+              <p class="pfaq__a" data-i18n="peek.fa1">教材に月額のサブスクはありません。紙の本・デジタルPDF版・旅の韓国語会話スタジオは、いずれも買い切りのお支払いです。購入後に追加で月額料金がかかることはありません。</p>
             </details>
             <details class="pfaq__item">
               <summary class="pfaq__q"><span data-i18n="peek.fq2">印刷できますか？スマホでも使えますか？</span></summary>
-              <p class="pfaq__a" data-i18n="peek.fa2">デジタルPDF版は、印刷してご利用いただけます。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むこともできます。旅の韓国語会話スタジオはブラウザで開く教材で、iPhone・Android のスマホでもお使いいただけます。購入者版は音声を内蔵した1つのファイルなので、機内モードやWi-Fiのない場所でも再生できます。</p>
+              <p class="pfaq__a" data-i18n="peek.fa2">デジタルPDF版は、印刷してご利用いただけます。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むこともできます。旅の韓国語会話スタジオはブラウザで開く教材で、iPhone・Androidのスマホでもお使いいただけます。購入者版は音声を内蔵した1つのファイルなので、機内モードやWi-Fiのない場所でも再生できます。</p>
             </details>
             <details class="pfaq__item">
               <summary class="pfaq__q"><span data-i18n="peek.fq3">ハングルが読めなくても、大丈夫ですか？</span></summary>
               <p class="pfaq__a" data-i18n="peek.fa3">はい。ダイアリーとことばブックは、読み方をカナやローマ字で載せず、ページのQRコードからネイティブの音声を聞いて、そのまま声に出す形にしています。ダイアリーは1日1行から、ことばブックは1冊15語から始められます。</p>
             </details>
-            <details class="pfaq__item">
+            <details class="pfaq__item pfaq__item--extra">
               <summary class="pfaq__q"><span data-i18n="peek.fq4">紙の本と、デジタル版の違いは何ですか？</span></summary>
-              <p class="pfaq__a" data-i18n="peek.fa4">紙の本はA5・96ページで、ページのQRコードから音声を聞きます。デジタルPDF版（97ページ・日本語版）はダウンロード商品で、ページをタップして音声を再生でき、印刷もできます。紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きでお求めいただけます（お一人1回限り・公式LINEで申請）。</p>
+              <p class="pfaq__a" data-i18n="peek.fa4">紙の本はA5・96ページで、ページのQRコードから音声を聞きます。デジタルPDF版（97ページ・日本語版）はダウンロード商品で、ページをタップして音声を再生でき、印刷もできます。紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きでお求めいただけます（お一人1回限り）。本文73ページと今日の日付を書いたメモを一緒に撮った写真を公式LINE（@256venqk）へお送りください。割引コードをお伝えします。</p>
             </details>
-            <details class="pfaq__item">
+            <details class="pfaq__item pfaq__item--extra">
               <summary class="pfaq__q"><span data-i18n="peek.fq5">まずはお試しできますか？</span></summary>
               <p class="pfaq__a" data-i18n="peek.fa5">旅の韓国語会話スタジオは、1〜2課を無料でお試しいただけます（登録・カード不要）。ことば・ぬりえブックは、30秒の紹介動画をYouTubeで見られます。1分レベルチェックは、登録なしでお試しいただけます。</p>
             </details>
-            <details class="pfaq__item">
+            <details class="pfaq__item pfaq__item--extra">
               <summary class="pfaq__q"><span data-i18n="peek.fq6">返品・キャンセルや、お問い合わせはどうすればよいですか？</span></summary>
               <p class="pfaq__a" data-i18n="peek.fa6">デジタルPDF版はダウンロード商品のため、返品・キャンセルはお受けできません。内容やご注文についてご不明な点は、公式LINE（@256venqk）またはメール（levelupk.ssem@gmail.com）までお問い合わせください。紙の本の返品については、各販売ページの規定をご確認ください。</p>
             </details>
+            <details class="pfaq__item pfaq__item--extra">
+              <summary class="pfaq__q"><span data-i18n="peek.fq7">支払い方法と、デジタルPDF版の受け取り方を教えてください。</span></summary>
+              <p class="pfaq__a" data-i18n="peek.fa7">紙の本はAmazon・STORESで販売しています。デジタルPDF版と旅の韓国語会話スタジオはSTORESの商品ページで、クレジットカード・PayPayでお支払いいただけます。デジタルPDF版は、ご購入後、購入完了画面またはSTORES（hello@stores.jp）からのご注文確認メールにあるダウンロードボタンから、PDFファイルを保存してください。</p>
+            </details>
           </div>
+          <button type="button" class="pfaq__more" id="peek-faq-more" aria-expanded="false" aria-controls="peek-faq-list">
+            <span class="pfaq__more-open" data-i18n="peek.faqMore">残りの質問を見る</span><span class="pfaq__more-close" data-i18n="peek.faqLess">質問を閉じる</span><svg class="pfaq__more-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- 7) パネル下のCTA行（2026-12-23 追加） -->
+        <div class="peek__cta">
+          <a class="btn btn--navy peek__cta-btn" href="#books"><span data-i18n="peek.ctaBooks">教材一覧を見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--coral peek__cta-btn" href="app/level-test.html"><span data-i18n="peek.ctaLevel">1分レベルチェック</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--green peek__cta-btn" href="app/travel-studio/"><span data-i18n="peek.ctaTrial">無料体験</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         </div>
       </section>
 
@@ -524,7 +539,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="phowto__head">
           <p class="phowto__kicker" data-i18n="phowto.kicker">はじめかた</p>
           <h3 class="phowto__title" id="phowto-title" data-i18n="phowto.title">使い方は、3ステップだけ。</h3>
-          <p class="phowto__lead" data-i18n="phowto.lead">むずかしい準備はいりません。選んで、聞いて、声に出す。1日数分からで大丈夫です。</p>
+          <p class="phowto__lead" data-i18n="phowto.lead">むずかしい準備はいりません。選んで、聞いて、声に出す。1日数分で大丈夫です。</p>
         </div>
         <ol class="phowto__steps">
           <li class="phowto__step">
@@ -540,7 +555,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <li class="phowto__step">
             <span class="phowto__no" aria-hidden="true">STEP 3</span>
             <p class="phowto__t" data-i18n="phowto.s3Title">1行メモ・声に出す</p>
-            <p class="phowto__b" data-i18n="phowto.s3Body">ダイアリーに1行書く。旅の韓国語なら、フレーズを声に出して練習する。できた日は、ページの習慣チェックに印をつけます。</p>
+            <p class="phowto__b" data-i18n="phowto.s3Body">ダイアリーは1行書いて、習慣チェックに印をつけます。旅の韓国語は、フレーズを声に出して練習します。</p>
           </li>
         </ol>
         <p class="phowto__note" data-i18n="phowto.note">※ 旅の韓国語会話スタジオは、ページを開いて音声を聞き、クイズと発音チェックで練習する流れです。</p>
@@ -1060,7 +1075,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         <div class="pbonus__head">
           <p class="pbonus__kicker" data-i18n="pbonus.kicker">本編と特典</p>
           <h3 class="pbonus__title" id="pbonus-title" data-i18n="pbonus.title">本編と、無料で試せるもの・購入者特典</h3>
-          <p class="pbonus__lead" data-i18n="pbonus.lead">いま販売中の教材と、追加料金なしでお使いいただけるものをまとめました。実際にお使いいただけるものだけを載せています。</p>
+          <p class="pbonus__lead" data-i18n="pbonus.lead">いま販売中の教材と、無料で試せるもの、購入者特典をまとめました。実際にお使いいただけるものだけを載せています。</p>
         </div>
         <div class="pbonus__grid">
           <div class="pbonus__col">
@@ -1075,10 +1090,10 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <div class="pbonus__col">
             <h4 class="pbonus__col-title" data-i18n="pbonus.freeTitle">無料で試せるもの・購入者特典</h4>
             <ul class="pbonus__list pbonus__list--free">
-              <li><span class="pbonus__tag" data-i18n="pbonus.tagTrial">無料体験</span><span class="pbonus__name" data-i18n="pbonus.f1">旅の韓国語会話スタジオ 1〜2課</span><span class="pbonus__desc" data-i18n="pbonus.f1d">登録・カード不要。フレーズ・音声・発音チェック・クイズを試せます</span></li>
-              <li><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f2">LINE作文添削 1回</span><span class="pbonus__desc" data-i18n="pbonus.f2d">旅の韓国語会話スタジオの購入者特典。ミエ先生・ドン先生から選べます</span></li>
-              <li><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f3">デジタルPDF版 ¥300引き</span><span class="pbonus__desc" data-i18n="pbonus.f3d">紙の本（Amazon・STORES）の購入者限定。お一人1回限り・公式LINEで申請</span></li>
-              <li><span class="pbonus__tag" data-i18n="pbonus.tagFree">登録なし</span><span class="pbonus__name" data-i18n="pbonus.f4">1分レベルチェック</span><span class="pbonus__desc" data-i18n="pbonus.f4d">いまの韓国語のレベルがわかります。登録は不要です</span></li>
+              <li><a href="app/travel-studio/"><span class="pbonus__tag" data-i18n="pbonus.tagTrial">無料体験</span><span class="pbonus__name" data-i18n="pbonus.f1">旅の韓国語会話スタジオ 1〜2課</span><span class="pbonus__desc" data-i18n="pbonus.f1d">登録・カード不要で、フレーズ・音声・発音チェック・クイズを試せます。</span></a></li>
+              <li><a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f2">LINE作文添削1回</span><span class="pbonus__desc" data-i18n="pbonus.f2d">旅の韓国語会話スタジオの購入者特典で、ミエ先生・ドン先生から選べます。</span></a></li>
+              <li><a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener"><span class="pbonus__tag" data-i18n="pbonus.tagGift">購入者特典</span><span class="pbonus__name" data-i18n="pbonus.f3">デジタルPDF版 ¥300引き</span><span class="pbonus__desc" data-i18n="pbonus.f3d">紙の本（Amazon・STORES）の購入者限定で、お一人1回限り。本文73ページと今日の日付を書いたメモを一緒に撮った写真を公式LINE（@256venqk）へお送りください。</span></a></li>
+              <li><a href="app/level-test.html"><span class="pbonus__tag" data-i18n="pbonus.tagFree">登録なし</span><span class="pbonus__name" data-i18n="pbonus.f4">1分レベルチェック</span><span class="pbonus__desc" data-i18n="pbonus.f4d">いまの韓国語のレベルがわかります。</span></a></li>
             </ul>
           </div>
         </div>
@@ -2384,7 +2399,73 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261223a"></script>
-<script src="js/app.js?v=20261223a"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "月額のサブスクや、追加料金はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "教材に月額のサブスクはありません。紙の本・デジタルPDF版・旅の韓国語会話スタジオは、いずれも買い切りのお支払いです。購入後に追加で月額料金がかかることはありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "印刷できますか？スマホでも使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "デジタルPDF版は、印刷してご利用いただけます。iPad・タブレットのノートアプリ（GoodNotes 等）に読み込むこともできます。旅の韓国語会話スタジオはブラウザで開く教材で、iPhone・Androidのスマホでもお使いいただけます。購入者版は音声を内蔵した1つのファイルなので、機内モードやWi-Fiのない場所でも再生できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ハングルが読めなくても、大丈夫ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。ダイアリーとことばブックは、読み方をカナやローマ字で載せず、ページのQRコードからネイティブの音声を聞いて、そのまま声に出す形にしています。ダイアリーは1日1行から、ことばブックは1冊15語から始められます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "紙の本と、デジタル版の違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "紙の本はA5・96ページで、ページのQRコードから音声を聞きます。デジタルPDF版（97ページ・日本語版）はダウンロード商品で、ページをタップして音声を再生でき、印刷もできます。紙の本（Amazon・STORES）をお買い上げの方は、デジタルPDF版を¥300引きでお求めいただけます（お一人1回限り）。本文73ページと今日の日付を書いたメモを一緒に撮った写真を公式LINE（@256venqk）へお送りください。割引コードをお伝えします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "まずはお試しできますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "旅の韓国語会話スタジオは、1〜2課を無料でお試しいただけます（登録・カード不要）。ことば・ぬりえブックは、30秒の紹介動画をYouTubeで見られます。1分レベルチェックは、登録なしでお試しいただけます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "返品・キャンセルや、お問い合わせはどうすればよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "デジタルPDF版はダウンロード商品のため、返品・キャンセルはお受けできません。内容やご注文についてご不明な点は、公式LINE（@256venqk）またはメール（levelupk.ssem@gmail.com）までお問い合わせください。紙の本の返品については、各販売ページの規定をご確認ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支払い方法と、デジタルPDF版の受け取り方を教えてください。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "紙の本はAmazon・STORESで販売しています。デジタルPDF版と旅の韓国語会話スタジオはSTORESの商品ページで、クレジットカード・PayPayでお支払いいただけます。デジタルPDF版は、ご購入後、購入完了画面またはSTORES（hello@stores.jp）からのご注文確認メールにあるダウンロードボタンから、PDFファイルを保存してください。"
+      }
+    }
+  ]
+}
+</script>
+
+<script src="js/i18n.js?v=20261223b"></script>
+<script src="js/app.js?v=20261223b"></script>
 </body>
 </html>

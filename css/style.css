@@ -5304,10 +5304,10 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
 .peek__head { min-width: 0; }
 .peek__kicker {
   margin: 0 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
-  color: var(--coral);
+  color: #B84A24;
 }
 .peek__title {
   margin: 0;
@@ -5383,10 +5383,19 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   max-width: 100%;
   overflow-wrap: break-word;
 }
-.pnum__note {
+.pnum__scope {
   margin: 8px 0 0;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.6;
+  color: #3E5068;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.pnum__note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--muted);
   text-align: center;
   overflow-wrap: break-word;
@@ -5414,7 +5423,7 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
 }
 .pgallery__hint {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -5423,10 +5432,13 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   margin: 12px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
 }
 .pgallery__cell { min-width: 0; }
+/* 6番目（見開き 1800×650・約2.77:1）は1行まるごと使って、余白なく大きく見せる */
+.pgallery__cell--wide { grid-column: 1 / -1; }
+.pgallery__cell--wide .pgallery__frame { aspect-ratio: 1800 / 650; }
 .pgallery__btn {
   display: flex;
   flex-direction: column;
@@ -5470,11 +5482,11 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   position: absolute;
   right: 6px;
   bottom: 6px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: rgba(14, 43, 82, .82);
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .04em;
   line-height: 1.5;
@@ -5483,7 +5495,7 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
 .pgallery__cap {
   display: block;
   padding: 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.55;
   color: #4A5B71;
@@ -5512,7 +5524,7 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
 }
 .pfaq__hint {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -5576,6 +5588,35 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   color: var(--body);
   overflow-wrap: break-word;
 }
+.pfaq__a a { color: #1C5FA8; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.pfaq__a a:hover { color: #0E3F75; }
+/* モバイル（<=700px）で4問目以降を開くボタン。デスクトップでは常に全件表示なので非表示 */
+.pfaq__more {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 8px 14px;
+  border: 1px dashed #C9BFA9;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.pfaq__more:hover { background: #F7F4EC; }
+.pfaq__more:focus-visible { outline: 3px solid #2E7DD1; outline-offset: 2px; }
+.pfaq__more-close { display: none; }
+.pfaq__more[aria-expanded="true"] .pfaq__more-open { display: none; }
+.pfaq__more[aria-expanded="true"] .pfaq__more-close { display: inline; }
+.pfaq__more-ico { flex: 0 0 auto; transition: transform .18s ease; }
+.pfaq__more[aria-expanded="true"] .pfaq__more-ico { transform: rotate(180deg); }
 
 /* 3) ライトボックス（拡大表示） */
 .lightbox {
@@ -5634,8 +5675,10 @@ html[lang="ko"] .notice-bar__sub { word-break: keep-all; overflow-wrap: break-wo
   z-index: 2;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   border: 0;
   border-radius: 999px;
   background: #fff;
@@ -5662,10 +5705,10 @@ body.lightbox-open { overflow: hidden; }
 .pintro__head { min-width: 0; }
 .pintro__kicker {
   margin: 0 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
-  color: var(--coral);
+  color: #B84A24;
 }
 .pintro__title {
   margin: 0;
@@ -5713,15 +5756,15 @@ body.lightbox-open { overflow: hidden; }
 }
 .pintro__mark {
   flex: 0 0 auto;
-  margin-top: 2px;
-  padding: 1px 7px;
+  margin-top: 1px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: #E8EEF6;
   color: var(--navy);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .04em;
-  line-height: 1.6;
+  line-height: 1.55;
   white-space: nowrap;
 }
 .pintro__fix {
@@ -5747,7 +5790,7 @@ body.lightbox-open { overflow: hidden; }
 .phowto__head { min-width: 0; }
 .phowto__kicker {
   margin: 0 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
   color: var(--green);
@@ -5808,7 +5851,7 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 999px;
   background: var(--green);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .08em;
   line-height: 1.6;
@@ -5830,7 +5873,7 @@ body.lightbox-open { overflow: hidden; }
 }
 .phowto__note {
   margin: 10px 0 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
   overflow-wrap: break-word;
@@ -5857,7 +5900,7 @@ body.lightbox-open { overflow: hidden; }
 .pbonus__head { min-width: 0; }
 .pbonus__kicker {
   margin: 0 0 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .12em;
   color: var(--green);
@@ -5947,23 +5990,38 @@ body.lightbox-open { overflow: hidden; }
 }
 .pbonus__desc {
   display: block;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.6;
   color: var(--muted);
   overflow-wrap: break-word;
 }
+/* 右列「無料で試せるもの・購入者特典」も4件すべて押せるようにする（2026-12-23） */
 .pbonus__list--free li {
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #DCEBD7;
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.pbonus__list--free li:hover {
+  border-color: var(--green);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .08);
+}
+.pbonus__list--free a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 9px;
   row-gap: 2px;
   align-items: start;
   padding: 10px 12px;
+  color: inherit;
+  text-decoration: none;
   border-radius: 12px;
-  background: #fff;
-  border: 1px solid #DCEBD7;
 }
+.pbonus__list--free a:focus-visible { outline: 3px solid #2E7DD1; outline-offset: -3px; }
+.pbonus__list--free a:hover .pbonus__name { text-decoration: underline; text-underline-offset: 3px; }
 .pbonus__tag {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -5972,21 +6030,40 @@ body.lightbox-open { overflow: hidden; }
   border-radius: 999px;
   background: #E4F1E8;
   color: #1E6B3F;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .03em;
-  line-height: 1.6;
+  line-height: 1.55;
   white-space: nowrap;
 }
 .pbonus__list--free .pbonus__name { grid-column: 2; grid-row: 1; }
 .pbonus__list--free .pbonus__desc { grid-column: 2; grid-row: 2; }
 .pbonus__note {
   margin: 10px 0 0;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--muted);
   overflow-wrap: break-word;
 }
+
+/* パネル下のCTA行（2026-12-23） */
+.peek__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.peek__cta-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  gap: 6px;
+  font-size: 13.5px;
+  box-shadow: none;
+}
+.peek__cta-btn:hover { box-shadow: 0 8px 18px rgba(18, 35, 58, .14); }
 
 /* ---------- 言語別の折り返し（日本語は文節、韓国語は語の途中で折らない） ---------- */
 html[lang="ja"] .peek__title,
@@ -6055,17 +6132,55 @@ html[lang="ko"] .lightbox__cap {
     padding: 10px 12px;
   }
   .pnum__num { flex: 0 0 auto; font-size: 1.05rem; }
-  .pnum__label { flex: 1 1 170px; font-size: 11.5px; }
+  .pnum__label { flex: 1 1 170px; font-size: 12px; }
   .pnum__badges li { font-size: 12px; padding: 6px 12px; }
   .pintro__list { grid-template-columns: 1fr; }
   .phowto__steps { grid-template-columns: 1fr; gap: 10px; }
   .phowto__step:not(:last-child)::after { display: none; }
   .pbonus__grid { grid-template-columns: 1fr; gap: 12px; }
   .lightbox { padding: 12px; }
-  .lightbox__close { top: 10px; right: 10px; padding: 7px 12px; }
+  .lightbox__close { top: 10px; right: 10px; padding: 7px 14px; }
+}
+/* モバイル（<=700px）：FAQは最初の3問だけ見せ、「残りの質問を見る」で4問目以降を開く。
+   あわせてギャラリー・パディング・余白を詰めて、下のCTA（今日から始められます）に早く届くようにする。 */
+@media (max-width: 700px) {
+  .peek { margin: 14px 0 6px; padding: 16px 14px 14px; border-radius: 20px; }
+  .peek__title { font-size: 1.14rem; }
+  .peek__lead { margin-top: 4px; font-size: 12.5px; line-height: 1.65; }
+  .pnum { margin-top: 12px; }
+  .pnum__stats { gap: 6px; }
+  .pnum__stat { padding: 7px 10px; }
+  .pnum__badges { margin-top: 8px; gap: 6px; }
+  .pnum__badges li { padding: 5px 8px; }
+  .pnum__scope { margin-top: 8px; line-height: 1.5; }
+  .pnum__note { margin-top: 5px; line-height: 1.55; }
+  .pgallery { margin-top: 14px; padding-top: 12px; }
+  .pgallery__hint, .pfaq__hint { display: none; }
+  .pgallery__grid { margin-top: 8px; gap: 8px; }
+  .pgallery__btn { gap: 4px; }
+  .pgallery__cap { line-height: 1.45; }
+  .pfaq { margin-top: 14px; padding-top: 12px; }
+  .pfaq__list { margin-top: 8px; gap: 6px; }
+  .pfaq__q { padding: 9px 12px; font-size: 13.5px; }
+  .pfaq__a { padding: 0 12px 12px; font-size: 13px; line-height: 1.75; }
+  .pfaq__list:not(.is-expanded) .pfaq__item--extra { display: none; }
+  .pfaq__more { display: inline-flex; }
+  .peek__cta { margin-top: 12px; padding-top: 12px; gap: 4px; }
+  .peek__cta-btn { min-height: 44px; padding: 8px 7px; font-size: 12px; gap: 0; }
+  .peek__cta-btn .btn__ico { display: none; }
+  /* 3列にして、6番目の見開き（.pgallery__cell--wide）が1行まるごと使えるようにする */
+  .pgallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 }
 @media (max-width: 560px) {
-  .pgallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* 320px台でもはみ出さないよう、3列のまま余白だけ詰める */
+  .pgallery__grid { gap: 6px; }
+}
+/* 既存の不具合修正（2026-12-23・320px幅のみ）：#books の SNS カードの
+   flex-basis 260px がカード内幅（約250px）を超えて横スクロールが出ていた。
+   340px以下では見出し行を1行ぶんにし、テキストを折り返せるようにする。 */
+@media (max-width: 340px) {
+  .sns-card__head { flex-basis: 100%; }
+  .sns-card__head > div { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pgallery__frame,
