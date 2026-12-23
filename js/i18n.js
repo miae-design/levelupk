@@ -3006,3 +3006,71 @@ window.I18N = {
     });
   });
 })();
+
+
+/* =========================================================
+   2026-12-23 追記②：ハングル ことばカード 450 入門編 発売記念購入特典（2027年1月31日まで）
+   既存の文には手を触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      books: {
+        wcBonusLabel: "発売記念購入特典（ことばカード450 入門編）",
+        wcBonusText: "Amazon.co.jpでお買い上げの本の写真（またはご注文確認画面）を公式LINE（@256venqk）へお送りください。「入門450語 復習チェックリストPDF（全28ページ）」をプレゼントします。",
+        wcBonusPeriod: "2027年1月31日（日）まで",
+        wcBonusCta: "公式LINE（@256venqk）で写真を送る"
+      },
+      pbonus: {
+        tagLaunch: "発売記念特典",
+        wcBonus: "発売記念購入特典（ことばカード450 入門編）",
+        wcBonusDesc: "2027年1月31日（日）まで。Amazon.co.jpでお買い上げの本の写真（または注文確認画面）を公式LINE（@256venqk）へお送りください。入門450語 復習チェックリストPDF（全28ページ）をプレゼント。"
+      }
+    },
+    en: {
+      books: {
+        wcBonusLabel: "Launch Bonus (Starter 450 Cards)",
+        wcBonusText: "Bought the book on Amazon.co.jp? Send a photo of the book (or your order confirmation screen) to our official LINE (@256venqk), and we will send you the 28-page Starter 450-Word Review Checklist PDF.",
+        wcBonusPeriod: "Through Jan 31, 2027 (Sun)",
+        wcBonusCta: "Send a photo on LINE (@256venqk)"
+      },
+      pbonus: {
+        tagLaunch: "Launch bonus",
+        wcBonus: "Launch Bonus (Starter 450 Cards)",
+        wcBonusDesc: "Through Jan 31, 2027 (Sun). Buy the book on Amazon.co.jp and send a photo of the book (or your order confirmation screen) to our official LINE (@256venqk) to receive the 28-page Starter 450-Word Review Checklist PDF."
+      }
+    },
+    ko: {
+      books: {
+        wcBonusLabel: "출시 기념 구매 특전 (450장 입문편)",
+        wcBonusText: "Amazon.co.jp에서 구매한 책 사진(또는 주문 확인 화면)을 공식 LINE(@256venqk)으로 보내 주시면 「입문 450단어 복습 체크리스트 PDF(총 28쪽)」를 드립니다.",
+        wcBonusPeriod: "2027년 1월 31일(일)까지",
+        wcBonusCta: "공식 LINE(@256venqk)으로 사진 보내기"
+      },
+      pbonus: {
+        tagLaunch: "출시 기념 특전",
+        wcBonus: "출시 기념 구매 특전 (450장 입문편)",
+        wcBonusDesc: "2027년 1월 31일(일)까지. Amazon.co.jp에서 구매한 책 사진(또는 주문 확인 화면)을 공식 LINE(@256venqk)으로 보내 주시면 입문 450단어 복습 체크리스트 PDF(총 28쪽)를 드립니다."
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
