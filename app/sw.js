@@ -8,8 +8,11 @@ const VERSION = "1.0.38";
 /* VERSION は画面に出すアプリのバージョン、CACHE_REV はキャッシュだけを更新的するためのリビジョン。
    2026-12-21: 経歴年数・西暦の自動計算（index.html・app.js・level-test.html）と v1.0.38、
    オープン特典（教材費半額＝第1学期〔4〜6月〕のみ対象）の文言修正に伴い、
-   古い HTML / app.js がキャッシュから使われないようにする。 */
-const CACHE_REV = "20261221offer";
+   古い HTML / app.js がキャッシュから使われないようにする。
+   2026-12-24: 旅の韓国語スタジオ（体験版）の iOS Safari / iPhone Chrome での音声再生、
+   iframe のマイク許可（allow="microphone; autoplay"）、体験版のマイク案内の修正に伴い、
+   古い app/index.html・travel-studio/index.html がキャッシュから使われないようにする。 */
+const CACHE_REV = "20261224travel";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

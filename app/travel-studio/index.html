@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!-- Level Up K 旅の韓国語会話スタジオ / build 2026-12-14b-trial -->
+<!-- 2026-12-24 修正: iOS Safari / iPhoneのChrome での音声再生（タップ時のユーザー操作を保つ・SILENT_WAVへの差し替えを廃止）と、
+     体験版のマイク案内（録音ボタンの案内をやめ、Safariで直接開く案内に変更）を修正。
+     音声・課の内容・タイミングは 2026-12-14b-trial と同一。 -->
 <!-- ===== 2026-12-14a 빌드（문구만 보완, 음성 all.m4a / trial-d746b170.m4a 무변경） =====
      12-14a 변경: ㆍ添削の担当を「ミエ先生 / ドン先生 / どちらでも」から選べることを明記
                    （4. 書くの案内 lineNote・体験版 trialEditNote・利用条件 bgT4・FAQ⑥ faqA6/faqA6Trial・コピーするLINE文面 lineMsgTeacher）
@@ -702,6 +705,7 @@ const I18N = {
     prev: "← 第{n}課 {title}",
     next: "第{n}課 {title} →",
     pronUnsupported: "この画面ではブラウザの音声認識（マイク）を使えません。音声を聴いて、声に出して練習してみましょう。",
+    pronUnsupportedTrial: "この画面では、ブラウザの音声認識（マイク）を利用できません。音声を聴いて、声に出して練習してみましょう。発音チェックを使うときは、このページを直接Safariで開き、マイクの使用を「許可」してお試しください（iPhoneのChromeなどでは音声認識が動かないことがあります。録音・聴き比べは購入者版の機能です）。",
     pronRecNote: "音声認識が使えないときは、自分の声を録音して聴き比べられます。",
     pronRecStart: "🎙️ 録音する",
     pronRecStop: "■ 停止して聴く",
@@ -709,6 +713,7 @@ const I18N = {
     pronRecDenied: "マイクの使用が許可されませんでした。ブラウザの設定でこのページのマイクを許可してください。",
     pronPreparing: "🎤 マイクを準備しています…",
     pronStartFail: "音声認識を開始できませんでした。時間をおいてもう一度お試しください。",
+    pronStartFailTrial: "音声認識を開始できませんでした。時間をおいてもう一度お試しください。うまくいかないときは、このページを直接Safariで開き、マイクの使用を「許可」してお試しください。",
     pronListening: "🎤 聴いています… 韓国語で話してみてください",
     pronHeard: "聞こえたことば：{t}",
     pronNothing: "（聞き取れませんでした）",
@@ -717,6 +722,7 @@ const I18N = {
     pronNg: "ゆっくりで大丈夫。まずは音声を聴いて、まねして言ってみましょう。",
     pronErrDefault: "音声を聞き取れませんでした。マイクを確認してもう一度お試しください。",
     pronErrMic: "マイクの使用が許可されていません。ブラウザの設定でこのページのマイクを許可してください。",
+    pronErrMicTrial: "マイクの使用が許可されていません。ブラウザの設定でこのページのマイクを許可してください。うまくいかないときは、このページを直接Safariで開き、マイクの使用を「許可」してお試しください。",
     pronErrNoSpeech: "声が聞こえませんでした。マイクに近づいて、もう一度お試しください。",
     pronErrStart: "マイクを開始できませんでした。もう一度ボタンを押してください。",
     pronLegend: "🟢 緑＝よく合っている部分 ・ 🔴 赤＝もう一度練習する部分",
@@ -725,6 +731,7 @@ const I18N = {
     pronListeningBtn: "🔴 聴き取り中… もう一度押すと終了",
     pronMicActive: "🎙️ マイク作動中 — 今お話しください",
     pronNotRecognized: "韓国語として認識されませんでした。ネイティブの先生と子どもの声をもう一度聴いてはっきり話してみるか、下の録音ボタンでご自身の発音を聴き比べてみてください。",
+    pronNotRecognizedTrial: "韓国語として認識されませんでした。ネイティブの先生と子どもの声をもう一度聴いて、はっきり話してみてください。うまく認識されないときは、このページを直接Safariで開き、マイクの使用を「許可」してお試しください（録音・聴き比べは購入者版の機能です）。",
     copied: "コピーしました。LINEに貼り付けて送ってください",
     copyFail: "コピーできませんでした。作文を長押ししてコピーしてください",
     audioError: "音声を読み込めませんでした。通信を確かめて、もう一度お試しください。",
@@ -750,7 +757,7 @@ const I18N = {
     faqA2: "iPhone のマナーモード（消音）がオンになっていないか確認してください（iPhone 15以前は側面のスイッチ、iPhone 16以降はアクションボタン／コントロールセンター）。端末の音量を上げてから、もう一度再生ボタン（▶）を押してください。Android はマナーモード（サイレント）とメディア音量をご確認ください。",
     faqQ3: "🎤 発音チェックが動かない・「認識されませんでした」と出るとき",
     faqA3Member: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。その場合は、この画面の<b>「🎙️ 録音する」</b>ボタンでご自身の発音を録音し、ネイティブの先生と子どもの声と聴き比べてください。</li><li>2回目以降で、ボタンが<b>「🔴 聴き取り中…」</b>のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
-    faqA3Trial: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。無料体験版には録音機能がありません（購入者版では「🎙️ 録音する」で録音して聴き比べられます）。</li><li>2回目以降で、ボタンが「🔴 聴き取り中…」のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
+    faqA3Trial: "<ul><li>ブラウザでこのページのマイクの使用が「許可」されているか確認してください（iPhone：設定 → Safari → マイク／Android：Chrome右上の「⋮」→ 設定 → サイトの設定 → マイク、またはアドレスバーの鍵アイコン → 権限 → マイクを「許可」）。</li><li>iPhoneのChromeなど、ブラウザアプリによっては音声認識が動きません。その場合は、このページを<b>Safariで開き</b>、マイクの使用を「許可」してお試しください。</li><li>保存したファイルを直接開いたとき（file://）は、OS・ブラウザの制限で音声認識が使えないことがあります。無料体験版には録音機能がありません（購入者版では「🎙️ 録音する」で録音して聴き比べられます）。</li><li>2回目以降で、ボタンが「🔴 聴き取り中…」のままのときは、もう一度押して終了してから、もう一度「🎤 発音チェック」を押してください。</li></ul>",
     faqQ4: "💻 MacBookでマイクを押すと右上に「Zoom ノート作成使用可能」と出るとき",
     faqA4: "この教材の不具合ではなく、バックグラウンドで動いているZoomアプリがマイクの使用を検知して出しているお知らせです。Zoomを終了するか、Zoomの設定（一般／Notes）でマイク検知のお知らせをオフにすると表示されなくなります。",
     faqQ5: "✈️ 機内・Wi-Fiなしでも聴けますか（オフライン再生）",
@@ -931,6 +938,7 @@ const I18N = {
     prev: "← Lesson {n} · {title}",
     next: "Lesson {n} · {title} →",
     pronUnsupported: "Speech recognition (the microphone) can't run on this screen. Listen to the audio and practise saying it out loud.",
+    pronUnsupportedTrial: "Speech recognition (the microphone) can't run on this screen. Listen to the audio and practise saying it out loud. To use the pronunciation check, open this page directly in Safari, allow the microphone, and try again (speech recognition may not run in Chrome or other browser apps on iPhone; recording comparison is a buyer-edition feature).",
     pronRecNote: "Where speech recognition isn't available, you can record your own voice and compare it with the audio.",
     pronRecStart: "🎙️ Record",
     pronRecStop: "■ Stop and listen",
@@ -938,6 +946,7 @@ const I18N = {
     pronRecDenied: "Microphone access wasn't allowed. Please allow the microphone for this page in your browser settings.",
     pronPreparing: "🎤 Getting the microphone ready…",
     pronStartFail: "Couldn't start speech recognition. Please try again in a moment.",
+    pronStartFailTrial: "Couldn't start speech recognition. Please try again in a moment. If it still doesn't work, open this page directly in Safari, allow the microphone, and try again.",
     pronListening: "🎤 Listening… say it in Korean",
     pronHeard: "I heard: {t}",
     pronNothing: "(nothing heard)",
@@ -946,6 +955,7 @@ const I18N = {
     pronNg: "Take it slowly. Listen to the audio first, then copy it.",
     pronErrDefault: "I couldn't hear you. Check your microphone and try again.",
     pronErrMic: "Microphone access isn't allowed. Please allow the microphone for this page in your browser settings.",
+    pronErrMicTrial: "Microphone access isn't allowed. Please allow the microphone for this page in your browser settings. If it still doesn't work, open this page directly in Safari, allow the microphone, and try again.",
     pronErrNoSpeech: "I didn't hear a voice. Move closer to the microphone and try again.",
     pronErrStart: "Couldn't start the microphone. Please press the button again.",
     pronLegend: "🟢 Green = matched well · 🔴 Red = practice again",
@@ -954,6 +964,7 @@ const I18N = {
     pronListeningBtn: "🔴 Listening… Tap again to stop",
     pronMicActive: "🎙️ Mic active — speak now",
     pronNotRecognized: "Not recognized as Korean. Try listening to the native teacher and child voice again and speaking clearly, or use the record button below to compare your pronunciation.",
+    pronNotRecognizedTrial: "Not recognized as Korean. Listen to the native teacher and child voice again and speak clearly. If it isn't recognized, open this page directly in Safari, allow the microphone, and try again (recording comparison is a buyer-edition feature).",
     copied: "Copied. Paste it into LINE and send.",
     copyFail: "Couldn't copy. Long-press your writing and copy it.",
     audioError: "Couldn't load the audio. Check your connection and try again.",
@@ -979,7 +990,7 @@ const I18N = {
     faqA2: "Check that the iPhone is not in silent mode (on iPhone 15 and earlier, check the silent switch on the side; on iPhone 16 and later, the Action button or Control Centre). Turn the device volume up, then press the play button (▶) again. On Android, check silent mode and the media volume.",
     faqQ3: "🎤 When the pronunciation check won't start or shows “Not recognized”",
     faqA3Member: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. In that case, record your own voice with <b>“🎙️ Record”</b> on this screen and compare it with the native teacher and child voice.</li><li>From the second run on, if the button stays on <b>“🔴 Listening…”</b>, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
-    faqA3Trial: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. The free preview doesn't include recording (the buyer edition lets you record with “🎙️ Record” and compare).</li><li>From the second run on, if the button stays on “🔴 Listening…”, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
+    faqA3Trial: "<ul><li>Check that the browser is allowed to use the microphone for this page (iPhone: Settings → Safari → Microphone; Android: Chrome ⋮ → Settings → Site settings → Microphone, or the padlock in the address bar → Permissions → Microphone → Allow).</li><li>On iPhone, speech recognition may not run in Chrome or other browser apps. In that case, open this page in <b>Safari</b> and allow the microphone.</li><li>When you open the saved file directly (file://), the OS or browser may not allow speech recognition. The free preview doesn't include recording (the buyer edition lets you record with “🎙️ Record” and compare).</li><li>From the second run on, if the button stays on “🔴 Listening…”, tap it once to stop, then press “🎤 Pronunciation check” again.</li></ul>",
     faqQ4: "💻 On a MacBook, pressing the mic shows “Zoom note taking available” at the top right",
     faqA4: "This isn't a fault in this material: the Zoom app running in the background notices that the microphone is in use and shows that notice. Quit Zoom, or turn the microphone notice off in Zoom's settings (General / Notes), and it stops appearing.",
     faqQ5: "✈️ Can I listen offline, in the air or without Wi-Fi?",
@@ -1212,7 +1223,7 @@ function pronResultHtml(target, heard) {
   }
   html += '<div class="pron-msg ' + cls + '">' + msg + "</div>";
   /* まったく違う音として聞かれたときも、あわせて案内を出す */
-  if (r.ratio < 0.34) html += '<div class="pron-notice">' + t("pronNotRecognized") + "</div>";
+  if (r.ratio < 0.34) html += '<div class="pron-notice">' + pronNotRecText() + "</div>";
   return html;
 }
 function pronBox(resId, btn) {
@@ -1378,10 +1389,15 @@ function pronSetTimer(sid, box, btn) {
   }, 20000);
 }
 /* 認識できなかったときの共通表示（理由 ＋ 必ず案内、購入者版は録音・聴き比べ） */
+function pronNotRecText() {
+  /* 体験版には録音ボタンがないため、Safariで直接開く案内など体験版向けの文面を出す */
+  return t(MEMBER_BUILD ? "pronNotRecognized" : "pronNotRecognizedTrial");
+}
 function pronFallbackHtml(m) {
   let html = "";
-  if (m && m !== t("pronNotRecognized")) html += '<div class="pron-msg ng">' + m + "</div>";
-  html += '<div class="pron-notice">' + t("pronNotRecognized") + "</div>";
+  const notice = pronNotRecText();
+  if (m && m !== notice) html += '<div class="pron-msg ng">' + m + "</div>";
+  html += '<div class="pron-notice">' + notice + "</div>";
   if (MEMBER_BUILD) html += recorderFallbackHtml();
   return html;
 }
@@ -1421,7 +1437,7 @@ function startPron(target, resId, btn) {
   /* 体験版ページ（無料）へは絶対に送らない（C-2）。音声認識が使えないときは
      購入者版では録音・聴き比べ、体験版では案内文だけを出す。 */
   if (!SR) {
-    box.innerHTML = '<div class="pron-msg ng">' + t(MEMBER_BUILD ? "pronRecNote" : "pronUnsupported") + "</div>" +
+    box.innerHTML = '<div class="pron-msg ng">' + t(MEMBER_BUILD ? "pronRecNote" : "pronUnsupportedTrial") + "</div>" +
       (MEMBER_BUILD ? recorderFallbackHtml() : "");
     if (MEMBER_BUILD) bindRecorder(box);
     pronSetIdle(btn);
@@ -1442,7 +1458,7 @@ function startPron(target, resId, btn) {
   try {
     inst = new SR();
   } catch (e) {
-    box.innerHTML = '<div class="pron-msg ng">' + t("pronStartFail") + "</div>";
+    box.innerHTML = '<div class="pron-msg ng">' + t(MEMBER_BUILD ? "pronStartFail" : "pronStartFailTrial") + "</div>";
     return;
   }
   recog = inst;
@@ -1468,7 +1484,7 @@ function startPron(target, resId, btn) {
     if (sid !== pronSid) return;
     const er = (ev && ev.error) || "";
     let m = t("pronErrDefault");
-    if (er === "not-allowed" || er === "service-not-allowed") m = t("pronErrMic");
+    if (er === "not-allowed" || er === "service-not-allowed") m = t(MEMBER_BUILD ? "pronErrMic" : "pronErrMicTrial");
     else if (er === "no-speech") m = t("pronErrNoSpeech");
     pronGotResult = true;            /* onend で上書きしない */
     pronShowFallback(box, m);
@@ -1495,7 +1511,7 @@ function startPron(target, resId, btn) {
       pronGotResult = true;
       pronDropRecog();
       pronSetIdle(btn);
-      pronShowFallback(box, t("pronStartFail"));
+      pronShowFallback(box, t(MEMBER_BUILD ? "pronStartFail" : "pronStartFailTrial"));
     }
   }
 }
@@ -1548,13 +1564,19 @@ function sendToLine(l) {
 function isSaid(id, idx) { return LS.getItem("trv_said_" + id + "_" + idx) === "1"; }
 
 /* ===== 音声（1ファイル・スプライト再生） ===== */
+/* 2026-12-24 修正（iOS Safari / iPhoneのChrome で「再生しても音が出ない・無反応」）:
+   以前はタップ時に primeAudio() で player.src を SILENT_WAV に差し替えて play() し、
+   すぐ stopAudio() で止めたあと AUDIO_URL に差し替え、loadedmetadata / setTimeout の
+   中から play() を呼んでいた。iOS ではこの間にタップのユーザー操作が切れ、play() が
+   NotAllowedError で拒否されても .catch(function(){}) で握りつぶされ、無反応に見えていた。
+   音源は起動時に一度だけ AUDIO_URL に設定し（SILENT_WAV への差し替えは廃止）、
+   タップ直後の同期的な play() で再生を始める。 */
 const player = new Audio();
 player.preload = "auto";
 let queue = [], cur = null, token = 0, endTimer = null, gapTimer = null;
 let fullPlaying = false, audioPrimed = false, srcReady = false;
 let queueGap = 220, queueTail = 1200, afterList = null;
 let shadowPlaying = false, shadowRound = 0, shadowSession = 0, shadowTimer = null;
-const SILENT_WAV = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
 
 function audioFor(text) {
   return Object.prototype.hasOwnProperty.call(AUDIO_MAP, text) ? AUDIO_MAP[text] : null;
@@ -1566,15 +1588,21 @@ function applyRate() {
     if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
   } catch (e) {}
 }
+/* 音源は AUDIO_URL のまま一度だけ設定する（SILENT_WAV に差し替えない） */
+function ensureAudioSrc() {
+  if (srcReady) return;
+  srcReady = true;
+  try { player.src = AUDIO_URL; } catch (e) {}
+  try { player.load(); } catch (e) {}
+}
 function primeAudio() {
   if (audioPrimed) return;
   audioPrimed = true;
-  try {
-    player.src = SILENT_WAV;
-    const p = player.play();
-    if (p && p.catch) p.catch(function () {});
-  } catch (e) {}
+  ensureAudioSrc();
 }
+/* 起動時に音源を読み込んでおく（preload="auto" を活かす） */
+ensureAudioSrc();
+
 function clearMarks() {
   const els = document.querySelectorAll(".playing");
   for (let i = 0; i < els.length; i++) els[i].classList.remove("playing");
@@ -1599,6 +1627,32 @@ function updateFullBtn() {
   if (!b) return;
   if (fullPlaying) { b.classList.add("playing"); b.textContent = t("fullDlgStop"); }
   else { b.classList.remove("playing"); b.textContent = t("fullDlg"); }
+}
+/* play() の失敗を黙って握りつぶさない（AbortError だけは停止・次の再生による中断なので無視） */
+function onPlayError(err) {
+  if (err && err.name === "AbortError") return;
+  token++;
+  queue = [];
+  cur = null;
+  afterList = null;
+  if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+  if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; }
+  try { player.pause(); } catch (e) {}
+  fullPlaying = false;
+  srcReady = false;      /* 次のタップでもう一度読み込む */
+  clearMarks();
+  updateFullBtn();
+  showToast(t("audioError"));
+}
+function requestPlay() {
+  try {
+    const p = player.play();
+    if (p && p.catch) p.catch(onPlayError);
+    return p;
+  } catch (e) {
+    onPlayError(e);
+    return null;
+  }
 }
 function playOne(clip, el) {
   if (!clip) return;
@@ -1644,7 +1698,7 @@ function next() {
     cur = clip;
     try { player.currentTime = clip.s; } catch (e) {}
     applyRate();
-    try { const p = player.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    requestPlay();
     const ms = Math.ceil(((clip.e - clip.s) / (slowMode ? 0.8 : 1.0)) * 1000) + queueTail;
     endTimer = setTimeout(function () {
       endTimer = null;
@@ -1654,7 +1708,8 @@ function next() {
       gapTimer = setTimeout(function () { gapTimer = null; if (myToken === token) next(); }, queueGap);
     }, ms);
   };
-  if (srcReady && player.readyState >= 1) { start(); return; }
+  ensureAudioSrc();
+  if (player.readyState >= 1) { start(); return; }
   let begun = false;
   const onReady = function () {
     if (begun || myToken !== token) return;
@@ -1667,11 +1722,10 @@ function next() {
   player.addEventListener("loadedmetadata", onReady);
   player.addEventListener("canplay", onReady);
   player.addEventListener("canplaythrough", onReady);
-  if (!srcReady) {
-    srcReady = true;
-    player.src = AUDIO_URL;
-    try { player.load(); } catch (e) {}
-  }
+  try { player.load(); } catch (e) {}
+  /* メタデータ待ちの間も、タップ直後のユーザー操作の中で play() を一度呼んでおく
+     （iOS で再生が許可された状態を保つため）。読み込み完了後に start() で頭を合わせる。 */
+  requestPlay();
   setTimeout(function () { if (!begun && myToken === token) onReady(); }, 2500);
 }
 player.addEventListener("timeupdate", function () {
@@ -1688,6 +1742,7 @@ player.addEventListener("error", function () {
   cur = null;
   srcReady = false;
   afterList = null;
+  if (!audioPrimed) return;      /* 起動時の事前読み込み失敗は黙って次のタップでやり直す */
   showToast(t("audioError"));
   if (queue.length) next();
   else { fullPlaying = false; clearMarks(); updateFullBtn(); }
