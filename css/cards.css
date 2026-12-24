@@ -394,6 +394,128 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
 }
 .wplayer__fallback[hidden] { display: none; }
 
+/* ---------- 再生速度（標準1.0×／ゆっくり0.75×）と連続再生（2026-12-24） ---------- */
+.wctl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.wseg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #F4F1EA;
+  border: 1px solid var(--line);
+}
+.wseg__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #5E6D80;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.wseg__btn:hover { color: var(--navy); }
+.wseg__btn.is-active {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 2px 8px rgba(18, 35, 58, .12);
+}
+.wseg__num { font-variant-numeric: tabular-nums; opacity: .82; }
+.wseg__btn.is-active .wseg__num { color: var(--vol-deep); opacity: 1; }
+
+.wauto {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--vol-line);
+  background: #fff;
+  color: var(--vol-deep);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .16s ease;
+}
+.wauto:hover { background: var(--vol-soft); }
+.wauto:active { transform: scale(.97); }
+.wauto__ico { display: inline-grid; place-items: center; width: 14px; height: 14px; flex: 0 0 auto; }
+.wauto__ico svg { display: block; width: 14px; height: 14px; }
+.wauto__ico .wauto__play { display: block; }
+.wauto__ico .wauto__stop { display: none; }
+.wauto.is-active {
+  background: var(--vol);
+  border-color: var(--vol);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .16);
+}
+.wauto.is-active:hover { background: var(--vol-deep); border-color: var(--vol-deep); }
+.wauto.is-active .wauto__play { display: none; }
+.wauto.is-active .wauto__stop { display: block; }
+
+.wctl__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--vol-deep);
+}
+.wctl__status[hidden] { display: none; }
+.wctl__status.is-note { color: var(--muted); }
+.wctl__status.is-note .wctl__dot { display: none; }
+.wctl__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--vol);
+  animation: wctlPulse 1.4s ease-in-out infinite;
+}
+@keyframes wctlPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.8); }
+}
+
+/* 連続再生中は、再生ボタンのまわりをやわらかく脈動させて「いま流れている」ことを示す */
+body.cards-page.is-autoplay .wplay.is-playing { position: relative; }
+body.cards-page.is-autoplay .wplay.is-playing::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 2px solid var(--vol);
+  opacity: 0;
+  pointer-events: none;
+  animation: wplayRing 1.8s ease-out infinite;
+}
+@keyframes wplayRing {
+  0% { opacity: .45; transform: scale(.94); }
+  70%, 100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wctl__dot, body.cards-page.is-autoplay .wplay.is-playing::after { animation: none; }
+  body.cards-page.is-autoplay .wplay.is-playing::after { display: none; }
+}
+
 .wnotice {
   display: flex;
   align-items: flex-start;
@@ -621,6 +743,8 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   .wplayer { flex-direction: column; align-items: stretch; gap: 10px; }
   .wplay { width: 100%; border-radius: 14px; height: 50px; }
   .wplay svg { width: 22px; height: 22px; }
+  .wseg__btn { padding: 7px 12px; }
+  .wauto { padding: 9px 14px; }
   .waudio__head { align-items: flex-start; }
   .wphoto__head { align-items: flex-start; }
   .wphoto__head h2 { font-size: .95rem; }
@@ -647,10 +771,11 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
    見た目・配置は変えず、::after で判定だけ 44px に広げる。
    ========================================================= */
 @media (pointer: coarse) {
-  .vhead__link, .langtoggle__btn, .wmore__btn { position: relative; }
+  .vhead__link, .langtoggle__btn, .wmore__btn, .wseg__btn, .wauto { position: relative; }
   .vhead__link::after,
   .langtoggle__btn::after,
-  .wmore__btn::after {
+  .wmore__btn::after,
+  .wseg__btn::after {
     content: "";
     position: absolute;
     left: 0; right: 0; top: 50%;

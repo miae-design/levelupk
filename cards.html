@@ -102,6 +102,21 @@ gtag('config', 'G-DQSEK3SPGJ');
           </button>
           <div class="wplayer__body">
             <audio class="wplayer__audio" id="w-audio" controls preload="metadata"></audio>
+            <!-- 2026-12-24 追加：再生速度（標準1.0×／ゆっくり0.75×）と連続再生 -->
+            <div class="wctl" id="wctl">
+              <div class="wseg" id="w-rate-group" role="group" aria-label="再生速度">
+                <button class="wseg__btn" id="w-rate-normal" type="button" data-rate="1" aria-pressed="true"><span data-ctl="normal">標準</span> <span class="wseg__num">1.0×</span></button>
+                <button class="wseg__btn" id="w-rate-slow" type="button" data-rate="0.75" aria-pressed="false"><span data-ctl="slow">ゆっくり</span> <span class="wseg__num">0.75×</span></button>
+              </div>
+              <button class="wauto" id="w-auto" type="button" aria-pressed="false" aria-label="連続再生をはじめる">
+                <span class="wauto__ico" aria-hidden="true">
+                  <svg class="wauto__play" viewBox="0 0 24 24" fill="currentColor"><path d="M2.6 6.3v11.4c0 .8.9 1.2 1.5.8l6.6-5.1v4.3c0 .8.9 1.2 1.6.8l8-5.7c.6-.4.6-1.2 0-1.6l-8-5.7c-.7-.4-1.6 0-1.6.8v4.3L4.1 5.5c-.6-.4-1.5 0-1.5.8z"/></svg>
+                  <svg class="wauto__stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                </span>
+                <span class="wauto__txt" data-ctl="auto">連続再生</span>
+              </button>
+              <p class="wctl__status" id="w-auto-status" aria-live="polite" hidden><span class="wctl__dot" aria-hidden="true"></span><span id="w-auto-status-txt"></span></p>
+            </div>
             <p class="wplayer__hint">大きな音で聞くときは、端末の音量にご注意ください。</p>
             <p class="wplayer__fallback" id="w-play-fallback" role="status" aria-live="polite" hidden>再生できないときは、下の再生バー（▶）か、Safariで開き直してお試しください。音量とマナーモードもご確認ください。</p>
           </div>
@@ -1319,6 +1334,21 @@ var VOLUMES = [
   var currentAudioCertain = true;  /* 音声の存在をサーバーで確認できたか */
   var specialKind = null; /* null（ことば）｜"title"｜"jalhaesseoyo" */
 
+  /* 2026-12-24 追加：再生速度（1.0×／0.75×）と連続再生 */
+  var RATE_KEY = "levelupk_cards_rate";
+  var AUTO_GAP_MS = 1100;        /* ことばとことばの間（約1.1秒） */
+  var AUTO_RETRY_MS = 600;       /* 再生できなかったとき、つぎへ移るまでの間 */
+  var AUTO_MAX_ERRORS = 3;       /* つづけて失敗したら安全のために止める */
+  var rate = 1;
+  var autoPlay = false;          /* 連続再生がONか */
+  var autoTimer = 0;             /* つぎの音声へ移るタイマー */
+  var autoNoteTimer = 0;         /* お知らせ表示のタイマー */
+  var autoToken = 0;             /* 進行中の自動再生の判定を無効にする番号 */
+  var autoErrors = 0;            /* つづけて再生に失敗した回数 */
+  var autoWaiting = false;       /* 「つぎのことばへ」の間か */
+  var autoPendingStart = false;  /* 次に読み込む音声を、読み込み後に自動で再生するか */
+  var flatTracks = null;         /* 全巻を順番に並べた再生リスト（キャッシュ） */
+
   var audioEl = document.getElementById("w-audio");
   var playerBox = document.getElementById("wplayer");
   var playBtn = document.getElementById("w-play");
@@ -1342,6 +1372,34 @@ var VOLUMES = [
   var photoTitleKo = document.getElementById("w-photo-title-ko");
   var photoTitleEn = document.getElementById("w-photo-title-en");
   var photoIcon = photoBox ? photoBox.querySelector(".wphoto__icon") : null;
+
+  /* 速度・連続再生のコントロール */
+  var autoBtn = document.getElementById("w-auto");
+  var autoStatus = document.getElementById("w-auto-status");
+  var autoStatusTxt = document.getElementById("w-auto-status-txt");
+  var rateGroup = document.getElementById("w-rate-group");
+  var rateBtns = document.querySelectorAll(".wseg__btn[data-rate]");
+  var ctlEls = document.querySelectorAll("[data-ctl]");
+
+  var CTL_TEXT = {
+    ja: {
+      normal: "標準", slow: "ゆっくり", auto: "連続再生",
+      groupRate: "再生速度", autoOn: "連続再生を止める", autoOff: "連続再生をはじめる",
+      playing: "連続再生中", paused: "一時停止中", title: "タイトル",
+      done: "さいごまで おわりました", stopped: "再生できない音声が続いたため、止まりました",
+      play: "再生", pause: "一時停止"
+    },
+    en: {
+      normal: "Normal", slow: "Slow", auto: "Auto-play",
+      groupRate: "Playback speed", autoOn: "Stop auto-play", autoOff: "Start auto-play",
+      playing: "Auto-play", paused: "Paused", title: "Title",
+      done: "Finished", stopped: "Stopped because audio kept failing to play",
+      play: "Play", pause: "Pause"
+    }
+  };
+  function ctlText() { return CTL_TEXT[lang === "en" ? "en" : "ja"]; }
+  function playLabel() { return ctlText().play; }
+  function pauseLabel() { return ctlText().pause; }
 
   function esc(text) {
     return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1458,6 +1516,8 @@ var VOLUMES = [
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     applyLangButtons();
     renderTranslations();
+    syncCtlLabels();
+    if (volume) setMediaSession(currentKoText());
   }
 
   /* ---------- 文字の大きさを合わせる ---------- */
@@ -1562,14 +1622,19 @@ var VOLUMES = [
   /* 音声は巻ごとのフォルダ（audio/vol2/、audio/vol3/…）から探します。
      同じスラッグが複数の巻にあるとき（bae・nun・jajeongeo）は、
      別の巻の音声が流れないよう audio/cards/ へはさかのぼりません。 */
-  function audioDirs(slug) {
-    var dirs = ["audio/vol" + volume.id + "/"];
+  function audioDirsFor(volId, slug) {
+    var dirs = ["audio/vol" + volId + "/"];
     if (slugCount(slug) < 2) dirs.push("audio/cards/");
     return dirs;
   }
 
-  function findAudio(slug) {
-    var dirs = audioDirs(slug);
+  function audioDirs(slug) {
+    return audioDirsFor(volume.id, slug);
+  }
+
+  /* 連続再生では、いま開いている巻以外の音声も探すので、巻を指定して探せるようにする */
+  function findAudioIn(volId, slug) {
+    var dirs = audioDirsFor(volId, slug);
     var at = 0;
     var total = dirs.length * AUDIO_EXTS.length;
     function step() {
@@ -1583,6 +1648,10 @@ var VOLUMES = [
     return step();
   }
 
+  function findAudio(slug) {
+    return findAudioIn(volume.id, slug);
+  }
+
   /* keepPendingHidden=true のときは「音声準備中」を出さずに待つ（存在確認が終わってから出す） */
   function resetPlayer(keepPendingHidden) {
     currentAudioUrl = "";
@@ -1590,7 +1659,7 @@ var VOLUMES = [
     pendingBox.hidden = !!keepPendingHidden;
     hidePlayFallback();
     playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
+    playBtn.setAttribute("aria-label", playLabel());
     try {
       audioEl.pause();
       audioEl.removeAttribute("src");
@@ -1612,20 +1681,300 @@ var VOLUMES = [
     var token = audioToken;
     caption.textContent = "「" + word.ko + "」の音声";
     pendingText.textContent = pendingTextFor();
+    setMediaSession(word.ko);
     findAudio(word.slug).then(function (url) {
       if (token !== audioToken) return;
-      if (!url) { resetPlayer(); return; }
+      if (!url) {
+        resetPlayer();
+        if (autoPendingStart) {
+          autoPendingStart = false;
+          if (autoPlay) scheduleAutoSkip();
+        }
+        return;
+      }
       currentAudioUrl = url;
       currentAudioCertain = !probeUncertain;
       /* src を入れるだけで読み込みが始まります（preload="metadata"）。
          操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
+      /* src を入れ替えると速度が戻ることがあるので、入れ替えのたびに選んでいる速度を当て直す */
+      applyRate();
       playerBox.hidden = false;
       pendingBox.hidden = true;
       hidePlayFallback();
       /* 通信の都合で存在を確認できなかったときは、再生できない場合の案内を先に出しておく */
       if (probeUncertain) showPlayFallback();
+      /* 連続再生で移ってきたことばは、読み込みが終わりしだい自動で再生する */
+      if (autoPendingStart) {
+        autoPendingStart = false;
+        if (autoPlay) startMain();
+      }
     });
+  }
+
+  /* ---------- 速度（1.0×／0.75×・音程は変えない） ---------- */
+  function loadRate() {
+    try {
+      var v = parseFloat(localStorage.getItem(RATE_KEY));
+      if (v === 0.75 || v === 1) return v;
+    } catch (e) {}
+    return 1;
+  }
+  function saveRate(v) {
+    try { localStorage.setItem(RATE_KEY, String(v)); } catch (e) {}
+  }
+  function applyRate() {
+    /* preservesPitch で音程を保ったまま速さだけ変える（古いSafariは webkitPreservesPitch） */
+    try { audioEl.preservesPitch = true; } catch (e) {}
+    try { audioEl.mozPreservesPitch = true; } catch (e) {}
+    try { audioEl.webkitPreservesPitch = true; } catch (e) {}
+    try { audioEl.defaultPlaybackRate = rate; } catch (e) {}
+    try { audioEl.playbackRate = rate; } catch (e) {}
+  }
+  function setRate(v) {
+    rate = v === 0.75 ? 0.75 : 1;
+    saveRate(rate);
+    applyRate();
+    syncRateButtons();
+  }
+  function syncRateButtons() {
+    Array.prototype.forEach.call(rateBtns, function (b) {
+      var active = parseFloat(b.getAttribute("data-rate")) === rate;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  function syncCtlLabels() {
+    var t = ctlText();
+    var txt = { normal: t.normal, slow: t.slow, auto: t.auto };
+    Array.prototype.forEach.call(ctlEls, function (el) {
+      var k = el.getAttribute("data-ctl");
+      if (txt[k]) el.textContent = txt[k];
+    });
+    if (rateGroup) rateGroup.setAttribute("aria-label", t.groupRate);
+    syncRateButtons();
+    syncAutoUi();
+  }
+
+  /* ---------- 連続再生（まくの中のことばを順番に、続けて聞く） ---------- */
+  function getFlatTracks() {
+    if (flatTracks) return flatTracks;
+    flatTracks = [];
+    for (var v = 0; v < VOLUMES.length; v++) {
+      flatTracks.push({ volume: VOLUMES[v], kind: "title" });
+      for (var i = 0; i < VOLUMES[v].words.length; i++) {
+        flatTracks.push({ volume: VOLUMES[v], kind: "word", index: i, word: VOLUMES[v].words[i] });
+      }
+    }
+    return flatTracks;
+  }
+  function currentTrackPos() {
+    if (!volume) return -1;
+    var list = getFlatTracks();
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      if (t.volume.id !== volume.id) continue;
+      if (specialKind === "title") { if (t.kind === "title") return i; }
+      else if (!specialKind && t.kind === "word" && t.index === index) return i;
+    }
+    return -1;
+  }
+  /* この次に再生する位置。巻のさいごまで行ったら、つぎの巻のタイトルへ続ける */
+  function nextTrackPos() {
+    var list = getFlatTracks();
+    var pos = currentTrackPos();
+    if (pos >= 0) return pos + 1;
+    if (specialKind === "jalhaesseoyo" && volume) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].kind === "title" && list[i].volume.id > volume.id) return i;
+      }
+      return list.length;
+    }
+    return 0;
+  }
+  function trackAudioUrl(track) {
+    if (track.kind === "title") return findAudioIn(track.volume.id, "title");
+    return findAudioIn(track.volume.id, track.word.slug);
+  }
+  function clearAutoTimer() {
+    if (autoTimer) { window.clearTimeout(autoTimer); autoTimer = 0; }
+  }
+  function clearNoteTimer() {
+    if (autoNoteTimer) { window.clearTimeout(autoNoteTimer); autoNoteTimer = 0; }
+  }
+  function showAutoNote(text) {
+    if (!autoStatus || !autoStatusTxt) return;
+    clearNoteTimer();
+    autoStatus.classList.add("is-note");
+    autoStatusTxt.textContent = text;
+    autoStatus.hidden = false;
+    autoNoteTimer = window.setTimeout(function () {
+      autoNoteTimer = 0;
+      if (!autoPlay) autoStatus.hidden = true;
+      autoStatus.classList.remove("is-note");
+    }, 5000);
+  }
+  function updateAutoStatus() {
+    if (!autoStatus || !autoStatusTxt) return;
+    if (!autoPlay) { autoStatus.hidden = true; return; }
+    clearNoteTimer();
+    autoStatus.classList.remove("is-note");
+    var t = ctlText();
+    var where = "";
+    if (volume) {
+      var vlabel = lang === "en" ? ("Vol. " + volume.id) : volume.no;
+      if (specialKind === "title") where = vlabel + " " + t.title;
+      else if (specialKind === "jalhaesseoyo") where = vlabel + " 잘했어요!";
+      else where = vlabel + " " + (index + 1) + " / " + volume.words.length;
+    }
+    var head = (autoWaiting || !audioEl.paused) ? t.playing : t.paused;
+    autoStatusTxt.textContent = head + (where ? " · " + where : "");
+    autoStatus.hidden = false;
+  }
+  function syncAutoUi() {
+    if (!autoBtn) return;
+    autoBtn.classList.toggle("is-active", autoPlay);
+    autoBtn.setAttribute("aria-pressed", autoPlay ? "true" : "false");
+    autoBtn.setAttribute("aria-label", ctlText()[autoPlay ? "autoOn" : "autoOff"]);
+    document.body.classList.toggle("is-autoplay", autoPlay);
+    if (!autoPlay) { if (autoStatus) autoStatus.hidden = true; }
+    else updateAutoStatus();
+  }
+  function keepCurrentVisible() {
+    try {
+      var el = wordEl;
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) return;
+      if (r.bottom < 0 || r.top > (window.innerHeight || 0)) {
+        try { el.scrollIntoView({ block: "nearest", behavior: SMOOTH_SCROLL_OK ? "smooth" : "auto" }); }
+        catch (e1) { try { el.scrollIntoView(false); } catch (e2) {} }
+      }
+    } catch (e) {}
+  }
+  function gotoTrack(track) {
+    autoPendingStart = true;
+    autoWaiting = false;
+    if (track.kind === "title") showSpecial("title", track.volume.id);
+    else show({ volume: track.volume, index: track.index }, { scroll: false });
+    keepCurrentVisible();
+  }
+  function advanceAuto() {
+    if (!autoPlay) return;
+    clearAutoTimer();
+    autoWaiting = false;
+    var token = ++autoToken;
+    var list = getFlatTracks();
+    var p = nextTrackPos();
+    var tried = 0;
+    function step() {
+      if (token !== autoToken || !autoPlay) return;
+      if (p < 0 || p >= list.length) { finishAuto("done"); return; }
+      tried++;
+      if (tried > list.length) { finishAuto("stopped"); return; }
+      var track = list[p];
+      p++;
+      trackAudioUrl(track).then(function (url) {
+        if (token !== autoToken || !autoPlay) return;
+        if (!url) { step(); return; }   /* まだ音声が無いことばは飛ばす */
+        gotoTrack(track);
+      }, function () { step(); });
+    }
+    step();
+  }
+  function scheduleAutoNext(delay) {
+    if (!autoPlay) return;
+    clearAutoTimer();
+    autoWaiting = true;
+    playBtn.classList.add("is-playing");
+    playBtn.setAttribute("aria-label", pauseLabel());
+    updateAutoStatus();
+    autoTimer = window.setTimeout(function () {
+      autoTimer = 0;
+      autoWaiting = false;
+      if (!autoPlay) return;
+      advanceAuto();
+    }, delay);
+  }
+  function scheduleAutoSkip() {
+    if (!autoPlay) return;
+    autoToken++;   /* 先に呼んだ曲探しを無効にする */
+    scheduleAutoNext(AUTO_RETRY_MS);
+  }
+  function autoFailed() {
+    if (!autoPlay) return;
+    /* 同じ曲で error と play() の失敗が重なっても、1回分として数える */
+    if (autoWaiting) return;
+    autoErrors++;
+    if (autoErrors >= AUTO_MAX_ERRORS) { finishAuto("stopped"); return; }
+    scheduleAutoSkip();
+  }
+  function finishAuto(noteKey) {
+    autoPlay = false;
+    autoToken++;
+    clearAutoTimer();
+    autoWaiting = false;
+    autoPendingStart = false;
+    playBtn.classList.remove("is-playing");
+    playBtn.setAttribute("aria-label", playLabel());
+    syncAutoUi();
+    if (noteKey === "done") showAutoNote(ctlText().done);
+    else if (noteKey === "stopped") { showPlayFallback(); showAutoNote(ctlText().stopped); }
+  }
+  function setAuto(next) {
+    var on = !!next;
+    if (on === autoPlay) return;
+    autoPlay = on;
+    clearNoteTimer();
+    if (autoStatus) autoStatus.classList.remove("is-note");
+    autoToken++;
+    clearAutoTimer();
+    autoWaiting = false;
+    autoPendingStart = false;
+    autoErrors = 0;
+    if (on) {
+      if (!currentAudioUrl) advanceAuto();       /* このカードに音声がまだ無ければ、つぎの音声から */
+      else if (audioEl.paused) startMain();
+    } else if (audioEl.paused) {
+      playBtn.classList.remove("is-playing");
+      playBtn.setAttribute("aria-label", playLabel());
+    }
+    syncAutoUi();
+  }
+
+  /* ---------- ロック画面・バックグラウンド再生の情報（対応ブラウザのみ） ---------- */
+  function currentKoText() {
+    if (!volume) return "";
+    if (specialKind === "title") return bookTitle(volume);
+    if (specialKind === "jalhaesseoyo") return "잘했어요!";
+    return volume.words[index] ? volume.words[index].ko : "";
+  }
+  function setMediaSession(koText) {
+    try {
+      if (!("mediaSession" in navigator) || typeof MediaMetadata !== "function") return;
+      var sub = "";
+      if (!volume) return;
+      if (specialKind === "title") sub = lang === "en" ? volume.en : volume.ja;
+      else if (specialKind === "jalhaesseoyo") sub = lang === "en" ? "Well done!" : "よくできました！";
+      else if (volume.words[index]) sub = lang === "en" ? volume.words[index].en : volume.words[index].ja;
+      var album = (lang === "en" ? ("Vol. " + volume.id + " ") : ((volume.no || "") + " ")) + (lang === "en" ? (volume.en || volume.ja || "") : (volume.ja || volume.en || ""));
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: (koText || "Level Up K") + (sub ? " — " + sub : ""),
+        artist: "Level Up K with MiAe Ssem",
+        album: album
+      });
+    } catch (e) {}
+  }
+  function initMediaSession() {
+    if (!("mediaSession" in navigator)) return;
+    function h(action, fn) { try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {} }
+    h("play", function () { if (audioEl.paused) startMain(); });
+    h("pause", function () { try { audioEl.pause(); } catch (e) {} });
+    h("nexttrack", function () { go(1); });
+    h("previoustrack", function () { go(-1); });
+  }
+  function setMediaPlaybackState(state) {
+    try { if ("mediaSession" in navigator) navigator.mediaSession.playbackState = state; } catch (e) {}
   }
 
   /* 古い Safari（15.4 未満）や一部のアプリ内ブラウザは scrollTo のオプション引数を
@@ -1799,7 +2148,13 @@ var VOLUMES = [
     if (specialKind) return;
     var next = index + delta;
     if (next < 0 || next >= volume.words.length) return;
+    /* 手で移動したときは、待っている連続再生のタイマーを止め、連続再生中なら選んだことばをそのまま再生する */
+    clearAutoTimer();
+    autoToken++;
+    autoWaiting = false;
+    autoPendingStart = false;
     index = next;
+    if (autoPlay) autoPendingStart = true;
     render({ scroll: false });
   }
 
@@ -1886,10 +2241,20 @@ var VOLUMES = [
     btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang")); });
   });
 
+  /* 速度と連続再生のボタン */
+  Array.prototype.forEach.call(rateBtns, function (b) {
+    b.addEventListener("click", function () { setRate(parseFloat(b.getAttribute("data-rate"))); });
+  });
+  if (autoBtn) autoBtn.addEventListener("click", function () { setAuto(!autoPlay); });
+
   prevBtn.addEventListener("click", function () { go(-1); });
   nextBtn.addEventListener("click", function () { go(1); });
   toWordsBtn.addEventListener("click", function () {
     var vol = volume;
+    clearAutoTimer();
+    autoToken++;
+    autoWaiting = false;
+    autoPendingStart = autoPlay;
     show({ volume: vol, index: 0 }, { scroll: true });
   });
 
@@ -1922,26 +2287,33 @@ var VOLUMES = [
       audioEl.src = currentAudioUrl;
       try { audioEl.load(); } catch (e) {}
     }
+    /* 再生をはじめるときは、いつも今選んでいる速度（1.0×／0.75×）を当て直す */
+    applyRate();
     var p;
     try {
       p = audioEl.play();
     } catch (e) {
       warnAudio("w-audio", e);
       showPlayFallback();
+      if (autoPlay) autoFailed();
       return;
     }
     if (p && typeof p.catch === "function") {
       p.catch(function (err) {
+        /* 連続再生中は、同じ曲をやり直さずに「つぎのことばへ」の判定にまわす */
+        if (autoPlay) { warnAudio("w-audio", err); autoFailed(); return; }
         /* 一度だけ src を入れ直して再試行し、だめなら短い案内を出す */
         try {
           audioEl.src = currentAudioUrl;
           audioEl.load();
         } catch (e) {}
+        applyRate();
         var q = audioEl.play();
         if (q && typeof q.catch === "function") {
           q.catch(function (err2) {
             warnAudio("w-audio", err2 || err);
             showPlayFallback();
+            if (autoPlay) autoFailed();
           });
         }
       });
@@ -1949,27 +2321,49 @@ var VOLUMES = [
   }
 
   playBtn.addEventListener("click", function () {
+    /* 「つぎのことばへ」の間のときに止めたら、連続再生も止める */
+    if (autoWaiting) { setAuto(false); return; }
     if (!currentAudioUrl) return;
     if (audioEl.paused) startMain();
     else audioEl.pause();
   });
 
   audioEl.addEventListener("play", function () {
+    if (autoWaiting) { clearAutoTimer(); autoWaiting = false; }
     playBtn.classList.add("is-playing");
-    playBtn.setAttribute("aria-label", "一時停止");
+    playBtn.setAttribute("aria-label", pauseLabel());
     hidePlayFallback();
+    applyRate();
+    setMediaPlaybackState("playing");
+    if (autoPlay) updateAutoStatus();
+  });
+  audioEl.addEventListener("playing", function () {
+    autoErrors = 0;   /* 再生できたので、失敗の連続はリセット */
   });
   audioEl.addEventListener("pause", function () {
+    if (autoWaiting) return;   /* つぎのことばへ移る前の「間」は再生中の表示のままにする */
     playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
+    playBtn.setAttribute("aria-label", playLabel());
+    setMediaPlaybackState("paused");
+    if (autoPlay) updateAutoStatus();
   });
   audioEl.addEventListener("ended", function () {
-    playBtn.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "再生");
     audioEl.currentTime = 0;
+    if (autoPlay) {
+      /* 少し間をあけて、つぎの音声へ（止めたらタイマーはすぐに取り消す） */
+      scheduleAutoNext(AUTO_GAP_MS);
+      return;
+    }
+    playBtn.classList.remove("is-playing");
+    playBtn.setAttribute("aria-label", playLabel());
+    setMediaPlaybackState("paused");
   });
   audioEl.addEventListener("error", function () {
     if (!audioEl.getAttribute("src")) return;
+    if (autoPlay) {
+      if (!autoPendingStart) autoFailed();
+      return;
+    }
     /* 存在が確認できている音声のエラーは通信の一時的な失敗であることが多い。
        プレーヤーを消さずに案内を出し、もう一度押せば再試行できるようにする。 */
     if (currentAudioCertain) { showPlayFallback(); return; }
@@ -1980,7 +2374,8 @@ var VOLUMES = [
   window.addEventListener("pageshow", function (ev) {
     if (!ev || !ev.persisted) return;
     playBtn.classList.toggle("is-playing", !audioEl.paused);
-    playBtn.setAttribute("aria-label", audioEl.paused ? "再生" : "一時停止");
+    playBtn.setAttribute("aria-label", audioEl.paused ? playLabel() : pauseLabel());
+    applyRate();
   });
 
   /* 写真の読み込み状態は renderPhoto の中で img ごとに設定します */
@@ -2018,6 +2413,10 @@ var VOLUMES = [
   (function boot() {
     lang = langFromUrl();
     applyLangButtons();
+    rate = loadRate();
+    applyRate();
+    syncCtlLabels();
+    initMediaSession();
 
     var slug = slugFromUrl();
     if (slug === "title" || slug === "jalhaesseoyo") {
