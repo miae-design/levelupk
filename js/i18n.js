@@ -692,6 +692,7 @@ window.I18N = {
       nowName2: "福島民団（対面グループレッスン）",
       nowTag3: "コラボ・教材監修",
       nowName3: "サークル工房とっぽぎ（オンライン担当講座・教材監修）",
+      nowName4: "でき韓オンライン（オンライン講座）",
       nowNote: "福島民団やでき韓オンライン講座での指導とあわせて、現在は funSTEP 韓国語でも韓国語を教えています。サークル工房とっぽぎとは、オンライン担当講座・教材監修でご一緒しています。",
     },
     footer: {
@@ -1388,6 +1389,7 @@ window.I18N = {
       nowName2: "Fukushima Mindan (In-person group lessons)",
       nowTag3: "Collaboration",
       nowName3: "Circle Kobo Toppogi (online classes & textbook supervision)",
+      nowName4: "Dekikan Online (online lessons)",
       nowNote: "Alongside teaching at Fukushima Mindan and DekiKan (でき韓) online lessons, I currently teach Korean at funSTEP Korean. I also collaborate with Circle Kobo Toppogi on online classes and textbook supervision.",
     },
     footer: {
@@ -2084,6 +2086,7 @@ window.I18N = {
       nowName2: "후쿠시마 민단 (대면 그룹 레슨)",
       nowTag3: "협업·교재 감수",
       nowName3: "서클 공방 돋보기 (온라인 담당 강좌 / 교재 감수)",
+      nowName4: "데키칸 온라인 (온라인 강좌)",
       nowNote: "후쿠시마 민단과 데키칸(でき韓) 온라인 강좌에서도 한국어를 가르쳐 왔고, 지금은 funSTEP 한국어에서도 가르치고 있습니다. 서클 공방 돋보기와는 온라인 담당 강좌와 교재 감수를 함께하고 있습니다.",
     },
     footer: {

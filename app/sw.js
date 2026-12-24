@@ -19,7 +19,7 @@ const VERSION = "1.0.38";
    発売記念特典を追加し、教材音声ページの案内を更新、レベルテストの結果画面の
    リンク・言語を直したので、古い index.html・level-test.html・app.js が
    キャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261224p1";
+const CACHE_REV = "20261224p2";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
