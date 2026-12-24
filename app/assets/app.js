@@ -317,6 +317,13 @@
     $$("[data-current-year]").forEach(function (el) {
       el.setAttribute("data-current-year", String(currentYear()));
     });
+    /* 2026-12-24 P1-6：Amazon 著者ページは言語で分ける（JA は Amazon.co.jp、EN は Amazon.com） */
+    $$("a[data-amz-author]").forEach(function (a) {
+      var authorUrl = en
+        ? "https://www.amazon.com/author/levelupk"
+        : "https://www.amazon.co.jp/Level-Up-K-with-MiAe-Ssem/e/B0HT68H9H9/";
+      if (a.getAttribute("href") !== authorUrl) a.setAttribute("href", authorUrl);
+    });
     /* 2026-12-14：ことば・ぬりえブック紹介動画（言語ごとに動画IDを差し替え） */
     $$("[data-video-ja], [data-video-en]").forEach(function (el) {
       var id = el.getAttribute(en ? "data-video-en" : "data-video-ja");
@@ -720,8 +727,18 @@
       var d = e.data;
       if (!d || typeof d !== "object") return;
       if (d.type === "luk-navigate" && typeof d.hash === "string") {
-        var clean = d.hash.replace(/^#\/?/, "").split("?")[0];
-        navigate(ROUTES[clean] ? clean : (LEGACY[clean] || "home"));
+        /* 2026-12-24 P1-4：レベルテスト結果からの #/classroom?to=online のような ?to= と、
+           テストの言語（?lang=ja|en）を保ったままアプリ内を移動する */
+        if (d.lang && (d.lang === "en" || d.lang === "ja") && d.lang !== state.lang) {
+          applyLang(d.lang, { skipTool: true });
+        }
+        var h = d.hash.charAt(0) === "#" ? d.hash : "#" + d.hash;
+        var q = h.indexOf("?") >= 0 ? h.slice(h.indexOf("?")) : "";
+        var clean = h.replace(/^#\/?/, "").split("?")[0];
+        var route = ROUTES[clean] ? clean : (LEGACY[clean] || "home");
+        var target = "#/" + route + q;
+        if ((location.hash || "") === target) render(route);
+        else location.hash = target;
       } else if (d.type === "luk-ready") {
         if (d.tool) setToolLang(d.tool, state.toolLang[d.tool] || state.lang);
       }

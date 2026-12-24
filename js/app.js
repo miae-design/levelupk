@@ -7,7 +7,9 @@
   "use strict";
 
   var CONFIG = {
-    audioPassword: "levelupk2027",
+    /* 2026-12-24 P1-5：パスワード制の音声ポータルを廃止し、#audio は教材別のQR音声ページ一覧に変更。
+       旧ゲートのパスワード・サンプル曲は使わない（下の tracks は互換のため残置）。 */
+    audioPassword: "",
     /* 결제: Stripe/STORES 결제 링크와 QR 이미지 */
     checkoutUrl: "",   /* 예: "https://buy.stripe.com/xxxx" 또는 STORES 상품 URL */
     checkoutQr: "",    /* 예: "assets/payment-qr.png" */
@@ -434,6 +436,20 @@
     $$("[data-src-ja], [data-src-en], [data-src-ko]").forEach(function (el) {
       var src = el.getAttribute("data-src-" + lang) || el.getAttribute("data-src-ja");
       if (src && el.getAttribute("src") !== src) el.setAttribute("src", src);
+    });
+
+    /* 2026-12-24 P1-5：音声ページ一覧（#audio）のリンクを言語ごとに差し替える（diary.html?lang=en など） */
+    $$("[data-href-ja], [data-href-en], [data-href-ko]").forEach(function (el) {
+      var href = el.getAttribute("data-href-" + lang) || el.getAttribute("data-href-ja");
+      if (href && el.getAttribute("href") !== href) el.setAttribute("href", href);
+    });
+
+    /* 2026-12-24 P1-6：Amazon 著者ページは言語で分ける（JA・KO は Amazon.co.jp、EN は Amazon.com） */
+    $$("a[data-amz-author]").forEach(function (a) {
+      var authorUrl = lang === "en"
+        ? "https://www.amazon.com/author/levelupk"
+        : "https://www.amazon.co.jp/Level-Up-K-with-MiAe-Ssem/e/B0HT68H9H9/";
+      if (a.getAttribute("href") !== authorUrl) a.setAttribute("href", authorUrl);
     });
 
     /* 2026-12-14：こどば・ぬりえブックの紹介動画。data-video-ja / -en / -ko に YouTube の動画IDを入れると、

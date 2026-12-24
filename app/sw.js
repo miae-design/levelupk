@@ -14,8 +14,12 @@ const VERSION = "1.0.38";
    古い app/index.html・travel-studio/index.html がキャッシュから使われないようにする。
    2026-12-24 FAQ: 旅の韓国語スタジオの FAQ に「音声が聞こえない・マイクが反応しないときは？」
    （faqQ0/faqA0・JA/EN）を追加したので、古い travel-studio/index.html が
+   キャッシュから使われないように CACHE_REV を更新する。
+   2026-12-24 P1-1〜P1-4: アプリの「ことばカード 450まい」カードに日本語版の購入ボタン・
+   発売記念特典を追加し、教材音声ページの案内を更新、レベルテストの結果画面の
+   リンク・言語を直したので、古い index.html・level-test.html・app.js が
    キャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261224faq";
+const CACHE_REV = "20261224p1";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -24,7 +28,7 @@ const CORE = [
   "./",
   "./index.html",
   "./assets/app.css",
-  "./assets/app.js?v=20261221c",
+  "./assets/app.js?v=20261224a",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",

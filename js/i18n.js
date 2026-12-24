@@ -85,7 +85,7 @@ window.I18N = {
       amz3Ja: "第3巻 のりもの（日本語版）",
       amz3En: "第3巻 のりもの（英語版）",
       wcTitle: "ことばカード 450まい（リング単語カード）",
-      wcText: "1〜25巻の幼児ことばブックのことばに、日常でよく使うあいさつ・表現と追加のことばまで入れて、全450まい（単語・あいさつなど）にしました。切り取ってリングにとじる単語カードで、1まいずつQRから音が聞けます。日本語版・英語版。",
+      wcText: "1〜25巻の幼児ことばブックのことばに、日常でよく使うあいさつ・表現と追加のことばまで入れて、全450まい（単語・あいさつなど）にしました。切り取ってリングにとじる単語カードで、1まいずつQRから音が聞けます。日本語版 販売中／英語版は準備中。",
       wcTag1: "全450まい",
       wcTag2: "あいさつ・表現18",
       wcTag3: "音声QR",
@@ -260,9 +260,9 @@ window.I18N = {
       wbV25: "かぞく",
     },
     audio: {
-      kicker: "音声ポータル",
-      title: "教材・書籍 音声ポータル",
-      lead: "書籍に記載のパスワードを入れると、音声を聴くことができます。各課の音声は順次公開の準備中です。",
+      kicker: "音声ページ",
+      title: "教材・書籍 音声ページ",
+      lead: "本のページにあるQRコードから開く音声ページは、教材ごとに分かれています。聴きたい教材をえらんでください。",
       label: "パスワード",
       placeholder: "パスワードを入力",
       button: "開く",
@@ -273,6 +273,21 @@ window.I18N = {
       ready: "準備中",
       playLabel: "再生",
       pauseLabel: "一時停止",
+      /* 2026-12-24 P1-5：#audio を教材別のQR音声ページ一覧に変更 */
+      dirTitle: "教材別の音声ページ",
+      dirLead: "本のQRコードからは、それぞれのページが直接開きます。ここからも同じページを開けます。",
+      dirDiary1: "韓国語学習ダイアリー Vol.1（初級）",
+      dirDiary1Note: "1〜6月・96ページ／QR音声36本",
+      dirDiary2: "韓国語学習ダイアリー 中・上級編 Vol.1",
+      dirDiary2Note: "1〜6月・96ページ／QR音声42本＋例文96本",
+      dirCards: "ハングル ことばカード 450 入門編",
+      dirCardsNote: "全450まい／1まいずつ音声QR",
+      dirWb: "ワークブック（春学期）こたえの音声",
+      dirWbNote: "ようじクラス〜大人クラスまでの5コース",
+      dirVerse: "1月〜12月 聖句の韓国語",
+      dirVerseNote: "月替わりの聖句を音声で聞いて、声に出して読む",
+      dirJpDiary: "일본어 학습 다이어리（韓国語で学ぶ日本語）",
+      dirJpDiaryNote: "초급편 Vol.1（36トラック）・中・高級編 Vol.2（42トラック）",
       privacy: "このページでは、氏名・メールアドレスなどの個人情報は入力いただきません（利用状況の分析のため Google Analytics 4 を使用しています）。"
     },
 
@@ -769,7 +784,7 @@ window.I18N = {
       amz3Ja: "Vol.3 Vehicles (Japanese edition)",
       amz3En: "Vol.3 Vehicles (English edition)",
       wcTitle: "450 Cards (ring-bound word cards)",
-      wcText: "Every word from Word Books 1–25, plus the everyday greetings and phrases children use most and a few extra words — 450 cards (words & greetings) in all. Cut them out, join them on a ring, and scan any card’s QR code to hear it. Japanese and English editions.",
+      wcText: "Every word from Word Books 1–25, plus the everyday greetings and phrases children use most and a few extra words — 450 cards (words & greetings) in all. Cut them out, join them on a ring, and scan any card’s QR code to hear it. Japanese edition on sale now — English edition in preparation.",
       wcTag1: "450 cards",
       wcTag2: "18 greetings & phrases",
       wcTag3: "Audio QR",
@@ -944,9 +959,9 @@ window.I18N = {
       wbV25: "Family",
     },
     audio: {
-      kicker: "Audio portal",
-      title: "Workbook Audio Portal",
-      lead: "Enter the password printed in your book to listen. Lesson audio is being prepared and will be published one by one.",
+      kicker: "Audio pages",
+      title: "Book audio pages",
+      lead: "Each book has its own audio page, opened from the QR code in the book. Choose the book you want to listen to.",
       label: "Password",
       placeholder: "Enter password",
       button: "Open",
@@ -957,6 +972,21 @@ window.I18N = {
       ready: "Coming soon",
       playLabel: "Play",
       pauseLabel: "Pause",
+      /* 2026-12-24 P1-5：audio pages by book */
+      dirTitle: "Audio pages by book",
+      dirLead: "Each QR code in a book opens its own page directly. You can also open the same pages from here.",
+      dirDiary1: "Korean Learning Diary Vol.1 (Beginner)",
+      dirDiary1Note: "Jan–Jun · 96 pages · 36 QR audio tracks",
+      dirDiary2: "Korean Learning Diary — Intermediate–Advanced Vol.1",
+      dirDiary2Note: "Jan–Jun · 96 pages · 42 QR audio tracks + 96 example clips",
+      dirCards: "Hangul Word Cards 450 — Introductory Edition",
+      dirCardsNote: "450 cards · audio QR on every card",
+      dirWb: "Workbook (spring term) — answer audio",
+      dirWbNote: "Five courses, from preschool to adults",
+      dirVerse: "Monthly Bible verses in Korean (Jan–Dec)",
+      dirVerseNote: "Hear the verse of the month and read it aloud",
+      dirJpDiary: "일본어 학습 다이어리 (Japanese for Korean speakers)",
+      dirJpDiaryNote: "Beginner Vol.1 (36 tracks) · Intermediate–Advanced Vol.2 (42 tracks)",
       privacy: "This page does not ask for personal information such as your name or email address (we use Google Analytics 4 to analyse how the site is used)."
     },
     pay: {
@@ -1450,7 +1480,7 @@ window.I18N = {
       amz3Ja: "제3권 탈것 (일본어판)",
       amz3En: "제3권 탈것 (영어판)",
       wcTitle: "낱말 카드 450장 (링 단어장)",
-      wcText: "1~25권 유아 단어집 낱말에 일상에서 자주 쓰는 인사말·표현과 추가 낱말까지 담아 450장(낱말·인사말 등)으로 만들었습니다. 오려서 링에 꿰어 쓰는 단어카드로, 한 장씩 QR로 소리를 들을 수 있습니다. 일본어판·영어판.",
+      wcText: "1~25권 유아 단어집 낱말에 일상에서 자주 쓰는 인사말·표현과 추가 낱말까지 담아 450장(낱말·인사말 등)으로 만들었습니다. 오려서 링에 꿰어 쓰는 단어카드로, 한 장씩 QR로 소리를 들을 수 있습니다. 일본어판 판매 중 / 영어판 준비 중.",
       wcTag1: "450장",
       wcTag2: "인사말·표현 18",
       wcTag3: "음성 QR",
@@ -1625,9 +1655,9 @@ window.I18N = {
       wbV25: "가족",
     },
     audio: {
-      kicker: "음원 포털",
-      title: "교재·도서 음원 포털",
-      lead: "책에 적힌 비밀번호를 입력하면 음원을 들을 수 있습니다. 각 과의 음원은 차례로 공개할 준비 중입니다.",
+      kicker: "음성 페이지",
+      title: "교재·도서 음성 페이지",
+      lead: "책의 QR 코드로 여는 음성 페이지는 교재마다 따로 있습니다. 듣고 싶은 교재를 골라 주세요.",
       label: "비밀번호",
       placeholder: "비밀번호 입력",
       button: "열기",
@@ -1638,6 +1668,21 @@ window.I18N = {
       ready: "준비 중",
       playLabel: "재생",
       pauseLabel: "일시정지",
+      /* 2026-12-24 P1-5：교재별 음성 페이지 목록 */
+      dirTitle: "교재별 음성 페이지",
+      dirLead: "책의 QR 코드를 찍으면 각 페이지가 바로 열립니다. 여기서도 같은 페이지를 열 수 있습니다.",
+      dirDiary1: "한국어 학습 다이어리 Vol.1 (초급)",
+      dirDiary1Note: "1~6월 · 96쪽 · QR 음성 36개",
+      dirDiary2: "한국어 학습 다이어리 중·고급편 Vol.1",
+      dirDiary2Note: "1~6월 · 96쪽 · QR 음성 42개 + 예문 96개",
+      dirCards: "한글 낱말 카드 450 입문편",
+      dirCardsNote: "전 450장 · 한 장씩 음성 QR",
+      dirWb: "워크북(봄 학기) 정답 음성",
+      dirWbNote: "유아 클래스~성인 클래스까지 5개 코스",
+      dirVerse: "1월~12월 성구 한국어",
+      dirVerseNote: "월별 성구를 음성으로 듣고 소리 내어 읽기",
+      dirJpDiary: "일본어 학습 다이어리",
+      dirJpDiaryNote: "초급편 Vol.1(36트랙) · 중·고급편 Vol.2(42트랙)",
       privacy: "이 페이지에서는 이름·이메일 등 개인정보를 입력받지 않습니다 (이용 현황 분석을 위해 Google Analytics 4를 사용하고 있습니다)."
     },
     pay: {
@@ -2324,7 +2369,8 @@ window.I18N = {
         emailLabel: "メール（LINEをお使いでない国・地域の方）",
         emailNote: "アメリカなど、LINEをお使いでない国・地域の方はメールでお送りください。教材名（ダイアリー Vol.1・ことばカード・聖句など）と、ページ番号または単語を添えてください。",
         footerLink: "音声が鳴らないとき（ヘルプ）",
-        audioLink: "音声が鳴らないときは、こちら（ヘルプ）"
+        audioLink: "音声が鳴らないときは、こちら（ヘルプ）",
+        audioListCta: "教材別の音声ページ一覧へ"
       }
     },
     en: {
@@ -2346,7 +2392,8 @@ window.I18N = {
         emailLabel: "Email (if you don't use LINE)",
         emailNote: "If you are outside Japan and Korea and don't use LINE (for example, in the U.S.), please email us. Tell us the book (Level Up K Diary Vol.1, Word Cards, the monthly verses and so on) and the page number or the word.",
         footerLink: "Audio help",
-        audioLink: "If the audio won't play, see the help page"
+        audioLink: "If the audio won't play, see the help page",
+        audioListCta: "See all book audio pages"
       }
     },
     ko: {
@@ -2368,7 +2415,8 @@ window.I18N = {
         emailLabel: "이메일 (LINE을 쓰지 않는 분)",
         emailNote: "미국 등 LINE을 쓰지 않는 나라·지역에서는 이메일로 보내 주세요. 교재 이름(다이어리 Vol.1·낱말 카드·성구 등)과 페이지 번호 또는 단어를 적어 주세요.",
         footerLink: "음성 안내(도움말)",
-        audioLink: "음성이 나오지 않을 때는 이쪽(도움말)"
+        audioLink: "음성이 나오지 않을 때는 이쪽(도움말)",
+        audioListCta: "교재별 음성 페이지 목록으로"
       }
     }
   };

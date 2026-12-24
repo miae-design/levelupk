@@ -4863,6 +4863,42 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   .ahelp--page .ahelp__steps { font-size: 13.5px; }
 }
 
+/* 2026-12-24 追加：教材別の音声ページ一覧（#audio を QR 音声ページの案内に変更） */
+.audio-dir__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.audio-dir__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 12px 44px 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #E8E2D5;
+  background: #FCFAF5;
+  color: var(--navy);
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.audio-dir__item:hover { border-color: var(--navy); background: #fff; transform: translateY(-2px); }
+.audio-dir__item:focus-visible { outline: 3px solid #2E7DD1; outline-offset: 2px; }
+.audio-dir__name { font-size: 14.5px; font-weight: 800; line-height: 1.5; }
+.audio-dir__note { font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--muted); }
+.audio-dir__go {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--coral);
+}
+
 /* 2026-12-14：自動翻訳よけ（固有名詞）。
    js/app.js が固有名詞を <x-np class="notranslate" translate="no"> で包む。
    既存の「.xxx span」に当たらないよう span ではなく x-np を使い、表示は inline を明示。 */

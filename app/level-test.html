@@ -3923,7 +3923,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     home: "index.html",
     sebome: "index.html#/classroom",       /* 教室案内（アプリ） */
     fees: "index.html#/classroom",         /* 受講料（アプリ） */
-    online: "index.html#/classroom",       /* オンラインレッスン（アプリ） */
+    online: "index.html#/classroom?to=online", /* オンラインレッスン（アプリ・#online へ移動） */
     form: "https://docs.google.com/forms/d/e/1FAIpQLScqAeQlSSycJhCx8XOvnxUT_HX-j_1NeVnb2kRpy9vmnAo41A/viewform",
     line: "https://line.me/R/ti/p/@155sxowo",
     /* cards.html / diary.html はライブ配信側にだけある独立ページのため絶対URL */
@@ -4353,8 +4353,8 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
           ko: "오늘이 시작점이에요. 한글은 글자가 아니라 소리의 규칙. ㄱ·ㄴ·ㅏ처럼 한 소리씩 익히면 생각보다 빨리 읽게 됩니다."
         },
         recs: [
-          { icon: "🏫", name: { ja: "ヘオン クラス（個別相談）", en: "Haeon Class (Individual Consultation)", ko: "해온 클래스 (개별 상담)" }, desc: { ja: "個別相談で 曜日と時間を決めて、文字から", en: "Individual consultation, then a careful start from Hangul", ko: "개별 상담으로 요일·시간을 정하고, 글자부터" }, href: LINK.sebome },
-          { icon: "💻", name: { ja: "オンライン個人 30分", en: "Online 1:1, 30 min", ko: "온라인 개인 30분" }, desc: { ja: "都合のいい時間に、ひとつずつ", en: "Your own time, one step at a time", ko: "원하는 시간에 하나씩" }, href: LINK.online },
+          { icon: "🏫", name: { ja: "大人の対面クラス（個別相談）", en: "Adult in-person class (individual consultation)", ko: "성인 대면 클래스 (개별 상담)" }, desc: { ja: "個別相談で 曜日と時間を決めて、文字から", en: "Individual consultation, then a careful start from Hangul", ko: "개별 상담으로 요일·시간을 정하고, 글자부터" }, href: LINK.sebome },
+          { icon: "💻", name: { ja: "オンライン個人レッスン（75分〜）", en: "Online 1:1 lesson (75 min–)", ko: "온라인 개인 레슨 (75분~)" }, desc: { ja: "都合のいい時間に、ひとつずつ", en: "Your own time, one step at a time", ko: "원하는 시간에 하나씩" }, href: LINK.online },
           { icon: "🎫", name: { ja: "無料体験レッスン", en: "Free trial lesson", ko: "무료 체험 레슨" }, desc: { ja: "3月に 開催予定。まずは話してみる", en: "Planned for March — come and talk with us", ko: "3월 예정. 먼저 이야기해 봐요" }, href: LINK.form }
         ]
       },
@@ -4367,7 +4367,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
           ko: "자주 쓰는 낱말이 눈에 익어 가요. 이제 인사와 문법 기초를 「쓸 수 있는 형태」로 늘려 갈 단계. 이 층을 단단히 하면 회화가 훨씬 편해집니다."
         },
         recs: [
-          { icon: "🏫", name: { ja: "ヘオン クラス（個別相談）", en: "Haeon Class (Individual Consultation)", ko: "해온 클래스 (개별 상담)" }, desc: { ja: "個別相談で 決めた ペースで", en: "At the pace we set together", ko: "개별 상담으로 정한 페이스로" }, href: LINK.sebome },
+          { icon: "🏫", name: { ja: "大人の対面クラス（個別相談）", en: "Adult in-person class (individual consultation)", ko: "성인 대면 클래스 (개별 상담)" }, desc: { ja: "個別相談で 決めた ペースで", en: "At the pace we set together", ko: "개별 상담으로 정한 페이스로" }, href: LINK.sebome },
           { icon: "🃏", name: { ja: "ことばカード・教材", en: "Word cards & books", ko: "낱말 카드·교재" }, desc: { ja: "家でも コツコツ 単語を増やす", en: "Build vocabulary a little every day", ko: "집에서도 꾸준히 낱말 늘리기" }, href: LINK.cards },
           { icon: "🎫", name: { ja: "無料体験レッスン", en: "Free trial lesson", ko: "무료 체험 레슨" }, desc: { ja: "いまのレベルを いっしょに確認", en: "Check your level together", ko: "지금 레벨을 함께 확인" }, href: LINK.form }
         ]
@@ -4381,8 +4381,8 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
           ko: "문장을 만드는 힘이 붙었어요. 남은 것은 말하는 양과 표현의 폭. 질문에 답하기에서 스스로 말하기로 넘어가면 크게 늘어요."
         },
         recs: [
-          { icon: "💻", name: { ja: "1:1 個人レッスン", en: "1:1 private lesson", ko: "1:1 개인 레슨" }, desc: { ja: "目的に合わせて 話す練習を多めに", en: "Tailored to your goal, with more speaking", ko: "목적에 맞춰 말하기 연습을 넉넉히" }, href: LINK.online },
-          { icon: "📔", name: { ja: "6か月 ダイアリー Vol.1", en: "6-month Diary Vol.1", ko: "6개월 다이어리 Vol.1" }, desc: { ja: "毎日の学習を 記録して 続ける", en: "Keep a record of daily study", ko: "매일의 공부를 기록하며 이어가기" }, href: LINK.store },
+          { icon: "💻", name: { ja: "オンライン個人レッスン（75分〜）", en: "Online 1:1 lesson (75 min–)", ko: "온라인 개인 레슨 (75분~)" }, desc: { ja: "目的に合わせて 話す練習を多めに", en: "Tailored to your goal, with more speaking", ko: "목적에 맞춰 말하기 연습을 넉넉히" }, href: LINK.online },
+          { icon: "📔", name: { ja: "韓国語学習ダイアリー Vol.1", en: "Korean Learning Diary Vol.1", ko: "한국어 학습 다이어리 Vol.1" }, desc: { ja: "毎日の学習を 記録して 続ける", en: "Keep a record of daily study", ko: "매일의 공부를 기록하며 이어가기" }, href: LINK.store },
           { icon: "🏫", name: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" }, desc: { ja: "2027年4月 郡山開講", en: "Opens in Koriyama, April 2027", ko: "2027년 4월 고리야마 개강" }, href: LINK.sebome }
         ]
       },
@@ -4395,8 +4395,8 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
           ko: "중급 초입이에요. 「-거든요」「-잖아요」 같은 뉘앙스를 구분해 쓰면 전달되는 한국어가 됩니다. 시험 대비와 회화를 함께 해요."
         },
         recs: [
-          { icon: "💻", name: { ja: "1:1・TOPIK対策", en: "1:1 & TOPIK prep", ko: "1:1·TOPIK 대비" }, desc: { ja: "弱点を補強しながら 上をめざす", en: "Fill the gaps and aim higher", ko: "약점을 채우며 더 위로" }, href: LINK.online },
-          { icon: "📔", name: { ja: "6か月 ダイアリー Vol.1", en: "6-month Diary Vol.1", ko: "6개월 다이어리 Vol.1" }, desc: { ja: "中級の復習と 語彙づくりに", en: "For review and building vocabulary", ko: "중급 복습과 어휘 쌓기에" }, href: LINK.store },
+          { icon: "💻", name: { ja: "オンライン個人レッスン（75分〜・TOPIK対策）", en: "Online 1:1 lesson (75 min– · TOPIK prep)", ko: "온라인 개인 레슨 (75분~·TOPIK 대비)" }, desc: { ja: "弱点を補強しながら 上をめざす", en: "Fill the gaps and aim higher", ko: "약점을 채우며 더 위로" }, href: LINK.online },
+          { icon: "📔", name: { ja: "韓国語学習ダイアリー Vol.1", en: "Korean Learning Diary Vol.1", ko: "한국어 학습 다이어리 Vol.1" }, desc: { ja: "中級の復習と 語彙づくりに", en: "For review and building vocabulary", ko: "중급 복습과 어휘 쌓기에" }, href: LINK.store },
           { icon: "🏫", name: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" }, desc: { ja: "少人数クラスで 会話量を確保", en: "Small classes keep you talking", ko: "소수 정예로 말할 양 확보" }, href: LINK.sebome }
         ]
       }
@@ -4455,7 +4455,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
         },
         recs: [
           { icon: "🎓", name: { ja: "キウミ ジュニアクラス", en: "Kiumi Junior Class", ko: "키우미 주니어 클래스" }, desc: { ja: "中高生クラスで 文法と会話", en: "Junior/senior class: grammar and conversation", ko: "중고등 반에서 문법과 회화" }, href: LINK.sebome },
-          { icon: "💻", name: { ja: "オンライン個人", en: "Online 1:1", ko: "온라인 개인" }, desc: { ja: "ペースに合わせて 進められる", en: "Move at your own pace", ko: "내 속도에 맞춰" }, href: LINK.online },
+          { icon: "💻", name: { ja: "オンライン個人レッスン（75分〜）", en: "Online 1:1 lesson (75 min–)", ko: "온라인 개인 레슨 (75분~)" }, desc: { ja: "ペースに合わせて 進められる", en: "Move at your own pace", ko: "내 속도에 맞춰" }, href: LINK.online },
           { icon: "🎫", name: { ja: "無料体験レッスン", en: "Free trial lesson", ko: "무료 체험 레슨" }, desc: { ja: "3月に 各クラスで 開催予定", en: "Planned for March, by class", ko: "3월 각 반에서 예정" }, href: LINK.form }
         ]
       }
@@ -4487,6 +4487,18 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     return fillYears(s);
   };
   var L = function (obj) { return obj[state.lang] || obj.ja; };
+
+  /* 2026-12-24 P1-4：結果画面のリンクに、いまのテストの言語（?lang=ja|en）を付ける。
+     学習アプリ本体は ja / en のみ対応なので、ko のときは ja で開く（ホームの「学習アプリを開く」と同じ扱い）。
+     外部リンク（Google フォーム・LINE・STORES など）には付けない。 */
+  function localizedHref(href) {
+    var hashAt = href.indexOf("#");
+    var base = hashAt === -1 ? href : href.slice(0, hashAt);
+    var hash = hashAt === -1 ? "" : href.slice(hashAt);
+    if (base.indexOf("index.html") !== 0) return href;
+    var code = state.lang === "en" ? "en" : "ja";
+    return base.split("?")[0] + "?lang=" + code + hash;
+  }
 
   /* 説明文のなかの韓国語（「-거든요」など）を <span class="ko"> で包み、
      日本語の文が語の途中で折り返さないようにする。 */
@@ -4670,7 +4682,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     res.recs.forEach(function (rec) {
       var a = document.createElement("a");
       a.className = "rec";
-      a.href = rec.href;
+      a.href = localizedHref(rec.href);
       /* 結果画面のリンクは新しいタブで開く（戻ってきたときも結果が残るように） */
       a.target = "_blank"; a.rel = "noopener";
       var arrow = '<svg class="rec__arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
@@ -4802,9 +4814,17 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     if (/^https?:/i.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; return; }
     if (/^index\.html/i.test(href)) {
       e.preventDefault();
-      var hash = href.replace(/^index\.html/, '') || '#/home';
+      var rest = href.replace(/^index\.html/i, '') || '#/home';
+      /* 2026-12-24 P1-4：index.html?lang=en#/classroom?to=online の ?lang= と、ハッシュ内の ?to= を落とさず親アプリへ渡す */
+      var lang = null;
+      var qm = /^\?([^#]*)/.exec(rest);
+      if (qm) {
+        try { lang = new URLSearchParams(qm[1]).get('lang'); } catch (err) {}
+        rest = rest.slice(qm[0].length);
+      }
+      var hash = rest || '#/home';
       if (hash.charAt(0) !== '#') hash = '#' + hash;
-      try { parent.postMessage({ type: 'luk-navigate', hash: hash }, '*'); } catch (err) {}
+      try { parent.postMessage({ type: 'luk-navigate', hash: hash, lang: lang }, '*'); } catch (err) {}
     }
   }, true);
 
