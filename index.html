@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261224b">
+<link rel="stylesheet" href="css/style.css?v=20261224e">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -1072,6 +1072,52 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </div>
       </section>
 
+      <!-- ============ ことばカード 450まい（リング単語カード）（2026-12-24 全幅ショーケースに刷新） ============ -->
+      <section class="diary diary--wc" id="wordcards" aria-labelledby="wordcards-title">
+        <div class="diary__head">
+          <span class="diary__badge" data-i18n="books.wcBadge">NEW · 日本語版 販売中</span>
+          <h3 class="diary__title" id="wordcards-title" data-i18n="books.wcTitle">ことばカード 450まい（リング単語カード）</h3>
+        </div>
+
+        <div class="diary__top">
+          <figure class="diary__media">
+            <img class="diary__cover"
+                 src="images/wordcards-cover-ja.png?v=20261224e"
+                 width="720" height="931" loading="lazy" decoding="async"
+                 alt="ことばカード 450まい（リング単語カード）の表紙"
+                 data-i18n-alt="books.wcCoverAlt">
+            <figcaption class="diary__figcap" data-i18n="books.wcCoverCap">全450まい・音声QRつき</figcaption>
+          </figure>
+
+          <div class="diary__info">
+            <p class="diary__lead" data-i18n="books.wcText">1〜25巻の幼児ことばブックのことばに、日常でよく使うあいさつ・表現と追加のことばまで入れて、全450まい（単語・あいさつなど）にしました。切り取ってリングにとじる単語カードで、1まいずつQRから音が聞けます。日本語版 販売中／英語版は準備中。</p>
+            <ul class="chips chips--soft diary__chips">
+              <li data-i18n="books.wcTag1">全450まい</li>
+              <li data-i18n="books.wcTag2">あいさつ・表現18</li>
+              <li data-i18n="books.wcTag3">音声QR</li>
+            </ul>
+            <div class="diary__buy">
+              <a class="btn btn--coral diary__btn diary__btn--buy diary__btn--wide" href="https://www.amazon.co.jp/dp/B0HX9LZGKY" target="_blank" rel="noopener">
+                <span class="diary__btn-lang" data-i18n="books.wcBuyJaLabel">日本語版 ／ Amazon.co.jp</span>
+                <span class="diary__btn-price" data-i18n="books.wcBuyJaPrice">¥2,200（税込）</span>
+              </a>
+              <!-- 2026-12-24 追加：cards.html の音声ページへの補助ボタン（言語でURLを切り替え） -->
+              <a class="btn diary__btn diary__btn--audio diary__btn--wide" href="cards.html" data-href-ja="cards.html" data-href-en="cards.html?lang=en" target="_blank" rel="noopener">
+                <svg class="btn__ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13.5v-1a7.5 7.5 0 0115 0v1"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/></svg>
+                <span class="diary__btn-lang" data-i18n="books.wcAudioCta">音声QRを試す（0.75×・連続再生対応）</span>
+              </a>
+            </div>
+            <!-- 2026-12-23 追加：ことばカード450 入門編 発売記念購入特典（2027年1月31日まで） -->
+            <div class="wcbonus">
+              <p class="wcbonus__label" data-i18n="books.wcBonusLabel">発売記念購入特典（ことばカード450 入門編）</p>
+              <p class="wcbonus__text" data-i18n="books.wcBonusText">Amazon.co.jpでお買い上げの本の写真（またはご注文確認画面）を公式LINE（@256venqk）へお送りください。「入門450語 復習チェックリストPDF（全28ページ）」をプレゼントします。</p>
+              <p class="wcbonus__period" data-i18n="books.wcBonusPeriod">2027年1月31日（日）まで</p>
+              <a class="wcbonus__link" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener noreferrer" data-i18n="books.wcBonusCta">公式LINE（@256venqk）で写真を送る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ 2026-12-23 追加：本編と、無料で試せるもの・購入者特典（教材画面） ============ -->
       <section class="pbonus" aria-labelledby="pbonus-title">
         <div class="pbonus__head">
@@ -1120,32 +1166,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             </ul>
             <div class="fcard__actions">
               <a class="btn btn--coral" href="https://www.amazon.co.jp/Level-Up-K-with-MiAe-Ssem/e/B0HT68H9H9/" target="_blank" rel="noopener" data-amz-author><span data-i18n="books.amazonAuthorCta">Amazon 著者ページを見る</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5V19a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V7.5A1.5 1.5 0 015 6h4.5"/></svg></a>
-            </div>
-          </article>
-
-          <article class="fcard" id="wordcards">
-            <span class="fcard__icon fcard__icon--mint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="12" height="15" rx="2"/><path d="M8.5 8.5h3M8.5 12h3M8.5 15.5h3"/><path d="M17.5 7.5a5 5 0 010 9"/></svg>
-            </span>
-            <h3><span data-i18n="books.wcTitle">ことばカード 450まい（リング単語カード）</span></h3>
-            <p data-i18n="books.wcText">1〜25巻の幼児ことばブックのことばに、日常でよく使うあいさつ・表現と追加のことばまで入れて、全450まい（単語・あいさつなど）にしました。切り取ってリングにとじる単語カードで、1まいずつQRから音が聞けます。日本語版 販売中／英語版は準備中。</p>
-            <ul class="chips chips--soft">
-              <li data-i18n="books.wcTag1">全450まい</li>
-              <li data-i18n="books.wcTag2">あいさつ・表現18</li>
-              <li data-i18n="books.wcTag3">音声QR</li>
-            </ul>
-            <div class="fcard__actions">
-              <a class="btn btn--coral diary__btn" href="https://www.amazon.co.jp/dp/B0HX9LZGKY" target="_blank" rel="noopener">
-                <span class="diary__btn-lang" data-i18n="books.wcBuyJaLabel">日本語版 ／ Amazon.co.jp</span>
-                <span class="diary__btn-price" data-i18n="books.wcBuyJaPrice">¥2,200（税込）</span>
-              </a>
-            </div>
-            <!-- 2026-12-23 追加：ことばカード450 入門編 発売記念購入特典（2027年1月31日まで） -->
-            <div class="wcbonus">
-              <p class="wcbonus__label" data-i18n="books.wcBonusLabel">発売記念購入特典（ことばカード450 入門編）</p>
-              <p class="wcbonus__text" data-i18n="books.wcBonusText">Amazon.co.jpでお買い上げの本の写真（またはご注文確認画面）を公式LINE（@256venqk）へお送りください。「入門450語 復習チェックリストPDF（全28ページ）」をプレゼントします。</p>
-              <p class="wcbonus__period" data-i18n="books.wcBonusPeriod">2027年1月31日（日）まで</p>
-              <a class="wcbonus__link" href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener noreferrer" data-i18n="books.wcBonusCta">公式LINE（@256venqk）で写真を送る</a>
             </div>
           </article>
 
@@ -2529,7 +2549,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261224c"></script>
+<script src="js/i18n.js?v=20261224e"></script>
 <script src="js/app.js?v=20261224a"></script>
 </body>
 </html>

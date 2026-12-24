@@ -6290,3 +6290,66 @@ html[lang="ko"] .wcbonus__label,
 html[lang="ko"] .wcbonus__text,
 html[lang="ko"] .wcbonus__period,
 html[lang="ko"] .wcbonus__link { word-break: keep-all; overflow-wrap: break-word; }
+
+/* ---------- 2026-12-24 追加：ことばカード450 入門編 全幅ショーケース（#wordcards） ----------
+   表紙の濃紺・珊瑚色・クリームに合わせた差し色。ダイアリーと同じ .diary 骨格で、
+   表紙画像・NEWバッジ・購入ボタン・音声QR体験ボタン・発売記念特典を1つのショーケースに並べる。 */
+.diary--wc::before {
+  background: linear-gradient(90deg, var(--navy) 0%, #3D5E8C 42%, var(--coral) 78%, #E9C46A 100%);
+}
+.diary--wc .diary__badge {
+  background: linear-gradient(135deg, #0E2B52 0%, #1D4378 100%);
+  border-color: #0E2B52;
+  color: #fff;
+  letter-spacing: .08em;
+  box-shadow: 0 6px 16px rgba(14, 43, 82, .22);
+}
+.diary--wc .diary__top {
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+}
+.diary--wc .diary__cover {
+  border-radius: 12px;
+  border-color: #C9D3E0;
+  box-shadow: 0 18px 38px rgba(14, 43, 82, .24);
+}
+.diary--wc .diary__lead {
+  line-height: 1.9;
+}
+html[lang="ko"] .diary--wc .diary__lead { word-break: keep-all; overflow-wrap: break-word; }
+.diary--wc .diary__buy {
+  gap: 10px;
+  margin-top: 16px;
+}
+.diary--wc .diary__btn--buy {
+  padding: 14px 20px;
+  gap: 2px;
+}
+.diary--wc .diary__btn--buy .diary__btn-lang { font-size: 12.5px; }
+.diary--wc .diary__btn--buy .diary__btn-price { font-size: 19px; }
+/* 音声QR体験ボタン（cards.html への補助ボタン）：購入ボタンと区別がつくよう淡い紺の枠で揃える */
+.diary--wc .diary__btn--audio {
+  flex-direction: row;
+  gap: 9px;
+  padding: 12px 18px;
+  background: #F2F6FC;
+  color: var(--navy);
+  border-color: #9DBCE0;
+  box-shadow: 0 8px 18px rgba(14, 43, 82, .10);
+}
+.diary--wc .diary__btn--audio:hover {
+  background: #E4EEFA;
+  box-shadow: 0 12px 24px rgba(14, 43, 82, .16);
+}
+.diary--wc .diary__btn--audio .diary__btn-lang {
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.45;
+  opacity: 1;
+}
+.diary--wc .wcbonus { margin-top: 14px; }
+@media (max-width: 760px) {
+  .diary--wc .diary__top { grid-template-columns: 1fr; gap: 18px; }
+  .diary--wc .diary__btn--buy .diary__btn-price { font-size: 17.5px; }
+  .diary--wc .diary__btn--audio .diary__btn-lang { font-size: 13.5px; }
+}
