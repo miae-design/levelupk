@@ -11,8 +11,11 @@ const VERSION = "1.0.38";
    古い HTML / app.js がキャッシュから使われないようにする。
    2026-12-24: 旅の韓国語スタジオ（体験版）の iOS Safari / iPhone Chrome での音声再生、
    iframe のマイク許可（allow="microphone; autoplay"）、体験版のマイク案内の修正に伴い、
-   古い app/index.html・travel-studio/index.html がキャッシュから使われないようにする。 */
-const CACHE_REV = "20261224travel";
+   古い app/index.html・travel-studio/index.html がキャッシュから使われないようにする。
+   2026-12-24 FAQ: 旅の韓国語スタジオの FAQ に「音声が聞こえない・マイクが反応しないときは？」
+   （faqQ0/faqA0・JA/EN）を追加したので、古い travel-studio/index.html が
+   キャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261224faq";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

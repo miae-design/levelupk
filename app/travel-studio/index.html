@@ -3,6 +3,9 @@
 <!-- 2026-12-24 修正: iOS Safari / iPhoneのChrome での音声再生（タップ時のユーザー操作を保つ・SILENT_WAVへの差し替えを廃止）と、
      体験版のマイク案内（録音ボタンの案内をやめ、Safariで直接開く案内に変更）を修正。
      音声・課の内容・タイミングは 2026-12-14b-trial と同一。 -->
+<!-- 2026-12-24 FAQ追加: 「音声が聞こえない・マイクが反応しないときは？」（faqQ0/faqA0・JA/EN）をFAQの先頭に追加。
+     再読み込み・Mac/Windows Chromeのマイク許可・macOSのマイク設定・消音/出力先・iPhone/iPadはSafariで、を案内。
+     音声・課の内容・タイミングは変更なし。 -->
 <!-- ===== 2026-12-14a 빌드（문구만 보완, 음성 all.m4a / trial-d746b170.m4a 무변경） =====
      12-14a 변경: ㆍ添削の担当を「ミエ先生 / ドン先生 / どちらでも」から選べることを明記
                    （4. 書くの案内 lineNote・体験版 trialEditNote・利用条件 bgT4・FAQ⑥ faqA6/faqA6Trial・コピーするLINE文面 lineMsgTeacher）
@@ -751,6 +754,8 @@ const I18N = {
     faqBtnShort: "❓ よくある質問",
     faqTitle: "❓ 困ったとき・よくある質問",
     faqLead: "音声・マイク・保存でお困りのときは、まずこちらをご確認ください。見出しをタップすると答えが開きます。",
+    faqQ0: "🆘 音声が聞こえない・マイクが反応しないときは？（Mac・Windows・iPhone）",
+    faqA0: "<ul><li><b>まず再読み込み：</b>ページを再読み込みしてください（Macは <b class='nb'>Cmd + Shift + R</b>、Windowsは <b class='nb'>Ctrl + Shift + R</b>）。</li><li><b>Mac・Windows（Chrome推奨）：</b><ol><li>アドレスバー左のアイコン（鍵・スライダー）から、<b>マイクを「許可」</b>にしてください（ブロック中は反応しません）。</li><li>Macは<b>システム設定 → プライバシーとセキュリティ → マイク</b>を開き、<b>Google Chrome</b>がオンになっているか確認してください。</li><li>タブや本体の消音（ミュート）・出力先デバイス（スピーカー・イヤホン）も確認してください。</li></ol></li><li><b>iPhone・iPad：</b>音声認識は<b>Safariで直接開き</b>、マイクの使用を「許可」すると安定します（iPhoneのChromeなどでは音声認識が動かないことがあります）。</li></ul>",
     faqQ1: "📱 iPhone・Androidでファイルが開かない・ボタンが押せない",
     faqA1: "開くときは、プレビュー画面ではなくブラウザを使ってください。iPhoneは「ファイル」AppでこのHTMLファイルをタップし、右上の共有ボタンから<b>「Safariで開く」</b>を選びます。Androidは「Files」または「ダウンロード」でファイルをタップし、<b>「Chrome」で開く</b>を選んでください（HTMLビューアのままでは、ボタンも音声も動きません）。パソコンはChrome／Safari／Edgeにファイルをドラッグするか、右クリック →「このアプリケーションで開く」からブラウザを選びます。ブラウザで開くと、ボタンも音声も正しく動きます。",
     faqQ2: "🔇 音が出ないとき",
@@ -984,6 +989,8 @@ const I18N = {
     faqBtnShort: "❓ FAQ",
     faqTitle: "❓ Troubleshooting & FAQ",
     faqLead: "If the audio, the microphone or saving doesn't work, please check here first. Tap a heading to open the answer.",
+    faqQ0: "🆘 What if audio doesn't play or the mic doesn't respond? (Mac, Windows, iPhone)",
+    faqA0: "<ul><li><b>First, reload the page:</b> reload the page (<b class='nb'>Cmd + Shift + R</b> on Mac, <b class='nb'>Ctrl + Shift + R</b> on Windows).</li><li><b>Mac / PC (Chrome recommended):</b><ol><li>From the icon at the left of the address bar (padlock or sliders), set <b>Microphone to “Allow”</b> (while it is blocked, the mic won't respond).</li><li>On Mac, open <b>System Settings → Privacy &amp; Security → Microphone</b> and check that <b>Google Chrome</b> is switched on.</li><li>Also check that the tab and the device aren't muted, and check the output device (speaker / earphones).</li></ol></li><li><b>iPhone / iPad:</b> speech recognition works most reliably when you open this page directly in <b>Safari</b> and allow the microphone (speech recognition may not run in Chrome or other browsers on iPhone).</li></ul>",
     faqQ1: "📱 On iPhone or Android the file won't open, or buttons don't respond",
     faqA1: "Open the saved file in a browser, not in a preview screen. On iPhone, tap this HTML file in the Files app, then tap Share at the top right and choose <b>“Open in Safari”</b>. On Android, tap the file in Files or Downloads and choose <b>“Open with Chrome”</b> (the default HTML Viewer won't run the buttons or audio). On a computer, drag the file into Chrome / Safari / Edge, or right-click → “Open with” and choose a browser. In a browser the buttons and the audio work properly.",
     faqQ2: "🔇 When there's no sound",
@@ -1950,6 +1957,8 @@ function renderFoot() {
 let faqOpen = false;
 function faqItemKeys() {
   return [
+    /* 先頭: 音声・マイクの早見（Mac・Windows・iPhone） */
+    ["faqQ0", "faqA0"],
     ["faqQ1", "faqA1"],
     ["faqQ2", "faqA2"],
     ["faqQ3", TRIAL_BUILD ? "faqA3Trial" : "faqA3Member"],
