@@ -146,6 +146,34 @@ gtag('config', 'G-DQSEK3SPGJ');
   .stat-num { font-family: var(--mono); font-size: 18px; font-weight: 800; color: var(--navy); }
   .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 1px; }
 
+  /* ---------- はじめの ひと巡り・安心の ことば（2026-12-26 追加） ---------- */
+  .journey { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 15px 12px; box-shadow: 0 6px 18px rgba(18, 35, 58, .05); margin-bottom: 12px; }
+  .journey[hidden] { display: none; }
+  .journey-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+  .journey-title { font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.45; }
+  .journey-time { font-size: 11.5px; font-weight: 800; color: var(--coral-dark); background: var(--coral-soft); border: 1px solid #F6CDBF; border-radius: 999px; padding: 3px 10px; line-height: 1.45; white-space: nowrap; }
+  .journey-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .journey-steps li { font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--cream); border-radius: 999px; padding: 3px 9px; line-height: 1.45; }
+  .journey-steps li.is-arrow { background: none; padding: 0 1px; color: var(--muted); }
+  .journey-path { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .journey-path li { font-size: 12px; font-weight: 700; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; line-height: 1.45; }
+  .journey-path li.is-free { background: var(--green-soft); border-color: #CBE4D3; color: var(--green); }
+  .journey-path li.is-more, .journey-path li.is-arrow { background: none; border-color: transparent; color: var(--muted); font-weight: 800; padding: 2px 1px; }
+  .journey-path .journey-tag { font-size: 10px; font-weight: 800; margin-left: 3px; }
+  .journey-safe { display: flex; flex-direction: column; gap: 3px; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .journey-safe p { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: var(--body); line-height: 1.6; }
+  .journey-safe-ico { flex: 0 0 auto; }
+  .safe-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 11.5px; font-weight: 700; line-height: 1.6; text-align: center; }
+  @media (max-width: 430px) {
+    .journey { padding: 12px 12px 11px; }
+    .journey-title { font-size: 12.5px; }
+    .journey-time { font-size: 11px; padding: 2px 9px; }
+    .journey-steps li { font-size: 11px; padding: 2px 7px; }
+    .journey-path li { font-size: 11px; padding: 3px 6px; }
+    .journey-path .journey-tag { font-size: 9.5px; margin-left: 2px; }
+    .journey-safe p { font-size: 11.5px; }
+  }
+
   /* ---------- タブ ---------- */
   .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
@@ -283,6 +311,22 @@ gtag('config', 'G-DQSEK3SPGJ');
   .opt-btn .opt-ko { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
   .opt-btn .opt-sub { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; line-height: 1.45; }
   .opt-btn .opt-plain { display: block; line-height: 1.45; }
+  /* 2026-12-26 追加：選択肢の番号（①〜④）・正誤マーク・番号つき解説・「もう一度解く」 */
+  .opt-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .opt-btn:disabled { cursor: default; opacity: 1; }
+  .opt-num { flex: 0 0 auto; font-size: 14px; font-weight: 800; line-height: 1; color: var(--muted); }
+  .opt-mark { flex: 0 0 auto; font-size: 14px; font-weight: 800; line-height: 1; }
+  .opt-btn.correct .opt-num, .opt-btn.correct .opt-mark { color: var(--green); }
+  .opt-btn.wrong .opt-num, .opt-btn.wrong .opt-mark { color: var(--bad); }
+  .opt-body { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+  .feedback-box { border-radius: 12px; padding: 9px 11px; }
+  .feedback-box.ok { background: var(--green-soft); color: var(--green); }
+  .feedback-box.err { background: var(--bad-soft); color: var(--bad); }
+  .feedback-box .feedback-head { margin: 0; font-weight: 800; }
+  .feedback-box .feedback-ans { margin: 3px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .feedback-box .feedback-exp { margin: 4px 0 0; font-weight: 600; color: var(--body); }
+  .retry-q-btn { margin-top: 8px; border: 1.5px solid var(--navy); background: var(--paper); color: var(--navy); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; min-height: 40px; }
+  .retry-q-btn:active { transform: scale(.98); }
   .listen-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
   .listen-note { font-size: 12.5px; color: var(--muted); }
 
@@ -483,6 +527,8 @@ gtag('config', 'G-DQSEK3SPGJ');
 
 <div class="wrap">
   <div class="hero" id="hero"></div>
+  <!-- 2026-12-26 追加：はじめの ひと巡り（LESSONS の 実際の 課名から 作る） -->
+  <div class="journey" id="journey"></div>
   <div class="faq-box" id="faqBox"></div>
   <div class="buyer-guide" id="buyerGuide"></div>
   <div class="tabs" id="tabs" role="tablist" aria-label="レッスン絞り込み"></div>
@@ -555,6 +601,18 @@ const I18N = {
     statStreak: "🔥 連続学習",
     statDone: "✅ 完了した課",
     statReview: "🔁 復習リスト",
+    /* 2026-12-26 追加：はじめの ひと巡り・安心の ことば・クイズの 番号つき解説と もう一度解く */
+    journeyTitle: "🗺️ はじめの ひと巡り（全12課・4ステップ）",
+    journeyTime: "1課 約5〜10分 ／ 1日1課から",
+    journeyFreeTag: "無料",
+    journeyMore: "…",
+    journeySafeMistake: "まちがえても大丈夫。何度でも聴き直して、言い直せます。",
+    journeySafeNoCard: "無料体験（1〜2課）はカード登録なし・自動課金なし。",
+    safeNoteNoCard: "無料体験（1〜2課）にカード登録・自動課金はありません。",
+    safeNoteMistake: "まちがえても気にする必要はありません。何度でも聴き直して、言い直せます。",
+    retryQ: "↺ もう一度解く",
+    ansCorrect: "正解：{n}「{label}」",
+    ansYour: "あなたの答え：{n}「{label}」",
     dayUnit: "{n}日",
     dayUnit1: "1日",
     tabAll: "すべて ({n})",
@@ -789,6 +847,17 @@ const I18N = {
     statStreak: "🔥 Study streak",
     statDone: "✅ Lessons done",
     statReview: "🔁 Review list",
+    journeyTitle: "🗺️ Your first tour (12 lessons · 4 steps)",
+    journeyTime: "About 5–10 min per lesson · one lesson a day",
+    journeyFreeTag: "Free",
+    journeyMore: "…",
+    journeySafeMistake: "Mistakes are fine — listen again and say it again as many times as you need.",
+    journeySafeNoCard: "Free lessons 1–2: no card required, no automatic charges.",
+    safeNoteNoCard: "The free lessons (1–2) need no card and have no automatic charges.",
+    safeNoteMistake: "Mistakes are nothing to worry about — listen again and say it again as often as you like.",
+    retryQ: "↺ Try again",
+    ansCorrect: "Correct answer: {n} “{label}”",
+    ansYour: "Your answer: {n} “{label}”",
     dayUnit: "{n} days",
     dayUnit1: "1 day",
     tabAll: "All ({n})",
@@ -1912,6 +1981,48 @@ function renderHero() {
     "</div>";
 }
 
+/* ===== はじめの ひと巡り（2026-12-26 追加） =====
+   レッスン名・課番号・無料/有料の別は 実際の LESSONS から 作ります。
+   ない レッスン名や 誇張した 時間は 書きません。 */
+function renderJourney() {
+  const box = $("journey");
+  if (!box) return;
+  const stepKeys = ["step1", "step2", "step3", MEMBER_BUILD ? "step4Full" : "step4"];
+  let stepsHtml = "";
+  for (let i = 0; i < stepKeys.length; i++) {
+    if (i) stepsHtml += '<li class="is-arrow" aria-hidden="true">→</li>';
+    stepsHtml += "<li>" + t(stepKeys[i]) + "</li>";
+  }
+  let pathHtml = "";
+  const shown = [];
+  for (let i = 0; i < LESSONS.length; i++) {
+    if (LESSONS[i].num <= 5) shown.push(LESSONS[i]);
+  }
+  for (let i = 0; i < shown.length; i++) {
+    const l = shown[i];
+    const free = isFree(l);
+    pathHtml += '<li class="' + (free ? "is-free" : "") + '">' +
+      t("lessonNo", { n: l.num }) + " " + lTitle(l) +
+      (free ? '<span class="journey-tag">' + t("journeyFreeTag") + "</span>" : "") + "</li>";
+  }
+  const last = LESSONS[LESSONS.length - 1];
+  if (last && shown.indexOf(last) < 0) {
+    pathHtml += '<li class="is-more" aria-hidden="true">' + t("journeyMore") + "</li>";
+    pathHtml += "<li>" + t("lessonNo", { n: last.num }) + " " + lTitle(last) + "</li>";
+  }
+  box.innerHTML =
+    '<div class="journey-head">' +
+      '<span class="journey-title">' + t("journeyTitle") + "</span>" +
+      '<span class="journey-time">' + t("journeyTime") + "</span>" +
+    "</div>" +
+    '<ol class="journey-steps" aria-label="' + t("stepAria") + '">' + stepsHtml + "</ol>" +
+    '<ol class="journey-path" aria-label="' + t("journeyTitle") + '">' + pathHtml + "</ol>" +
+    '<div class="journey-safe">' +
+      '<p><span class="journey-safe-ico" aria-hidden="true">🌱</span><span>' + t("journeySafeMistake") + "</span></p>" +
+      '<p><span class="journey-safe-ico" aria-hidden="true">💳</span><span>' + t("journeySafeNoCard") + "</span></p>" +
+    "</div>";
+}
+
 /* 360〜430px ではタブの文字を短くして、4つが画面に収まるようにする（C-7） */
 function narrowTabs() { return (window.innerWidth || 1024) < 430; }
 function renderTabs() {
@@ -2038,6 +2149,7 @@ function renderModal() {
       '<div id="storeNote" style="display:none;font-size:11.5px;color:var(--muted);margin-top:6px;text-align:center;">' + t("storeNote") + "</div>" +
       '<div class="dev-note" id="devNote">' + t("devNote") + "</div>" +
       '<button class="ghost-btn" id="toFreeBtn" type="button">' + t("toFree") + "</button>" +
+      '<div class="safe-note">' + t("safeNoteNoCard") + "<br>" + t("safeNoteMistake") + "</div>" +
       '<button class="close-btn" id="closeModal" type="button">' + t("close") + "</button>" +
     "</div>";
 }
@@ -2051,6 +2163,7 @@ function renderShell() {
     if (document.body && document.body.classList) document.body.classList.toggle("lang-en", lang() === "en");
   } catch (e) {}
   renderHero();
+  renderJourney();
   renderFaq();
   renderBuyerGuide();
   renderTabs();
@@ -2216,26 +2329,47 @@ function quizScoreBar(l) {
 function qNum(key) {
   return { c1: 1, c2: 2, s1: 3, s2: 4, l1: 5, l2: 6 }[key] || 1;
 }
+/* 2026-12-26 追加：選択肢の番号（①②③④）・番号つき解説・「もう一度解く」 */
+var OPT_CIRCLE = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"];
+function optCircle(n) { return OPT_CIRCLE[n - 1] || String(n); }
+function optNumSpan(n) { return '<span class="opt-num" aria-hidden="true">' + optCircle(n) + "</span>"; }
+function optMarkSpan(ok) { return '<span class="opt-mark" aria-hidden="true">' + (ok ? "✓" : "✗") + "</span>"; }
+function optPlain(o) {
+  if (typeof o === "string") return o;
+  if (o.ko) return o.ko + "（" + pick(o.ja, o.en) + "）";
+  return pick(o.ja, o.en);
+}
+function feedbackBox(key, ok, ansNo, ansLabel, pickNo, pickLabel, explain) {
+  return '<div class="feedback-msg feedback-box ' + (ok ? "ok" : "err") + '" role="status" aria-live="polite">' +
+    '<p class="feedback-head">' + (ok ? t("correct") : t("wrong")).trim() + "</p>" +
+    '<p class="feedback-ans">' + t("ansCorrect", { n: optCircle(ansNo), label: ansLabel }) +
+      (ok ? "" : "<br>" + t("ansYour", { n: optCircle(pickNo), label: pickLabel })) + "</p>" +
+    '<p class="feedback-exp">' + explain + "</p>" +
+    '<button class="retry-q-btn" data-retry="' + key + '" type="button">' + t("retryQ") + "</button>" +
+  "</div>";
+}
 function clozeCard(l, field, key, num, ordinal) {
   const c = l[field];
   const picked = (quizResult[l.id] || {})[key];
   const order = optOrder(l, key, c.options.length, c.answer, ordinal);
+  const answered = picked !== undefined;
   return '<div class="quiz-card q-' + key + '">' +
     '<div class="quiz-q">' + t("quiz" + num) + '<br><span style="font-weight:600;color:var(--muted);">' + clozeQ(c) + "</span></div>" +
     (c.sentence ? '<div class="quiz-sentence">' + c.sentence + "</div>" : "") +
     '<div class="opt-grid">' +
-    order.map(function (oi) {
+    order.map(function (oi, pos) {
       let cls = "";
-      if (picked !== undefined) {
-        if (oi === c.answer) cls = "correct";
-        else if (oi === picked) cls = "wrong";
+      if (answered) {
+        if (oi === c.answer) cls = " correct";
+        else if (oi === picked) cls = " wrong";
       }
-      return '<button class="opt-btn ' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button">' + c.options[oi] + "</button>";
+      const mark = answered && (oi === c.answer || oi === picked) ? optMarkSpan(oi === c.answer) : "";
+      return '<button class="opt-btn' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button"' + (answered ? " disabled" : "") + ">" +
+        optNumSpan(pos + 1) + mark + '<span class="opt-body">' + c.options[oi] + "</span></button>";
     }).join("") +
     "</div>" +
-    (picked !== undefined
-      ? '<div class="feedback-msg ' + (picked === c.answer ? "ok" : "err") + '" role="status" aria-live="polite">' +
-        (picked === c.answer ? t("correct") : t("wrong")) + clozeExplain(c) + "</div>"
+    (answered
+      ? feedbackBox(key, picked === c.answer, order.indexOf(c.answer) + 1, c.options[c.answer], order.indexOf(picked) + 1, c.options[picked], clozeExplain(c))
       : "") +
     "</div>";
 }
@@ -2295,23 +2429,25 @@ function listenCard(l, idx, key, num, ordinal) {
   const q = quizResult[l.id] || {};
   const picked = q[key];
   const order = optOrder(l, key, qd.options.length, qd.answer, ordinal);
+  const answered = picked !== undefined;
   return '<div class="quiz-card q-' + key + '">' +
     '<div class="quiz-q">' + t("quiz" + num) + '<br><span style="font-weight:600;color:var(--muted);">' + pick(qd.qJa, qd.qEn) + "</span></div>" +
     '<div class="listen-row"><button class="chip-btn active listen-btn" data-listen="' + qd.seg + '" type="button">' + t("listenPlay") + "</button>" +
     '<span class="listen-note">' + t("listenNote") + "</span></div>" +
     '<div class="opt-grid wide">' +
-    order.map(function (oi) {
+    order.map(function (oi, pos) {
       let cls = "";
-      if (picked !== undefined) {
-        if (oi === qd.answer) cls = "correct";
-        else if (oi === picked) cls = "wrong";
+      if (answered) {
+        if (oi === qd.answer) cls = " correct";
+        else if (oi === picked) cls = " wrong";
       }
-      return '<button class="opt-btn ' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button">' + listenOptionLabel(qd.options[oi]) + "</button>";
+      const mark = answered && (oi === qd.answer || oi === picked) ? optMarkSpan(oi === qd.answer) : "";
+      return '<button class="opt-btn' + cls + '" data-q="' + key + '" data-opt="' + oi + '" type="button"' + (answered ? " disabled" : "") + ">" +
+        optNumSpan(pos + 1) + mark + '<span class="opt-body">' + listenOptionLabel(qd.options[oi]) + "</span></button>";
     }).join("") +
     "</div>" +
-    (picked !== undefined
-      ? '<div class="feedback-msg ' + (picked === qd.answer ? "ok" : "err") + '" role="status" aria-live="polite">' +
-        (picked === qd.answer ? t("correct") : t("wrong")) + pick(qd.explainJa, qd.explainEn) + "</div>"
+    (answered
+      ? feedbackBox(key, picked === qd.answer, order.indexOf(qd.answer) + 1, optPlain(qd.options[qd.answer]), order.indexOf(picked) + 1, optPlain(qd.options[picked]), pick(qd.explainJa, qd.explainEn))
       : "") +
     "</div>";
 }
@@ -2349,6 +2485,7 @@ function renderLock(l) {
       (priceLine() ? '<div class="lock-price">' + priceLine() + "</div>" : "") +
       '<button class="cta-btn" id="lockCta" type="button">' + t("lockCta") + "</button>" +
       '<button class="ghost-btn" id="lockFree" type="button">' + t("lockFree") + "</button>" +
+      '<div class="safe-note">' + t("safeNoteNoCard") + "<br>" + t("safeNoteMistake") + "</div>" +
       '<div class="lock-note">' + t(storesReady() ? "lockNoteReady" : "lockNotePrep") + "</div>" +
       '<a class="lock-ask" href="' + LINE_URL + '" target="_blank" rel="noopener">' + t("lockAsk") + "</a>" +
     "</div>";
@@ -2716,6 +2853,20 @@ function renderStudio() {
         saveQuizResult(l.id);
         refreshReview(l);
         bumpStreak(); updateStats(); renderList(); renderStudio();
+      });
+    }
+    const retryQs = pane.querySelectorAll("[data-retry]");
+    for (let i = 0; i < retryQs.length; i++) {
+      retryQs[i].addEventListener("click", function () {
+        const key = this.getAttribute("data-retry");
+        const st = quizState(l);
+        delete st[key];
+        saveQuizResult(l.id);
+        renderStudio();
+        const card = document.querySelector(".quiz-card.q-" + key);
+        if (card && card.scrollIntoView) {
+          try { card.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { card.scrollIntoView(); }
+        }
       });
     }
     const listens = pane.querySelectorAll("[data-listen]");

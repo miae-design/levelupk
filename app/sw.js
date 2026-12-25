@@ -21,8 +21,11 @@ const VERSION = "1.0.38";
    キャッシュから使われないように CACHE_REV を更新する。
    2026-12-25: 「ことばカード 450まい」カードに英語版（ASIN B0HXPV8LJG）の購入ボタンを
    追加し、app.js に言語で購入リンクを切り替える処理（data-href-ja / data-href-en）を
-   入れたので、古い index.html・app.js がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261225a";
+   入れたので、古い index.html・app.js がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-26: 旅の韓国語スタジオ（体験版）に、はじめの ひと巡り・安心の ことば（「まちがえても大丈夫」「カード登録・自動課金なし」）を
+   追加し、クイズの選択肢に番号（①〜④）・番号つき解説・「もう一度解く」を追加したので、
+   古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261226a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

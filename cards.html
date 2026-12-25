@@ -24,7 +24,7 @@ gtag('config', 'G-DQSEK3SPGJ');
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nanum-barun-gothic-bold.subset.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=20261214b">
-<link rel="stylesheet" href="css/cards.css?v=20261226a">
+<link rel="stylesheet" href="css/cards.css?v=20261226b">
 </head>
 <body class="cards-page">
 <a class="skip-link" href="#card-main">メインコンテンツへ</a>
@@ -108,6 +108,25 @@ gtag('config', 'G-DQSEK3SPGJ');
             <span class="wcover__txt" data-ctl="coverMeaning">タップして 意味を 見る</span>
           </button>
         </div>
+      </div>
+
+      <!-- 2026-12-26 追加：発音（표준 발음）・あいぼうの助詞・反対／対のことば（WORD_NOTES） -->
+      <!-- かなの読みは書きません。ハングルの かっこと ハングルだけで 見せます。 -->
+      <div class="wnotes" id="w-notes" hidden>
+        <p class="wnote wnote--pron" id="w-pron-row" hidden>
+          <span class="wnote__label" data-ctl="pronLabel">発音</span>
+          <span class="wnote__pron" id="w-pron" lang="ko"></span>
+        </p>
+        <p class="wnote wnote--part" id="w-part-row" hidden>
+          <span class="wnote__label" data-ctl="partLabel">あいぼうの助詞</span>
+          <span class="wnote__ko" id="w-part" lang="ko"></span>
+          <span class="wnote__hint" id="w-part-hint"></span>
+        </p>
+        <p class="wnote wnote--pair" id="w-pair-row" hidden>
+          <span class="wnote__label" data-ctl="pairLabel">反対・対のことば</span>
+          <span class="wnote__ko" id="w-pair" lang="ko"></span>
+          <span class="wnote__hint" id="w-pair-hint"></span>
+        </p>
       </div>
 
       <p class="wspecial__note" id="w-special-note" hidden></p>
@@ -934,6 +953,113 @@ var VOLUMES = [
   }
 ];
 
+/* =========================================================
+   WORD_NOTES（2026-12-26 追加）— ことばカードの 補足メモ
+   ---------------------------------------------------------
+   ★ VOLUMES の語データには 手を入れず、ことばごとの 補足を ここに もちます。
+   ★ キーは「巻ID:スラッグ」（例："2:kkot"）。同じスラッグが 別の巻に ある語も 区別できます。
+   ★ pron : 実際の 標準発音（표준 발음）。かっこ [ ] は 画面で つけます。
+             ・국립국어원 표준국어대사전（kdict.korean.go.kr）で 確認した 発音だけ。
+             ・장단음(ː)と、발음이 두 가지로 갈리는 語（젓가락・김밥・침대・맛있어요 등）は 入れません。
+   ★ part : 動詞・形容詞と いっしょに 使う 助詞（짝꿍 조사）。ko / ja / en を 言語に 合わせて 出します。
+   ★ pair : 反対・対の ことば。ko / ja / en を 言語に 合わせて 出します。
+   ※ カナの 読みは どこにも 書きません（この教材の 表記の きまり）。
+   ========================================================= */
+var WORD_NOTES = {
+  "2:kkot": { pron: "꼳" },
+  "4:boksunga": { pron: "복쑹아" },
+  "5:galssaek": { pron: "갈쌕" },
+  "5:haneulsaek": { pron: "하늘쌕" },
+  "6:mureup": { pron: "무릅" },
+  "7:sup": { pron: "숩" },
+  "9:set": { pron: "섿" },
+  "9:net": { pron: "넫" },
+  "9:daseot": { pron: "다섣" },
+  "9:yeoseot": { pron: "여섣" },
+  "9:yeodeol": { pron: "여덜" },
+  "10:dak": { pron: "닥", pair: { ko: "닭 ↔ 병아리", ja: "にわとり ↔ ひよこ", en: "chicken ↔ chick" } },
+  "10:gongjaksae": { pron: "공작쌔" },
+  "10:doksuri": { pron: "독쑤리" },
+  "11:bibimbap": { pron: "비빔빱" },
+  "11:tteokbokki": { pron: "떡뽀끼" },
+  "11:miyeokguk": { pron: "미역꾹" },
+  "12:sutgarak": { pron: "숟까락", pair: { ko: "숟가락 ↔ 젓가락", ja: "スプーン ↔ おはし", en: "spoon ↔ chopsticks" } },
+  "12:bapgeureut": { pron: "밥끄륻", pair: { ko: "밥그릇 ↔ 국그릇", ja: "ごはん茶わん ↔ スープわん", en: "rice bowl ↔ soup bowl" } },
+  "12:gukgeureut": { pron: "국끄륻", pair: { ko: "국그릇 ↔ 밥그릇", ja: "スープわん ↔ ごはん茶わん", en: "soup bowl ↔ rice bowl" } },
+  "12:jeopsi": { pron: "접씨" },
+  "12:gukja": { pron: "국짜" },
+  "13:mokdori": { pron: "목또리" },
+  "13:jamot": { pron: "자몯" },
+  "13:kkotsin": { pron: "꼳씬" },
+  "13:ot": { pron: "옫" },
+  "13:chaekgabang": { pron: "책까방" },
+  "14:chukgu": { pron: "축꾸" },
+  "14:julneomgi": { pron: "줄럼끼" },
+  "14:taekwondo": { pron: "태꿘도" },
+  "14:takgu": { pron: "탁꾸" },
+  "18:chaeksang": { pron: "책쌍", pair: { ko: "책상 ↔ 의자", ja: "つくえ ↔ いす", en: "desk ↔ chair" } },
+  "18:chaekjang": { pron: "책짱" },
+  "18:otjang": { pron: "옫짱" },
+  "18:seorapjang": { pron: "서랍짱" },
+  "18:butbagijang": { pron: "붇빠기장" },
+  "18:chanjang": { pron: "찬짱" },
+  "19:bapsot": { pron: "밥쏟" },
+  "19:setakgi": { pron: "세탁끼" },
+  "20:ibiinhugwa": { pron: "이비인후꽈" },
+  "20:soakwa": { pron: "소아꽈" },
+  "20:yakguk": { pron: "약꾹" },
+  "20:aryak": { pron: "알략" },
+  "20:muryak": { pron: "물략" },
+  "21:yaksa": { pron: "약싸" },
+  "22:oksusu": { pron: "옥쑤수" },
+  "22:beoseot": { pron: "버섣" },
+  "23:hagyongpum": { pron: "하굥품" },
+  "23:saekyeonpil": { pron: "생년필" },
+  "23:saekjongi": { pron: "색쫑이" },
+  "24:jangnangam": { pron: "장난깜" },
+  "26:gamsahamnida": { pron: "감사함니다", part: { ko: "감사하다 → 에게 감사하다", ja: "人に「에게」をつける：선생님에게 감사해요", en: "Use 에게 after a person: 선생님에게 감사해요" } },
+  "26:joesonghamnida": { pron: "죄송함니다", part: { ko: "죄송하다 → 에게 죄송하다", ja: "人に「에게」をつける：선생님에게 죄송해요", en: "Use 에게 after a person: 선생님에게 죄송해요" } },
+  "26:gwaenchanayo": { pron: "괜차나요" },
+  "26:jaljinaesseoyo": { pron: "잘 지내써요" },
+  "26:jaljinaesyeosseoyo": { pron: "잘 지내셔써요" },
+  "26:danyeoolgeyo": { part: { ko: "다녀오다 → 에 다녀오다", ja: "行き先に「에」をつける：학교에 다녀오세요", en: "Use 에 after a place: 학교에 다녀오세요" } },
+  "26:danyeooseyo": { part: { ko: "다녀오다 → 에 다녀오다", ja: "行き先に「에」をつける：학교에 다녀오세요", en: "Use 에 after a place: 학교에 다녀오세요" } },
+  "26:gareuchyeojuseyo": { part: { ko: "가르치다 → 을/를 · 주다 → 에게", ja: "教えるものに「을/를」、あげる人に「에게」", en: "thing taught + 을/를 · person + 에게" } },
+  "26:gaseyo": { part: { ko: "가다 → 에 가다", ja: "行き先に「에」をつける：학교에 가요", en: "Use 에 after a place: 학교에 가요" }, pair: { ko: "오다 ↔ 가다", ja: "来る ↔ 行く", en: "come ↔ go" } },
+  "26:geonganghaseyo": { part: { ko: "건강하다 → 이/가 건강하다", ja: "元気な体に「이/가」：몸이 건강해요", en: "Use 이/가 after the thing described: 몸이 건강해요" } },
+  "26:gyeseyo": { part: { ko: "계시다 → 에 계시다", ja: "いる場所に「에」をつける：집에 계세요", en: "Use 에 after a place: 집에 계세요" } },
+  "26:masisseoyo": { part: { ko: "맛있다 → 이/가 맛있다", ja: "おいしいものに「이/가」：김치가 맛있어요", en: "Use 이/가 after the thing described: 김치가 맛있어요" } },
+  "26:saehaebok": { part: { ko: "받다 → 을/를 받다", ja: "もらうものに「을/를」：복을 받아요", en: "Use 을/를 after a thing received: 복을 받아요" } },
+  "26:ttomannayo": { part: { ko: "만나다 → 을/를 만나다", ja: "人に「을/를」をつける：친구를 만나요", en: "Use 을/를 after a person: 친구를 만나요" } },
+  "26:yeppeoyo": { part: { ko: "예쁘다 → 이/가 예쁘다", ja: "きれいなものに「이/가」：꽃이 예뻐요", en: "Use 이/가 after the thing described: 꽃이 예뻐요" } },
+  "10:byeongari": { pair: { ko: "병아리 ↔ 닭", ja: "ひよこ ↔ にわとり", en: "chick ↔ chicken" } },
+  "10:gae": { pair: { ko: "개 ↔ 강아지", ja: "いぬ ↔ こいぬ", en: "dog ↔ puppy" } },
+  "10:gangaji": { pair: { ko: "강아지 ↔ 개", ja: "こいぬ ↔ いぬ", en: "puppy ↔ dog" } },
+  "10:mal": { pair: { ko: "말 ↔ 망아지", ja: "うま ↔ こうま", en: "horse ↔ foal" } },
+  "10:mangaji": { pair: { ko: "망아지 ↔ 말", ja: "こうま ↔ うま", en: "foal ↔ horse" } },
+  "10:so": { pair: { ko: "소 ↔ 송아지", ja: "うし ↔ こうし", en: "cow ↔ calf" } },
+  "10:songaji": { pair: { ko: "송아지 ↔ 소", ja: "こうし ↔ うし", en: "calf ↔ cow" } },
+  "12:jeotgarak": { pair: { ko: "젓가락 ↔ 숟가락", ja: "おはし ↔ スプーン", en: "chopsticks ↔ spoon" } },
+  "18:uija": { pair: { ko: "의자 ↔ 책상", ja: "いす ↔ つくえ", en: "chair ↔ desk" } },
+  "20:naeka": { pair: { ko: "내과 ↔ 외과", ja: "内科 ↔ 外科", en: "internal medicine ↔ surgery" } },
+  "20:oeka": { pair: { ko: "외과 ↔ 내과", ja: "外科 ↔ 内科", en: "surgery ↔ internal medicine" } },
+  "25:appa": { pair: { ko: "아빠 ↔ 엄마", ja: "お父さん ↔ お母さん", en: "dad ↔ mom" } },
+  "25:chinga": { pair: { ko: "친가 ↔ 외가", ja: "父方の親族 ↔ 母方の親族", en: "father's side family ↔ mother's side family" } },
+  "25:eomma": { pair: { ko: "엄마 ↔ 아빠", ja: "お母さん ↔ お父さん", en: "mom ↔ dad" } },
+  "25:gomo": { pair: { ko: "고모 ↔ 이모", ja: "父方のおばさん ↔ 母方のおばさん", en: "aunt (father's side) ↔ aunt (mother's side)" } },
+  "25:halmeoni": { pair: { ko: "할머니 ↔ 할아버지", ja: "おばあちゃん ↔ おじいちゃん", en: "grandma ↔ grandpa" } },
+  "25:harabeoji": { pair: { ko: "할아버지 ↔ 할머니", ja: "おじいちゃん ↔ おばあちゃん", en: "grandpa ↔ grandma" } },
+  "25:imo": { pair: { ko: "이모 ↔ 고모", ja: "母方のおばさん ↔ 父方のおばさん", en: "aunt (mother's side) ↔ aunt (father's side)" } },
+  "25:oega": { pair: { ko: "외가 ↔ 친가", ja: "母方の親族 ↔ 父方の親族", en: "mother's side family ↔ father's side family" } },
+  "25:oehalmeoni": { pair: { ko: "외할머니 ↔ 외할아버지", ja: "母方のおばあちゃん ↔ 母方のおじいちゃん", en: "grandma (mother's side) ↔ grandpa (mother's side)" } },
+  "25:oeharabeoji": { pair: { ko: "외할아버지 ↔ 외할머니", ja: "母方のおじいちゃん ↔ 母方のおばあちゃん", en: "grandpa (mother's side) ↔ grandma (mother's side)" } },
+  "25:oesachon": { pair: { ko: "외사촌 ↔ 사촌", ja: "母方のいとこ ↔ いとこ", en: "cousin (mother's side) ↔ cousin" } },
+  "25:oesamchon": { pair: { ko: "외삼촌 ↔ 삼촌", ja: "母方のおじさん ↔ 父方のおじさん", en: "uncle (mother's side) ↔ uncle (father's side)" } },
+  "25:sachon": { pair: { ko: "사촌 ↔ 외사촌", ja: "いとこ ↔ 母方のいとこ", en: "cousin ↔ cousin (mother's side)" } },
+  "25:samchon": { pair: { ko: "삼촌 ↔ 외삼촌", ja: "父方のおじさん ↔ 母方のおじさん", en: "uncle (father's side) ↔ uncle (mother's side)" } },
+};
+
+
   /* 写真の出典（Wikimedia Commons / 自由利用ライセンス） */
   var PHOTOS = {
   "1-tokki": { f: "assets/photos/v1-tokki.jpg", a: "U.S. Fish and Wildlife Service", l: "Public domain", u: "https://commons.wikimedia.org/wiki/File:Eastern_cottontail_rabbit_-_DPLA_-_44fa1ec441a88c9edb00f74a85ce8958.jpg" },
@@ -1437,6 +1563,17 @@ var VOLUMES = [
   var reviewCount = document.getElementById("w-review-count");
   var studyNote = document.getElementById("w-study-note");
 
+  /* 2026-12-26 追加：発音・あいぼうの助詞・対のことば（WORD_NOTES） */
+  var notesBox = document.getElementById("w-notes");
+  var pronRow = document.getElementById("w-pron-row");
+  var pronEl = document.getElementById("w-pron");
+  var partRow = document.getElementById("w-part-row");
+  var partEl = document.getElementById("w-part");
+  var partHint = document.getElementById("w-part-hint");
+  var pairRow = document.getElementById("w-pair-row");
+  var pairEl = document.getElementById("w-pair");
+  var pairHint = document.getElementById("w-pair-hint");
+
   var CTL_TEXT = {
     ja: {
       normal: "標準", slow: "ゆっくり", fast: "速め", auto: "連続再生",
@@ -1447,6 +1584,7 @@ var VOLUMES = [
       /* 隠して暗記・復習（2026-12-26） */
       hideLabel: "隠して暗記", groupHide: "隠して暗記",
       hideNone: "標準", hideMeaning: "意味を隠す", hideWord: "ハングルを隠す",
+      pronLabel: "発音", partLabel: "あいぼうの助詞", pairLabel: "反対・対のことば",
       coverWord: "タップして 見る", coverMeaning: "タップして 意味を 見る",
       review: "復習", reviewing: "復習中", reviewOnly: "復習のみ",
       reviewOff: "この ことばを 復習に くわえる", reviewOn: "この ことばを 復習から はずす",
@@ -1462,6 +1600,7 @@ var VOLUMES = [
       play: "Play", pause: "Pause",
       hideLabel: "Hide & recall", groupHide: "Hide & recall",
       hideNone: "Standard", hideMeaning: "Hide meaning", hideWord: "Hide Hangul",
+      pronLabel: "Sound", partLabel: "Partner particle", pairLabel: "Opposite / Pair",
       coverWord: "Tap to show", coverMeaning: "Tap to show the meaning",
       review: "Review", reviewing: "Reviewing", reviewOnly: "Review only",
       reviewOff: "Add this word to review", reviewOn: "Remove this word from review",
@@ -2337,6 +2476,34 @@ var VOLUMES = [
     }
   }
 
+  /* ---------- 発音・あいぼうの助詞・対のことば（2026-12-26） ----------
+     WORD_NOTES のキーは「巻ID:スラッグ」。VOLUMES の語データは そのまま。
+     かなの読みは 書きません（この教材の表記のきまり）。 */
+  function noteFor(vol, word) {
+    if (!vol || !word) return null;
+    return WORD_NOTES[vol.id + ":" + word.slug] || null;
+  }
+  function renderNotes(word) {
+    if (!notesBox) return;
+    var note = noteFor(volume, word);
+    var hasPron = !!(note && note.pron);
+    var hasPart = !!(note && note.part);
+    var hasPair = !!(note && note.pair);
+    if (pronRow) pronRow.hidden = !hasPron;
+    if (partRow) partRow.hidden = !hasPart;
+    if (pairRow) pairRow.hidden = !hasPair;
+    notesBox.hidden = !(hasPron || hasPart || hasPair);
+    if (hasPron && pronEl) pronEl.textContent = "[" + note.pron + "]";
+    if (hasPart && partEl) {
+      partEl.textContent = note.part.ko || "";
+      if (partHint) partHint.textContent = lang === "en" ? (note.part.en || "") : (note.part.ja || "");
+    }
+    if (hasPair && pairEl) {
+      pairEl.textContent = note.pair.ko || "";
+      if (pairHint) pairHint.textContent = lang === "en" ? (note.pair.en || "") : (note.pair.ja || "");
+    }
+  }
+
   /* ---------- 表示 ---------- */
   function renderTranslations() {
     if (specialKind) {
@@ -2349,6 +2516,7 @@ var VOLUMES = [
       $("w-sub").setAttribute("lang", lang === "ja" ? "en" : "ja");
       $("w-sub").className = "wtrans__sub wtrans__sub--" + (lang === "ja" ? "en" : "ja");
       document.querySelector(".wtrans__sub-label").textContent = lang === "ja" ? "English" : "日本語";
+      if (notesBox) notesBox.hidden = true;
       return;
     }
     var word = volume.words[index];
@@ -2360,6 +2528,7 @@ var VOLUMES = [
     $("w-sub").setAttribute("lang", lang === "ja" ? "en" : "ja");
     $("w-sub").className = "wtrans__sub wtrans__sub--" + (lang === "ja" ? "en" : "ja");
     document.querySelector(".wtrans__sub-label").textContent = lang === "ja" ? "English" : "日本語";
+    renderNotes(word);
   }
 
   /* カウンターと まえ・つぎ ボタンの状態（復習のみ のときは 復習リストの中を ぐるぐる回る） */

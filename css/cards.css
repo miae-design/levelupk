@@ -437,6 +437,68 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
 .wcard.is-hide-word .wcard__word { visibility: hidden; }
 .wcard.is-hide-meaning .wtrans__main,
 .wcard.is-hide-meaning .wtrans__sub { visibility: hidden; }
+
+/* ---------- 発音・あいぼうの助詞・対のことば（2026-12-26） ---------- */
+.wnotes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: clamp(8px, 1.8vw, 14px) auto 0;
+  max-width: 660px;
+}
+.wnotes[hidden] { display: none; }
+.wnote {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--vol-soft);
+  border: 1px solid var(--vol-line);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+  word-break: keep-all;
+  max-width: 100%;
+}
+.wnote[hidden] { display: none; }
+.wnote__label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--vol-deep);
+  white-space: nowrap;
+}
+.wnote__pron {
+  font-family: var(--hangul);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vol-deep);
+}
+.wnote__ko {
+  font-family: var(--hangul);
+  font-weight: 700;
+  color: var(--ink);
+}
+.wnote__hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.wnote__hint:empty { display: none; }
+/* 隠して暗記：ハングルを かくしたら 発音も かくす。
+   意味を かくしたときは 助詞・対の ことばも かくす（こたえの ヒントに なるため）。 */
+.wcard.is-hide-word .wnote--pron,
+.wcard.is-hide-word .wnote--part,
+.wcard.is-hide-word .wnote--pair { display: none; }
+.wcard.is-hide-meaning .wnote--part,
+.wcard.is-hide-meaning .wnote--pair { display: none; }
 body.cards-page.is-review-only .wcount { color: var(--vol-deep); }
 
 /* ---------- 音声 ---------- */
