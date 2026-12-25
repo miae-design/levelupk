@@ -6353,3 +6353,548 @@ html[lang="ko"] .diary--wc .diary__lead { word-break: keep-all; overflow-wrap: b
   .diary--wc .diary__btn--buy .diary__btn-price { font-size: 17.5px; }
   .diary--wc .diary__btn--audio .diary__btn-lang { font-size: 13.5px; }
 }
+
+
+/* =========================================================
+   2026-12-26 追加：教材画面の学びコンテンツ
+   （安心3ポイント要約バッジ・つまずき3＋ミニクイズ・学び方の比較表・毎日10分3ステップ）
+   既存の .pintro / .phowto と同じトーン（白カード＋淡い色帯）に合わせる。
+   ========================================================= */
+
+/* ---------- 安心3ポイントの要約バッジ（#books ヒーロー直下・1行コンパクト） ---------- */
+.bassure {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.bassure__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(18, 35, 58, .05);
+  color: var(--navy);
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.bassure__ico {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+.bassure + .sns-card { margin-top: 14px; }
+
+/* ---------- 共通の見出し（つまずき3・比較表・毎日10分） ---------- */
+.mislearn,
+.cmpsec,
+.dailystep {
+  margin: 16px 0 0;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 24px;
+  min-width: 0;
+}
+.mislearn,
+.cmpsec {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.mislearn__head,
+.cmpsec__head,
+.dailystep__head { min-width: 0; }
+.mislearn__kicker,
+.cmpsec__kicker,
+.dailystep__kicker {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+.mislearn__kicker { color: #B84A24; }
+.cmpsec__kicker { color: #8A5D0B; }
+.dailystep__kicker { color: #1E4C85; }
+.mislearn__title,
+.cmpsec__title,
+.dailystep__title {
+  margin: 0;
+  font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.mislearn__lead,
+.cmpsec__lead,
+.dailystep__lead {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 日本語の感覚だと間違えやすい3つ ---------- */
+.tipcards {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tipcard {
+  min-width: 0;
+  padding: 14px 14px 15px;
+  background: #FBF9F4;
+  border: 1px solid #EDE7DA;
+  border-radius: 16px;
+}
+.tipcard__tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.tipcard__no {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tipcard__jp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.tipcard__jp-label {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #E8EEF6;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.tipcard__jp-text {
+  font-weight: 800;
+  color: #4A5A6E;
+  overflow-wrap: break-word;
+}
+.tipcard__ex {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.tipcard__ex--ng { color: #A32C1F; }
+.tipcard__ex--ok { color: #1D6239; }
+.tipcard__mark {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tipcard__ex--ng .tipcard__mark { background: #FDECEA; color: #A32C1F; }
+.tipcard__ex--ok .tipcard__mark { background: #E4F2E7; color: #1D6239; }
+.tipcard__note {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px dashed #E3DAC7;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 1問だけのミニクイズ ---------- */
+.quiz {
+  margin: 16px 0 0;
+  padding: clamp(14px, 2.4vw, 18px);
+  background: #FFF8F4;
+  border: 1px solid #F6CDBD;
+  border-radius: 18px;
+}
+.quiz__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.quiz__badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #F1BFA9;
+  color: var(--coral-dark);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+.quiz__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.quiz:not([data-state="idle"]) .quiz__hint { display: none; }
+.quiz__q {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.quiz__sentence {
+  display: inline-block;
+  margin-left: .25em;
+  font-size: 1.12em;
+  letter-spacing: .01em;
+}
+.quiz__opts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.quiz__opt {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 9px 8px;
+  border: 1.5px solid #E6C9B8;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.quiz__opt:hover { background: #FFF3EE; border-color: var(--coral); }
+.quiz__opt:focus-visible { outline: 3px solid #2E7DD1; outline-offset: 2px; }
+.quiz__opt-no { font-size: 13px; color: var(--muted); line-height: 1; }
+.quiz__opt.is-correct {
+  background: #E7F4EA;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  color: #17522F;
+}
+.quiz__opt.is-selected.is-correct {
+  box-shadow: 0 0 0 3px rgba(47, 125, 74, .18), inset 0 0 0 1px var(--green);
+}
+.quiz__opt.is-wrong {
+  background: #FDECEA;
+  border-color: #B6372A;
+  color: #932318;
+}
+.quiz__result {
+  margin-top: 12px;
+  padding: 11px 14px 12px;
+  background: #fff;
+  border: 1px solid #EFD9CB;
+  border-radius: 14px;
+}
+.quiz__result[hidden] { display: none; }
+.quiz__verdict {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+#mini-quiz[data-state="correct"] .quiz__verdict { color: #17522F; }
+#mini-quiz[data-state="wrong"] .quiz__verdict { color: #932318; }
+.quiz__explain {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 学び方の比較表 ---------- */
+.cmpsec__hint {
+  display: none;
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+.cmpsec__scroll {
+  margin-top: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #E7DFCF;
+  border-radius: 16px;
+  background: #fff;
+}
+.cmpsec__scroll:focus-visible { outline: 3px solid #2E7DD1; outline-offset: 2px; }
+table.cmp {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--body);
+}
+.cmp th,
+.cmp td {
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #EFE9DC;
+  overflow-wrap: break-word;
+}
+.cmp thead th {
+  background: #F6F2EA;
+  color: var(--navy);
+  font-size: 12.8px;
+  font-weight: 900;
+  white-space: nowrap;
+  border-bottom: 2px solid #E2D9C7;
+}
+.cmp tbody th[scope="row"] {
+  width: 136px;
+  background: #FAF8F3;
+  color: var(--navy);
+  font-size: 12.8px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.cmp tbody tr:last-child th,
+.cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp th.cmp__ours {
+  background: #FCE7DD;
+  color: #9A3817;
+}
+.cmp td.cmp__ours {
+  background: #FFF6F1;
+  color: var(--navy);
+  font-weight: 800;
+}
+.cmpsec__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* ---------- 毎日10分・3ステップ ---------- */
+.dailystep {
+  background: #F4F8FC;
+  border: 1px solid #D7E3F0;
+}
+.dailystep__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.dailystep__item {
+  min-width: 0;
+  padding: 14px 15px 15px;
+  background: #fff;
+  border: 1px solid #D7E3F0;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(18, 35, 58, .05);
+}
+.dailystep__no {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+.dailystep__t {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.dailystep__b {
+  margin: 6px 0 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+.dailystep__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.dailystep__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #C5D5E8;
+}
+.dailystep__links-title {
+  flex: 1 0 100%;
+  margin: 0 0 2px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.dailystep__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid #B7CBE3;
+  color: #1E4C85;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.dailystep__link:hover {
+  background: #E8F0FA;
+  border-color: #1E4C85;
+  transform: translateY(-1px);
+}
+.dailystep__link:focus-visible { outline: 3px solid #2E7DD1; outline-offset: 2px; }
+.dailystep__link-ico { font-size: 12px; line-height: 1; }
+
+/* ---------- 言語別の折り返し ---------- */
+html[lang="ja"] .mislearn__title,
+html[lang="ja"] .mislearn__lead,
+html[lang="ja"] .tipcard__tag,
+html[lang="ja"] .tipcard__note,
+html[lang="ja"] .quiz__q,
+html[lang="ja"] .quiz__verdict,
+html[lang="ja"] .quiz__explain,
+html[lang="ja"] .cmpsec__title,
+html[lang="ja"] .cmpsec__lead,
+html[lang="ja"] .cmp th,
+html[lang="ja"] .cmp td,
+html[lang="ja"] .cmpsec__note,
+html[lang="ja"] .dailystep__title,
+html[lang="ja"] .dailystep__lead,
+html[lang="ja"] .dailystep__t,
+html[lang="ja"] .dailystep__b,
+html[lang="ja"] .dailystep__note {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+html[lang="ko"] .mislearn__title,
+html[lang="ko"] .mislearn__lead,
+html[lang="ko"] .tipcard__tag,
+html[lang="ko"] .tipcard__note,
+html[lang="ko"] .quiz__q,
+html[lang="ko"] .quiz__verdict,
+html[lang="ko"] .quiz__explain,
+html[lang="ko"] .cmpsec__title,
+html[lang="ko"] .cmpsec__lead,
+html[lang="ko"] .cmp th,
+html[lang="ko"] .cmp td,
+html[lang="ko"] .cmpsec__note,
+html[lang="ko"] .dailystep__title,
+html[lang="ko"] .dailystep__lead,
+html[lang="ko"] .dailystep__t,
+html[lang="ko"] .dailystep__b,
+html[lang="ko"] .dailystep__note {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 860px) {
+  .tipcards { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .bassure { gap: 6px; }
+  .bassure__item { padding: 6px 12px; font-size: 12px; }
+  .mislearn,
+  .cmpsec,
+  .dailystep { padding: 16px 14px; border-radius: 20px; }
+  .mislearn__lead,
+  .cmpsec__lead,
+  .dailystep__lead { font-size: 12.8px; line-height: 1.7; }
+  .tipcard__ex { font-size: 14.5px; }
+  .quiz__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dailystep__list { grid-template-columns: 1fr; gap: 10px; }
+  .dailystep__link { font-size: 12.5px; padding: 8px 12px; }
+  .cmpsec__hint { display: block; }
+  table.cmp { min-width: 560px; font-size: 12.5px; }
+  .cmp th,
+  .cmp td { padding: 9px 10px; }
+  .cmp thead th { font-size: 12px; }
+  .cmp tbody th[scope="row"] { width: 92px; font-size: 12px; white-space: normal; }
+}
+@media (max-width: 420px) {
+  .bassure__item { font-size: 11.5px; }
+  .quiz__opt { font-size: 15px; }
+  .dailystep__links { gap: 6px; }
+  .dailystep__link { flex: 1 1 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz__opt,
+  .dailystep__link { transition: none; }
+  .dailystep__link:hover { transform: none; }
+}

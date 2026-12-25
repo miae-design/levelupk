@@ -428,9 +428,18 @@
       if (typeof value === "string") el.setAttribute("alt", value);
     });
 
+    /* 2026-12-26：aria-label も言語に合わせる（教材画面の学びコンテンツ：バッジ・クイズ・比較表・アンカー） */
+    $$("[data-i18n-aria-label]").forEach(function (el) {
+      var value = t(el.getAttribute("data-i18n-aria-label"));
+      if (typeof value === "string") el.setAttribute("aria-label", value);
+    });
+
     /* 2026-12-23：新セクションのDOM仕上げ（問い合わせ先のリンク化・ギャラリーのアクセシブルネーム） */
     enhancePeekContactLinks();
     syncGalleryAria();
+
+    /* 2026-12-26：ミニクイズの判定文も、いまの言語で入れ直す */
+    refreshMiniQuiz();
 
     /* 言語ごとに差し替える画像（表紙など）: data-src-ja / data-src-en / data-src-ko */
     $$("[data-src-ja], [data-src-en], [data-src-ko]").forEach(function (el) {
@@ -1049,6 +1058,48 @@
     });
   }
 
+  /* ---------- 2026-12-26：教材画面の1問ミニクイズ ----------
+     正解は ② を（data-opt="reul"）。タップすると、その場で正解と解説を出します。
+     言語を切り替えたときは、選んだ答えはそのままに、判定文だけ入れ替えます。 */
+  var miniQuiz = { answered: false, choice: null };
+
+  function refreshMiniQuiz() {
+    var quiz = document.getElementById("mini-quiz");
+    if (!quiz) return;
+    var verdict = document.getElementById("quiz-verdict");
+    if (!verdict) return;
+    if (!miniQuiz.answered) { verdict.textContent = ""; return; }
+    var ok = miniQuiz.choice === "reul";
+    var message = t(ok ? "learn.quizCorrect" : "learn.quizWrong");
+    verdict.textContent = typeof message === "string" ? message : "";
+    quiz.setAttribute("data-state", ok ? "correct" : "wrong");
+  }
+
+  function initMiniQuiz() {
+    var quiz = document.getElementById("mini-quiz");
+    if (!quiz) return;
+    var result = document.getElementById("quiz-result");
+    var opts = $$(".quiz__opt", quiz);
+    opts.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var choice = btn.getAttribute("data-opt");
+        miniQuiz.answered = true;
+        miniQuiz.choice = choice;
+        opts.forEach(function (b) {
+          var isChoice = b === btn;
+          var isRight = b.getAttribute("data-opt") === "reul";
+          b.setAttribute("aria-pressed", isChoice ? "true" : "false");
+          b.classList.toggle("is-selected", isChoice);
+          b.classList.toggle("is-correct", isRight);
+          b.classList.toggle("is-wrong", isChoice && !isRight);
+        });
+        if (result) result.hidden = false;
+        refreshMiniQuiz();
+      });
+    });
+    refreshMiniQuiz();
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var langParam = null;
@@ -1108,6 +1159,7 @@
     initCheckout();
     initLightbox();
     initPeekFaqMore();
+    initMiniQuiz();
 
     var brand = $(".brand");
     if (brand) {

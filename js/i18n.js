@@ -3146,3 +3146,272 @@ window.I18N = {
     });
   });
 })();
+
+
+/* =========================================================
+   2026-12-26 追記：教材画面の学びコンテンツ（安心3ポイント・つまずき3＋ミニクイズ・比較表・毎日10分3ステップ）
+   既存の文には手を触れず、足りないキーだけを後から足します（learn.*）。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      learn: {
+        assureLabel: "教材の特徴",
+        assure1: "買い切り（サブスクなし）",
+        assure2: "紙の本／PDF／Webから選べる",
+        assure3: "実際の録音QR音声つき教材",
+
+        tipsKicker: "現職講師の授業から",
+        tipsTitle: "日本語の感覚のまま話すと、間違えやすい3つ",
+        tipsLead: "教室でよく見かける、日本語につられて出やすい間違いです。3つだけ、先に押さえておきましょう。",
+        jpLabel: "日本語の感覚",
+        bad: "まちがい",
+        good: "正しい言い方",
+        tip1Tag: "助詞（을/를）",
+        tip1Jp: "「友達に会います」",
+        tip1Note: "日本語では「に」でも、韓国語の 만나다 は 을/를 をとります。",
+        tip2Tag: "「好き」の「が」につられて",
+        tip2Jp: "「音楽が好きです」",
+        tip2Note: "日本語の「音楽が好きです」につられて 이 を使いがちですが、좋아하다 は 을/를 をとります。",
+        tip3Tag: "数え方（시／분）",
+        tip3Jp: "「3時」",
+        tip3Note: "「時」は 하나・둘・셋、「分」は 일・이・삼 の数え方。日本語ではどちらも「さん」ですが、韓国語では数え方が2種類あります。",
+
+        quizBadge: "1問だけ、試してみませんか？",
+        quizHint: "答えをタップすると、正解と解説が出ます。",
+        quizQ: "空欄に入るのはどれ？",
+        quizGroupLabel: "選択肢",
+        quizCorrect: "正解です！ ②「를」が入ります。",
+        quizWrong: "おしい！ 正解は ②「를」です。",
+        quizExplain: "日本語では「友達に会います」ですが、韓国語の 만나다 は 을/를 をとります。",
+
+        compareKicker: "学び方のヒント",
+        compareTitle: "どうやって学ぶ？ Level Up Kとの比較",
+        compareLead: "一般的な学び方との違いを、事実だけでまとめました。",
+        compareTableLabel: "学び方の比較表",
+        compareCaption: "学び方の比較表：文法書、動画・アプリ、Level Up K",
+        compareCorner: "項目",
+        scrollHint: "← 横にスクロールできます →",
+        col1: "文法書",
+        col2: "動画・アプリ",
+        col3: "Level Up K",
+        row1: "音声",
+        row1a: "なし／別売・個別",
+        row1b: "あり（サブスクが多い）",
+        row1c: "QRで実際の録音音声（対象教材）",
+        row2: "日本人のつまずき解説",
+        row2a: "△",
+        row2b: "△",
+        row2c: "○ 現職講師の解説つき",
+        row3: "形式",
+        row3a: "紙が中心",
+        row3b: "画面が中心",
+        row3c: "紙の本・PDF・Web（教材により選べる）",
+        row4: "料金",
+        row4a: "買い切り",
+        row4b: "月額サブスクが多い",
+        row4c: "買い切り中心（オンラインレッスンは月謝制）",
+        row5: "制作者",
+        row5a: "出版社",
+        row5b: "サービス運営",
+        row5c: "現職の韓国語講師（韓国語教員資格2級・JLPT N1）",
+        compareNote: "※ 各列は一般的な傾向で、すべての商品が同じではありません。△＝少なめ・商品による、という意味です。",
+
+        stepsKicker: "毎日の習慣に",
+        stepsTitle: "毎日10分・3ステップ",
+        stepsLead: "教材を開いたら、この順番で3つだけ。",
+        step1Title: "今日の1ページ・1テーマを開く",
+        step1Text: "ページを1つ決めたら、あれこれ広げず、そのページだけ。",
+        step2Title: "QRで音声を聞く",
+        step2Text: "ページのQRから、実際の録音音声をすぐに再生できます。",
+        step3Title: "声に出して3回まねる",
+        step3Text: "聞こえたとおりに3回言ってみます。口が覚えると、次から自然に出てきます。",
+        stepsNote: "1日10分でかまいません。毎日続けるほど、耳と口が慣れていきます。",
+        linksLabel: "教材へのリンク",
+        linksTitle: "教材を見てみる",
+        linkTravel: "旅の韓国語会話スタジオ",
+        linkDiary: "韓国語学習ダイアリー Vol.1",
+        linkCards: "ことばカード 450まい"
+      }
+    },
+    en: {
+      learn: {
+        assureLabel: "Key features of our materials",
+        assure1: "One-time purchase (no subscription)",
+        assure2: "Print, PDF, or web — your choice",
+        assure3: "Materials with QR audio from real recordings",
+
+        tipsKicker: "From a working teacher's classroom",
+        tipsTitle: "Three mistakes that come from Japanese habits",
+        tipsLead: "These are mistakes we often see in class, caused by following Japanese habits. Here are just three to keep in mind.",
+        jpLabel: "Japanese habit",
+        bad: "Wrong",
+        good: "Correct",
+        tip1Tag: "Particle (을/를)",
+        tip1Jp: "「友達に会います」 (I meet a friend)",
+        tip1Note: "Japanese uses に, but the Korean verb 만나다 takes 을/를.",
+        tip2Tag: "Tricked by が in 「好き」",
+        tip2Jp: "「音楽が好きです」 (I like music)",
+        tip2Note: "Japanese 「音楽が好きです」 uses が, so learners tend to say 이, but 좋아하다 takes 을/를.",
+        tip3Tag: "Counting (시／분)",
+        tip3Jp: "「3時」 (3 o'clock)",
+        tip3Note: "Hours use 하나・둘・셋, and minutes use 일・이・삼. Japanese says 「さん」 for both, but Korean uses two ways of counting here.",
+
+        quizBadge: "Want to try one question?",
+        quizHint: "Tap an answer to see the correct one and why.",
+        quizQ: "Which one goes in the blank?",
+        quizGroupLabel: "Answer options",
+        quizCorrect: "Correct! ② 를 is the answer.",
+        quizWrong: "Not quite! The answer is ② 를.",
+        quizExplain: "Japanese says 「友達に会います」, but the Korean verb 만나다 takes 을/를.",
+
+        compareKicker: "Learning styles at a glance",
+        compareTitle: "How will you learn? Level Up K compared",
+        compareLead: "An honest look at the differences, based on facts only.",
+        compareTableLabel: "Comparison table of learning styles",
+        compareCaption: "How you learn: grammar books, video and apps, and Level Up K",
+        compareCorner: "Item",
+        scrollHint: "← Scroll sideways →",
+        col1: "Grammar books",
+        col2: "Video / apps",
+        col3: "Level Up K",
+        row1: "Audio",
+        row1a: "None / sold separately",
+        row1b: "Yes (mostly subscriptions)",
+        row1c: "QR audio from real recordings (selected titles)",
+        row2: "Notes on Japanese speakers' pitfalls",
+        row2a: "△",
+        row2b: "△",
+        row2c: "○ With a working teacher's notes",
+        row3: "Format",
+        row3a: "Mainly print",
+        row3b: "Mainly on-screen",
+        row3c: "Print, PDF, or web (choose per title)",
+        row4: "Pricing",
+        row4a: "One-time purchase",
+        row4b: "Often monthly subscriptions",
+        row4c: "Mostly one-time (online lessons are monthly)",
+        row5: "Made by",
+        row5a: "Publisher",
+        row5b: "Service operator",
+        row5c: "A working Korean teacher (Korean Teacher Certificate Level 2, JLPT N1)",
+        compareNote: "* Each column shows a general tendency, and not every product fits it. △ means less common or varies by title.",
+
+        stepsKicker: "A daily habit",
+        stepsTitle: "10 minutes a day, 3 steps",
+        stepsLead: "Open a material and follow just these three steps.",
+        step1Title: "Open today's page or theme",
+        step1Text: "Pick one page and stay with it — no need to spread out.",
+        step2Title: "Listen with the QR code",
+        step2Text: "Scan the QR code on the page to play the real recorded audio right away.",
+        step3Title: "Say it aloud 3 times",
+        step3Text: "Repeat after what you hear three times. Once your mouth remembers it, it starts coming out naturally.",
+        stepsNote: "Ten minutes a day is enough. The more days you string together, the more your ear and mouth get used to it.",
+        linksLabel: "Links to the materials",
+        linksTitle: "Take a look at the materials",
+        linkTravel: "Travel Korean Conversation Studio",
+        linkDiary: "Korean Learning Diary Vol.1",
+        linkCards: "450 Word Cards"
+      }
+    },
+    ko: {
+      learn: {
+        assureLabel: "교재의 특징",
+        assure1: "일시불 구매 (구독 없음)",
+        assure2: "종이책·PDF·웹 중에서 선택",
+        assure3: "실제 녹음 QR 음성이 들어간 교재",
+
+        tipsKicker: "현직 강사의 수업에서",
+        tipsTitle: "일본어 감각대로 말하면 틀리기 쉬운 3가지",
+        tipsLead: "수업에서 자주 보는, 일본어에 끌려 나오기 쉬운 실수입니다. 세 가지만 먼저 짚어 볼까요.",
+        jpLabel: "일본어 감각",
+        bad: "틀린 표현",
+        good: "바른 표현",
+        tip1Tag: "조사 (을/를)",
+        tip1Jp: "「友達に会います」 (친구를 만나요)",
+        tip1Note: "일본어에서는 「に」지만, 한국어 만나다 뒤에는 을/를을 씁니다.",
+        tip2Tag: "「好き」의 「が」에 끌려서",
+        tip2Jp: "「音楽が好きです」 (음악을 좋아해요)",
+        tip2Note: "일본어 「音楽が好きです」에 끌려 이를 쓰기 쉽지만, 좋아하다 뒤에는 을/를을 씁니다.",
+        tip3Tag: "수 세기 (시/분)",
+        tip3Jp: "「3時」 (세 시)",
+        tip3Note: "「時」는 하나·둘·셋, 「分」은 일·이·삼으로 셉니다. 일본어는 둘 다 「さん」이지만, 한국어는 수 세는 방법이 두 가지입니다.",
+
+        quizBadge: "1문제만 풀어 볼까요?",
+        quizHint: "답을 누르면 정답과 해설이 바로 나옵니다.",
+        quizQ: "빈칸에 들어가는 것은?",
+        quizGroupLabel: "보기",
+        quizCorrect: "정답입니다! ② 「를」이 들어갑니다.",
+        quizWrong: "아쉽네요! 정답은 ② 「를」입니다.",
+        quizExplain: "일본어로는 「友達に会います」지만, 한국어 만나다 뒤에는 을/를을 씁니다.",
+
+        compareKicker: "학습 방법 힌트",
+        compareTitle: "어떻게 배울까? Level Up K와 비교",
+        compareLead: "일반적인 학습 방법과의 차이를 사실만으로 정리했습니다.",
+        compareTableLabel: "학습 방법 비교표",
+        compareCaption: "학습 방법 비교표: 문법서, 영상·앱, Level Up K",
+        compareCorner: "항목",
+        scrollHint: "← 옆으로 넘겨 보세요 →",
+        col1: "문법서",
+        col2: "영상·앱",
+        col3: "Level Up K",
+        row1: "음성",
+        row1a: "없음 / 별매·개별",
+        row1b: "있음 (구독형이 많음)",
+        row1c: "QR로 실제 녹음 음성 (대상 교재)",
+        row2: "일본인 실수 해설",
+        row2a: "△",
+        row2b: "△",
+        row2c: "○ 현직 강사의 해설",
+        row3: "형태",
+        row3a: "종이책 중심",
+        row3b: "화면 중심",
+        row3c: "종이책·PDF·웹 (교재별 선택)",
+        row4: "요금",
+        row4a: "일시불",
+        row4b: "월정액 구독이 많음",
+        row4c: "일시불 중심 (온라인 레슨은 월회비)",
+        row5: "제작자",
+        row5a: "출판사",
+        row5b: "서비스 운영사",
+        row5c: "현직 한국어 강사 (한국어교원자격 2급·JLPT N1)",
+        compareNote: "※ 각 열은 일반적인 경향이며, 모든 상품이 똑같지는 않습니다. △ = 적음·상품에 따라 다름.",
+
+        stepsKicker: "매일의 습관으로",
+        stepsTitle: "매일 10분·3단계",
+        stepsLead: "교재를 펴면 이 순서로 세 가지만.",
+        step1Title: "오늘의 1페이지·1테마 열기",
+        step1Text: "페이지를 하나 정하면 여러 쪽으로 넓히지 않고 그 페이지만 봅니다.",
+        step2Title: "QR로 음성 듣기",
+        step2Text: "페이지의 QR에서 실제 녹음 음성을 바로 재생할 수 있습니다.",
+        step3Title: "소리 내어 3번 따라 하기",
+        step3Text: "들린 대로 세 번 말해 봅니다. 입에 익으면 다음부터 자연스럽게 나옵니다.",
+        stepsNote: "하루 10분이면 충분합니다. 매일 이어 갈수록 귀와 입이 익숙해집니다.",
+        linksLabel: "교재 링크",
+        linksTitle: "교재 보러 가기",
+        linkTravel: "여행 한국어 회화 스튜디오",
+        linkDiary: "한국어 학습 다이어리 Vol.1",
+        linkCards: "낱말 카드 450장"
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();

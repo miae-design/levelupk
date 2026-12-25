@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261224e">
+<link rel="stylesheet" href="css/style.css?v=20261226a">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -485,6 +485,22 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
         </div>
       </header>
 
+      <!-- ============ 2026-12-26 追加：安心3ポイントの要約バッジ（#books ヒーロー直下・1行コンパクト） ============ -->
+      <ul class="bassure" aria-label="教材の特徴" data-i18n-aria-label="learn.assureLabel">
+        <li class="bassure__item">
+          <svg class="bassure__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span data-i18n="learn.assure1">買い切り（サブスクなし）</span>
+        </li>
+        <li class="bassure__item">
+          <svg class="bassure__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H11v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H13v16h4.5a2.5 2.5 0 012.5 2.5z"/></svg>
+          <span data-i18n="learn.assure2">紙の本／PDF／Webから選べる</span>
+        </li>
+        <li class="bassure__item">
+          <svg class="bassure__ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4.5 4.5 0 010 6"/><path d="M19 6.5a8 8 0 010 11"/></svg>
+          <span data-i18n="learn.assure3">実際の録音QR音声つき教材</span>
+        </li>
+      </ul>
+
       <aside class="sns-card sns-card--books">
         <div class="sns-card__head">
           <span class="sns-card__icon" aria-hidden="true">
@@ -559,6 +575,145 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           </li>
         </ol>
         <p class="phowto__note" data-i18n="phowto.note">※ 旅の韓国語会話スタジオは、ページを開いて音声を聞き、クイズと発音チェックで練習する流れです。</p>
+      </section>
+
+      <!-- ============ 2026-12-26 追加：日本語の感覚だと間違えやすい3つ＋1問ミニクイズ（教材画面） ============ -->
+      <section class="mislearn" id="books-tips" aria-labelledby="books-tips-title">
+        <div class="mislearn__head">
+          <p class="mislearn__kicker" data-i18n="learn.tipsKicker">現職講師の授業から</p>
+          <h3 class="mislearn__title" id="books-tips-title" data-i18n="learn.tipsTitle">日本語の感覚のまま話すと、間違えやすい3つ</h3>
+          <p class="mislearn__lead" data-i18n="learn.tipsLead">教室でよく見かける、日本語につられて出やすい間違いです。3つだけ、先に押さえておきましょう。</p>
+        </div>
+        <ol class="tipcards">
+          <li class="tipcard">
+            <p class="tipcard__tag"><span class="tipcard__no" aria-hidden="true">1</span><span data-i18n="learn.tip1Tag">助詞（을/를）</span></p>
+            <p class="tipcard__jp"><span class="tipcard__jp-label" data-i18n="learn.jpLabel">日本語の感覚</span><span class="tipcard__jp-text notranslate" translate="no" data-i18n="learn.tip1Jp">「友達に会います」</span></p>
+            <p class="tipcard__ex tipcard__ex--ng"><span class="tipcard__mark" aria-hidden="true">✕</span><span class="sr-only" data-i18n="learn.bad">まちがい</span><span class="notranslate" translate="no" lang="ko">친구에 만나요</span></p>
+            <p class="tipcard__ex tipcard__ex--ok"><span class="tipcard__mark" aria-hidden="true">○</span><span class="sr-only" data-i18n="learn.good">正しい言い方</span><span class="notranslate" translate="no" lang="ko">친구를 만나요</span></p>
+            <p class="tipcard__note" data-i18n="learn.tip1Note">日本語では「に」でも、韓国語の 만나다 は 을/를 をとります。</p>
+          </li>
+          <li class="tipcard">
+            <p class="tipcard__tag"><span class="tipcard__no" aria-hidden="true">2</span><span data-i18n="learn.tip2Tag">「好き」の「が」につられて</span></p>
+            <p class="tipcard__jp"><span class="tipcard__jp-label" data-i18n="learn.jpLabel">日本語の感覚</span><span class="tipcard__jp-text notranslate" translate="no" data-i18n="learn.tip2Jp">「音楽が好きです」</span></p>
+            <p class="tipcard__ex tipcard__ex--ng"><span class="tipcard__mark" aria-hidden="true">✕</span><span class="sr-only" data-i18n="learn.bad">まちがい</span><span class="notranslate" translate="no" lang="ko">음악이 좋아해요</span></p>
+            <p class="tipcard__ex tipcard__ex--ok"><span class="tipcard__mark" aria-hidden="true">○</span><span class="sr-only" data-i18n="learn.good">正しい言い方</span><span class="notranslate" translate="no" lang="ko">음악을 좋아해요</span></p>
+            <p class="tipcard__note" data-i18n="learn.tip2Note">日本語の「音楽が好きです」につられて 이 を使いがちですが、좋아하다 は 을/를 をとります。</p>
+          </li>
+          <li class="tipcard">
+            <p class="tipcard__tag"><span class="tipcard__no" aria-hidden="true">3</span><span data-i18n="learn.tip3Tag">数え方（시／분）</span></p>
+            <p class="tipcard__jp"><span class="tipcard__jp-label" data-i18n="learn.jpLabel">日本語の感覚</span><span class="tipcard__jp-text notranslate" translate="no" data-i18n="learn.tip3Jp">「3時」</span></p>
+            <p class="tipcard__ex tipcard__ex--ng"><span class="tipcard__mark" aria-hidden="true">✕</span><span class="sr-only" data-i18n="learn.bad">まちがい</span><span class="notranslate" translate="no" lang="ko">삼 시</span></p>
+            <p class="tipcard__ex tipcard__ex--ok"><span class="tipcard__mark" aria-hidden="true">○</span><span class="sr-only" data-i18n="learn.good">正しい言い方</span><span class="notranslate" translate="no" lang="ko">세 시</span></p>
+            <p class="tipcard__note" data-i18n="learn.tip3Note">「時」は 하나・둘・셋、「分」は 일・이・삼 の数え方。日本語ではどちらも「さん」ですが、韓国語では数え方が2種類あります。</p>
+          </li>
+        </ol>
+
+        <div class="quiz" id="mini-quiz" data-state="idle">
+          <div class="quiz__head">
+            <span class="quiz__badge" data-i18n="learn.quizBadge">1問だけ、試してみませんか？</span>
+            <p class="quiz__hint" data-i18n="learn.quizHint">答えをタップすると、正解と解説が出ます。</p>
+          </div>
+          <p class="quiz__q" id="quiz-q"><span data-i18n="learn.quizQ">空欄に入るのはどれ？</span> <span class="quiz__sentence notranslate" translate="no" lang="ko">친구 ____ 만나요.</span></p>
+          <div class="quiz__opts" role="group" aria-label="選択肢" data-i18n-aria-label="learn.quizGroupLabel">
+            <button type="button" class="quiz__opt" data-opt="e" aria-pressed="false"><span class="quiz__opt-no" aria-hidden="true">①</span><span class="notranslate" translate="no" lang="ko">에</span></button>
+            <button type="button" class="quiz__opt" data-opt="reul" aria-pressed="false"><span class="quiz__opt-no" aria-hidden="true">②</span><span class="notranslate" translate="no" lang="ko">를</span></button>
+            <button type="button" class="quiz__opt" data-opt="ege" aria-pressed="false"><span class="quiz__opt-no" aria-hidden="true">③</span><span class="notranslate" translate="no" lang="ko">에게</span></button>
+            <button type="button" class="quiz__opt" data-opt="ga" aria-pressed="false"><span class="quiz__opt-no" aria-hidden="true">④</span><span class="notranslate" translate="no" lang="ko">가</span></button>
+          </div>
+          <div class="quiz__result" id="quiz-result" aria-live="polite" hidden>
+            <p class="quiz__verdict" id="quiz-verdict"></p>
+            <p class="quiz__explain" data-i18n="learn.quizExplain">日本語では「友達に会います」ですが、韓国語の 만나다 は 을/를 をとります。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2026-12-26 追加：学び方の比較表（教材画面・事実のみ） ============ -->
+      <section class="cmpsec" id="books-compare" aria-labelledby="books-compare-title">
+        <div class="cmpsec__head">
+          <p class="cmpsec__kicker" data-i18n="learn.compareKicker">学び方のヒント</p>
+          <h3 class="cmpsec__title" id="books-compare-title" data-i18n="learn.compareTitle">どうやって学ぶ？ Level Up Kとの比較</h3>
+          <p class="cmpsec__lead" data-i18n="learn.compareLead">一般的な学び方との違いを、事実だけでまとめました。</p>
+        </div>
+        <p class="cmpsec__hint" data-i18n="learn.scrollHint">← 横にスクロールできます →</p>
+        <div class="cmpsec__scroll" tabindex="0" role="region" aria-label="学び方の比較表" data-i18n-aria-label="learn.compareTableLabel">
+          <table class="cmp">
+            <caption class="sr-only" data-i18n="learn.compareCaption">学び方の比較表：文法書、動画・アプリ、Level Up K</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only" data-i18n="learn.compareCorner">項目</span></th>
+                <th scope="col" data-i18n="learn.col1">文法書</th>
+                <th scope="col" data-i18n="learn.col2">動画・アプリ</th>
+                <th scope="col" class="cmp__ours" data-i18n="learn.col3">Level Up K</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="learn.row1">音声</th>
+                <td data-i18n="learn.row1a">なし／別売・個別</td>
+                <td data-i18n="learn.row1b">あり（サブスクが多い）</td>
+                <td class="cmp__ours" data-i18n="learn.row1c">QRで実際の録音音声（対象教材）</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="learn.row2">日本人のつまずき解説</th>
+                <td data-i18n="learn.row2a">△</td>
+                <td data-i18n="learn.row2b">△</td>
+                <td class="cmp__ours" data-i18n="learn.row2c">○ 現職講師の解説つき</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="learn.row3">形式</th>
+                <td data-i18n="learn.row3a">紙が中心</td>
+                <td data-i18n="learn.row3b">画面が中心</td>
+                <td class="cmp__ours" data-i18n="learn.row3c">紙の本・PDF・Web（教材により選べる）</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="learn.row4">料金</th>
+                <td data-i18n="learn.row4a">買い切り</td>
+                <td data-i18n="learn.row4b">月額サブスクが多い</td>
+                <td class="cmp__ours" data-i18n="learn.row4c">買い切り中心（オンラインレッスンは月謝制）</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="learn.row5">制作者</th>
+                <td data-i18n="learn.row5a">出版社</td>
+                <td data-i18n="learn.row5b">サービス運営</td>
+                <td class="cmp__ours" data-i18n="learn.row5c">現職の韓国語講師（韓国語教員資格2級・JLPT N1）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmpsec__note" data-i18n="learn.compareNote">※ 各列は一般的な傾向で、すべての商品が同じではありません。△＝少なめ・商品による、という意味です。</p>
+      </section>
+
+      <!-- ============ 2026-12-26 追加：毎日10分・3ステップ＋教材へのアンカー（教材画面） ============ -->
+      <section class="dailystep" id="books-steps" aria-labelledby="books-steps-title">
+        <div class="dailystep__head">
+          <p class="dailystep__kicker" data-i18n="learn.stepsKicker">毎日の習慣に</p>
+          <h3 class="dailystep__title" id="books-steps-title" data-i18n="learn.stepsTitle">毎日10分・3ステップ</h3>
+          <p class="dailystep__lead" data-i18n="learn.stepsLead">教材を開いたら、この順番で3つだけ。</p>
+        </div>
+        <ol class="dailystep__list">
+          <li class="dailystep__item">
+            <span class="dailystep__no" aria-hidden="true">1</span>
+            <p class="dailystep__t" data-i18n="learn.step1Title">今日の1ページ・1テーマを開く</p>
+            <p class="dailystep__b" data-i18n="learn.step1Text">ページを1つ決めたら、あれこれ広げず、そのページだけ。</p>
+          </li>
+          <li class="dailystep__item">
+            <span class="dailystep__no" aria-hidden="true">2</span>
+            <p class="dailystep__t" data-i18n="learn.step2Title">QRで音声を聞く</p>
+            <p class="dailystep__b" data-i18n="learn.step2Text">ページのQRから、実際の録音音声をすぐに再生できます。</p>
+          </li>
+          <li class="dailystep__item">
+            <span class="dailystep__no" aria-hidden="true">3</span>
+            <p class="dailystep__t" data-i18n="learn.step3Title">声に出して3回まねる</p>
+            <p class="dailystep__b" data-i18n="learn.step3Text">聞こえたとおりに3回言ってみます。口が覚えると、次から自然に出てきます。</p>
+          </li>
+        </ol>
+        <p class="dailystep__note" data-i18n="learn.stepsNote">1日10分でかまいません。毎日続けるほど、耳と口が慣れていきます。</p>
+        <nav class="dailystep__links" aria-label="教材へのリンク" data-i18n-aria-label="learn.linksLabel">
+          <p class="dailystep__links-title" data-i18n="learn.linksTitle">教材を見てみる</p>
+          <a class="dailystep__link" href="#travel-studio"><span data-i18n="learn.linkTravel">旅の韓国語会話スタジオ</span><span class="dailystep__link-ico" aria-hidden="true">↓</span></a>
+          <a class="dailystep__link" href="#diary-vol1"><span data-i18n="learn.linkDiary">韓国語学習ダイアリー Vol.1</span><span class="dailystep__link-ico" aria-hidden="true">↓</span></a>
+          <a class="dailystep__link" href="#wordcards"><span data-i18n="learn.linkCards">ことばカード 450まい</span><span class="dailystep__link-ico" aria-hidden="true">↓</span></a>
+        </nav>
       </section>
 
       <!-- ============ 旅の韓国語会話スタジオ（2026-12-10 追加） ============ -->
@@ -2556,7 +2711,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261225a"></script>
-<script src="js/app.js?v=20261224a"></script>
+<script src="js/i18n.js?v=20261226a"></script>
+<script src="js/app.js?v=20261226a"></script>
 </body>
 </html>
