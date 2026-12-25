@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261226a">
+<link rel="stylesheet" href="css/style.css?v=20261226b">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -634,48 +634,47 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
           <h3 class="cmpsec__title" id="books-compare-title" data-i18n="learn.compareTitle">どうやって学ぶ？ Level Up Kとの比較</h3>
           <p class="cmpsec__lead" data-i18n="learn.compareLead">一般的な学び方との違いを、事実だけでまとめました。</p>
         </div>
-        <p class="cmpsec__hint" data-i18n="learn.scrollHint">← 横にスクロールできます →</p>
         <div class="cmpsec__scroll" tabindex="0" role="region" aria-label="学び方の比較表" data-i18n-aria-label="learn.compareTableLabel">
-          <table class="cmp">
+          <table class="cmp" role="table">
             <caption class="sr-only" data-i18n="learn.compareCaption">学び方の比較表：文法書、動画・アプリ、Level Up K</caption>
-            <thead>
-              <tr>
-                <th scope="col"><span class="sr-only" data-i18n="learn.compareCorner">項目</span></th>
-                <th scope="col" data-i18n="learn.col1">文法書</th>
-                <th scope="col" data-i18n="learn.col2">動画・アプリ</th>
-                <th scope="col" class="cmp__ours" data-i18n="learn.col3">Level Up K</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader"><span class="sr-only" data-i18n="learn.compareCorner">項目</span></th>
+                <th scope="col" role="columnheader" data-i18n="learn.col1">文法書</th>
+                <th scope="col" role="columnheader" data-i18n="learn.col2">動画・アプリ</th>
+                <th scope="col" role="columnheader" class="cmp__ours" data-i18n="learn.col3">Level Up K</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row" data-i18n="learn.row1">音声</th>
-                <td data-i18n="learn.row1a">なし／別売・個別</td>
-                <td data-i18n="learn.row1b">あり（サブスクが多い）</td>
-                <td class="cmp__ours" data-i18n="learn.row1c">QRで実際の録音音声（対象教材）</td>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="learn.row1">音声</th>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col1">文法書</span><span data-i18n="learn.row1a">なし／別売・個別</span></td>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col2">動画・アプリ</span><span data-i18n="learn.row1b">あり（サブスクが多い）</span></td>
+                <td role="cell" class="cmp__ours"><span class="cmp__mlabel" data-i18n="learn.col3">Level Up K</span><span data-i18n="learn.row1c">QRで実際の録音音声（対象教材）</span></td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="learn.row2">日本人のつまずき解説</th>
-                <td data-i18n="learn.row2a">△</td>
-                <td data-i18n="learn.row2b">△</td>
-                <td class="cmp__ours" data-i18n="learn.row2c">○ 現職講師の解説つき</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="learn.row2">日本人のつまずき解説</th>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col1">文法書</span><span data-i18n="learn.row2a">△</span></td>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col2">動画・アプリ</span><span data-i18n="learn.row2b">△</span></td>
+                <td role="cell" class="cmp__ours"><span class="cmp__mlabel" data-i18n="learn.col3">Level Up K</span><span data-i18n="learn.row2c">○ 現職講師の解説つき</span></td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="learn.row3">形式</th>
-                <td data-i18n="learn.row3a">紙が中心</td>
-                <td data-i18n="learn.row3b">画面が中心</td>
-                <td class="cmp__ours" data-i18n="learn.row3c">紙の本・PDF・Web（教材により選べる）</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="learn.row3">形式</th>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col1">文法書</span><span data-i18n="learn.row3a">紙が中心</span></td>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col2">動画・アプリ</span><span data-i18n="learn.row3b">画面が中心</span></td>
+                <td role="cell" class="cmp__ours"><span class="cmp__mlabel" data-i18n="learn.col3">Level Up K</span><span data-i18n="learn.row3c">紙の本・PDF・Web（教材により選べる）</span></td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="learn.row4">料金</th>
-                <td data-i18n="learn.row4a">買い切り</td>
-                <td data-i18n="learn.row4b">月額サブスクが多い</td>
-                <td class="cmp__ours" data-i18n="learn.row4c">買い切り中心（オンラインレッスンは月謝制）</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="learn.row4">料金</th>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col1">文法書</span><span data-i18n="learn.row4a">買い切り</span></td>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col2">動画・アプリ</span><span data-i18n="learn.row4b">月額サブスクが多い</span></td>
+                <td role="cell" class="cmp__ours"><span class="cmp__mlabel" data-i18n="learn.col3">Level Up K</span><span data-i18n="learn.row4c">買い切り中心（オンラインレッスンは月謝制）</span></td>
               </tr>
-              <tr>
-                <th scope="row" data-i18n="learn.row5">制作者</th>
-                <td data-i18n="learn.row5a">出版社</td>
-                <td data-i18n="learn.row5b">サービス運営</td>
-                <td class="cmp__ours" data-i18n="learn.row5c">現職の韓国語講師（韓国語教員資格2級・JLPT N1）</td>
+              <tr role="row">
+                <th scope="row" role="rowheader" data-i18n="learn.row5">制作者</th>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col1">文法書</span><span data-i18n="learn.row5a">出版社</span></td>
+                <td role="cell"><span class="cmp__mlabel" data-i18n="learn.col2">動画・アプリ</span><span data-i18n="learn.row5b">サービス運営</span></td>
+                <td role="cell" class="cmp__ours"><span class="cmp__mlabel" data-i18n="learn.col3">Level Up K</span><span data-i18n="learn.row5c">現職の韓国語講師（韓国語教員資格2級・JLPT N1）</span></td>
               </tr>
             </tbody>
           </table>

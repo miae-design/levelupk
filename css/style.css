@@ -6726,6 +6726,9 @@ table.cmp {
   overflow-wrap: break-word;
 }
 
+/* モバイルのカード表示で使う列ラベル（デスクトップでは見出し行があるので隠す） */
+.cmp__mlabel { display: none; }
+
 /* ---------- 毎日10分・3ステップ ---------- */
 .dailystep {
   background: #F4F8FC;
@@ -6880,7 +6883,6 @@ html[lang="ko"] .dailystep__note {
   .quiz__opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dailystep__list { grid-template-columns: 1fr; gap: 10px; }
   .dailystep__link { font-size: 12.5px; padding: 8px 12px; }
-  .cmpsec__hint { display: block; }
   table.cmp { min-width: 560px; font-size: 12.5px; }
   .cmp th,
   .cmp td { padding: 9px 10px; }
@@ -6897,4 +6899,67 @@ html[lang="ko"] .dailystep__note {
   .quiz__opt,
   .dailystep__link { transition: none; }
   .dailystep__link:hover { transform: none; }
+}
+
+/* ---------- 2026-12-26 追加：モバイル（<=700px）の比較表は1行＝1枚カードに積み上げる ----------
+   横スクロールなしで Level Up K の列まで一度に読めるようにする。
+   見出し行の代わりに、各セルに列ラベル（.cmp__mlabel）を小さく添える。 */
+@media (max-width: 700px) {
+  .cmpsec__hint { display: none; }
+  .cmpsec__scroll {
+    overflow: visible;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  table.cmp {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+  .cmp thead { display: none; }
+  .cmp tbody { display: block; }
+  .cmp tbody tr {
+    display: block;
+    margin: 0 0 10px;
+    padding: 12px 13px 11px;
+    background: #FBF9F4;
+    border: 1px solid #EDE7DA;
+    border-radius: 16px;
+  }
+  .cmp tbody tr:last-child { margin-bottom: 0; }
+  .cmp tbody th[scope="row"] {
+    display: block;
+    width: auto;
+    padding: 0 0 8px;
+    background: transparent;
+    border-bottom: 1px dashed #E3DAC7;
+    white-space: normal;
+    font-size: 13.5px;
+  }
+  .cmp tbody td {
+    display: block;
+    padding: 7px 0 0;
+    border-bottom: 0;
+    font-size: 12.8px;
+    line-height: 1.65;
+  }
+  .cmp tbody td.cmp__ours {
+    margin-top: 8px;
+    padding: 8px 10px 9px;
+    background: #FFF3EC;
+    border: 1px solid #F6CDBD;
+    border-radius: 12px;
+  }
+  .cmp__mlabel {
+    display: block;
+    margin: 0 0 1px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .03em;
+    color: var(--muted);
+  }
+  .cmp tbody td.cmp__ours .cmp__mlabel { color: #9A3817; }
 }
