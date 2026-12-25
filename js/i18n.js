@@ -3443,6 +3443,9 @@ window.I18N = {
         pro3: "学んだことを実際に使って試す機会があるか",
         reassure: "無料体験や特典だけの利用もOKです。個別相談は必須ではありませんので、ご安心ください。",
         disclaimer: "※学習効果には個人差があります。成果を保証するものではありません。"
+      },
+      books: {
+        wcListenNote: "家事や移動中の「ながら聞き」にも使えます。"
       }
     },
     en: {
@@ -3464,6 +3467,9 @@ window.I18N = {
         pro3: "Do you get chances to actually use what you have learned?",
         reassure: "Using only the free trial or the extras is fine too. A one-on-one consultation is not required — please feel at ease.",
         disclaimer: "* Learning outcomes vary from person to person. Results are not guaranteed."
+      },
+      books: {
+        wcListenNote: "Great for hands-free listening while commuting or doing chores."
       }
     },
     ko: {
@@ -3485,6 +3491,9 @@ window.I18N = {
         pro3: "배운 것을 실제로 써 볼 기회가 있는가",
         reassure: "무료 체험이나 혜택만 이용하셔도 괜찮습니다. 개별 상담은 필수가 아니니 안심하세요.",
         disclaimer: "※ 학습 효과에는 개인차가 있습니다. 성과를 보장하는 것은 아닙니다."
+      },
+      books: {
+        wcListenNote: "이동이나 집안일 중 흘려듣기에도 편해요."
       }
     }
   };

@@ -26,8 +26,10 @@ const VERSION = "1.0.38";
    追加し、クイズの選択肢に番号（①〜④）・番号つき解説・「もう一度解く」を追加したので、
    古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-26 (b): 旅の韓国語スタジオ（体験版）のヒーローにひとことコピー、はじめの ひと巡りに静かな練習のヒント・現職講師の添削（回数券・別売）の案内を
-   追加したので、古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261226b";
+   追加したので、古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-26 (c): 旅の韓国語スタジオ（体験版）のヒーローに「旅ですぐ使える表現を、まずは1日1フレーズから。」を追加したので、
+   古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261226c";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

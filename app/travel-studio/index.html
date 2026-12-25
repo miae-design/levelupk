@@ -165,6 +165,7 @@ gtag('config', 'G-DQSEK3SPGJ');
   .journey-safe-ico { flex: 0 0 auto; }
   /* ---------- 2026-12-26 追加：本番前のひとこと・静かな練習のヒント ---------- */
   .hero-tagline { margin: 10px 0 0; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--coral-dark); }
+  .hero-tagline-sub { margin: 2px 0 0; font-size: 13px; font-weight: 700; line-height: 1.6; color: var(--body); }
   .journey-tips { display: flex; flex-direction: column; gap: 4px; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
   .journey-tips p { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: var(--body); line-height: 1.6; }
   .journey-tips .journey-tip-link { display: block; padding-left: 20px; font-size: 11.5px; }
@@ -179,6 +180,7 @@ gtag('config', 'G-DQSEK3SPGJ');
     .journey-path .journey-tag { font-size: 9.5px; margin-left: 2px; }
     .journey-safe p { font-size: 11.5px; }
     .hero-tagline { font-size: 14px; }
+    .hero-tagline-sub { font-size: 12px; }
     .journey-tips p { font-size: 11.5px; }
   }
 
@@ -618,6 +620,7 @@ const I18N = {
     journeySafeNoCard: "無料体験（1〜2課）はカード登録なし・自動課金なし。",
     /* 2026-12-26 追加：本番前のひとこと・静かな練習のヒント */
     heroTagline: "本番で言いたいことを、ここで先に。",
+    heroTaglineSub: "旅ですぐ使える表現を、まずは1日1フレーズから。",
     journeyTipQuiet: "声を出せないときは、文字と音声のリスニングだけでも練習できます。",
     journeyTipTeacher: "AIの自動添削ではなく、必要なときは現職講師の添削（回数券・別売）も選べます。",
     safeNoteNoCard: "無料体験（1〜2課）にカード登録・自動課金はありません。",
@@ -867,6 +870,7 @@ const I18N = {
     journeySafeNoCard: "Free lessons 1–2: no card required, no automatic charges.",
     /* 2026-12-26 追加：本番前のひとこと・静かな練習のヒント */
     heroTagline: "Practice what you really want to say—before your trip.",
+    heroTaglineSub: "Useful phrases you can try right away—starting with one phrase a day.",
     journeyTipQuiet: "When you can't speak out loud, you can still practice just by reading the text and listening to the audio.",
     journeyTipTeacher: "No automatic AI correction here — when you want feedback, you can also choose a correction from a working teacher (multi-use ticket, sold separately).",
     safeNoteNoCard: "The free lessons (1–2) need no card and have no automatic charges.",
@@ -1989,6 +1993,7 @@ function renderHero() {
     '<div class="hero-credits">' + t("creditsLine") + "</div>" +
     '<p class="sub">' + t("heroSub") + "</p>" +
     '<p class="hero-tagline">' + t("heroTagline") + "</p>" +
+    '<p class="hero-tagline-sub">' + t("heroTaglineSub") + "</p>" +
     '<div class="hero-pills">' + pills + "</div>" +
     (MEMBER_BUILD || !onSale() ? "" : '<div class="launch-banner">' + t("launchBanner") + "</div>") +
     '<div class="stats-row">' +

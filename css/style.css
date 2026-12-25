@@ -7124,3 +7124,19 @@ html[lang="ko"] .sebome-note {
   .procard { padding: 16px 14px; border-radius: 20px; }
   .procard__item { font-size: 13.2px; }
 }
+
+/* ---------- ことばカードの音声QR：ながら聞きの補助1行（#wordcards） ---------- */
+.wc-listen {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  background: #F4F8FB;
+  border: 1px solid #CFE0EE;
+  border-radius: 12px;
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.65;
+  color: #1E4C85;
+  overflow-wrap: break-word;
+}
+html[lang="ja"] .wc-listen { word-break: auto-phrase; line-break: strict; }
+html[lang="ko"] .wc-listen { word-break: keep-all; overflow-wrap: break-word; }
