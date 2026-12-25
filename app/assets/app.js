@@ -324,6 +324,12 @@
         : "https://www.amazon.co.jp/Level-Up-K-with-MiAe-Ssem/e/B0HT68H9H9/";
       if (a.getAttribute("href") !== authorUrl) a.setAttribute("href", authorUrl);
     });
+    /* 2026-12-25：購入リンクを言語で分ける（公式サイト js/app.js と同じ data-href-ja / data-href-en）
+       450장 입문편 영어판：JA は Amazon.co.jp、EN は Amazon.com */
+    $$("[data-href-ja], [data-href-en]").forEach(function (el) {
+      var href = el.getAttribute(en ? "data-href-en" : "data-href-ja");
+      if (href && el.getAttribute("href") !== href) el.setAttribute("href", href);
+    });
     /* 2026-12-14：ことば・ぬりえブック紹介動画（言語ごとに動画IDを差し替え） */
     $$("[data-video-ja], [data-video-en]").forEach(function (el) {
       var id = el.getAttribute(en ? "data-video-en" : "data-video-ja");

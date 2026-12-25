@@ -18,8 +18,11 @@ const VERSION = "1.0.38";
    2026-12-24 P1-1〜P1-4: アプリの「ことばカード 450まい」カードに日本語版の購入ボタン・
    発売記念特典を追加し、教材音声ページの案内を更新、レベルテストの結果画面の
    リンク・言語を直したので、古い index.html・level-test.html・app.js が
-   キャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261224p2";
+   キャッシュから使われないように CACHE_REV を更新する。
+   2026-12-25: 「ことばカード 450まい」カードに英語版（ASIN B0HXPV8LJG）の購入ボタンを
+   追加し、app.js に言語で購入リンクを切り替える処理（data-href-ja / data-href-en）を
+   入れたので、古い index.html・app.js がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261225a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -28,7 +31,7 @@ const CORE = [
   "./",
   "./index.html",
   "./assets/app.css",
-  "./assets/app.js?v=20261224a",
+  "./assets/app.js?v=20261225a",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",
