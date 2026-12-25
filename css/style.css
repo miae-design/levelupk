@@ -6963,3 +6963,164 @@ html[lang="ko"] .dailystep__note {
   }
   .cmp tbody td.cmp__ours .cmp__mlabel { color: #9A3817; }
 }
+
+/* =========================================================
+   2026-12-26 追加：やわらかい適性の案内（#books-fit）と
+   教室の信頼のめやす（#sebome：procard・line-card__reassure・sebome-note）
+   排除する言い方は使わず、既存の白カード＋淡い色帯のトーンに合わせる。
+   ========================================================= */
+
+/* ---------- Level Up Kが合う方・ほかの方法も合う方（#books-fit） ---------- */
+.fitself {
+  margin: 16px 0 0;
+  padding: clamp(18px, 3vw, 28px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.fitself__title {
+  margin: 0;
+  font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.fitself__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.fitcard {
+  min-width: 0;
+  padding: 14px 15px 15px;
+  border-radius: 16px;
+}
+.fitcard--yes { background: #F4F9F5; border: 1px solid #CFE4D5; }
+.fitcard--other { background: #FBF9F4; border: 1px solid #EDE7DA; }
+.fitcard__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.fitcard__list {
+  margin: 8px 0 0;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 6px;
+}
+.fitcard__list li {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+.fitcard--yes .fitcard__list li::marker { color: var(--green); }
+.fitcard--other .fitcard__list li::marker { color: #8A5D0B; }
+
+/* ---------- 「教えるプロ」3つのめやす（#sebome・procard） ---------- */
+.procard {
+  margin-top: 16px;
+  padding: clamp(18px, 3vw, 26px) clamp(20px, 3vw, 30px);
+  background: linear-gradient(135deg, #F4F8FC 0%, #FFFFFF 70%);
+  border: 1px solid #D7E3F0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.procard__title {
+  margin: 0;
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+.procard__list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.procard__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+.procard__chk {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #E4F1E8;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ---------- LINEカードのひとこと・学習効果の注記（#sebome） ---------- */
+.line-card .line-card__reassure {
+  margin: 0 0 14px;
+  padding: 9px 13px;
+  background: #fff;
+  border: 1px dashed #BFD9C6;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+  color: #24553A;
+}
+.sebome-note {
+  margin: 14px 2px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+/* 言語別の折り返し */
+html[lang="ja"] .fitself__title,
+html[lang="ja"] .fitcard__title,
+html[lang="ja"] .fitcard__list li,
+html[lang="ja"] .procard__title,
+html[lang="ja"] .procard__item,
+html[lang="ja"] .line-card .line-card__reassure,
+html[lang="ja"] .sebome-note {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+html[lang="ko"] .fitself__title,
+html[lang="ko"] .fitcard__title,
+html[lang="ko"] .fitcard__list li,
+html[lang="ko"] .procard__title,
+html[lang="ko"] .procard__item,
+html[lang="ko"] .line-card .line-card__reassure,
+html[lang="ko"] .sebome-note {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 760px) {
+  .fitself { padding: 16px 14px; border-radius: 20px; }
+  .fitself__grid { grid-template-columns: 1fr; gap: 10px; }
+  .fitcard { padding: 13px 13px 14px; }
+  .fitcard__list li { font-size: 13px; }
+  .procard { padding: 16px 14px; border-radius: 20px; }
+  .procard__item { font-size: 13.2px; }
+}

@@ -163,6 +163,12 @@ gtag('config', 'G-DQSEK3SPGJ');
   .journey-safe { display: flex; flex-direction: column; gap: 3px; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
   .journey-safe p { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: var(--body); line-height: 1.6; }
   .journey-safe-ico { flex: 0 0 auto; }
+  /* ---------- 2026-12-26 追加：本番前のひとこと・静かな練習のヒント ---------- */
+  .hero-tagline { margin: 10px 0 0; font-size: 15px; font-weight: 800; line-height: 1.5; color: var(--coral-dark); }
+  .journey-tips { display: flex; flex-direction: column; gap: 4px; margin: 9px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .journey-tips p { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12px; font-weight: 700; color: var(--body); line-height: 1.6; }
+  .journey-tips .journey-tip-link { display: block; padding-left: 20px; font-size: 11.5px; }
+  .journey-tip-link a { color: var(--coral-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
   .safe-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 11.5px; font-weight: 700; line-height: 1.6; text-align: center; }
   @media (max-width: 430px) {
     .journey { padding: 12px 12px 11px; }
@@ -172,6 +178,8 @@ gtag('config', 'G-DQSEK3SPGJ');
     .journey-path li { font-size: 11px; padding: 3px 6px; }
     .journey-path .journey-tag { font-size: 9.5px; margin-left: 2px; }
     .journey-safe p { font-size: 11.5px; }
+    .hero-tagline { font-size: 14px; }
+    .journey-tips p { font-size: 11.5px; }
   }
 
   /* ---------- タブ ---------- */
@@ -608,6 +616,10 @@ const I18N = {
     journeyMore: "…",
     journeySafeMistake: "まちがえても大丈夫。何度でも聴き直して、言い直せます。",
     journeySafeNoCard: "無料体験（1〜2課）はカード登録なし・自動課金なし。",
+    /* 2026-12-26 追加：本番前のひとこと・静かな練習のヒント */
+    heroTagline: "本番で言いたいことを、ここで先に。",
+    journeyTipQuiet: "声を出せないときは、文字と音声のリスニングだけでも練習できます。",
+    journeyTipTeacher: "AIの自動添削ではなく、必要なときは現職講師の添削（回数券・別売）も選べます。",
     safeNoteNoCard: "無料体験（1〜2課）にカード登録・自動課金はありません。",
     safeNoteMistake: "まちがえても気にする必要はありません。何度でも聴き直して、言い直せます。",
     retryQ: "↺ もう一度解く",
@@ -853,6 +865,10 @@ const I18N = {
     journeyMore: "…",
     journeySafeMistake: "Mistakes are fine — listen again and say it again as many times as you need.",
     journeySafeNoCard: "Free lessons 1–2: no card required, no automatic charges.",
+    /* 2026-12-26 追加：本番前のひとこと・静かな練習のヒント */
+    heroTagline: "Practice what you really want to say—before your trip.",
+    journeyTipQuiet: "When you can't speak out loud, you can still practice just by reading the text and listening to the audio.",
+    journeyTipTeacher: "No automatic AI correction here — when you want feedback, you can also choose a correction from a working teacher (multi-use ticket, sold separately).",
     safeNoteNoCard: "The free lessons (1–2) need no card and have no automatic charges.",
     safeNoteMistake: "Mistakes are nothing to worry about — listen again and say it again as often as you like.",
     retryQ: "↺ Try again",
@@ -1972,6 +1988,7 @@ function renderHero() {
     '<div class="hero-authors">' + t("authorsLine") + "</div>" +
     '<div class="hero-credits">' + t("creditsLine") + "</div>" +
     '<p class="sub">' + t("heroSub") + "</p>" +
+    '<p class="hero-tagline">' + t("heroTagline") + "</p>" +
     '<div class="hero-pills">' + pills + "</div>" +
     (MEMBER_BUILD || !onSale() ? "" : '<div class="launch-banner">' + t("launchBanner") + "</div>") +
     '<div class="stats-row">' +
@@ -2020,6 +2037,12 @@ function renderJourney() {
     '<div class="journey-safe">' +
       '<p><span class="journey-safe-ico" aria-hidden="true">🌱</span><span>' + t("journeySafeMistake") + "</span></p>" +
       '<p><span class="journey-safe-ico" aria-hidden="true">💳</span><span>' + t("journeySafeNoCard") + "</span></p>" +
+    "</div>" +
+    /* 2026-12-26 追加：静かな練習のヒント＋現職講師の添削（既存のSTORES添削チケットへ接続） */
+    '<div class="journey-tips">' +
+      '<p><span class="journey-safe-ico" aria-hidden="true">🎧</span><span>' + t("journeyTipQuiet") + "</span></p>" +
+      '<p><span class="journey-safe-ico" aria-hidden="true">✍️</span><span>' + t("journeyTipTeacher") + "</span></p>" +
+      '<p class="journey-tip-link"><a href="' + TICKET_URL + '" target="_blank" rel="noopener">' + withTicketPrice(t("ticketLink")) + "</a></p>" +
     "</div>";
 }
 

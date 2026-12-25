@@ -3415,3 +3415,95 @@ window.I18N = {
     });
   });
 })();
+
+/* =========================================================
+   2026-12-26 追記：やわらかい適性の案内（fit.*・#books）と
+   教室の信頼のめやす（trust.*・#sebome）
+   既存の文には手を触れず、足りないキーだけを後から足します。
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      fit: {
+        title: "Level Up Kが合う方・ほかの方法も合う方",
+        yesTitle: "⭕ こんな方におすすめです",
+        yes1: "日本語の感覚でつまずきやすい所を、現職講師の丁寧な解説で理解したい方",
+        yes2: "広告や自動更新の負担なく、紙・PDF・Webから自分に合った形で続けたい方",
+        yes3: "納得できる価格で、長く使える確かな教材と指導を選びたい方",
+        otherTitle: "🌿 ほかの方法も合うかもしれません",
+        other1: "無料アプリやSNSの情報だけで十分という方",
+        other2: "24時間いつでもAIとの自由会話や、ゲーム要素を中心に学びたい方",
+        other3: "たくさんの試験過去問を、アプリだけで一気に解きたい方"
+      },
+      trust: {
+        proTitle: "「話せる人」ではなく、「教えるプロ」から学ぶ",
+        pro1: "韓国語ネイティブであり、日本語でも正確に説明できるか（韓国語教員2級・JLPT N1）",
+        pro2: "自分のペースで進められるカリキュラムか",
+        pro3: "学んだことを実際に使って試す機会があるか",
+        reassure: "無料体験や特典だけの利用もOKです。個別相談は必須ではありませんので、ご安心ください。",
+        disclaimer: "※学習効果には個人差があります。成果を保証するものではありません。"
+      }
+    },
+    en: {
+      fit: {
+        title: "Who Level Up K Fits Best",
+        yesTitle: "⭕ Recommended if this sounds like you",
+        yes1: "You want to understand the spots where Japanese intuition trips you up, with clear explanations from a working teacher",
+        yes2: "You want to keep going in the form that suits you — paper, PDF, or Web — without ads or auto-renewals",
+        yes3: "You want reliable materials and teaching at a fair price that you can use for years",
+        otherTitle: "🌿 Other ways might fit you too",
+        other1: "Free apps and social media posts are all you need",
+        other2: "You want to chat freely with AI at any hour, or learn mainly through game-style elements",
+        other3: "You want to work through lots of past exam questions in one go, using only an app"
+      },
+      trust: {
+        proTitle: "Learn from a “teaching professional,” not just someone who speaks Korean",
+        pro1: "Is a native Korean speaker who can also explain accurately in Japanese (Korean Teacher Certificate Level 2 · JLPT N1)",
+        pro2: "Does the curriculum let you learn at your own pace?",
+        pro3: "Do you get chances to actually use what you have learned?",
+        reassure: "Using only the free trial or the extras is fine too. A one-on-one consultation is not required — please feel at ease.",
+        disclaimer: "* Learning outcomes vary from person to person. Results are not guaranteed."
+      }
+    },
+    ko: {
+      fit: {
+        title: "Level Up K가 잘 맞는 분 · 다른 방법도 맞는 분",
+        yesTitle: "⭕ 이런 분께 추천합니다",
+        yes1: "일본어 감각으로 헷갈리기 쉬운 부분을 현직 강사의 친절한 해설로 이해하고 싶은 분",
+        yes2: "광고나 자동 갱신 부담 없이 종이책·PDF·웹 중 내게 맞는 형태로 계속하고 싶은 분",
+        yes3: "납득할 수 있는 가격으로 오래 쓸 수 있는 믿을 만한 교재와 지도를 선택하고 싶은 분",
+        otherTitle: "🌿 다른 방법도 잘 맞을 수 있어요",
+        other1: "무료 앱이나 SNS 정보만으로 충분한 분",
+        other2: "24시간 언제든 AI와 자유롭게 대화하거나 게임 요소를 중심으로 배우고 싶은 분",
+        other3: "시험 기출문제를 앱만으로 한 번에 많이 풀어 보고 싶은 분"
+      },
+      trust: {
+        proTitle: "「한국어를 할 줄 아는 사람」이 아니라 「가르치는 프로」에게 배웁니다",
+        pro1: "한국어 네이티브이면서 일본어로도 정확하게 설명할 수 있는가 (한국어교원 2급·JLPT N1)",
+        pro2: "내 속도에 맞춰 진행할 수 있는 커리큘럼인가",
+        pro3: "배운 것을 실제로 써 볼 기회가 있는가",
+        reassure: "무료 체험이나 혜택만 이용하셔도 괜찮습니다. 개별 상담은 필수가 아니니 안심하세요.",
+        disclaimer: "※ 학습 효과에는 개인차가 있습니다. 성과를 보장하는 것은 아닙니다."
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();
