@@ -298,6 +298,147 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   text-transform: uppercase;
 }
 
+/* ---------- 隠して暗記・☆ 復習・復習のみ（2026-12-26） ---------- */
+.wstudy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 clamp(10px, 2.2vw, 18px);
+}
+.wstudy[hidden] { display: none; }
+.wstudy__hide {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.wstudy__label {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wstudy__review {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ☆ 復習／★ 復習中 と 復習のみ (N) */
+.wreview {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #5E6D80;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .16s ease;
+}
+.wreview:hover { color: var(--navy); border-color: #D8D1C2; }
+.wreview:active { transform: scale(.97); }
+.wreview__star {
+  font-size: 15px;
+  line-height: 1;
+  color: #C29A2B;
+}
+.wreview.is-active {
+  background: #FFF6D9;
+  border-color: #E8C55A;
+  color: #7A5405;
+  box-shadow: 0 4px 12px rgba(122, 84, 5, .12);
+}
+.wreview.is-active:hover { color: #5E3F00; border-color: #D9B03C; }
+.wreview.is-active .wreview__star { color: #D99B00; }
+.wreview--only.is-active {
+  background: var(--vol);
+  border-color: var(--vol);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(18, 35, 58, .16);
+}
+.wreview--only.is-active:hover { background: var(--vol-deep); border-color: var(--vol-deep); color: #fff; }
+.wreview--only.is-active .wreview__n { color: #fff; opacity: .92; }
+.wreview--only.is-empty:not(.is-active) { opacity: .68; }
+.wreview__n { font-variant-numeric: tabular-nums; opacity: .85; }
+.wstudy__note {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--vol-deep);
+}
+.wstudy__note[hidden] { display: none; }
+
+/* 隠した場所に重ねる「タップして見る」ボタン */
+.wwordwrap { position: relative; }
+.wtrans__body { position: relative; }
+.wcover {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--vol-line);
+  background: radial-gradient(90% 120% at 50% 0%, #FFFFFF 0%, var(--vol-soft) 100%);
+  color: var(--vol-deep);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .16s ease;
+}
+.wcover[hidden] { display: none; }
+.wcover:hover { border-color: var(--vol); box-shadow: 0 6px 16px rgba(18, 35, 58, .08); }
+.wcover:active { transform: scale(.985); }
+.wcover__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--vol-line);
+  color: var(--vol);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.wcover--meaning { flex-direction: row; gap: 8px; border-radius: 14px; }
+.wcover--meaning .wcover__mark { width: 28px; height: 28px; font-size: 16px; }
+.wcard.is-hide-word .wcard__word { visibility: hidden; }
+.wcard.is-hide-meaning .wtrans__main,
+.wcard.is-hide-meaning .wtrans__sub { visibility: hidden; }
+body.cards-page.is-review-only .wcount { color: var(--vol-deep); }
+
 /* ---------- 音声 ---------- */
 .waudio {
   margin-top: clamp(20px, 3.4vw, 30px);
@@ -394,7 +535,7 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
 }
 .wplayer__fallback[hidden] { display: none; }
 
-/* ---------- 再生速度（標準1.0×／ゆっくり0.75×）と連続再生（2026-12-24） ---------- */
+/* ---------- 再生速度（標準1.0×／ゆっくり0.75×／速め1.25×）と連続再生（2026-12-24／2026-12-26 1.25×追加） ---------- */
 .wctl {
   display: flex;
   flex-wrap: wrap;
@@ -745,6 +886,35 @@ body.cards-page.is-autoplay .wplay.is-playing::after {
   .wplay svg { width: 22px; height: 22px; }
   .wseg__btn { padding: 7px 12px; }
   .wauto { padding: 9px 14px; }
+  /* 2026-12-26：速度3段（0.75×／1.0×／1.25×）を 1行に収め、ラベルと倍率を上下に並べる */
+  .wctl { gap: 6px; }
+  .wctl .wseg { display: flex; flex: 1 1 100%; }
+  .wctl .wseg__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .wctl .wauto { flex: 1 1 100%; justify-content: center; }
+  /* 2026-12-26：隠して暗記（3段）・☆ 復習・復習のみ */
+  .wstudy { gap: 8px; margin-bottom: 12px; }
+  .wstudy__hide { flex: 1 1 100%; gap: 6px; }
+  .wstudy__label { flex: 1 0 100%; font-size: 11px; }
+  .wstudy__hide .wseg { display: flex; flex: 1 1 100%; }
+  .wstudy__hide .wseg__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    white-space: normal;
+    text-align: center;
+  }
+  .wstudy__review { flex: 1 1 100%; }
+  .wreview { padding: 8px 14px; }
   .waudio__head { align-items: flex-start; }
   .wphoto__head { align-items: flex-start; }
   .wphoto__head h2 { font-size: .95rem; }
@@ -759,7 +929,7 @@ body.cards-page.is-autoplay .wplay.is-playing::after {
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .site-footer, .wnav, .langtoggle, .waudio { display: none !important; }
+  .site-header, .site-footer, .wnav, .langtoggle, .waudio, .wstudy { display: none !important; }
   body.cards-page { background: #fff; }
   .wcard, .chero { box-shadow: none; }
   .wphoto { break-inside: avoid; }
@@ -771,11 +941,12 @@ body.cards-page.is-autoplay .wplay.is-playing::after {
    見た目・配置は変えず、::after で判定だけ 44px に広げる。
    ========================================================= */
 @media (pointer: coarse) {
-  .vhead__link, .langtoggle__btn, .wmore__btn, .wseg__btn, .wauto { position: relative; }
+  .vhead__link, .langtoggle__btn, .wmore__btn, .wseg__btn, .wauto, .wreview { position: relative; }
   .vhead__link::after,
   .langtoggle__btn::after,
   .wmore__btn::after,
-  .wseg__btn::after {
+  .wseg__btn::after,
+  .wreview::after {
     content: "";
     position: absolute;
     left: 0; right: 0; top: 50%;

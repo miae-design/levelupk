@@ -24,7 +24,7 @@ gtag('config', 'G-DQSEK3SPGJ');
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nanum-barun-gothic-bold.subset.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=20261214b">
-<link rel="stylesheet" href="css/cards.css?v=20261214a">
+<link rel="stylesheet" href="css/cards.css?v=20261226a">
 </head>
 <body class="cards-page">
 <a class="skip-link" href="#card-main">メインコンテンツへ</a>
@@ -66,15 +66,48 @@ gtag('config', 'G-DQSEK3SPGJ');
         <p class="wcount"><span id="w-count">1 / 15</span></p>
       </div>
 
-      <p class="wcard__word" id="w-ko" lang="ko">토끼</p>
+      <!-- 2026-12-26 追加：隠して暗記（標準／意味を隠す／ハングルを隠す）・☆ 復習・復習のみ -->
+      <div class="wstudy" id="w-study">
+        <div class="wstudy__hide">
+          <p class="wstudy__label" id="w-hide-label"><span data-ctl="hideLabel">隠して暗記</span></p>
+          <div class="wseg wseg--hide" id="w-hide-group" role="group" aria-labelledby="w-hide-label">
+            <button class="wseg__btn" id="w-hide-none" type="button" data-hide="none" aria-pressed="true"><span data-ctl="hideNone">標準</span></button>
+            <button class="wseg__btn" id="w-hide-meaning-btn" type="button" data-hide="meaning" aria-pressed="false"><span data-ctl="hideMeaning">意味を隠す</span></button>
+            <button class="wseg__btn" id="w-hide-word-btn" type="button" data-hide="word" aria-pressed="false"><span data-ctl="hideWord">ハングルを隠す</span></button>
+          </div>
+        </div>
+        <div class="wstudy__review">
+          <button class="wreview" id="w-review" type="button" aria-pressed="false">
+            <span class="wreview__star" id="w-review-star" aria-hidden="true">☆</span><span class="wreview__txt" id="w-review-txt" data-ctl="review">復習</span>
+          </button>
+          <button class="wreview wreview--only" id="w-review-only" type="button" aria-pressed="false">
+            <span class="wreview__onlytxt" data-ctl="reviewOnly">復習のみ</span> <span class="wreview__n" id="w-review-count">(0)</span>
+          </button>
+        </div>
+        <p class="wstudy__note" id="w-study-note" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="wwordwrap">
+        <p class="wcard__word" id="w-ko" lang="ko">토끼</p>
+        <button class="wcover wcover--word" id="w-cover-word" type="button" hidden>
+          <span class="wcover__mark" aria-hidden="true">?</span>
+          <span class="wcover__txt" data-ctl="coverWord">タップして 見る</span>
+        </button>
+      </div>
 
       <div class="wtrans">
         <div class="langtoggle" role="group" aria-label="意味の言語を選ぶ">
           <button class="langtoggle__btn" type="button" data-lang="ja" aria-pressed="true">日本語</button>
           <button class="langtoggle__btn" type="button" data-lang="en" aria-pressed="false">English</button>
         </div>
-        <p class="wtrans__main" id="w-main">うさぎ</p>
-        <p class="wtrans__sub" id="w-sub"><span class="wtrans__sub-label">English</span> <span id="w-sub-text">rabbit</span></p>
+        <div class="wtrans__body" id="w-trans-body">
+          <p class="wtrans__main" id="w-main">うさぎ</p>
+          <p class="wtrans__sub" id="w-sub"><span class="wtrans__sub-label">English</span> <span id="w-sub-text">rabbit</span></p>
+          <button class="wcover wcover--meaning" id="w-cover-meaning" type="button" hidden>
+            <span class="wcover__mark" aria-hidden="true">?</span>
+            <span class="wcover__txt" data-ctl="coverMeaning">タップして 意味を 見る</span>
+          </button>
+        </div>
       </div>
 
       <p class="wspecial__note" id="w-special-note" hidden></p>
@@ -102,11 +135,12 @@ gtag('config', 'G-DQSEK3SPGJ');
           </button>
           <div class="wplayer__body">
             <audio class="wplayer__audio" id="w-audio" controls preload="metadata"></audio>
-            <!-- 2026-12-24 追加：再生速度（標準1.0×／ゆっくり0.75×）と連続再生 -->
+            <!-- 2026-12-24 追加／2026-12-26 速め1.25×を追加：再生速度（0.75×／1.0×／1.25×）と連続再生 -->
             <div class="wctl" id="wctl">
               <div class="wseg" id="w-rate-group" role="group" aria-label="再生速度">
                 <button class="wseg__btn" id="w-rate-normal" type="button" data-rate="1" aria-pressed="true"><span data-ctl="normal">標準</span> <span class="wseg__num">1.0×</span></button>
                 <button class="wseg__btn" id="w-rate-slow" type="button" data-rate="0.75" aria-pressed="false"><span data-ctl="slow">ゆっくり</span> <span class="wseg__num">0.75×</span></button>
+                <button class="wseg__btn" id="w-rate-fast" type="button" data-rate="1.25" aria-pressed="false"><span data-ctl="fast">速め</span> <span class="wseg__num">1.25×</span></button>
               </div>
               <button class="wauto" id="w-auto" type="button" aria-pressed="false" aria-label="連続再生をはじめる">
                 <span class="wauto__ico" aria-hidden="true">
@@ -1334,7 +1368,7 @@ var VOLUMES = [
   var currentAudioCertain = true;  /* 音声の存在をサーバーで確認できたか */
   var specialKind = null; /* null（ことば）｜"title"｜"jalhaesseoyo" */
 
-  /* 2026-12-24 追加：再生速度（1.0×／0.75×）と連続再生 */
+  /* 2026-12-24 追加：再生速度（1.0×／0.75×／1.25×）と連続再生 */
   var RATE_KEY = "levelupk_cards_rate";
   var AUTO_GAP_MS = 1100;        /* ことばとことばの間（約1.1秒） */
   var AUTO_RETRY_MS = 600;       /* 再生できなかったとき、つぎへ移るまでの間 */
@@ -1348,6 +1382,14 @@ var VOLUMES = [
   var autoWaiting = false;       /* 「つぎのことばへ」の間か */
   var autoPendingStart = false;  /* 次に読み込む音声を、読み込み後に自動で再生するか */
   var flatTracks = null;         /* 全巻を順番に並べた再生リスト（キャッシュ） */
+
+  /* 2026-12-26 追加：隠して暗記（標準／意味を隠す／ハングルを隠す）・☆ 復習・復習のみ */
+  var REVIEW_KEY = "levelupk_cards_review";
+  var hideMode = "none";         /* none｜meaning｜word */
+  var revealed = false;          /* いまのカードだけ一時的に見せているか */
+  var reviewMarks = loadReviewMarks();  /* { "巻ID:スラッグ": 1 } */
+  var reviewOnly = false;        /* 復習のみ（復習マークのことばだけを まわって見る） */
+  var studyNoteTimer = 0;
 
   var audioEl = document.getElementById("w-audio");
   var playerBox = document.getElementById("wplayer");
@@ -1381,20 +1423,51 @@ var VOLUMES = [
   var rateBtns = document.querySelectorAll(".wseg__btn[data-rate]");
   var ctlEls = document.querySelectorAll("[data-ctl]");
 
+  /* 隠して暗記・復習のコントロール（2026-12-26） */
+  var wcardEl = document.getElementById("wcard");
+  var studyBar = document.getElementById("w-study");
+  var hideGroup = document.getElementById("w-hide-group");
+  var hideBtns = document.querySelectorAll(".wseg__btn[data-hide]");
+  var coverWordBtn = document.getElementById("w-cover-word");
+  var coverMeaningBtn = document.getElementById("w-cover-meaning");
+  var reviewBtn = document.getElementById("w-review");
+  var reviewStar = document.getElementById("w-review-star");
+  var reviewTxt = document.getElementById("w-review-txt");
+  var reviewOnlyBtn = document.getElementById("w-review-only");
+  var reviewCount = document.getElementById("w-review-count");
+  var studyNote = document.getElementById("w-study-note");
+
   var CTL_TEXT = {
     ja: {
-      normal: "標準", slow: "ゆっくり", auto: "連続再生",
+      normal: "標準", slow: "ゆっくり", fast: "速め", auto: "連続再生",
       groupRate: "再生速度", autoOn: "連続再生を止める", autoOff: "連続再生をはじめる",
       playing: "連続再生中", paused: "一時停止中", title: "タイトル",
       done: "さいごまで おわりました", stopped: "再生できない音声が続いたため、止まりました",
-      play: "再生", pause: "一時停止"
+      play: "再生", pause: "一時停止",
+      /* 隠して暗記・復習（2026-12-26） */
+      hideLabel: "隠して暗記", groupHide: "隠して暗記",
+      hideNone: "標準", hideMeaning: "意味を隠す", hideWord: "ハングルを隠す",
+      coverWord: "タップして 見る", coverMeaning: "タップして 意味を 見る",
+      review: "復習", reviewing: "復習中", reviewOnly: "復習のみ",
+      reviewOff: "この ことばを 復習に くわえる", reviewOn: "この ことばを 復習から はずす",
+      reviewOnlyAria: "復習のことばだけを 見る（{n}語）",
+      reviewEmpty: "まだ 復習のことばが ありません。☆ 復習 を おして えらんでください。",
+      reviewCleared: "復習のことばが なくなりました。ぜんぶのことばに もどりました。"
     },
     en: {
-      normal: "Normal", slow: "Slow", auto: "Auto-play",
+      normal: "Normal", slow: "Slow", fast: "Fast", auto: "Auto-play",
       groupRate: "Playback speed", autoOn: "Stop auto-play", autoOff: "Start auto-play",
       playing: "Auto-play", paused: "Paused", title: "Title",
       done: "Finished", stopped: "Stopped because audio kept failing to play",
-      play: "Play", pause: "Pause"
+      play: "Play", pause: "Pause",
+      hideLabel: "Hide & recall", groupHide: "Hide & recall",
+      hideNone: "Standard", hideMeaning: "Hide meaning", hideWord: "Hide Hangul",
+      coverWord: "Tap to show", coverMeaning: "Tap to show the meaning",
+      review: "Review", reviewing: "Reviewing", reviewOnly: "Review only",
+      reviewOff: "Add this word to review", reviewOn: "Remove this word from review",
+      reviewOnlyAria: "Show only review words ({n})",
+      reviewEmpty: "No review words yet. Tap ☆ Review to add one.",
+      reviewCleared: "All review words removed. Showing all words again."
     }
   };
   function ctlText() { return CTL_TEXT[lang === "en" ? "en" : "ja"]; }
@@ -1517,6 +1590,7 @@ var VOLUMES = [
     applyLangButtons();
     renderTranslations();
     syncCtlLabels();
+    syncNavUi();
     if (volume) setMediaSession(currentKoText());
   }
 
@@ -1712,11 +1786,11 @@ var VOLUMES = [
     });
   }
 
-  /* ---------- 速度（1.0×／0.75×・音程は変えない） ---------- */
+  /* ---------- 速度（1.0×／0.75×／1.25×・音程は変えない） ---------- */
   function loadRate() {
     try {
       var v = parseFloat(localStorage.getItem(RATE_KEY));
-      if (v === 0.75 || v === 1) return v;
+      if (v === 0.75 || v === 1 || v === 1.25) return v;
     } catch (e) {}
     return 1;
   }
@@ -1732,7 +1806,7 @@ var VOLUMES = [
     try { audioEl.playbackRate = rate; } catch (e) {}
   }
   function setRate(v) {
-    rate = v === 0.75 ? 0.75 : 1;
+    rate = v === 0.75 ? 0.75 : (v === 1.25 ? 1.25 : 1);
     saveRate(rate);
     applyRate();
     syncRateButtons();
@@ -1746,14 +1820,196 @@ var VOLUMES = [
   }
   function syncCtlLabels() {
     var t = ctlText();
-    var txt = { normal: t.normal, slow: t.slow, auto: t.auto };
     Array.prototype.forEach.call(ctlEls, function (el) {
       var k = el.getAttribute("data-ctl");
-      if (txt[k]) el.textContent = txt[k];
+      if (typeof t[k] === "string") el.textContent = t[k];
     });
     if (rateGroup) rateGroup.setAttribute("aria-label", t.groupRate);
+    if (hideGroup) hideGroup.setAttribute("aria-label", t.groupHide);
     syncRateButtons();
+    syncReviewUi();
+    syncStudyUi();
     syncAutoUi();
+  }
+
+  /* ---------- 隠して暗記（2026-12-26） ----------
+     標準／意味を隠す／ハングルを隠す の3つ。隠した場所をタップ（キーボードは Enter・Space）すると
+     いまのカードだけ見せ、つぎ・まえのことばへ移るとまた隠します。
+     ハングルの読みをカナで添えることはしません（この教材の表記のきまり）。 */
+  function setHideMode(mode) {
+    hideMode = (mode === "meaning" || mode === "word") ? mode : "none";
+    revealed = false;
+    syncStudyUi();
+  }
+  function revealCurrent() {
+    if (hideMode === "none" || revealed) return;
+    revealed = true;
+    syncStudyUi();
+  }
+  /* 隠しているあいだは ことばや意味を visibility:hidden にし、
+     かわりに その場所いっぱいの ボタン（タップして見る）を重ねます。 */
+  function syncStudyUi() {
+    if (!wcardEl) return;
+    var isWord = !!volume && !specialKind;
+    var wordHidden = isWord && hideMode === "word" && !revealed;
+    var meaningHidden = isWord && hideMode === "meaning" && !revealed;
+    wcardEl.classList.toggle("is-hide-word", wordHidden);
+    wcardEl.classList.toggle("is-hide-meaning", meaningHidden);
+    if (coverWordBtn) coverWordBtn.hidden = !wordHidden;
+    if (coverMeaningBtn) coverMeaningBtn.hidden = !meaningHidden;
+    if (studyBar) studyBar.hidden = !isWord;
+    Array.prototype.forEach.call(hideBtns, function (b) {
+      var active = b.getAttribute("data-hide") === hideMode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  /* ---------- ☆ 復習マーク・復習のみ（2026-12-26） ----------
+     復習マークは localStorage に「巻ID:スラッグ」のキーで保存します（サーバー不要）。
+     同じスラッグが別の巻にある単語（bae など）も巻ごとに分けて数えます。 */
+  function loadReviewMarks() {
+    var map = {};
+    try {
+      var raw = localStorage.getItem(REVIEW_KEY);
+      if (!raw) return map;
+      var obj = JSON.parse(raw);
+      if (obj && typeof obj === "object") {
+        for (var k in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, k) && obj[k]) map[k] = 1;
+        }
+      }
+    } catch (e) {}
+    return map;
+  }
+  function saveReviewMarks() {
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(reviewMarks)); } catch (e) {}
+  }
+  function markKey(vol, word) { return vol.id + ":" + word.slug; }
+  function isMarked(vol, word) { return !!(vol && word && reviewMarks[markKey(vol, word)]); }
+  /* 復習マークのことばを、本の順（巻・ページ順）に並べたリスト */
+  function reviewTracks() {
+    var list = [];
+    for (var v = 0; v < VOLUMES.length; v++) {
+      var vol = VOLUMES[v];
+      for (var i = 0; i < vol.words.length; i++) {
+        if (reviewMarks[vol.id + ":" + vol.words[i].slug]) {
+          list.push({ volume: vol, kind: "word", index: i, word: vol.words[i] });
+        }
+      }
+    }
+    return list;
+  }
+  /* いま開いていることばが、復習リストの何番目か（無ければ -1） */
+  function reviewPos(list) {
+    if (!volume) return -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].volume.id === volume.id && list[i].index === index) return i;
+    }
+    return -1;
+  }
+  function syncReviewUi() {
+    var t = ctlText();
+    var word = (!specialKind && volume) ? volume.words[index] : null;
+    var marked = word ? isMarked(volume, word) : false;
+    var n = reviewTracks().length;
+    if (reviewBtn) {
+      reviewBtn.classList.toggle("is-active", marked);
+      reviewBtn.setAttribute("aria-pressed", marked ? "true" : "false");
+      reviewBtn.setAttribute("aria-label", t[marked ? "reviewOn" : "reviewOff"]);
+    }
+    if (reviewStar) reviewStar.textContent = marked ? "★" : "☆";
+    if (reviewTxt) reviewTxt.textContent = t[marked ? "reviewing" : "review"];
+    if (reviewOnlyBtn) {
+      reviewOnlyBtn.classList.toggle("is-active", reviewOnly);
+      reviewOnlyBtn.classList.toggle("is-empty", n === 0);
+      reviewOnlyBtn.setAttribute("aria-pressed", reviewOnly ? "true" : "false");
+      reviewOnlyBtn.setAttribute("aria-label", t.reviewOnlyAria.replace("{n}", String(n)));
+    }
+    if (reviewCount) reviewCount.textContent = "(" + n + ")";
+    document.body.classList.toggle("is-review-only", reviewOnly && n > 0);
+  }
+  /* 画面の下に短く出すお知らせ（復習が空のとき・ぜんぶに戻ったとき） */
+  function showStudyNote(text) {
+    if (!studyNote) return;
+    if (studyNoteTimer) { window.clearTimeout(studyNoteTimer); studyNoteTimer = 0; }
+    studyNote.textContent = text || "";
+    studyNote.hidden = !text;
+    if (!text) return;
+    studyNoteTimer = window.setTimeout(function () {
+      studyNoteTimer = 0;
+      studyNote.hidden = true;
+      studyNote.textContent = "";
+    }, 5000);
+  }
+  function toggleReview() {
+    if (specialKind || !volume) return;
+    var word = volume.words[index];
+    if (!word) return;
+    var key = markKey(volume, word);
+    var wasMarked = !!reviewMarks[key];
+    var oldList = reviewTracks();
+    var oldPos = reviewPos(oldList);
+    if (wasMarked) delete reviewMarks[key]; else reviewMarks[key] = 1;
+    saveReviewMarks();
+    if (reviewOnly && wasMarked) {
+      var list = reviewTracks();
+      if (!list.length) {
+        /* さいごの1つを外した → 空の一覧は出さず、ぜんぶのことばに戻る */
+        reviewOnly = false;
+        syncReviewUi();
+        syncNavUi();
+        syncStudyUi();
+        updateAutoStatus();
+        showStudyNote(ctlText().reviewCleared);
+        return;
+      }
+      /* いま見ていたことばを復習から外した → つぎの復習のことばへ（最後なら先頭へ戻る） */
+      var next = list[(oldPos < 0 ? 0 : oldPos) % list.length];
+      clearAutoTimer();
+      autoToken++;
+      autoWaiting = false;
+      autoPendingStart = autoPlay;
+      show({ volume: next.volume, index: next.index }, { scroll: false });
+      return;
+    }
+    syncReviewUi();
+  }
+  function setReviewOnly(on) {
+    if (on) {
+      var list = reviewTracks();
+      if (!list.length) {
+        /* 0このときは フィルタを ON にせず、ぜんぶ表示のまま お知らせを出す */
+        reviewOnly = false;
+        syncReviewUi();
+        syncStudyUi();
+        syncNavUi();
+        showStudyNote(ctlText().reviewEmpty);
+        return;
+      }
+      reviewOnly = true;
+      syncStudyUi();
+      syncReviewUi();
+      if (specialKind) return;
+      if (reviewPos(list) >= 0) {
+        /* いまのことばが 復習に入っている → そのまま */
+        syncNavUi();
+        updateAutoStatus();
+      } else {
+        /* 入っていない → 最初の復習のことばへ */
+        clearAutoTimer();
+        autoToken++;
+        autoWaiting = false;
+        autoPendingStart = autoPlay;
+        show({ volume: list[0].volume, index: list[0].index }, { scroll: false });
+      }
+      return;
+    }
+    reviewOnly = false;
+    syncStudyUi();
+    syncReviewUi();
+    syncNavUi();
+    updateAutoStatus();
   }
 
   /* ---------- 連続再生（まくの中のことばを順番に、続けて聞く） ---------- */
@@ -1825,6 +2081,11 @@ var VOLUMES = [
       var vlabel = lang === "en" ? ("Vol. " + volume.id) : volume.no;
       if (specialKind === "title") where = vlabel + " " + t.title;
       else if (specialKind === "jalhaesseoyo") where = vlabel + " 잘했어요!";
+      else if (reviewOnly) {
+        var rl = reviewTracks();
+        var rp = reviewPos(rl);
+        where = t.review + " " + (rp < 0 ? 1 : rp + 1) + " / " + rl.length;
+      }
       else where = vlabel + " " + (index + 1) + " / " + volume.words.length;
     }
     var head = (autoWaiting || !audioEl.paused) ? t.playing : t.paused;
@@ -1864,8 +2125,16 @@ var VOLUMES = [
     clearAutoTimer();
     autoWaiting = false;
     var token = ++autoToken;
-    var list = getFlatTracks();
-    var p = nextTrackPos();
+    /* 復習のみ のときは、復習マークのことばだけを ぐるぐると まわります */
+    var list = reviewOnly ? reviewTracks() : getFlatTracks();
+    if (!list.length) { finishAuto("stopped"); return; }
+    var p;
+    if (reviewOnly) {
+      var rp = reviewPos(list);
+      p = rp < 0 ? 0 : (rp + 1) % list.length;
+    } else {
+      p = nextTrackPos();
+    }
     var tried = 0;
     function step() {
       if (token !== autoToken || !autoPlay) return;
@@ -1873,7 +2142,7 @@ var VOLUMES = [
       tried++;
       if (tried > list.length) { finishAuto("stopped"); return; }
       var track = list[p];
-      p++;
+      p = reviewOnly ? ((p + 1) % list.length) : (p + 1);
       trackAudioUrl(track).then(function (url) {
         if (token !== autoToken || !autoPlay) return;
         if (!url) { step(); return; }   /* まだ音声が無いことばは飛ばす */
@@ -2093,25 +2362,22 @@ var VOLUMES = [
     document.querySelector(".wtrans__sub-label").textContent = lang === "ja" ? "English" : "日本語";
   }
 
-  function render(opts) {
-    if (specialKind) { renderSpecial(opts); return; }
-    var word = volume.words[index];
-
-    document.body.removeAttribute("data-special");
-    document.body.setAttribute("data-vol", String(volume.id));
-    countBox.hidden = false;
-    moreBox.hidden = true;
-    noteBox.hidden = true;
-    $("w-vol-no").textContent = volume.no;
-    $("w-vol-no").style.display = (volume.no === volume.ja) ? "none" : "";
-    $("w-vol-ja").textContent = volume.ja;
-    $("w-vol-ko").textContent = volume.ko;
+  /* カウンターと まえ・つぎ ボタンの状態（復習のみ のときは 復習リストの中を ぐるぐる回る） */
+  function syncNavUi() {
+    if (!volume || specialKind) return;
+    if (reviewOnly) {
+      var list = reviewTracks();
+      var pos = reviewPos(list);
+      if (list.length && pos >= 0) {
+        $("w-count").textContent = ctlText().review + " " + (pos + 1) + " / " + list.length;
+        prevBtn.disabled = list.length < 2;
+        nextBtn.disabled = list.length < 2;
+        navHint.textContent = "";
+        return;
+      }
+      reviewOnly = false;   /* 復習の対象が無くなっていたら ぜんぶ表示に戻す */
+    }
     $("w-count").textContent = (index + 1) + " / " + volume.words.length;
-
-    wordEl.textContent = word.ko;
-    renderTranslations();
-    fitWord();
-
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === volume.words.length - 1;
     if (index === 0 && volume.words.length === 1) {
@@ -2123,6 +2389,27 @@ var VOLUMES = [
     } else {
       navHint.textContent = "";
     }
+  }
+
+  function render(opts) {
+    if (specialKind) { renderSpecial(opts); return; }
+    var word = volume.words[index];
+    revealed = false;   /* つぎ・まえへ移ったら、また隠した状態に戻す */
+
+    document.body.removeAttribute("data-special");
+    document.body.setAttribute("data-vol", String(volume.id));
+    countBox.hidden = false;
+    moreBox.hidden = true;
+    noteBox.hidden = true;
+    $("w-vol-no").textContent = volume.no;
+    $("w-vol-no").style.display = (volume.no === volume.ja) ? "none" : "";
+    $("w-vol-ja").textContent = volume.ja;
+    $("w-vol-ko").textContent = volume.ko;
+
+    wordEl.textContent = word.ko;
+    renderTranslations();
+    fitWord();
+    syncNavUi();
 
     document.title = word.ko + "（" + word.ja + "・" + word.en + "）｜ことばカード｜Level Up K";
     setUrl(word.slug);
@@ -2130,6 +2417,8 @@ var VOLUMES = [
     resetPlayer(true);
     loadAudio(word);
     renderPhoto(word);
+    syncStudyUi();
+    syncReviewUi();
 
     if (opts && opts.scroll) {
       var top = document.querySelector(".wcard").getBoundingClientRect().top + window.pageYOffset - 70;
@@ -2146,6 +2435,20 @@ var VOLUMES = [
 
   function go(delta) {
     if (specialKind) return;
+    if (reviewOnly) {
+      /* 復習のみ：復習マークのことばだけを まわって移動する */
+      var list = reviewTracks();
+      if (list.length < 2) return;
+      var pos = reviewPos(list);
+      var nextPos = pos < 0 ? 0 : (pos + delta + list.length) % list.length;
+      var rt = list[nextPos];
+      clearAutoTimer();
+      autoToken++;
+      autoWaiting = false;
+      autoPendingStart = autoPlay;
+      show({ volume: rt.volume, index: rt.index }, { scroll: false });
+      return;
+    }
     var next = index + delta;
     if (next < 0 || next >= volume.words.length) return;
     /* 手で移動したときは、待っている連続再生のタイマーを止め、連続再生中なら選んだことばをそのまま再生する */
@@ -2187,6 +2490,7 @@ var VOLUMES = [
 
   function renderSpecial(opts) {
     var info = specialInfo(specialKind, volume);
+    revealed = false;
     document.body.setAttribute("data-vol", String(volume.id));
     document.body.setAttribute("data-special", specialKind);
     $("w-vol-no").textContent = volume.no;
@@ -2208,6 +2512,8 @@ var VOLUMES = [
     resetPlayer(true);
     loadAudio({ slug: specialKind, ko: info.word });
     photoBox.hidden = true;
+    syncStudyUi();
+    syncReviewUi();
     if (opts && opts.scroll) {
       var top = document.querySelector(".wcard").getBoundingClientRect().top + window.pageYOffset - 70;
       smoothScrollTo(top);
@@ -2246,6 +2552,15 @@ var VOLUMES = [
     b.addEventListener("click", function () { setRate(parseFloat(b.getAttribute("data-rate"))); });
   });
   if (autoBtn) autoBtn.addEventListener("click", function () { setAuto(!autoPlay); });
+
+  /* 隠して暗記・☆ 復習・復習のみのボタン（2026-12-26） */
+  Array.prototype.forEach.call(hideBtns, function (b) {
+    b.addEventListener("click", function () { setHideMode(b.getAttribute("data-hide")); });
+  });
+  if (coverWordBtn) coverWordBtn.addEventListener("click", revealCurrent);
+  if (coverMeaningBtn) coverMeaningBtn.addEventListener("click", revealCurrent);
+  if (reviewBtn) reviewBtn.addEventListener("click", toggleReview);
+  if (reviewOnlyBtn) reviewOnlyBtn.addEventListener("click", function () { setReviewOnly(!reviewOnly); });
 
   prevBtn.addEventListener("click", function () { go(-1); });
   nextBtn.addEventListener("click", function () { go(1); });
@@ -2287,7 +2602,7 @@ var VOLUMES = [
       audioEl.src = currentAudioUrl;
       try { audioEl.load(); } catch (e) {}
     }
-    /* 再生をはじめるときは、いつも今選んでいる速度（1.0×／0.75×）を当て直す */
+    /* 再生をはじめるときは、いつも今選んでいる速度（1.0×／0.75×／1.25×）を当て直す */
     applyRate();
     var p;
     try {
