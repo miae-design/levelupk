@@ -31,8 +31,11 @@ const VERSION = "1.0.38";
    古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-26 (d) Phase4: 旅の韓国語スタジオ（体験版）の 2. 会話 に「集中リスニング（대사 가리기）」トグルと
    「チャットで練習（選択式ミニ会話・1・2課）」、ヒーローの下に「今月の季節フレーズ・毎日同じ時間に5分」を
-   追加したので、古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261226d";
+   追加したので、古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-28: 教会イベント割引をドリームキッズパーティー・ドリパーサンデーの2つに変更し、割引計算機の3つ目ボタンを削除、
+   割引後料金を+500円に改定（イベント割引は最大 −1,000円／月・合計 −3,000円）したので、
+   古い app/index.html・assets/app.js がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261228a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -41,7 +44,7 @@ const CORE = [
   "./",
   "./index.html",
   "./assets/app.css",
-  "./assets/app.js?v=20261225a",
+  "./assets/app.js?v=20261228a",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",

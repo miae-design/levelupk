@@ -591,7 +591,7 @@
     var online = calcState.course === "adultOnline";
     var base = row[calcState.plan];
     var raw = online ? 0 : calcState.events * 500 + (calcState.church ? 1000 : 0) + (calcState.family ? 1000 : 0);
-    var off = Math.min(3500, raw);
+    var off = Math.min(3000, raw);
     var price = Math.max(0, base - off);
     /* 2026-12-14：オンラインは教会割引がないので、割引の項目を隠して金額をそのまま出す */
     if (els.calcEventField) els.calcEventField.hidden = online;
@@ -612,8 +612,8 @@
           ? "※ Online classes have no church discount. Monthly for three lessons, 75 min."
           : "※ オンラインクラスに教会割引はありません。75分・月3回。")
         : (state.lang === "en"
-          ? "※ Group, pair and 1:1 all receive the same discount (up to ¥3,500)."
-          : "※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,500円）。");
+          ? "※ Group, pair and 1:1 all receive the same discount (up to ¥3,000)."
+          : "※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,000円）。");
     }
   }
 
