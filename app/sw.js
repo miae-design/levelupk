@@ -34,8 +34,11 @@ const VERSION = "1.0.38";
    追加したので、古い travel-studio/index.html がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-28: 教会イベント割引をドリームキッズパーティー・ドリパーサンデーの2つに変更し、割引計算機の3つ目ボタンを削除、
    割引後料金を+500円に改定（イベント割引は最大 −1,000円／月・合計 −3,000円）したので、
-   古い app/index.html・assets/app.js がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261228a";
+   古い app/index.html・assets/app.js がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-28 (b): #/classroom に土曜日の時間割カード（日英）を追加し、ヒーロー・教室案内の
+   クラス定員表記を公式チラシと同じ「1クラス3〜6名」にそろえたので、
+   古い index.html・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261228b";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

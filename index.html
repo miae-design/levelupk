@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261226d">
+<link rel="stylesheet" href="css/style.css?v=20261228b">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -1700,7 +1700,58 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <a class="btn btn--green" href="#sebome-fees"><span data-i18n="sebome.feeCta">受講料のご案内へ</span><svg class="btn__ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           </div>
 
-          <p class="small" data-i18n="sebome.note">時間割や体験レッスンなどの詳細は、LINE公式アカウントまたはメールでお問い合わせください。</p>
+          <p class="small" data-i18n="sebome.note">体験レッスン・空き状況などの詳細は、LINE公式アカウントまたはメールでお問い合わせください。</p>
+        </article>
+
+        <!-- ============ 2026-12-28 追加：土曜日の時間割（公式チラシの時間割・日英韓） ============ -->
+        <article class="tt-panel" id="timetable" aria-labelledby="tt-title">
+          <div class="tt-head">
+            <span class="tt-head__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M13 14h3M8 17.5h3"/></svg>
+            </span>
+            <div class="tt-head__body">
+              <h3 class="tt-title" id="tt-title"><span data-i18n="sebome.ttTitle">土曜日の時間割</span><span class="tt-pill" data-i18n="sebome.ttPill">月3回</span></h3>
+              <p class="tt-sub" data-i18n="sebome.ttSub">月3回・1クラス3〜6名の少人数制</p>
+            </div>
+          </div>
+          <ol class="tt-list">
+            <li class="tt-row">
+              <div class="tt-row__info">
+                <p class="tt-row__name" data-i18n="sebome.ttR1Name">幼児クラス</p>
+                <p class="tt-row__meta"><span data-i18n="sebome.ttR1Who">年少・年中</span><span class="tt-dot" aria-hidden="true">·</span><span data-i18n="sebome.ttR1Min">30分</span></p>
+              </div>
+              <p class="tt-time"><span class="tt-time__day" data-i18n="sebome.ttDay">土</span><span data-i18n="sebome.ttR1Time">15:00〜15:30</span></p>
+            </li>
+            <li class="tt-row">
+              <div class="tt-row__info">
+                <p class="tt-row__name" data-i18n="sebome.ttR2Name">小学校下学年</p>
+                <p class="tt-row__meta"><span data-i18n="sebome.ttR2Who">小学1〜3年生</span><span class="tt-dot" aria-hidden="true">·</span><span data-i18n="sebome.ttR2Min">45分</span></p>
+              </div>
+              <p class="tt-time"><span class="tt-time__day" data-i18n="sebome.ttDay">土</span><span data-i18n="sebome.ttR2Time">15:45〜16:30</span></p>
+            </li>
+            <li class="tt-row">
+              <div class="tt-row__info">
+                <p class="tt-row__name" data-i18n="sebome.ttR3Name">小学校上学年</p>
+                <p class="tt-row__meta"><span data-i18n="sebome.ttR3Who">小学4〜6年生</span><span class="tt-dot" aria-hidden="true">·</span><span data-i18n="sebome.ttR3Min">50分</span></p>
+              </div>
+              <p class="tt-time"><span class="tt-time__day" data-i18n="sebome.ttDay">土</span><span data-i18n="sebome.ttR3Time">16:40〜17:30</span></p>
+            </li>
+            <li class="tt-row">
+              <div class="tt-row__info">
+                <p class="tt-row__name" data-i18n="sebome.ttR4Name">中高生クラス（キウミ）</p>
+                <p class="tt-row__meta"><span data-i18n="sebome.ttR4Who">中学生・高校生</span><span class="tt-dot" aria-hidden="true">·</span><span data-i18n="sebome.ttR4Min">60分</span></p>
+              </div>
+              <p class="tt-time"><span class="tt-time__day" data-i18n="sebome.ttDay">土</span><span data-i18n="sebome.ttR4Time">17:40〜18:40</span></p>
+            </li>
+            <li class="tt-row tt-row--consult">
+              <div class="tt-row__info">
+                <p class="tt-row__name"><span data-i18n="sebome.ttR5Name">大人（対面）</span><span class="tt-row__badge" data-i18n="sebome.ttR5Badge">個別相談</span></p>
+                <p class="tt-row__meta"><span data-i18n="sebome.ttR5Who">高校生以上・大人</span><span class="tt-dot" aria-hidden="true">·</span><span data-i18n="sebome.ttR5Min">75分</span></p>
+              </div>
+              <p class="tt-time" data-i18n="sebome.ttR5Time">曜日・時間はご相談のうえ決定</p>
+            </li>
+          </ol>
+          <p class="tt-note" data-i18n="sebome.ttNote">※土曜日に月3回。大人の方は、ご相談のうえ曜日と時間を決定します（オンラインクラスはオンライン専任のドン先生が担当します）。</p>
         </article>
 
         <article class="panel recruit-panel" aria-labelledby="recruit-title">
@@ -2759,7 +2810,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261228a"></script>
+<script src="js/i18n.js?v=20261228b"></script>
 <script src="js/app.js?v=20261226a"></script>
 </body>
 </html>
