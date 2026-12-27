@@ -3758,6 +3758,116 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
   .q-main { font-size: 1.65rem; }
   .q-main--long { font-size: 1.28rem; }
 }
+
+/* ---------- 結果：Before → After と 毎日5〜10分の学習プラン ---------- */
+.result-card {
+  --plan-accent: var(--lt-adult);
+  --plan-tint: var(--lt-adult-tint);
+  --plan-line: #F2C3B2;
+}
+body[data-track="kids"] .result-card {
+  --plan-accent: var(--lt-kids);
+  --plan-tint: var(--lt-kids-tint);
+  --plan-line: #BFDCC9;
+}
+
+.ba-card, .plan-card { margin-top: 18px; text-align: left; }
+.ba-card {
+  padding: 16px 15px 15px;
+  border-radius: 18px;
+  background: #FBF9F4;
+  border: 1px solid #E7E0D2;
+}
+.plan-card {
+  padding: 16px 15px 14px;
+  border-radius: 18px;
+  background: #FFFDF8;
+  border: 1px solid var(--plan-line);
+  box-shadow: 0 6px 18px rgba(18, 35, 58, .05);
+}
+.plan-kicker {
+  margin: 0; font-size: 10.5px; font-weight: 900; letter-spacing: .1em;
+  color: var(--plan-accent); text-transform: uppercase;
+}
+.plan-title {
+  margin: 4px 0 0; font-size: 15px; font-weight: 900; line-height: 1.5;
+  color: var(--navy); word-break: normal; overflow-wrap: break-word; line-break: strict;
+}
+
+/* Before → After：3行の対比カード */
+.ba-list { list-style: none; margin: 11px 0 0; padding: 0; display: grid; gap: 8px; }
+.ba-row {
+  display: grid; grid-template-columns: 1fr 32px 1fr; gap: 6px; align-items: stretch;
+}
+.ba-box {
+  display: flex; flex-direction: column; gap: 3px;
+  min-width: 0; padding: 9px 11px 10px; border-radius: 13px;
+  border: 1px solid transparent;
+}
+.ba-box--before { background: #F1EDE3; border-color: #E5DFD0; }
+.ba-box--after { background: var(--plan-tint); border-color: var(--plan-line); }
+.ba-tag { font-size: 10px; font-weight: 900; letter-spacing: .04em; line-height: 1.4; }
+.ba-tag--before { color: var(--muted); }
+.ba-tag--after { color: var(--plan-accent); }
+.ba-text {
+  margin: 0; font-size: 12.8px; line-height: 1.6;
+  word-break: normal; overflow-wrap: break-word; line-break: strict;
+}
+.ba-box--before .ba-text { color: var(--body); }
+.ba-box--after .ba-text { color: var(--navy); font-weight: 800; }
+.ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--plan-accent); }
+.ba-arrow svg { display: block; opacity: .85; }
+
+/* 毎日5〜10分 学習プラン */
+.plan-steps { list-style: none; margin: 11px 0 0; padding: 0; display: grid; gap: 8px; }
+.plan-step {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 11px; border-radius: 13px;
+  background: #fff; border: 1px solid #ECE6D8;
+}
+.plan-step__num {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin-top: 1px; border-radius: 50%;
+  background: var(--plan-tint); color: var(--plan-accent);
+  font-size: 12px; font-weight: 900;
+}
+.plan-step__body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.plan-step__time {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  background: var(--plan-tint); color: var(--plan-accent);
+  font-size: 10.5px; font-weight: 900; letter-spacing: .02em; line-height: 1.6;
+}
+.plan-step__text {
+  margin: 0; font-size: 13px; line-height: 1.68; color: var(--ink);
+  word-break: normal; overflow-wrap: break-word; line-break: strict;
+}
+.plan-step__link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12.5px; font-weight: 900; color: var(--plan-accent);
+  text-decoration: underline; text-underline-offset: 3px; padding: 3px 0;
+}
+.plan-step__link:hover { color: var(--navy); }
+.plan-step__link svg { flex: 0 0 auto; }
+.plan-cadence {
+  margin: 10px 0 0; padding: 8px 11px; border-radius: 11px;
+  background: #F6F2EA; color: var(--body);
+  font-size: 12px; line-height: 1.65;
+  word-break: normal; overflow-wrap: break-word; line-break: strict;
+}
+.plan-note {
+  margin: 9px 1px 0; font-size: 11.5px; line-height: 1.65; color: var(--muted);
+  word-break: normal; overflow-wrap: break-word; line-break: strict;
+}
+/* 韓国語の語（「-잖아요」など）が語の途中で折り返さないように */
+.ba-text .ko, .plan-step__text .ko, .plan-cadence .ko { white-space: nowrap; }
+
+/* スマホ：Before → After を縦積みにして、矢印を下向きに */
+@media (max-width: 559px) {
+  .ba-row { grid-template-columns: 1fr; gap: 0; }
+  .ba-arrow { height: 22px; }
+  .ba-arrow svg { transform: rotate(90deg); }
+  .ba-card, .plan-card { padding: 14px 12px 12px; }
+}
 </style>
 </head>
 <body data-track="">
@@ -3880,6 +3990,22 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
         <p class="result-score" id="r-score">8問中 5問 正解</p>
         <p class="result-desc" id="r-desc"></p>
 
+        <!-- Before → After（現実的な変化） -->
+        <section class="ba-card" aria-labelledby="r-ba-title">
+          <p class="plan-kicker" data-t="result.baKicker">Before → After</p>
+          <h3 class="plan-title" id="r-ba-title" data-t="result.baTitle">これから 変わること</h3>
+          <ol class="ba-list" id="r-ba-list"></ol>
+        </section>
+
+        <!-- 毎日5〜10分の学習プラン -->
+        <section class="plan-card" aria-labelledby="r-plan-title">
+          <p class="plan-kicker" data-t="result.planKicker">毎日の めやす</p>
+          <h3 class="plan-title" id="r-plan-title" data-t="result.planTitle">あなたのための 毎日5〜10分 学習プラン</h3>
+          <ol class="plan-steps" id="r-plan-steps"></ol>
+          <p class="plan-cadence" id="r-plan-cadence"></p>
+          <p class="plan-note" id="r-plan-note" data-t="result.planNote">※ ご自身のペースで続けられる目安です。勧誘や自動更新のサブスクはありません。</p>
+        </section>
+
         <p class="rec-title" data-t="result.recTitle">おすすめの ステップ</p>
         <div class="recs" id="r-recs"></div>
 
@@ -3929,6 +4055,8 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     /* cards.html / diary.html はライブ配信側にだけある独立ページのため絶対URL */
     cards: "https://miae-design.github.io/levelupk/cards.html",
     diary: "https://miae-design.github.io/levelupk/diary.html",
+    diaryAdv: "https://miae-design.github.io/levelupk/diary.html?vol=2",
+    travel: "https://miae-design.github.io/levelupk/app/travel-studio/",
     store: "https://levelupkwithmiaessem.stores.jp"
   };
 
@@ -3975,6 +4103,13 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.otherAdult": "大人のコースも やってみる",
       "result.note": "※ このテストは めやすです。くわしいレベルは 体験レッスンで いっしょに 確認できます。",
       "result.levelWord": "レベル",
+      "result.baKicker": "Before → After",
+      "result.baTitle": "これから 変わること",
+      "result.baBefore": "いまの自分",
+      "result.baAfter": "少しずつ変わること",
+      "result.planKicker": "毎日の めやす",
+      "result.planTitle": "あなたのための 毎日5〜10分 学習プラン",
+      "result.planNote": "※ ご自身のペースで続けられる目安です。勧誘や自動更新のサブスクはありません。",
       "footer.brandLine": "教室・オンライン・オリジナル教材",
       "footer.rights": "© {year} Level Up K with MiAe Ssem"
     },
@@ -4017,6 +4152,13 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.otherAdult": "Try the adult course too",
       "result.note": "This test is only a guide. We’ll confirm your level together in a trial lesson.",
       "result.levelWord": "Level",
+      "result.baKicker": "Before → After",
+      "result.baTitle": "What can change, little by little",
+      "result.baBefore": "Now",
+      "result.baAfter": "Little by little",
+      "result.planKicker": "Daily guide",
+      "result.planTitle": "Your 5–10 minute daily study plan",
+      "result.planNote": "※ A gentle guide to learn at your own pace. No pressure, and no auto-renewing subscriptions.",
       "footer.brandLine": "Class · Online · Original materials",
       "footer.rights": "© {year} Level Up K with MiAe Ssem"
     },
@@ -4059,6 +4201,13 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
       "result.otherAdult": "성인 코스도 해보기",
       "result.note": "※ 이 테스트는 참고용입니다. 자세한 레벨은 체험 레슨에서 함께 확인합니다.",
       "result.levelWord": "레벨",
+      "result.baKicker": "Before → After",
+      "result.baTitle": "앞으로 달라지는 것",
+      "result.baBefore": "지금의 나",
+      "result.baAfter": "조금씩 달라지는 것",
+      "result.planKicker": "매일의 가이드",
+      "result.planTitle": "나를 위한 하루 5~10분 학습 플랜",
+      "result.planNote": "※ 내 속도에 맞춰 이어 가는 가이드예요. 숨은 자동갱신이나 구독은 없어요.",
       "footer.brandLine": "교실 · 온라인 · 자체 교재",
       "footer.rights": "© {year} Level Up K with MiAe Ssem"
     }
@@ -4463,6 +4612,193 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
   };
 
   /* ---------------------------------------------------------
+     맞춤 학습 플랜 + Before → After（4段階 × 2コース）
+     --------------------------------------------------------- */
+  var PLANS = {
+    adult: {
+      1: {
+        ba: [
+          {
+            b: { ja: "ハングルを見ても、どこから読むか 分からない", en: "Hangul looks like a wall of shapes you don't know how to start reading", ko: "한글을 봐도 어디서부터 읽어야 할지 모르겠어요" },
+            a: { ja: "母音と子音の しくみが わかり、看板やメニューの 短いことばを 音にして読める", en: "You understand how vowels and consonants fit together, and can sound out short words on signs and menus", ko: "모음과 자음의 원리를 알고, 간판이나 메뉴의 짧은 낱말을 소리 내어 읽을 수 있어요" }
+          },
+          {
+            b: { ja: "あいさつは 聞きおぼえで、自分からは 言い出せない", en: "Greetings only sound familiar — you can't quite say them yourself", ko: "인사말은 귀에 익었지만 막상 내 입으로는 잘 나오지 않아요" },
+            a: { ja: "「こんにちは」「ありがとう」を、その場で 声に出して 言える", en: "You can say “hello” and “thank you” out loud, right when you need them", ko: "「안녕하세요」「감사합니다」를 그 자리에서 소리 내어 말할 수 있어요" }
+          },
+          {
+            b: { ja: "韓国語は、まだ 遠い国のことばに 見える", en: "Korean still feels like a language from far away", ko: "한국어가 아직은 멀게만 느껴져요" },
+            a: { ja: "自分の名前や 好きなことばを、ハングルで 書いたり 言ったりできる", en: "You can write and say your own name and a few words you like in Hangul", ko: "내 이름이나 좋아하는 낱말을 한글로 쓰고 말해 볼 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「ハングル ことばカード 450 入門編」の音声QRで、母音・子音を1つずつ聞いて、まねして声に出す。", en: "Play the audio QR on the Hangul Word Cards 450 (Introductory Edition): one vowel or consonant at a time — listen, then copy it aloud.", ko: "「한글 낱말 카드 450 입문편」의 음성 QR로 모음·자음을 하나씩 듣고 따라 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "その日のあいさつを1つえらんで、声に出して3回書く。（「안녕하세요」から）", en: "Pick one greeting for the day. Say it out loud, then write it three times (start with 안녕하세요).", ko: "그날의 인사말을 하나 골라 소리 내어 말하고 세 번 써 봐요. (「안녕하세요」부터)" } },
+          { time: { ja: "週末 5分", en: "5 min at the weekend", ko: "주말 5분" }, text: { ja: "教室案内を見るか、無料体験レッスンで、読み方のつまずきを いっしょに確かめる。", en: "Take a look at the class page or a free trial lesson — we can look at where reading feels hard together.", ko: "교실 안내를 보거나 무료 체험 레슨에서 읽기가 막히는 곳을 함께 확인해요." }, link: { href: LINK.sebome, label: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分 × 週3回から。読める文字が ふえていくのを、ゆっくり楽しみましょう。", en: "Guide: 5–10 minutes a day, from 3 days a week. Enjoy watching the letters you can read grow, slowly.", ko: "가이드: 하루 5~10분 × 주 3회부터. 읽을 수 있는 글자가 늘어 가는 걸 천천히 즐겨 보세요." }
+      },
+      2: {
+        ba: [
+          {
+            b: { ja: "よく聞く ことばは 分かるけれど、文になると 自信がない", en: "You know the words you hear often, but lose confidence when it comes to sentences", ko: "자주 듣는 낱말은 알아도 문장이 되면 자신이 없어요" },
+            a: { ja: "「〜です／〜ます」の形で、みじかい文を 自分でつくれる", en: "You can build short sentences in the -아요/어요 polite form on your own", ko: "「~아요/어요」 형태로 짧은 문장을 직접 만들 수 있어요" }
+          },
+          {
+            b: { ja: "聞こえた ことばを くり返すのが やっと", en: "Repeating the words you hear is about all you can manage", ko: "들린 낱말을 따라 하는 것만으로도 벅차요" },
+            a: { ja: "「학교에서 한국어를 공부해요」のように、場所や 過去の 言い方も 使い分けられる", en: "You can also mark place and past tense, like 학교에서 한국어를 공부해요", ko: "「학교에서 한국어를 공부해요」처럼 장소와 과거 표현도 구분해 쓸 수 있어요" }
+          },
+          {
+            b: { ja: "家での勉強は、何をやったか 手ごたえが もてない", en: "At home, you can't quite tell what you actually studied", ko: "집에서 공부해도 오늘 뭘 했는지 손에 잡히지 않아요" },
+            a: { ja: "ことばカードと ダイアリーで、その日の学習を「これだけやった」と 残せる", en: "With word cards and the diary, you can see and keep the day's study — “this much today”", ko: "낱말 카드와 다이어리로 그날 공부한 것을 「이만큼 했어요」라고 남길 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「ハングル ことばカード 450 入門編」から10まいえらんで、音声QRを聞いて声に出す。", en: "Choose 10 cards from the Hangul Word Cards 450 (Introductory Edition). Play the audio QR and say each one out loud.", ko: "「한글 낱말 카드 450 입문편」에서 10장을 골라 음성 QR을 듣고 소리 내어 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「〜です／〜ます」の文を1日1つ作って、声に出す。ダイアリーの1行メモに書く。", en: "Make one -아요/어요 sentence a day, say it out loud, and write it on one line in the diary.", ko: "「~아요/어요」 문장을 하루에 하나 만들어 말하고, 다이어리에 한 줄로 적어요." }, link: { href: LINK.diary, label: { ja: "ダイアリーの音声ページを見る", en: "Open the diary audio page", ko: "다이어리 음성 페이지 보기" } } },
+          { time: { ja: "週末 5〜10分", en: "5–10 min at the weekend", ko: "주말 5~10분" }, text: { ja: "オンライン個人レッスンか教室で、作った文を見てもらい、言い方をたしかめる。", en: "Show the sentences you wrote in an online 1:1 lesson or a class, and check how they sound.", ko: "온라인 개인 레슨이나 교실에서 만든 문장을 보여 주고 말하는 법을 확인해요." }, link: { href: LINK.online, label: { ja: "オンライン個人レッスンを見る", en: "See the online lessons", ko: "온라인 개인 레슨 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分 × 週4日。カードは「今日は5まい」でも大丈夫です。", en: "Guide: 5–10 minutes a day, 4 days a week. Five cards on a busy day is plenty.", ko: "가이드: 하루 5~10분 × 주 4일. 바쁜 날은 카드 5장만 해도 괜찮아요." }
+      },
+      3: {
+        ba: [
+          {
+            b: { ja: "質問に答えるのは できるけれど、自分から話し出すのは 苦手", en: "You can answer questions, but starting a conversation yourself feels hard", ko: "질문에 답하는 건 되는데 먼저 말을 꺼내는 건 어려워요" },
+            a: { ja: "自分から話題を出して、2〜3文 つづけて話せる", en: "You can bring up a topic yourself and keep talking for two or three sentences", ko: "먼저 화제를 꺼내고 두세 문장 이어서 말할 수 있어요" }
+          },
+          {
+            b: { ja: "文は つくれても、言い方が いつも 同じになる", en: "You can make sentences, but your phrasing always comes out the same", ko: "문장은 만들지만 말투가 늘 똑같아요" },
+            a: { ja: "「〜んですけど」「〜てもいいですか」など、場面に合った 言い方を使い分けられる", en: "You can choose the right ending for the moment — like -거든요 or -아/어도 돼요?", ko: "「~거든요」「~아/어도 돼요?」처럼 상황에 맞는 표현을 골라 쓸 수 있어요" }
+          },
+          {
+            b: { ja: "覚えた表現が、頭の中で ばらばらのまま", en: "The expressions you learned stay scattered in your head", ko: "배운 표현이 머릿속에서 흩어진 채로 남아 있어요" },
+            a: { ja: "旅先や カフェでの やりとりを 声に出して練習し、とっさに出る 表現が ふえる", en: "By practicing travel and café exchanges aloud, more phrases come out when you need them", ko: "여행지나 카페에서의 대화를 소리 내어 연습하며, 순간적으로 나오는 표현이 늘어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「旅の韓国語会話スタジオ」のフレーズを1つえらび、音声を聞いて まねして声に出す。", en: "Choose one phrase from the Travel Korean Conversation Studio, listen to the audio and copy it aloud.", ko: "「여행 한국어 회화 스튜디오」에서 표현을 하나 골라 음성을 듣고 따라 말해요." }, link: { href: LINK.travel, label: { ja: "旅の韓国語会話スタジオを開く", en: "Open the Travel Korean Conversation Studio", ko: "여행 한국어 회화 스튜디오 열기" } } },
+          { time: { ja: "3〜5分", en: "3–5 min", ko: "3~5분" }, text: { ja: "その日のできごとを 韓国語で2〜3文、ダイアリーに書いて 声に出す。", en: "Write two or three sentences about your day in Korean in the diary, then say them out loud.", ko: "그날 있었던 일을 한국어로 두세 문장 다이어리에 쓰고 소리 내어 말해요." }, link: { href: LINK.diary, label: { ja: "ダイアリーの音声ページを見る", en: "Open the diary audio page", ko: "다이어리 음성 페이지 보기" } } },
+          { time: { ja: "週1回", en: "Once a week", ko: "주 1회" }, text: { ja: "オンライン個人レッスンか教室で、話す量をふやす。", en: "Add one slot for speaking — an online 1:1 lesson or a class.", ko: "온라인 개인 레슨이나 교실에서 말하는 양을 늘려요." }, link: { href: LINK.online, label: { ja: "オンライン個人レッスンを見る", en: "See the online lessons", ko: "온라인 개인 레슨 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分。週に1回は、声に出して話す時間を つくりましょう。", en: "Guide: 5–10 minutes a day. Once a week, make a little time to speak out loud.", ko: "가이드: 하루 5~10분. 일주일에 한 번은 소리 내어 말하는 시간을 만들어 보세요." }
+      },
+      4: {
+        ba: [
+          {
+            b: { ja: "ていねいな言い方は 分かっても、ニュアンスの違いは まだ あいまい", en: "You know the polite forms, but the shades of nuance still feel fuzzy", ko: "정중한 말투는 알아도 뉘앙스 차이는 아직 흐릿해요" },
+            a: { ja: "「-거든요」「-잖아요」の 気持ちの違いを 意識して使い分けられる", en: "You can choose between endings like -거든요 and -잖아요 with a sense of how they feel", ko: "「~거든요」「~잖아요」의 느낌 차이를 생각하며 구분해 쓸 수 있어요" }
+          },
+          {
+            b: { ja: "決まった文は 言えるけれど、自分の考えを 長く話すのは むずかしい", en: "You can say set phrases, but talking at length about your own thoughts is hard", ko: "정해진 문장은 말해도 내 생각을 길게 말하는 건 어려워요" },
+            a: { ja: "理由や感想をそえて、自分のことばで 3文以上 話せる", en: "You can add reasons and impressions, and speak three or more sentences in your own words", ko: "이유와 느낌을 덧붙여 내 말로 세 문장 이상 말할 수 있어요" }
+          },
+          {
+            b: { ja: "復習が「なんとなく」になりがち", en: "Review tends to become “kind of, sometimes”", ko: "복습이 습관처럼 흐지부지돼요" },
+            a: { ja: "ダイアリーに毎日1行 記録を残し、弱点を 見直せる", en: "One line a day in the diary leaves a record, so you can look back at your weak spots", ko: "다이어리에 하루 한 줄 기록을 남기며 약한 부분을 되짚어 볼 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「韓国語学習ダイアリー 中・上級編 Vol.1」の例文を1つえらび、音声を聞いて 声に出す。", en: "Pick one example sentence from the Korean Learning Diary — Intermediate–Advanced Vol.1, listen to the audio and say it aloud.", ko: "「한국어 학습 다이어리 중·고급편 Vol.1」의 예문을 하나 골라 음성을 듣고 소리 내어 말해요." }, link: { href: LINK.diaryAdv, label: { ja: "中・上級編の音声ページを見る", en: "Open the Intermediate–Advanced audio page", ko: "중·고급편 음성 페이지 보기" } } },
+          { time: { ja: "3〜5分", en: "3–5 min", ko: "3~5분" }, text: { ja: "その日のことと その理由を、韓国語で3文 ダイアリーに書いて 声に出す。", en: "Write what happened today and why, in three Korean sentences in the diary, then say them out loud.", ko: "그날 있었던 일과 이유를 한국어로 세 문장 다이어리에 쓰고 소리 내어 말해요." } },
+          { time: { ja: "週1回", en: "Once a week", ko: "주 1회" }, text: { ja: "オンライン個人レッスン（TOPIK対策も相談できます）で、長く話す練習をする。", en: "Practice speaking at length in an online 1:1 lesson (TOPIK prep can be part of it).", ko: "온라인 개인 레슨(TOPIK 대비도 상담 가능)에서 길게 말하는 연습을 해요." }, link: { href: LINK.online, label: { ja: "オンライン個人レッスンを見る", en: "See the online lessons", ko: "온라인 개인 레슨 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分。週に1回は 少し長めに話す時間をとり、試験の勉強は 別に10分。", en: "Guide: 5–10 minutes a day. Once a week, take a little longer to speak; keep exam study to a separate 10 minutes.", ko: "가이드: 하루 5~10분. 일주일에 한 번은 조금 길게 말하는 시간을 갖고, 시험 공부는 따로 10분 정도 해요." }
+      }
+    },
+
+    kids: {
+      1: {
+        ba: [
+          {
+            b: { ja: "ハングルは、まるで なぞの記号に 見える", en: "Hangul looks like a set of mysterious symbols", ko: "한글이 알 수 없는 기호처럼 보여요" },
+            a: { ja: "「ㅏ」は「あ」のように、ひとつずつの 音を まねして 読める", en: "You can copy one sound at a time — ㅏ sounds like “a” — and start reading", ko: "「ㅏ」는 「아」처럼, 소리를 하나씩 따라 하며 읽을 수 있어요" }
+          },
+          {
+            b: { ja: "韓国語の うたや あいさつは、聞いているだけ", en: "Korean songs and greetings are something you only listen to", ko: "한국어 노래와 인사말은 듣기만 해요" },
+            a: { ja: "「안녕하세요」「고마워요」を、いっしょに 声に出せる", en: "You can say 안녕하세요 and 고마워요 out loud together", ko: "「안녕하세요」「고마워요」를 함께 소리 내어 말할 수 있어요" }
+          },
+          {
+            b: { ja: "知っている 韓国語の ことばが、まだ 少ない", en: "You still know only a few Korean words", ko: "아는 한국어 낱말이 아직 적어요" },
+            a: { ja: "どうぶつ・くだもの・いろなど、身のまわりの ことばを 10こ 言える", en: "You can say 10 everyday words — animals, fruits, colors and more", ko: "동물·과일·색깔처럼 생활 속 낱말을 10개 말할 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "「ハングル ことばカード 450 入門編」の絵を見て、音声QRを いっしょに聞いて、声に出す。", en: "Look at the pictures in the Hangul Word Cards 450 (Introductory Edition), play the audio QR together, and say the words out loud.", ko: "「한글 낱말 카드 450 입문편」 그림을 보고 음성 QR을 함께 들으며 따라 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "2分", en: "2 min", ko: "2분" }, text: { ja: "その日の ことばを3こ えらんで、おうちで1回 つかってみる。（「사과」など）", en: "Choose three words from today and use one of them once at home (like 사과).", ko: "그날의 낱말 세 개를 골라 집에서 한 번 써 봐요. (「사과」처럼)" } },
+          { time: { ja: "週末", en: "At the weekend", ko: "주말" }, text: { ja: "教室の 体験レッスンで、うたや カードあそびに さんかしてみる。", en: "Join a class trial lesson for songs and card games.", ko: "교실 체험 레슨에서 노래와 카드 놀이에 참여해 봐요." }, link: { href: LINK.sebome, label: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5分 × 週3回から。おうちの ひとと いっしょに やってみましょう。", en: "Guide: 5 minutes a day, from 3 days a week. Try it together with someone at home.", ko: "가이드: 하루 5분 × 주 3회부터. 집에 있는 사람과 함께 해 보세요." }
+      },
+      2: {
+        ba: [
+          {
+            b: { ja: "知っている ことばを、ひとつずつ 言うのが やっと", en: "You can just about say the words you know, one at a time", ko: "아는 낱말을 하나씩 말하는 것도 아직 벅차요" },
+            a: { ja: "2つの ことばを つなげて「빨간 사과」のように 言える", en: "You can join two words together, like 빨간 사과 (red apple)", ko: "낱말 두 개를 이어 「빨간 사과」처럼 말할 수 있어요" }
+          },
+          {
+            b: { ja: "カードの 意味は 分かっても、自分からは 言いにくい", en: "You understand the card, but saying it yourself feels hard", ko: "카드의 뜻은 알아도 내가 먼저 말하기는 어려워요" },
+            a: { ja: "カードあそびや クイズで、自分から 声に出して 答えられる", en: "In card games and quizzes, you can answer out loud on your own", ko: "카드 놀이와 퀴즈에서 먼저 소리 내어 대답할 수 있어요" }
+          },
+          {
+            b: { ja: "ハングルを 読もうとすると、途中で 止まってしまう", en: "When you try to read Hangul, you stop partway", ko: "한글을 읽으려면 중간에 멈춰요" },
+            a: { ja: "みじかい ことばなら、止まらずに 読める", en: "Short words now come out without stopping", ko: "짧은 낱말이라면 멈추지 않고 읽을 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "ことばカードから5まい えらんで、音声QRを聞いて 声に出す。", en: "Pick five cards from the word cards, play the audio QR and say them out loud.", ko: "낱말 카드에서 다섯 장을 골라 음성 QR을 듣고 소리 내어 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "2分", en: "2 min", ko: "2분" }, text: { ja: "かぞくや 友だちに、カードの ことばで1つ クイズを出す。", en: "Make one quiz for your family or friends using a word from a card.", ko: "가족이나 친구에게 카드 낱말로 퀴즈를 하나 내요." } },
+          { time: { ja: "週末", en: "At the weekend", ko: "주말" }, text: { ja: "教室の ことばあそびや 体験レッスンに さんかする。", en: "Join the word games or a trial lesson at the class.", ko: "교실의 낱말 놀이나 체험 레슨에 참여해요." }, link: { href: LINK.sebome, label: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5分 × 週3〜4日。好きな ことばが ふえるのを たのしみましょう。", en: "Guide: 5 minutes a day, 3–4 days a week. Enjoy finding more words you like.", ko: "가이드: 하루 5분 × 주 3~4일. 좋아하는 낱말이 늘어 가는 걸 즐겨 보세요." }
+      },
+      3: {
+        ba: [
+          {
+            b: { ja: "あいさつや みじかい文は 言えるけれど、その先が 続かない", en: "You can say greetings and short sentences, but can't keep going", ko: "인사와 짧은 문장은 말해도 그다음이 이어지지 않아요" },
+            a: { ja: "「저는 사과를 좋아해요」のように、好きなものを 自分の ことばで 言える", en: "You can say what you like in your own words — 저는 사과를 좋아해요", ko: "「저는 사과를 좋아해요」처럼 좋아하는 것을 내 말로 말할 수 있어요" }
+          },
+          {
+            b: { ja: "質問には 答えられるけれど、自分からは 質問できない", en: "You can answer questions, but asking one yourself feels hard", ko: "질문에는 답해도 먼저 묻지는 못해요" },
+            a: { ja: "自分から「〜해요?」と、みじかい 質問が できる", en: "You can ask a short question first, like -해요?", ko: "먼저 「~해요?」라고 짧게 물어볼 수 있어요" }
+          },
+          {
+            b: { ja: "聞き取れないと、すぐに あきらめてしまう", en: "When you can't catch a word, you give up quickly", ko: "듣기가 안 되면 금방 포기해요" },
+            a: { ja: "聞こえた ことばを まねするうちに、聞き取れる ことばが ふえる", en: "By copying the words you do hear, more and more words become clear", ko: "들린 낱말을 따라 하는 사이에 들리는 낱말이 늘어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "ことばカードを2まいつないで、みじかい文を 作って 言ってみる。", en: "Join two word cards and say the short sentence you make.", ko: "낱말 카드 두 장을 이어 짧은 문장을 만들어 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "きょうの できごとを 1文、韓国語で 声に出す。", en: "Say one sentence about your day out loud in Korean.", ko: "오늘 있었던 일을 한국어로 한 문장 소리 내어 말해요." } },
+          { time: { ja: "週末", en: "At the weekend", ko: "주말" }, text: { ja: "キウミ ジュニアクラスや 体験レッスンで、話す練習をする。", en: "Practice speaking in the Kiumi Junior Class or a trial lesson.", ko: "키우미 주니어 클래스나 체험 레슨에서 말하는 연습을 해요." }, link: { href: LINK.sebome, label: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分 × 週4日。言えなかった文は メモして、つぎの週に 1回だけ 言ってみましょう。", en: "Guide: 5–10 minutes a day, 4 days a week. Write down a sentence you couldn't say, and try it once the next week.", ko: "가이드: 하루 5~10분 × 주 4일. 못 말한 문장은 메모해 두고 다음 주에 한 번만 말해 보세요." }
+      },
+      4: {
+        ba: [
+          {
+            b: { ja: "文を つくるのは できるけれど、長い 話は まだ とまどう", en: "You can build sentences, but longer stretches of talking still feel tricky", ko: "문장은 만들지만 길게 말하는 건 아직 어색해요" },
+            a: { ja: "思ったことと 理由を つなげて、3つ以上の 文で 話せる", en: "You can link your thoughts to reasons and speak in three or more sentences", ko: "생각과 이유를 이어 세 문장 이상 말할 수 있어요" }
+          },
+          {
+            b: { ja: "読める ことばは ふえたけれど、書く練習は あまり していない", en: "You read more words now, but you don't write much yet", ko: "읽을 수 있는 낱말은 늘었지만 쓰기는 아직 적게 해요" },
+            a: { ja: "みじかい 日記を 1〜2行、ハングルで 書ける", en: "You can write a short one or two line diary entry in Hangul", ko: "짧은 일기를 한두 줄 한글로 쓸 수 있어요" }
+          },
+          {
+            b: { ja: "決まった 会話は できるけれど、初めての 場面では きんちょうする", en: "Set conversations are fine, but new situations make you nervous", ko: "정해진 대화는 되지만 처음 겪는 상황은 긴장돼요" },
+            a: { ja: "旅先や 教室での やりとりを 練習し、知っている ことばを 使って 話せる", en: "By practicing travel and class exchanges, you can get through them with the words you know", ko: "여행지나 교실에서의 대화를 연습해 아는 낱말로 말할 수 있어요" }
+          }
+        ],
+        steps: [
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "ことばカードから5まい えらび、文を作って 声に出す。", en: "Choose five word cards, make a sentence with them and say it out loud.", ko: "낱말 카드에서 다섯 장을 골라 문장을 만들고 소리 내어 말해요." }, link: { href: LINK.cards, label: { ja: "ことばカード 450 を見る", en: "See the 450 Word Cards", ko: "낱말 카드 450 보기" } } },
+          { time: { ja: "3分", en: "3 min", ko: "3분" }, text: { ja: "1日1〜2行、ハングルで 日記を 書いて 声に出す。", en: "Write one or two lines of a diary in Hangul each day, and read them aloud.", ko: "하루 한두 줄 한글로 일기를 쓰고 소리 내어 읽어요." } },
+          { time: { ja: "週末", en: "At the weekend", ko: "주말" }, text: { ja: "キウミ ジュニアクラスか オンライン個人レッスンで、長めに 話す・読む練習をする。", en: "Practice longer speaking and reading in the Kiumi Junior Class or an online 1:1 lesson.", ko: "키우미 주니어 클래스나 온라인 개인 레슨에서 길게 말하고 읽는 연습을 해요." }, link: { href: LINK.sebome, label: { ja: "教室案内を見る", en: "See the class page", ko: "교실 안내 보기" } } }
+        ],
+        cadence: { ja: "目安：1日5〜10分 × 週4〜5日。読む・書くも 少しずつ 入れていきましょう。", en: "Guide: 5–10 minutes a day, 4–5 days a week. Add a little reading and writing too.", ko: "가이드: 하루 5~10분 × 주 4~5일. 읽기와 쓰기도 조금씩 넣어 보세요." }
+      }
+    }
+  };
+
+  /* ---------------------------------------------------------
      状態
      --------------------------------------------------------- */
   var state = { lang: "ja", track: null, qi: 0, answers: [], answered: false };
@@ -4676,6 +5012,7 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     $("r-name").textContent = L(res.name);
     $("r-score").textContent = t("result.score", { n: correct });
     $("r-desc").textContent = L(res.desc);
+    renderPlan(PLANS[state.track] && PLANS[state.track][res.lv]);
 
     var box = $("r-recs");
     box.innerHTML = "";
@@ -4699,6 +5036,66 @@ body[data-track="kids"] .lv-badge { background: var(--green); box-shadow: 0 14px
     $("r-note").textContent = t("result.note");
 
     showScreen("result");
+  }
+
+  /* ---------------------------------------------------------
+     Before → After・毎日5〜10分の学習プラン
+     --------------------------------------------------------- */
+  /* 学習プラン内のリンク：アプリ内（index.html#/…）は localizedHref、
+     教材の音声ページ等は英語表示のとき ?lang=en を付ける（ko は既定どおり日本語ページ）。 */
+  function planHref(href) {
+    if (href.indexOf("index.html") === 0) return localizedHref(href);
+    if (state.lang === "en" && (href === LINK.cards || href === LINK.diary || href === LINK.diaryAdv || href === LINK.travel)) {
+      return href + (href.indexOf("?") === -1 ? "?" : "&") + "lang=en";
+    }
+    return href;
+  }
+
+  function renderPlan(plan) {
+    if (!plan) return;
+    var baBox = $("r-ba-list");
+    baBox.innerHTML = "";
+    plan.ba.forEach(function (row) {
+      var li = document.createElement("li");
+      li.className = "ba-row";
+      li.innerHTML =
+        '<div class="ba-box ba-box--before"><span class="ba-tag ba-tag--before"></span><p class="ba-text"></p></div>' +
+        '<div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>' +
+        '<div class="ba-box ba-box--after"><span class="ba-tag ba-tag--after"></span><p class="ba-text"></p></div>';
+      var tags = li.querySelectorAll(".ba-tag");
+      tags[0].textContent = t("result.baBefore");
+      tags[1].textContent = t("result.baAfter");
+      var texts = li.querySelectorAll(".ba-text");
+      texts[0].innerHTML = koSpan(L(row.b));
+      texts[1].innerHTML = koSpan(L(row.a));
+      baBox.appendChild(li);
+    });
+
+    var stepBox = $("r-plan-steps");
+    stepBox.innerHTML = "";
+    plan.steps.forEach(function (st, i) {
+      var li = document.createElement("li");
+      li.className = "plan-step";
+      li.innerHTML =
+        '<span class="plan-step__num" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="plan-step__body"><span class="plan-step__time"></span><p class="plan-step__text"></p></div>';
+      li.querySelector(".plan-step__time").textContent = L(st.time);
+      li.querySelector(".plan-step__text").innerHTML = koSpan(L(st.text));
+      if (st.link) {
+        var a = document.createElement("a");
+        a.className = "plan-step__link";
+        a.href = planHref(st.link.href);
+        a.target = "_blank"; a.rel = "noopener";
+        var label = document.createElement("span");
+        label.textContent = L(st.link.label);
+        a.appendChild(label);
+        a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>');
+        li.querySelector(".plan-step__body").appendChild(a);
+      }
+      stepBox.appendChild(li);
+    });
+
+    $("r-plan-cadence").innerHTML = koSpan(L(plan.cadence));
   }
 
   /* ---------------------------------------------------------

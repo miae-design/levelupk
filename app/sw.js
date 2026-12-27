@@ -37,8 +37,11 @@ const VERSION = "1.0.38";
    古い app/index.html・assets/app.js がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-28 (b): #/classroom に土曜日の時間割カード（日英）を追加し、ヒーロー・教室案内の
    クラス定員表記を公式チラシと同じ「1クラス3〜6名」にそろえたので、
-   古い index.html・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261228b";
+   古い index.html・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-28 (c): レベルテスト（level-test.html）の結果画面に「Before → After（現実的な変化）」と
+   「毎日5〜10分の学習プラン」を追加したので、古い level-test.html がキャッシュから使われないように
+   CACHE_REV を更新する。 */
+const CACHE_REV = "20261228c";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
