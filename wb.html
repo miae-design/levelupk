@@ -285,6 +285,12 @@ gtag('config', 'G-DQSEK3SPGJ');
   // 音声ファイルの ばしょ（あとから mp3 を 入れるだけで 鳴ります）
   //   audio/wb/{codes}_{01..09}.mp3, audio/wb/{codes}_00.mp3（ふくしゅう）
   var AUDIO_DIR = "audio/wb/";
+  /* 2026-12-28: いま実際に置いてある音声だけを列挙（無いファイルへの問い合わせ＝404 を出さない）。
+     いまは audio/wb/ に音声が無いので空。音声を追加したら、下に追記する。
+     例）"jp05_01": "audio/wb/jp05_01.mp3",
+         キーは「コース記号_課番号（2ケタ）」、値は audio/wb/ からの実際のファイル名。 */
+  var AUDIO_FILES = {
+  };
 
   function param(name){
     var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
@@ -338,19 +344,25 @@ gtag('config', 'G-DQSEK3SPGJ');
     document.title = tx.docTitle(tagOf(L.n), L.jp);
 
     elWrap.innerHTML = "";
-    var audio = document.createElement("audio");
-    audio.controls = true;
-    audio.preload = "metadata";
-    audio.src = audioPath(L.n);
-    audio.addEventListener("error", function(){
+    var key = code + "_" + pad2(L.n);
+    if (!AUDIO_FILES[key]) {
+      /* 未収録の課は音声要素を作らない（読み込み失敗の 404 を出さずに「じゅんび中」を表示） */
       elStatus.innerHTML = tx.notReady;
-      audio.remove();
-    });
-    audio.addEventListener("loadedmetadata", function(){
-      elStatus.textContent = tx.ready;
-    });
-    elWrap.appendChild(audio);
-    elStatus.textContent = tx.loading;
+    } else {
+      var audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = AUDIO_FILES[key];
+      audio.addEventListener("error", function(){
+        elStatus.innerHTML = tx.notReady;
+        audio.remove();
+      });
+      audio.addEventListener("loadedmetadata", function(){
+        elStatus.textContent = tx.ready;
+      });
+      elWrap.appendChild(audio);
+      elStatus.textContent = tx.loading;
+    }
 
     // ナビ
     elNav.innerHTML = "";

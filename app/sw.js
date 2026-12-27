@@ -40,8 +40,13 @@ const VERSION = "1.0.38";
    古い index.html・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-28 (c): レベルテスト（level-test.html）の結果画面に「Before → After（現実的な変化）」と
    「毎日5〜10分の学習プラン」を追加したので、古い level-test.html がキャッシュから使われないように
-   CACHE_REV を更新する。 */
-const CACHE_REV = "20261228c";
+   CACHE_REV を更新する。
+   2026-12-28 (d): 受講料表から「割引後（最大）」列を外して通常月謝だけにし、割引の内訳
+   （イベント1回 −500円／2回 −1,000円・教会メンバーと家族 −1,000円・家族受講 −1,000円・
+   最大 −3,000円）を整理。ことば・ぬりえブック第2巻（しょくぶつ・きせつ）の表紙・購入ボタンを追加し、
+   添削の利用条件と支払い方法の案内をそろえたので、古い app/index.html・assets/app.css・
+   画像がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261228d";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -49,7 +54,7 @@ const AUDIO_CACHE = "luk-audio-v" + VERSION;
 const CORE = [
   "./",
   "./index.html",
-  "./assets/app.css",
+  "./assets/app.css?v=20261228d",
   "./assets/app.js?v=20261228a",
   "./manifest.webmanifest",
   "./level-test.html",
@@ -68,6 +73,8 @@ const CORE = [
   "./assets/diary-spread.jpg",
   "./assets/wordbook-vol1-ja.jpg",
   "./assets/wordbook-vol1-en.jpg",
+  "./assets/wordbook-vol2-ja.jpg",
+  "./assets/wordbook-vol2-en.jpg",
   "./assets/wordbook-vol3-ja.jpg",
   "./assets/wordbook-vol3-en.jpg",
   "./assets/wordbook-spread-ja.jpg",

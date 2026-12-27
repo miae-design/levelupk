@@ -2690,12 +2690,11 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   border-spacing: 0;
   table-layout: fixed;
 }
-.fee-col--class { width: 24%; }
-.fee-col--time { width: 10%; }
-.fee-col--price { width: 16%; }
-.fee-col--off { width: 17%; }
-.fee-col--pair { width: 16%; }
-.fee-col--one { width: 17%; }
+.fee-col--class { width: 26%; }
+.fee-col--time { width: 11%; }
+.fee-col--price { width: 21%; }
+.fee-col--pair { width: 20%; }
+.fee-col--one { width: 22%; }
 .fee-table thead th {
   padding: 11px 12px;
   background: #F2F8F1;
@@ -2756,7 +2755,7 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
 .fee-table__price--one { color: #A9710A; }
 .fee-table__label { display: none; }
 
-/* --- 「3〜6名グループ」の列（通常月謝・割引後）をまとめて囲む --- */
+/* --- 「3〜6名グループ」の列（通常月謝）をまとめて囲む --- */
 .fee-table thead tr.fee-grp__row td {
   padding: 0;
   border: 0;
@@ -3432,7 +3431,7 @@ html[lang="ko"] .adult-cond__label { word-break: keep-all; overflow-wrap: break-
   .fee-table__price { font-size: 1.15rem; }
   .fee-table__time { font-size: 14px; }
 
-  /* 3〜6名グループ（通常月謝・割引後）をカード内でひとまとめに */
+  /* 3〜6名グループ（通常月謝）をカード内でひとまとめに */
   .fee-table td.fee-grp__card {
     display: block;
     margin: 14px -6px 0;
@@ -4518,6 +4517,11 @@ html[lang="ko"] .teacher-card__strength p:last-child {
   background: #FFF2E6;
   border-color: #F2D1B4;
   color: #B4582C;
+}
+/* 2026-12-28: 第2巻の長い書名（しょくぶつ・きせつ・日本語版）が語の途中で折れないように */
+.diary--wb .diary__btn-lang {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .wb__top {

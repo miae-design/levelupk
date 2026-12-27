@@ -22,8 +22,8 @@ gtag('config', 'G-DQSEK3SPGJ');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="css/style.css?v=20261214b">
-<link rel="stylesheet" href="css/verse.css?v=20261214a">
+<link rel="stylesheet" href="css/style.css?v=20261228d">
+<link rel="stylesheet" href="css/verse.css?v=20261228d">
 </head>
 <body class="verse-page">
 <a class="skip-link" href="#verse-main">メインコンテンツへ</a>
@@ -36,7 +36,7 @@ gtag('config', 'G-DQSEK3SPGJ');
       <span class="brand__text">Level Up K <em>with MiAe Ssem</em></span>
     </a>
     <div class="vhead">
-      <a class="vhead__link" href="index.html">
+      <a class="vhead__link" href="index.html" aria-label="教室サイトへ">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
         <span>教室サイトへ</span>
       </a>
@@ -208,8 +208,8 @@ gtag('config', 'G-DQSEK3SPGJ');
    聖句データ（1月〜12月）
    ---------------------------------------------------------
    ★ 文章を直すときは、この VERSES の中だけを書き換えてください。
-   ★ 音声は audio フォルダに verse_01.mp3 〜 verse_12.mp3 の名前で
-     置くと、自動で再生ボタンが出ます（.m4a / .wav でも可）。
+   ★ 音声は audio フォルダに verse_01.mp3 〜 verse_12.mp3 の名前で置き、
+     下の AUDIO_FILES にも追加すると、再生ボタンが出ます（.m4a / .wav でも可）。
    ========================================================= */
 var VERSES = [
   {
@@ -303,11 +303,14 @@ var VERSES = [
 (function () {
   "use strict";
 
-  var AUDIO_EXTS = ["mp3", "m4a", "wav"];
+  /* 2026-12-28: 実際に置いてある音声だけを列挙（無いファイルへの問い合わせ＝404 を出さない）。
+     ★ audio/ に新しい音声を追加したら、ここにも追加する。
+       例）3月: "audio/verse_03.mp3?v=1"（.m4a / .wav も同じ書き方で可） */
+  var AUDIO_FILES = {
+    "03": "audio/verse_03.mp3?v=1"
+  };
   var current = 1;
-  var probeCache = {};             /* true=あり／false=なしが確定。判定できなかったものは入れない */
-  var probeUncertain = false;      /* 直前の確認が通信の都合で判定できなかったか */
-  var currentAudioCertain = true;  /* 音声の存在をサーバーで確認できたか */
+  var currentAudioCertain = true;  /* 再生できる音声として一覧に載っているか */
   var currentAudioUrl = "";
   var audioEl = document.getElementById("v-audio");
   var playerBox = document.getElementById("vplayer");
@@ -358,100 +361,8 @@ var VERSES = [
     } catch (e) {}
   }
 
-  /* ---------- audio lookup ----------
-     iOS 26 Safari では、ユーザー操作のない new Audio().load() に loadedmetadata が来ず、
-     6秒のタイムアウトで「音声準備中」に落ちていました。まず HEAD リクエストで存在を確かめ、
-     判定できないときだけ従来の Audio プローブを使います。
-     通信が不安定なときの結果は覚えません。一度の失敗を記憶してしまうと、そのページを
-     開いている間ずっと「音声準備中」に固定され、電波が戻っても聞けなくなるためです。
-     はっきり「無い」と分かったとき（404 など）だけ記憶します。 */
-  function probe(url) {
-    if (probeCache[url] !== undefined) {
-      probeUncertain = false;
-      return Promise.resolve(probeCache[url]);
-    }
-    return probeByFetch(url).then(function (state) {
-      if (state === "yes") { probeCache[url] = true; probeUncertain = false; return true; }
-      if (state === "no") { probeCache[url] = false; probeUncertain = false; return false; }
-      if (state === "timeout") {
-        /* 応答が返らない回線: これ以上待たせず、再生ボタンで試してもらう */
-        probeUncertain = true;
-        return true;
-      }
-      /* HEAD を使えないブラウザ・アプリ内ブラウザ: 従来の Audio 確認へ */
-      return probeByAudio(url).then(function (ok) {
-        if (ok === true) { probeCache[url] = true; probeUncertain = false; return true; }
-        /* Audio のエラーは「ファイルが無い」と「通信の失敗」の区別がつかないので、
-           ここでは決めつけず再生ボタンを出す（再生できなければ error で戻す） */
-        probeUncertain = true;
-        return true;
-      });
-    });
-  }
-
-  /* "yes"=あり／"no"=なし（404 など）／"blocked"=HEAD 不可／"timeout"=応答なし */
-  function probeByFetch(url) {
-    if (typeof fetch !== "function" || typeof AbortController !== "function") {
-      return Promise.resolve("blocked");
-    }
-    return new Promise(function (resolve) {
-      var ctrl = new AbortController();
-      var done = false;
-      var timer = window.setTimeout(function () {
-        try { ctrl.abort(); } catch (e) {}
-        if (!done) { done = true; resolve("timeout"); }
-      }, 4000);
-      function finish(v) {
-        if (done) return;
-        done = true;
-        window.clearTimeout(timer);
-        resolve(v);
-      }
-      try {
-        fetch(url, { method: "HEAD", cache: "no-store", signal: ctrl.signal }).then(function (res) {
-          if (res && res.ok) return finish("yes");
-          var st = res ? res.status : 0;
-          if (st === 404 || st === 410) return finish("no");
-          /* 405・501・403・429・5xx・通信断は「判定できず」→ Audio プローブへ */
-          finish("blocked");
-        }).catch(function () { finish("blocked"); });
-      } catch (e) {
-        finish("blocked");
-      }
-    });
-  }
-
-  function probeByAudio(url) {
-    return new Promise(function (resolve) {
-      var el = new Audio();
-      var settled = false;
-      var timer = 0;
-      function finish(ok) {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timer);
-        el.removeAttribute("src");
-        try { el.load(); } catch (e) {}
-        resolve(ok);
-      }
-      el.preload = "metadata";
-      el.addEventListener("loadedmetadata", function () { finish(true); });
-      el.addEventListener("error", function () { finish(false); });
-      timer = window.setTimeout(function () { finish(false); }, 5000);
-      el.src = url;
-      try { el.load(); } catch (e) { finish(false); }
-    });
-  }
-
   function findAudio(month) {
-    var base = "audio/verse_" + pad2(month);
-    var index = 0;
-    function step() {
-      if (index >= AUDIO_EXTS.length) return Promise.resolve(null);
-      var url = base + "." + AUDIO_EXTS[index++] + "?v=1";
-      return probe(url).then(function (ok) { return ok ? url : step(); });
-    }
-    return step();
+    return Promise.resolve(AUDIO_FILES[pad2(month)] || null);
   }
 
   /* keepPendingHidden=true のときは「音声準備中」を出さずに待つ（存在確認が終わってから出す） */
@@ -474,15 +385,13 @@ var VERSES = [
       if (token !== current) return;
       if (!url) { resetPlayer(); return; }
       currentAudioUrl = url;
-      currentAudioCertain = !probeUncertain;
+      currentAudioCertain = true;
       /* src を入れるだけで読み込みが始まります（preload="metadata"）。
          操作のない load() の強制は iOS 26 で止まることがあるので呼びません。 */
       audioEl.src = url;
       playerBox.hidden = false;
       pendingBox.hidden = true;
       hidePlayFallback();
-      /* 通信の都合で存在を確認できなかったときは、再生できない場合の案内を先に出しておく */
-      if (probeUncertain) showPlayFallback();
     });
   }
 

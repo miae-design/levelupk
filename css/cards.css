@@ -63,7 +63,9 @@ body.cards-page[data-vol="25"] { --vol: #C25B6A; --vol-soft: #FBEEF0; --vol-deep
 .vhead__link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
+  min-height: 40px;
   padding: 9px 15px;
   border-radius: 999px;
   background: #fff;
@@ -254,8 +256,13 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   background: #F4F1EA;
   border: 1px solid var(--line);
 }
+/* 2026-12-28: タップ領域を 40px 以上に */
 .langtoggle__btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: #5E6D80;
@@ -337,6 +344,7 @@ body.cards-page[data-special="jalhaesseoyo"] .wcard__word {
   align-items: center;
   justify-content: center;
   gap: 5px;
+  min-height: 40px;
   padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -615,6 +623,10 @@ body.cards-page.is-review-only .wcount { color: var(--vol-deep); }
 }
 .wseg__btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
   border: 0;
   background: transparent;
   color: #5E6D80;
@@ -642,7 +654,9 @@ body.cards-page.is-review-only .wcount { color: var(--vol-deep); }
   appearance: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 40px;
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--vol-line);
@@ -938,7 +952,7 @@ body.cards-page.is-autoplay .wplay.is-playing::after {
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
   .vhead__link span { display: none; }
-  .vhead__link { padding: 10px; }
+  .vhead__link { padding: 10px; min-width: 40px; }
   .wcard__word { font-size: clamp(58px, 20vw, 120px); }
   .wnav { grid-template-columns: 1fr 1fr; }
   .wnav__hint { grid-column: 1 / -1; grid-row: 2; }
