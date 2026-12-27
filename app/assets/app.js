@@ -612,8 +612,8 @@
           ? "※ Online classes have no church discount. Monthly for three lessons, 75 min."
           : "※ オンラインクラスに教会割引はありません。75分・月3回。")
         : (state.lang === "en"
-          ? "※ Group, pair and 1:1 all receive the same discount (up to ¥3,000)."
-          : "※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,000円）。");
+          ? "※ The event discount applies once: one event or both (not added together). Group, pair and 1:1 all receive the same discount (up to ¥3,000)."
+          : "※ イベント割引は1回・2回のどちらか一方のみ適用されます。グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,000円）。");
     }
   }
 

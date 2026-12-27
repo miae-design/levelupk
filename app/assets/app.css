@@ -325,6 +325,21 @@ html[lang="en"] .sect-more--instr .sect-more__label::after { content: ": "; }
   background: var(--navy); color: #fff; font-size: 11px; font-weight: 900;
 }
 .list__row b { color: var(--navy); }
+/* 2026-12-28: 割引の内訳を「3つの割引」に対応する ①②③ の3行に整理。
+   ①イベント参加は「1回 −500円／2回とも −1,000円」のどちらか一方のみ適用。 */
+.list__row--pick { flex-wrap: wrap; }
+.list__body { flex: 1 1 auto; min-width: 0; }
+.list__body > b { display: block; }
+.list__pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; }
+.list__opt {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px;
+  border-radius: 9px; background: #fff; border: 1px solid var(--line);
+  font-size: 12.5px; font-weight: 800; color: var(--body);
+}
+.list__opt strong { color: #B8431F; font-weight: 900; white-space: nowrap; }
+.list__amt { white-space: nowrap; font-weight: 800; }
+.list__or { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.list__hint { display: block; margin-top: 5px; font-size: 11px; font-weight: 800; color: #2C5B3D; }
 
 /* ---------- プロフィール ---------- */
 .profile { display: flex; gap: 14px; align-items: center; }
@@ -542,6 +557,7 @@ html[lang="en"] .sect-more--instr .sect-more__label::after { content: ": "; }
 .check input { width: 18px; height: 18px; accent-color: var(--coral); flex: 0 0 auto; margin: 0; }
 .check:has(input:checked) { border-color: var(--coral); background: #FFF8F5; }
 .check small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.check__amt { white-space: nowrap; font-weight: 800; }
 .calc__out {
   margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--navy); color: #fff;
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;

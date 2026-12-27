@@ -32,7 +32,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <meta property="og:description" content="教室・オンライン・教材・レベルテスト・旅の韓国語12課をひとつにしたアプリ。">
 <meta property="og:image" content="assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/app.css?v=20261228d">
+<link rel="stylesheet" href="assets/app.css?v=20261228e">
 </head>
 <body>
 
@@ -557,14 +557,24 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
           <h3 class="card__title" style="margin-top:18px" data-en="Discounts">割引制度</h3>
           <div class="card" style="margin-top:8px">
-            <p class="card__body" style="margin-top:0" data-en="As a token of appreciation to the church for letting us use the classroom space, we offer discounts for church events and church member families. You receive a discount for each event you attend, and everyone is welcome, whether Christian or not.">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。ご参加いただいたイベントの数だけ割引が受けられ、クリスチャンでない方もお気軽にご参加ください。</p>
+            <p class="card__body" style="margin-top:0" data-en="As a token of appreciation to the church for letting us use the classroom space, we offer discounts for church events and church member families. Everyone is welcome, whether Christian or not.">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。クリスチャンでない方もお気軽にご参加ください。</p>
             <div class="list">
-              <div class="list__row"><span class="list__num">1</span><span><b data-en="Attend one church event (Dream Kids Party or Dripper Sunday)">イベントに1回参加（ドリームキッズパーティー ／ ドリパーサンデー）</b> <span data-en="−¥500">−500円</span></span></div>
-              <div class="list__row"><span class="list__num">2</span><span><b data-en="Attend both events">イベントに2回とも参加</b> <span data-en="−¥1,000">−1,000円</span></span></div>
-              <div class="list__row"><span class="list__num">3</span><span><b data-en="Church member or family of a church member">教会メンバー・教会メンバーのご家族</b> <span data-en="−¥1,000">−1,000円</span></span></div>
-              <div class="list__row"><span class="list__num">4</span><span><b data-en="Family also studying at the school (studying together)">ご家族も教室で受講（同時受講）</b> <span data-en="−¥1,000">−1,000円</span></span></div>
+              <div class="list__row list__row--pick">
+                <span class="list__num">1</span>
+                <div class="list__body">
+                  <b data-en="Attend a church event (Dream Kids Party or Dripper Sunday)">イベントに参加（ドリームキッズパーティー ／ ドリパーサンデー）</b>
+                  <div class="list__pick">
+                    <span class="list__opt"><span data-en="1 event">1回参加</span><strong data-en="−¥500">−500円</strong></span>
+                    <span class="list__or" data-en="or">または</span>
+                    <span class="list__opt"><span data-en="Both events">2回とも参加</span><strong data-en="−¥1,000">−1,000円</strong></span>
+                  </div>
+                  <span class="list__hint" data-en="Choose one only (not added together)">※ どちらか一方のみ適用（重ねては適用されません）</span>
+                </div>
+              </div>
+              <div class="list__row"><span class="list__num">2</span><span><b data-en="Church member or family of a church member">教会メンバー・教会メンバーのご家族</b> <span class="list__amt" data-en="−¥1,000">−1,000円</span></span></div>
+              <div class="list__row"><span class="list__num">3</span><span><b data-en="Family also studying at the school (studying together)">ご家族も教室で受講（同時受講）</b> <span class="list__amt" data-en="−¥1,000">−1,000円</span></span></div>
             </div>
-            <p class="price-note" data-en="※ The events are Dream Kids Party and Dripper Sunday. The discount stacks for each event — up to −¥1,000 a month with both. Attendance is checked monthly and applied to the following month. Applies to pair and 1:1 lessons too. All three discounts combined come to a maximum of −¥3,000 a month.">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデーの2つです。参加したイベントの数だけ重なり、2つすべてで最大 −1,000円／月。出席は毎月確認し、翌月の受講料に適用されます。2人ペア・1:1個人にも同じように適用されます。3つの割引をすべて重ねた場合の最大割引は −3,000円／月です。</p>
+            <p class="price-note" data-en="※ The events are Dream Kids Party and Dripper Sunday. For the event discount, choose one: −¥500 for one event or −¥1,000 for both events. Attendance is checked monthly and applied to the following month. Applies to pair and 1:1 lessons too. All three discounts combined come to a maximum of −¥3,000 a month.">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデーの2つです。イベント割引は、1回のご参加で −500円、2回ともご参加で −1,000円のどちらか一方のみ適用されます。出席は毎月確認し、翌月の受講料に適用されます。2人ペア・1:1個人にも同じように適用されます。3つの割引をすべて重ねた場合の最大割引は −3,000円／月です。</p>
           </div>
 
           <details class="acc" style="margin-top:10px">
@@ -611,18 +621,18 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </div>
             </div>
             <div class="calc__field" id="calcEventField">
-              <span class="calc__label" data-en="Church events attended">参加した教会イベント</span>
+              <span class="calc__label" data-en="Church events attended (one event or both)">参加した教会イベント（1回・2回のどちらか一方）</span>
               <div class="seg" role="group" aria-label="Church events attended">
                 <button type="button" data-calc-event="0" aria-pressed="true" data-en="0">0</button>
-                <button type="button" data-calc-event="1" aria-pressed="false" data-en="1 (−¥500)">1（−500円）</button>
-                <button type="button" data-calc-event="2" aria-pressed="false" data-en="2 (−¥1,000)">2（−1,000円）</button>
+                <button type="button" data-calc-event="1" aria-pressed="false" data-en="1 event (−¥500)">1回（−500円）</button>
+                <button type="button" data-calc-event="2" aria-pressed="false" data-en="Both events (−¥1,000)">2回とも（−1,000円）</button>
               </div>
             </div>
             <div class="calc__field" id="calcOtherField">
               <span class="calc__label" data-en="Other discounts">そのほかの割引</span>
               <div class="calc__checks">
-                <label class="check"><input type="checkbox" id="calcChurch"><span data-en="Family of a church member −¥1,000">教会メンバーのご家族 −1,000円</span></label>
-                <label class="check"><input type="checkbox" id="calcFamily"><span data-en="Family studying together −¥1,000">ご家族で同時に受講 −1,000円</span></label>
+                <label class="check"><input type="checkbox" id="calcChurch"><span><span data-en="Church member or family of a church member">教会メンバー・教会メンバーのご家族</span> <span class="check__amt" data-en="−¥1,000">−1,000円</span></span></label>
+                <label class="check"><input type="checkbox" id="calcFamily"><span><span data-en="Family also studying at the school (studying together)">ご家族も教室で受講（同時受講）</span> <span class="check__amt" data-en="−¥1,000">−1,000円</span></span></label>
               </div>
             </div>
             <div class="calc__out" id="calcOut">
@@ -633,7 +643,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </div>
               <div class="calc__off" id="calcOff">割引なし</div>
             </div>
-            <p class="calc__note" id="calcNote">※ グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,000円）。</p>
+            <p class="calc__note" id="calcNote">※ イベント割引は1回・2回のどちらか一方のみ適用されます。グループ・ペア・1:1 いずれも同じ割引が適用されます（最大 −3,000円）。</p>
           </div>
         </div>
 
@@ -1279,6 +1289,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   </div>
 </div>
 
-<script src="assets/app.js?v=20261228a" defer></script>
+<script src="assets/app.js?v=20261228e" defer></script>
 </body>
 </html>

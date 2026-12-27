@@ -45,8 +45,14 @@ const VERSION = "1.0.38";
    （イベント1回 −500円／2回 −1,000円・教会メンバーと家族 −1,000円・家族受講 −1,000円・
    最大 −3,000円）を整理。ことば・ぬりえブック第2巻（しょくぶつ・きせつ）の表紙・購入ボタンを追加し、
    添削の利用条件と支払い方法の案内をそろえたので、古い app/index.html・assets/app.css・
-   画像がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261228d";
+   画像がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-28 (e): 割引の内訳を「3つの割引」に対応する ①②③ の3行（①イベント参加は1回 −500円／2回とも −1,000円の
+   どちらか一方のみ適用）に整理し、PWA の計算機ラベル・注記の文言をそろえたので、
+   古い app/index.html・assets/app.js・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
+   あわせて CORE の画像3枚（diary-adv-cover.jpg?v=20261214b・wordbook-vol2-ja/en.jpg?v=20261228d）の
+   キャッシュキーを app/index.html の src と完全に一致させ、fetch では画像・アセットに限り
+   ignoreSearch のフォールバックでも探せるようにする。 */
+const CACHE_REV = "20261228e";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -54,8 +60,8 @@ const AUDIO_CACHE = "luk-audio-v" + VERSION;
 const CORE = [
   "./",
   "./index.html",
-  "./assets/app.css?v=20261228d",
-  "./assets/app.js?v=20261228a",
+  "./assets/app.css?v=20261228e",
+  "./assets/app.js?v=20261228e",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",
@@ -69,12 +75,12 @@ const CORE = [
   "./assets/teacher.jpg",
   "./assets/teacher-dong.jpg",
   "./assets/diary-cover.jpg",
-  "./assets/diary-adv-cover.jpg",
+  "./assets/diary-adv-cover.jpg?v=20261214b",
   "./assets/diary-spread.jpg",
   "./assets/wordbook-vol1-ja.jpg",
   "./assets/wordbook-vol1-en.jpg",
-  "./assets/wordbook-vol2-ja.jpg",
-  "./assets/wordbook-vol2-en.jpg",
+  "./assets/wordbook-vol2-ja.jpg?v=20261228d",
+  "./assets/wordbook-vol2-en.jpg?v=20261228d",
   "./assets/wordbook-vol3-ja.jpg",
   "./assets/wordbook-vol3-en.jpg",
   "./assets/wordbook-spread-ja.jpg",
@@ -226,10 +232,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  /* それ以外：キャッシュ優先＋裏で更新（stale-while-revalidate） */
+  /* それ以外：キャッシュ優先＋裏で更新（stale-while-revalidate）
+     2026-12-28: app/index.html の src に付く ?v= と CORE のキーがずれても（例：diary-adv-cover.jpg?v=20261214b・
+     wordbook-vol2-ja/en.jpg?v=20261228d）、初回オフラインから表示できるよう、
+     完全一致で見つからない画像・アセットは ignoreSearch: true でも探す。 */
+  const isStaticAsset = /\.(?:jpe?g|png|svg|webp|gif|ico)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const cached = await cache.match(request, { ignoreSearch: false });
+    let cached = await cache.match(request, { ignoreSearch: false });
+    if (!cached && isStaticAsset) {
+      cached = await cache.match(request, { ignoreSearch: true });
+    }
     const network = fetch(request).then((res) => {
       if (res && res.ok) cache.put(request, res.clone()).catch(() => {});
       return res;

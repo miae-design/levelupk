@@ -38,7 +38,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/splash-bg.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=20261228d">
+<link rel="stylesheet" href="css/style.css?v=20261228e">
 <noscript><style>.splash{display:none!important} body.splash-lock{overflow:auto!important} .holiday-ribbon{display:none!important}</style></noscript>
 <script>
 /* スプラッシュの表示判定（描画前に決めて、ちらつきを防ぐ） */
@@ -2012,18 +2012,25 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </span>
               <h3 data-i18n="fees.discountTitle">割引制度</h3>
             </div>
-            <p class="fee-panel__lead" data-i18n="fees.discountLead">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。ご参加いただいたイベントの数だけ割引が受けられ、クリスチャンでない方もお気軽にご参加ください。</p>
+            <p class="fee-panel__lead" data-i18n="fees.discountLead">教室の場所をお借りしている教会への感謝の印として、教会イベントへのご参加や教会メンバーのご家族向けの割引制度を設けております。クリスチャンでない方もお気軽にご参加ください。</p>
 
             <div class="fee-rules">
               <div class="fee-rules__group">
                 <p class="fee-rules__head"><span class="fee-rules__badge">＋</span><span data-i18n="fees.g1Title">3つの割引は、すべて重ねて適用できます</span></p>
                 <ul class="fee-rules__list">
-                  <li><span data-i18n="fees.r1">イベントに1回参加（ドリームキッズパーティー ／ ドリパーサンデー）</span><span class="fee-rule__off" data-i18n="fees.r1Off">−500円</span></li>
-                  <li><span data-i18n="fees.r1b">イベントに2回とも参加</span><span class="fee-rule__off" data-i18n="fees.r1bOff">−1,000円</span></li>
-                  <li><span data-i18n="fees.r2">教会メンバー・教会メンバーのご家族</span><span class="fee-rule__off" data-i18n="fees.r2Off">−1,000円</span></li>
-                  <li><span data-i18n="fees.r4">ご家族も教室で受講（同時受講）</span><span class="fee-rule__off" data-i18n="fees.r4Off">−1,000円</span></li>
+                  <li class="fee-rule fee-rule--event">
+                    <span class="fee-rule__name"><span class="fee-rules__num" aria-hidden="true">1</span><span data-i18n="fees.r1">イベントに参加（ドリームキッズパーティー ／ ドリパーサンデー）</span></span>
+                    <span class="fee-rule__choices">
+                      <span class="fee-rule__choice"><span data-i18n="fees.r1Opt1">1回参加</span><span class="fee-rule__off" data-i18n="fees.r1Off">−500円</span></span>
+                      <span class="fee-rule__or" data-i18n="fees.r1Or">または</span>
+                      <span class="fee-rule__choice"><span data-i18n="fees.r1b">2回とも参加</span><span class="fee-rule__off" data-i18n="fees.r1bOff">−1,000円</span></span>
+                      <span class="fee-rule__pick" data-i18n="fees.r1Pick">どちらか一方のみ適用</span>
+                    </span>
+                  </li>
+                  <li><span class="fee-rule__name"><span class="fee-rules__num" aria-hidden="true">2</span><span data-i18n="fees.r2">教会メンバー・教会メンバーのご家族</span></span><span class="fee-rule__off" data-i18n="fees.r2Off">−1,000円</span></li>
+                  <li><span class="fee-rule__name"><span class="fee-rules__num" aria-hidden="true">3</span><span data-i18n="fees.r4">ご家族も教室で受講（同時受講）</span></span><span class="fee-rule__off" data-i18n="fees.r4Off">−1,000円</span></li>
                 </ul>
-                <p class="fee-note fee-note--panel" data-i18n="fees.eventNote">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデーの2つです。参加したイベントの数だけ重なり、2つすべてに参加すると最大 −1,000円／月になります。イベントへのご出席は毎月確認し、ご出席いただいた月の翌月の受講料に適用されます。</p>
+                <p class="fee-note fee-note--panel" data-i18n="fees.eventNote">※ 対象のイベントは、ドリームキッズパーティー・ドリパーサンデーの2つです。イベント割引は、1回のご参加で −500円、2回ともご参加で −1,000円のどちらか一方のみ適用されます。イベントへのご出席は毎月確認し、ご出席いただいた月の翌月の受講料に適用されます。</p>
               </div>
               <p class="fee-rules__total"><span data-i18n="fees.totalLabel">すべて重ねた場合の最大割引</span><strong data-i18n="fees.totalValue">−3,000円</strong></p>
               <p class="fee-scope"><span class="fee-scope__badge" data-i18n="fees.discountScopeBadge">すべてのレッスンに共通</span><span data-i18n="fees.discountScope">この割引制度は、グループレッスンのほか、2人ペアレッスン・1:1個人レッスンにも同じように適用されます（最大 −3,000円）。</span></p>
@@ -2253,11 +2260,11 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 
           <article class="adult-cond__item adult-cond__item--wide">
             <p class="adult-cond__label" data-i18n="adult.condEventTitle">イベント割引の対象</p>
-            <p data-i18n="adult.condEventNote">大人クラスのイベント割引（各 −500円・最大 −1,000円／月）は、お子様が教会のイベント（ドリームキッズパーティー・ドリパーサンデー）にご出席された場合、またはご本人がイベントのお手伝い（掃除・キッチンなど）にご参加された場合に適用されます。小さなお子様がいらっしゃらない方は、イベントのお手伝いに加え、教会の礼拝や大人向けの集まりへのご参加も対象となります。</p>
+            <p data-i18n="adult.condEventNote">大人クラスのイベント割引（1回 −500円・2回とも −1,000円／月）は、お子様が教会のイベント（ドリームキッズパーティー・ドリパーサンデー）にご出席された場合、またはご本人がイベントのお手伝い（掃除・キッチンなど）にご参加された場合に適用されます。小さなお子様がいらっしゃらない方は、イベントのお手伝いに加え、教会の礼拝や大人向けの集まりへのご参加も対象となります。</p>
           </article>
 
           <div class="adult-cond__notes">
-            <p class="fee-note fee-note--panel" data-i18n="adult.condDiscountNote">※ 対象の割引は、教会イベントへのご参加（各 −500円・最大 −1,000円）、教会メンバーのご家族 −1,000円、ご家族で同時に受講 −1,000円です。詳しくは受講料のご案内をご覧ください。</p>
+            <p class="fee-note fee-note--panel" data-i18n="adult.condDiscountNote">※ 対象の割引は、教会イベントへのご参加（1回 −500円／2回とも −1,000円のどちらか一方）、教会メンバー・教会メンバーのご家族 −1,000円、ご家族も教室で受講（同時受講）−1,000円です。詳しくは受講料のご案内をご覧ください。</p>
           </div>
 
           <div class="fee-pay">
@@ -2825,7 +2832,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 }
 </script>
 
-<script src="js/i18n.js?v=20261228d"></script>
+<script src="js/i18n.js?v=20261228e"></script>
 <script src="js/app.js?v=20261226a"></script>
 </body>
 </html>
