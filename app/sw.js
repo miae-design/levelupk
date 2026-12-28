@@ -56,8 +56,13 @@ const VERSION = "1.0.38";
    グループレッスン（対面・オンラインとも）の月単位の支払いバッジと、月単位の前払い・
    自己都合で休んだ場合の返金/振替なし（オンラインは復習・宿題・録画でフォロー）の
    案内を追加したので、古い index.html・assets/app.css・assets/app.js・
-   app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261228f";
+   app/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-28 (g): グループの「月単位でのお支払い（都度払いではありません）」バッジが
+   デスクトップで1行に収まるよう、#sebome-fees のグループ列幅と #online（ホーム・PWA）の
+   3列のグループ列幅を調整し、1行に収まらない幅の日本語は auto-phrase で「ん）」だけが
+   次の行に落ちないようにしたので、古い index.html・css/style.css・app/index.html・
+   assets/app.css がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261228g";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -65,8 +70,8 @@ const AUDIO_CACHE = "luk-audio-v" + VERSION;
 const CORE = [
   "./",
   "./index.html",
-  "./assets/app.css?v=20261228f",
-  "./assets/app.js?v=20261228f",
+  "./assets/app.css?v=20261228g",
+  "./assets/app.js?v=20261228g",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",

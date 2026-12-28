@@ -987,7 +987,7 @@ html[lang="ja"] .price-paynotice {
   display: inline-block;
   max-width: 100%;
   margin-top: 4px;
-  padding: 1px 7px;
+  padding: 1px 6px;
   border: 1px solid #BBDCC5;
   border-radius: 999px;
   background: #E7F4EA;
@@ -995,11 +995,17 @@ html[lang="ja"] .price-paynotice {
   font-size: 9.5px;
   font-weight: 800;
   line-height: 1.45;
-  letter-spacing: .01em;
+  letter-spacing: 0;
   white-space: normal;
   overflow-wrap: break-word;
 }
 html[lang="ja"] .price-cell__paybadge {
   word-break: auto-phrase;
   line-break: strict;
+}
+
+/* 2026-12-28: オンライン受講料の3列は、グループ列だけ広くして
+   月単位の支払いバッジをデスクトップで1行に収める（スマホでは3行にきれいに折り返す） */
+#online .price-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr);
 }

@@ -2690,11 +2690,11 @@ html[lang="ko"] .adult-note { word-break: keep-all; overflow-wrap: break-word; }
   border-spacing: 0;
   table-layout: fixed;
 }
-.fee-col--class { width: 26%; }
-.fee-col--time { width: 11%; }
-.fee-col--price { width: 21%; }
-.fee-col--pair { width: 20%; }
-.fee-col--one { width: 22%; }
+.fee-col--class { width: 24%; }
+.fee-col--time { width: 10%; }
+.fee-col--price { width: 27%; }
+.fee-col--pair { width: 19%; }
+.fee-col--one { width: 20%; }
 .fee-table thead th {
   padding: 11px 12px;
   background: #F2F8F1;
@@ -7444,4 +7444,30 @@ html[lang="ko"] .price-row__monthly { word-break: keep-all; }
 @media (max-width: 760px) {
   .fee-table__amount { min-width: 0; max-width: 100%; }
   .fee-table__monthly { font-size: 10px; text-align: right; }
+}
+
+/* =========================================================
+   2026-12-28: グループ「月単位でのお支払い」バッジの改行補正
+   - #sebome-fees: 3〜6名グループ列を 21% → 27% に広げ（上の .fee-col--*）、
+     「月単位でのお支払い（都度払いではありません）」がデスクトップで1行に収まるようにする
+   - #online: 901px以上の3列は、グループ列だけ少し広げて1行に収める
+     （900px以下は既存の1列表示、761〜900pxは 1fr のまま）
+   - 1行に収まらない幅では auto-phrase で「ん）」だけが次の行に落ちないようにする
+   ========================================================= */
+html[lang="ja"] .fee-table__monthly,
+html[lang="ja"] .price-opt__monthly,
+html[lang="ja"] .price-row__monthly {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+@media (min-width: 901px) {
+  .price-card--online .price-row__opts {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1120px) {
+  html[lang="ja"] .fee-table__monthly,
+  html[lang="ja"] .price-opt__monthly {
+    white-space: nowrap;
+  }
 }
