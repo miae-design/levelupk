@@ -941,3 +941,65 @@ html[lang="ja"] .tt-note {
   .tt-row { padding: 9px 10px 10px; }
   .tt-time { font-size: 15px; padding: 6px 12px 6px 6px; }
 }
+
+/* 2026-12-28: グループレッスン 月単位の前払い・欠席規定 */
+.price-paybadge {
+  display: inline-flex;
+  align-items: center;
+  margin: 10px 0 0;
+  padding: 4px 12px;
+  border: 1px solid #BBDCC5;
+  border-radius: 999px;
+  background: #E7F4EA;
+  color: #1B5A35;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+.price-paynotice {
+  display: flex;
+  margin: 12px 0 0;
+  padding: 11px 13px;
+  border: 1.5px solid #E7C98B;
+  border-radius: 12px;
+  background: #FFF8E8;
+  color: #5B3E06;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+html[lang="ja"] .price-paybadge,
+html[lang="ja"] .price-paynotice {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+.price-paynotice--online { display: block; margin-top: 12px; }
+.price-paynotice__sub {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+.price-cell__paybadge {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border: 1px solid #BBDCC5;
+  border-radius: 999px;
+  background: #E7F4EA;
+  color: #1B5A35;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+html[lang="ja"] .price-cell__paybadge {
+  word-break: auto-phrase;
+  line-break: strict;
+}

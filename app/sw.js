@@ -51,8 +51,13 @@ const VERSION = "1.0.38";
    古い app/index.html・assets/app.js・assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
    あわせて CORE の画像3枚（diary-adv-cover.jpg?v=20261214b・wordbook-vol2-ja/en.jpg?v=20261228d）の
    キャッシュキーを app/index.html の src と完全に一致させ、fetch では画像・アセットに限り
-   ignoreSearch のフォールバックでも探せるようにする。 */
-const CACHE_REV = "20261228e";
+   ignoreSearch のフォールバックでも探せるようにする。
+   2026-12-28 (f): 受講料（#sebome-fees・#sebome-adult・#online）と PWA #/classroom に、
+   グループレッスン（対面・オンラインとも）の月単位の支払いバッジと、月単位の前払い・
+   自己都合で休んだ場合の返金/振替なし（オンラインは復習・宿題・録画でフォロー）の
+   案内を追加したので、古い index.html・assets/app.css・assets/app.js・
+   app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261228f";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -60,8 +65,8 @@ const AUDIO_CACHE = "luk-audio-v" + VERSION;
 const CORE = [
   "./",
   "./index.html",
-  "./assets/app.css?v=20261228e",
-  "./assets/app.js?v=20261228e",
+  "./assets/app.css?v=20261228f",
+  "./assets/app.js?v=20261228f",
   "./manifest.webmanifest",
   "./level-test.html",
   "./travel-studio/index.html",

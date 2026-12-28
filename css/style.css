@@ -7346,3 +7346,102 @@ html[lang="ko"] .tt-note {
   .tt-time { font-size: 16px; padding: 7px 13px 7px 7px; }
   .tt-row--consult .tt-time { font-size: 12.6px; padding: 8px 10px; }
 }
+
+/* =========================================================
+   2026-12-28: グループレッスン 月単位の前払い・欠席規定の案内
+   - 受講料表の「3〜6名グループ」列、「1回あたり」のすぐ下に月単位の支払いバッジ
+   - 料金表の下と大人・対面カードの中に、グループの前払い・返金/振替なしの注意書き
+   ========================================================= */
+.fee-table__monthly {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid #BBDCC5;
+  border-radius: 999px;
+  background: #E7F4EA;
+  color: #1B5A35;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+html[lang="ko"] .fee-table__monthly { word-break: keep-all; }
+
+.fee-paynotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border: 1.5px solid #E7C98B;
+  border-radius: 12px;
+  background: #FFF8E8;
+  color: #5B3E06;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+.fee-paynotice__ico {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: #E8B04B;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.fee-paynotice--card { margin-top: 12px; }
+.fee-paynotice__body { display: block; flex: 1 1 auto; min-width: 0; }
+.fee-paynotice__sub { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; line-height: 1.65; }
+.fee-paynotice--online { margin-top: 14px; }
+html[lang="ko"] .fee-paynotice { word-break: keep-all; overflow-wrap: break-word; }
+
+.price-opt__monthly {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid #BBDCC5;
+  border-radius: 999px;
+  background: #E7F4EA;
+  color: #1B5A35;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+html[lang="ko"] .price-opt__monthly { word-break: keep-all; }
+
+.price-row__monthly {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding: 2px 9px;
+  border: 1px solid #BBDCC5;
+  border-radius: 999px;
+  background: #E7F4EA;
+  color: #1B5A35;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+html[lang="ko"] .price-row__monthly { word-break: keep-all; }
+
+@media (max-width: 760px) {
+  .fee-table__amount { min-width: 0; max-width: 100%; }
+  .fee-table__monthly { font-size: 10px; text-align: right; }
+}

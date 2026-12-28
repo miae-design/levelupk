@@ -32,7 +32,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
 <meta property="og:description" content="教室・オンライン・教材・レベルテスト・旅の韓国語12課をひとつにしたアプリ。">
 <meta property="og:image" content="assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/app.css?v=20261228e">
+<link rel="stylesheet" href="assets/app.css?v=20261228f">
 </head>
 <body>
 
@@ -505,6 +505,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <span class="sect-kicker">Fees</span>
             <h2 class="sect-title" data-en="Fees by class">クラス別 受講料</h2>
             <p class="sect-lead" data-en="All amounts include tax and are per person, per month (three lessons).">すべて税込・お一人様あたりの月額（月3回）です。</p>
+            <!-- 2026-12-28: グループレッスンは月単位の支払い（都度払いではありません）。KO: 월단위 납부 (매회 납부 아님) -->
+            <p class="price-paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</p>
           </div>
 
           <div class="price-list">
@@ -553,6 +555,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </div>
             </div>
           </div>
+          <!-- 2026-12-28: グループは月単位の前払い・自己都合の欠席は返金/振替なし。KO: 그룹 수강료는 월단위 선불입니다. 개인 사유로 결석하신 경우 환불 및 보강은 불가합니다. -->
+          <p class="price-paynotice" data-en="Group tuition is prepaid monthly. There are no refunds or make-up lessons for personal absences.">グループのお月謝は月単位の前払いとなります。自己都合でお休みされた場合の返金・振替はございません。</p>
           <p class="price-note" data-en="※ All prices include tax. The table above shows the standard monthly fees. See “Discounts” below for the discount system (up to ¥3,000 off). Example — Preschool (monthly fee ¥4,500): one event −¥500 → ¥4,000 / both events −¥1,000 → ¥3,500 / all three discounts combined, up to −¥3,000 → ¥1,500.">※ 表示価格はすべて税込です。上の表は通常の月謝です。割引制度（最大 −3,000円）の内容は下の「割引制度」をご覧ください。例）幼児クラス（月謝 4,500円）：イベント1回 −500円 → 4,000円／イベント2回とも −1,000円 → 3,500円／3つの割引をすべて重ねて最大 −3,000円 → 1,500円。</p>
 
           <h3 class="card__title" style="margin-top:18px" data-en="Discounts">割引制度</h3>
@@ -677,6 +681,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </div>
             </div>
           </div>
+          <p class="price-paynotice" data-en="Group tuition is prepaid monthly. There are no refunds or make-up lessons for personal absences.">グループのお月謝は月単位の前払いとなります。自己都合でお休みされた場合の返金・振替はございません。</p>
 
           <h3 class="card__title" style="margin-top:16px" data-en="Online class (adults)">オンラインクラス（大人）</h3>
           <p class="price-note" data-en="Video call (Zoom · LINE) · taught by Dong Ssem (based in Seoul) · monthly for three lessons, tax included, per person. Online classes have no church discount.">ビデオ通話（Zoom・LINE）・オンライン専任のドン先生（ソウル在住）が担当。月額（月3回・税込・1人あたり）で、教会割引はありません。</p>
@@ -684,7 +689,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Group (3–6)">3〜6名グループ</span><span class="price-row__time" data-en="75 min">75分</span></div>
               <div class="price-grid" style="grid-template-columns:minmax(0,1fr)">
-                <div class="price-cell"><span class="price-cell__label" data-en="Monthly · 3 lessons">月額・月3回</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Monthly · 3 lessons">月額・月3回</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
               </div>
             </div>
             <div class="price-row">
@@ -700,6 +705,8 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
               </div>
             </div>
           </div>
+          <!-- 2026-12-28: オンラインのグループレッスンも月単位の前払い・自己都合の欠席は返金/個別振替なし（復習・宿題・録画でフォロー）。KO: 그룹 수강료는 월단위 선불입니다. 개인 사유로 결석하신 경우 환불 및 보강은 불가합니다. -->
+          <p class="price-paynotice price-paynotice--online"><span data-en="Group tuition is prepaid monthly. There are no refunds or make-up lessons for personal absences.">グループのお月謝は月単位の前払いとなります。自己都合でお休みされた場合の返金・振替はございません。</span><span class="price-paynotice__sub" data-en="If you miss an online group lesson for personal reasons, instead of an individual make-up lesson or refund we will send you what the class covered that day, the homework, and a recording of the lesson when one is available. That lesson counts as one of your three lessons for the month.">※ オンラインのグループレッスンを自己都合でお休みされた場合、個別の振替・返金の代わりに、その日の復習内容と宿題、授業の録画（録画がある場合）をご案内します。その回は月3回のうち1回分の受講として数えます。</span></p>
           <p class="price-note" data-en="※ The table above shows the standard monthly fees. Discounts (up to ¥3,000 off a month) apply only to in-person lessons held at the church (Koriyama Grace Garden Chapel). Online classes have no church discount. Lessons at cafés or other venues take no discount and each person pays their own drinks.">※ 上の表は通常の月謝です。割引（最大 −3,000円／月）は、対面は教会（郡山グレースガーデンチャペル）でのレッスンに限り適用されます。オンラインクラスに教会割引はありません。カフェなど教会以外の場所では割引はなく、飲み物・お食事代は各自別途です。</p>
         </div>
 
@@ -724,7 +731,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Adult (75 min)">大人（75分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥4,000</span><span class="price-cell__note" data-en="about ¥1,333 a lesson">1回あたり約1,333円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥6,000</span><span class="price-cell__note" data-en="about ¥2,000 a lesson">1回あたり約2,000円</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥10,000</span><span class="price-cell__note" data-en="about ¥3,333 a lesson">1回あたり約3,333円</span></div>
               </div>
@@ -732,7 +739,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Middle &amp; high (60 min)">中高生（60分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥3,500</span><span class="price-cell__note" data-en="about ¥1,167 a lesson">1回あたり約1,167円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥3,500</span><span class="price-cell__note" data-en="about ¥1,167 a lesson">1回あたり約1,167円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥5,500</span><span class="price-cell__note" data-en="about ¥1,833 a lesson">1回あたり約1,833円</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥8,500</span><span class="price-cell__note" data-en="about ¥2,833 a lesson">1回あたり約2,833円</span></div>
               </div>
@@ -740,7 +747,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Elementary (upper, 50 min)">小学校上学年（50分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,500</span><span class="price-cell__note" data-en="about ¥833 a lesson">1回あたり約833円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,500</span><span class="price-cell__note" data-en="about ¥833 a lesson">1回あたり約833円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥4,500</span><span class="price-cell__note" data-en="about ¥1,500 a lesson">1回あたり約1,500円</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥7,500</span><span class="price-cell__note" data-en="about ¥2,500 a lesson">1回あたり約2,500円</span></div>
               </div>
@@ -748,7 +755,7 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Elementary (lower, 45 min)">小学校下学年（45分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,000</span><span class="price-cell__note" data-en="about ¥667 a lesson">1回あたり約667円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥2,000</span><span class="price-cell__note" data-en="about ¥667 a lesson">1回あたり約667円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥3,500</span><span class="price-cell__note" data-en="about ¥1,167 a lesson">1回あたり約1,167円</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥6,500</span><span class="price-cell__note" data-en="about ¥2,167 a lesson">1回あたり約2,167円</span></div>
               </div>
@@ -756,12 +763,14 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
             <div class="price-row">
               <div class="price-row__head"><span class="price-row__name" data-en="Preschool (30 min)">幼児（30分）</span><span class="price-row__time" data-en="per month · 3 lessons">月額・月3回</span></div>
               <div class="price-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥1,000</span><span class="price-cell__note" data-en="about ¥333 a lesson">1回あたり約333円</span></div>
+                <div class="price-cell"><span class="price-cell__label" data-en="Group (3–6) · per person">3〜6名グループ・1人あたり</span><span class="price-cell__value">¥1,000</span><span class="price-cell__note" data-en="about ¥333 a lesson">1回あたり約333円</span><span class="price-cell__paybadge" data-en="Paid monthly (not per lesson)">月単位でのお支払い（都度払いではありません）</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="Pair (2) · per person">2人ペア・1人あたり</span><span class="price-cell__value">¥2,500</span><span class="price-cell__note" data-en="about ¥833 a lesson">1回あたり約833円</span></div>
                 <div class="price-cell"><span class="price-cell__label" data-en="1:1 private · per person">1:1個人・1人あたり</span><span class="price-cell__value">¥4,500</span><span class="price-cell__note" data-en="about ¥1,500 a lesson">1回あたり約1,500円</span></div>
               </div>
             </div>
           </div>
+          <!-- 2026-12-28: オンラインのグループレッスンも月単位の前払い・自己都合の欠席は返金/個別振替なし（復習・宿題・録画でフォロー）。KO: 그룹 수강료는 월단위 선불입니다. 개인 사유로 결석하신 경우 환불 및 보강은 불가합니다. -->
+          <p class="price-paynotice price-paynotice--online"><span data-en="Group tuition is prepaid monthly. There are no refunds or make-up lessons for personal absences.">グループのお月謝は月単位の前払いとなります。自己都合でお休みされた場合の返金・振替はございません。</span><span class="price-paynotice__sub" data-en="If you miss an online group lesson for personal reasons, instead of an individual make-up lesson or refund we will send you what the class covered that day, the homework, and a recording of the lesson when one is available. That lesson counts as one of your three lessons for the month.">※ オンラインのグループレッスンを自己都合でお休みされた場合、個別の振替・返金の代わりに、その日の復習内容と宿題、授業の録画（録画がある場合）をご案内します。その回は月3回のうち1回分の受講として数えます。</span></p>
           <p class="price-note" data-en="※ Online classes have no church discount. Group and pair amounts are both per person, per month, for three lessons.">※ オンラインクラスに教会割引はありません。グループも2人ペアも、表示はすべて1人あたりの月額（月3回）です。</p>
           <p class="price-note" data-en="※ If fewer than three people apply for a group lesson, two people switch to the pair fee and one person to the 1:1 private fee.">※ グループレッスンのお申し込みが3名に満たない場合は、2名なら2人ペアの料金、お一人なら1:1個人の料金に切り替えてご案内します。</p>
           <p class="price-note" data-en="※ All prices include tax. How to pay for online lessons is explained by email or LINE after you apply.">※ 表示価格はすべて税込です。オンラインレッスンのお支払い方法は、お申し込み後にメールまたはLINEでご案内します。</p>
@@ -1289,6 +1298,6 @@ gtag('config', 'G-DQSEK3SPGJ', { send_page_view: false });
   </div>
 </div>
 
-<script src="assets/app.js?v=20261228e" defer></script>
+<script src="assets/app.js?v=20261228f" defer></script>
 </body>
 </html>
