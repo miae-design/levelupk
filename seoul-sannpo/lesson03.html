@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ee">
+<meta name="description" content="ソウルさんぽ Lesson 03 — ホテルチェックイン。韓国語の旅フレーズをミニゲームとリアルソウルミッションで練習する音声つきウェブコンパニオン。">
+<title>ソウルさんぽ · Lesson 03 · ホテルチェックイン</title>
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body data-page="lesson" data-lesson="03" data-accent="coral">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html" aria-label="ソウルさんぽ レッスン一覧へ"><span class="brand-dot" aria-hidden="true">✦</span> Level Up K with MiAe Ssem · <b>ソウルさんぽ</b><span class="brand-ko" lang="ko">서울 둘러보기</span></a>
+    <div class="topbar-tools">
+      <a class="pill-link nav-hide" id="allLessonsLink" href="./index.html">← レッスン一覧</a>
+      <div class="speed-control" role="group" aria-label="音声の速さ">
+        <span class="speed-label">速さ</span>
+        <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1.0×</button>
+        <button type="button" class="speed-btn" data-speed="0.75" aria-pressed="false">0.75×</button>
+      </div>
+      <span id="audioStatus" class="audio-status" role="status" aria-live="polite">音声：AI音声（練習用）／端末の韓国語音声</span>
+    </div>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="lesson-hero" aria-labelledby="lessonTitle">
+    <div class="tape tape-tl" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="eyebrow-row">
+        <span class="lesson-pill">LESSON 03</span>
+        <span class="scene-chip">フロント → 予約確認 → ルームキー</span>
+      </div>
+      <h1 id="lessonTitle">ホテルチェックイン</h1>
+      <p class="hero-ko" lang="ko">호텔 체크인</p>
+      <p class="hero-desc">ホテルのフロントで予約を伝え、荷物を預け、朝食やWi-Fiのことをたずねます。そのまま使えるチェックインのフレーズです。</p>
+      <div class="hero-actions">
+        
+        <div class="mini-progress" aria-label="このレッスンの進み具合">
+          <span class="mini-item">おすすめゲーム <b id="miniGames">0 / 3</b></span>
+          <span class="mini-sep" aria-hidden="true">·</span>
+          <span class="mini-item">ミッション <b id="miniMissions">0 / 2</b></span>
+        </div>
+        <span id="lessonDoneBadge" class="lesson-done-badge" hidden>✓ レッスン完了</span>
+      </div>
+    </div>
+    <div class="hero-stamp" aria-hidden="true"><span class="stamp-emoji">🏨</span><span class="stamp-num">03</span></div>
+  </section>
+
+  <section id="vocabSection" class="section" aria-labelledby="vocabTitle">
+    <div class="sec-head">
+      <h2 id="vocabTitle">今日のことば</h2>
+      <p class="sec-sub">旅先でそのまま使える10語です。🔊 を押すと韓国語を聞けます。</p>
+    </div>
+    <div id="vocabGrid" class="vocab-grid"></div>
+    <p class="audio-note">このレッスンの音声は端末の韓国語音声で再生します。端末に韓国語の音声が入っていると聞こえます（iPhone：設定 → アクセシビリティ → 読み上げコンテンツ）。</p>
+  </section>
+
+  <section id="phraseSection" class="section" aria-labelledby="phraseTitle">
+    <div class="sec-head">
+      <h2 id="phraseTitle">使えるフレーズ</h2>
+      <p class="sec-sub">場面に合わせて、声に出して練習しましょう。💡 チェックインのときは、予約の名前をゆっくりはっきり伝えるとスムーズです。</p>
+    </div>
+    <div id="phraseList" class="phrase-list"></div>
+  </section>
+
+  <section id="gameSection" class="section" aria-labelledby="gameTitle">
+    <div class="sec-head">
+      <h2 id="gameTitle">ミニゲーム</h2>
+      <p class="sec-sub">おすすめの3つから選べます。下の切り替えから、ほかのゲームにも挑戦できます。</p>
+    </div>
+    <div id="gameTabs" class="game-tabs" role="tablist" aria-label="おすすめミニゲーム"></div>
+    <div class="switcher-wrap">
+      <span class="switcher-label">ほかのゲームも挑戦：</span>
+      <div id="gameSwitcher" class="game-switcher"></div>
+    </div>
+    <div class="game-panel">
+      <div id="gameStage" class="game-stage" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="missionSection" class="section" aria-labelledby="missionTitle">
+    <div class="mission-card">
+      <div class="mission-head">
+        <div>
+          <span class="mission-eyebrow">🎯 リアルソウルミッション</span>
+          <h2 id="missionTitle">旅先でやってみましょう</h2>
+          <p class="mission-sub">現地でできたらチェックしてみましょう。チェックはこの端末に保存されます。</p>
+        </div>
+        <div class="mission-stamp" id="missionStamp" aria-hidden="true">GOAL</div>
+      </div>
+      <ul id="missionList" class="mission-list"></ul>
+    </div>
+  </section>
+
+  <section id="roleplaySection" class="section" aria-labelledby="rpTitle">
+    <div class="rp-banner">
+      <div class="rp-copy">
+        <span class="rp-eyebrow">🎤 マイクロールプレイ</span>
+        <h3 id="rpTitle">フロントでチェックインしてみましょう</h3>
+        <p>受付の人と3つの場面で会話します。声を出しても、えらんで進んでも大丈夫です。</p>
+      </div>
+      <a class="rp-btn" href="./roleplay/hotel.html">▶ ホテルチェックインを開く</a>
+    </div>
+  </section>
+
+  <nav class="lesson-nav nav-hide" aria-label="レッスン移動">
+    <a class="nav-btn prev" href="./lesson02.html"><span class="nav-arrow" aria-hidden="true">←</span><span class="nav-text"><span class="nav-kicker">前のレッスン · LESSON 02</span><span class="nav-title">交通・T-money</span></span></a>
+    <a class="nav-btn is-home" href="./index.html">🏠 レッスン一覧</a>
+    <a class="nav-btn next" href="./lesson04.html"><span class="nav-text"><span class="nav-kicker">次のレッスン · LESSON 04</span><span class="nav-title">コンビニ</span></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+  </nav>
+
+  <footer class="footer">
+    <p class="footer-note">音声について：Lesson 01 は <strong>AI音声（練習用）</strong>、Lesson 02〜12 は端末の韓国語音声で再生します。実際の会話では講師の音声や現地の音を楽しんでください。</p>
+    <p class="footer-note">進み具合はこの端末に保存されます。<a class="nav-hide" href="./index.html">レッスン一覧にもどる</a></p>
+  </footer>
+</main>
+<script src="./assets/lessons.js"></script>
+<script src="./assets/engine.js"></script>
+</body>
+</html>
