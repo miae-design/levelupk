@@ -1,0 +1,88 @@
+/* ソウルさんぽ — ご購入者専用ページ（パスコードゲート） */
+:root{
+  --cream:#fff8ee; --paper:#fffaf3; --ink:#2c2824; --ink-2:#5f564d; --ink-3:#685e53;
+  --line:rgba(90,66,44,.14);
+  --teal:#2f8f7a; --teal-d:#1e6a59; --teal-l:#e8f5f0; --teal-m:#bfe3d8;
+  --coral:#e8635b; --coral-d:#a6352e; --coral-l:#fdeeec; --coral-m:#f6cdc8;
+  --gold:#f1b74c; --gold-d:#c98a1e; --gold-l:#fff4dc; --gold-m:#ffd98f;
+  --ja:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans CJK KR","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--ja);color:var(--ink);line-height:1.6;font-size:15px;-webkit-text-size-adjust:100%;
+  background:
+    radial-gradient(900px 620px at 8% 0%,#fff0d8 0%,rgba(255,240,216,0) 62%),
+    radial-gradient(820px 620px at 96% 100%,#dff3ec 0%,rgba(223,243,236,0) 58%),
+    radial-gradient(700px 500px at 82% 6%,#fde8e4 0%,rgba(253,232,228,0) 60%),
+    #f4ead9;
+  background-attachment:fixed;
+}
+.gate-wrap{
+  min-height:100vh;min-height:100dvh;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+}
+.gate-card{
+  position:relative;overflow:hidden;width:100%;max-width:420px;
+  background:var(--paper);border-radius:24px;border:1px solid rgba(241,183,76,.42);
+  box-shadow:0 18px 46px rgba(92,62,34,.16);padding:28px 22px 22px;
+}
+.gate-card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--teal) 0%,#57b8a0 45%,var(--gold) 100%);
+}
+.gate-brand{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.gate-brand .dot{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#35a08a,var(--teal-d));color:#fff;
+  display:grid;place-items:center;font-size:14px;box-shadow:0 4px 10px rgba(30,106,89,.28);
+}
+.gate-brand .bname{display:flex;flex-direction:column;line-height:1.2}
+.gate-brand .bname b{font-size:15px;font-weight:800;letter-spacing:.03em;color:var(--teal-d)}
+.gate-brand .bname small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ink-3);margin-top:2px}
+.gate-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;
+  padding:5px 12px;border-radius:999px;background:var(--teal-l);border:1px solid var(--teal-m);
+  color:var(--teal-d);font-size:12px;font-weight:800;letter-spacing:.04em;
+}
+.gate-card h1{margin:0 0 8px;font-size:clamp(18px,5.2vw,24px);line-height:1.35;font-weight:800;color:var(--ink);letter-spacing:0;text-wrap:balance}
+.gate-noscript{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--gold-l);border:1px solid #e2b568;color:#6d470c;font-size:12.5px;font-weight:700;line-height:1.6}
+.gate-lead{margin:0 0 16px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+.gate-form{display:flex;flex-direction:column;gap:10px;margin:0}
+.gate-label{font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:.03em}
+.gate-input{
+  width:100%;min-height:52px;padding:12px 14px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fff;font:inherit;font-size:18px;font-weight:800;
+  letter-spacing:.09em;color:var(--ink);text-transform:uppercase;outline:none;
+  transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;
+}
+.gate-input::placeholder{color:#b3a89b;font-weight:700;letter-spacing:.02em;font-size:15px;text-transform:none}
+.gate-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,143,122,.16)}
+.gate-input[disabled]{opacity:.6}
+.gate-btn{
+  width:100%;min-height:52px;border:0;border-radius:16px;padding:12px 18px;
+  background:linear-gradient(180deg,#1f7564,#175a4c);color:#fff;font:inherit;font-size:17px;font-weight:800;
+  letter-spacing:.05em;box-shadow:0 4px 0 #16564a,0 12px 22px rgba(38,110,94,.24);cursor:pointer;
+  touch-action:manipulation;transition:transform .1s,box-shadow .1s,filter .15s;
+}
+.gate-btn:hover{filter:brightness(1.04)}
+.gate-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #16564a,0 6px 12px rgba(38,110,94,.22)}
+.gate-btn[disabled]{opacity:.72;cursor:default;transform:none}
+.gate-btn:focus-visible,.gate-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gate-error{
+  margin:0;padding:10px 12px;border-radius:12px;background:var(--coral-l);border:1px solid var(--coral-m);
+  color:var(--coral-d);font-size:13px;font-weight:800;line-height:1.5;
+}
+.gate-status{min-height:19px;margin:0;font-size:12px;font-weight:700;color:var(--teal-d);text-align:center}
+.gate-note{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-3)}
+.gate-contact{
+  width:100%;max-width:420px;margin:0;padding:12px 14px;border-radius:16px;
+  background:rgba(255,250,243,.84);border:1px solid var(--line);
+  font-size:11.5px;line-height:1.65;color:var(--ink-2);text-align:center;
+}
+.gate-contact b{color:var(--teal-d);font-weight:800}
+@media (min-width:768px){
+  .gate-card{padding:34px 30px 28px}
+}
