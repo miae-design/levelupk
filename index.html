@@ -339,6 +339,7 @@
                 </div>
               </article>
               <article class="soonrow">
+                <img class="soonrow__thumb" src="assets/img/chat-sample.png" alt="" width="784" height="1128" loading="lazy">
                 <div class="soonrow__main">
                   <span class="soonrow__tag soonrow__tag--soon" data-i18n="status.soon">準備中</span>
                   <h4 class="soonrow__name" data-i18n="rm.s3.b2.name">チャットで聞く韓国語 入門・初級（全52課・4巻構成）</h4>
@@ -531,6 +532,18 @@
   <!-- ============ Classroom summary ============ -->
   <section class="section" id="sebome" aria-labelledby="cls-title">
     <div class="wrap">
+      <!-- Sakura × hanok editorial banner (clean photo, deep-navy grade, 1px gold hairline) -->
+      <figure class="cls-banner" data-reveal>
+        <div class="cls-banner__media" aria-hidden="true">
+          <img src="assets/img/sebome-sakura-hanok.jpg" alt="" width="1536" height="1024" loading="lazy">
+        </div>
+        <figcaption class="cls-banner__cap">
+          <span class="cls-banner__rule" aria-hidden="true"></span>
+          <span class="cls-banner__kicker notranslate" translate="no" aria-hidden="true">SAEBOM KOREAN CLASS ・ KORIYAMA</span>
+          <span class="cls-banner__text" data-i18n="cls.bannerCap">桜と韓屋 — 韓国・春の風景</span>
+        </figcaption>
+      </figure>
+
       <header class="shead" data-reveal>
         <p class="kicker" data-i18n="cls.kicker">教室 ／ セボメ韓国語教室</p>
         <h2 class="section__title" id="cls-title" data-i18n="cls.title">2027年4月、郡山に小さな対面教室が開きます。</h2>
@@ -556,7 +569,7 @@
           </ul>
         </div>
 
-        <div class="cls__fees" data-reveal style="--d:.08s">
+        <div class="cls__fees" id="sebome-fees" data-reveal style="--d:.08s">
           <p class="cls__flabel"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="cls.feeLabel">クラス別 受講料（月3回・税込）</span></p>
           <table class="feetable">
             <thead>
@@ -577,8 +590,8 @@
             <li data-i18n="cls.note4">グループレッスンのお月謝は月単位の前払いです。自己都合でお休みの場合の返金・振替はありません。</li>
           </ul>
           <div class="btnrow">
-            <a class="btn btn--navy" href="https://miae-design.github.io/levelupk/#sebome" target="_blank" rel="noopener"><span data-i18n="cls.btn1">教室の詳細を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="https://miae-design.github.io/levelupk/#sebome-fees" target="_blank" rel="noopener"><span data-i18n="cls.btn2">受講料のご案内を見る</span></a>
+            <a class="btn btn--navy" href="#sebome"><span data-i18n="cls.btn1">教室の詳細を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#sebome-fees"><span data-i18n="cls.btn2">受講料のご案内を見る</span></a>
             <a class="btn btn--ghost" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="cls.btn3">教室LINEで相談（@155sxowo）</span></a>
           </div>
         </div>
@@ -745,6 +758,7 @@
         </div>
         <ul class="soon__list">
           <li class="soon__row">
+            <img class="soon__thumb" src="assets/img/hajimete-cover.png" alt="" width="1276" height="1688" loading="lazy">
             <div class="soon__main">
               <h3 class="soon__name" data-i18n="rm.s1.b3.name">はじめてのハングル 100ページ ワークブック</h3>
               <p class="soon__meta" data-i18n="rm.s1.b3.meta">5歳〜小学2年 ／ ひらがなだけ・カナなし ／ QR音声60本 ／ 修了証つき</p>
@@ -755,7 +769,7 @@
       </div>
 
       <div class="btnrow btnrow--center">
-        <a class="btn btn--navy" href="https://miae-design.github.io/levelupk/#books" target="_blank" rel="noopener"><span data-i18n="bk.all">教材一覧を公式サイトで見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--navy" href="#books"><span data-i18n="bk.all">教材一覧を公式サイトで見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="overseas.html"><span data-i18n="bk.overseas">海外からのご注文・お支払いについて</span></a>
       </div>
     </div>
@@ -768,27 +782,34 @@
         <p class="kicker" data-i18n="tm.kicker">講師 ／ TEACHERS</p>
         <h2 class="section__title" id="tm-title" data-i18n="tm.title">教室と教材は李 美愛、オンラインは李 銅錫。</h2>
       </header>
+      <!-- Plum blossoms on hanok tiles — a slim gallery band between the heading and the two teachers -->
+      <figure class="tm-band" data-reveal>
+        <div class="tm-band__frame">
+          <img src="assets/img/sebome-hanok-1600.jpg" alt="" width="1600" height="1067" loading="lazy">
+        </div>
+        <figcaption data-i18n="hero.photoCap">梅の花と瓦屋根 — 韓国・春の風景</figcaption>
+      </figure>
       <div class="team">
-        <article class="tcard" data-reveal>
+        <article class="tcard" id="profile" data-reveal>
           <img class="tcard__photo" src="assets/teacher.jpg" alt="" width="300" height="300" loading="lazy">
           <div class="tcard__body">
             <h3 class="tcard__name notranslate" translate="no" data-i18n="tm.p1name">李 美愛</h3>
             <p class="tcard__role" data-i18n="tm.p1role">教室・教材担当 ／ 2011年から郡山で15年</p>
             <p class="tcard__desc" data-i18n="tm.p1desc">韓国語教員資格2級。ソウル出身、2008年来日。『韓国語学習ダイアリー』『ハングル ことば・ぬりえブック』などの著者。</p>
-            <a class="tcard__link" href="https://miae-design.github.io/levelupk/#profile" target="_blank" rel="noopener"><span data-i18n="tm.p1link">プロフィールを見る</span> →</a>
+            <a class="tcard__link" href="#profile"><span data-i18n="tm.p1link">プロフィールを見る</span> →</a>
           </div>
         </article>
-        <article class="tcard" data-reveal style="--d:.08s">
+        <article class="tcard" id="profile-dong" data-reveal style="--d:.08s">
           <img class="tcard__photo" src="assets/teacher-dong.jpg" alt="" width="300" height="300" loading="lazy">
           <div class="tcard__body">
             <h3 class="tcard__name notranslate" translate="no" data-i18n="tm.p2name">李 銅錫</h3>
             <p class="tcard__role" data-i18n="tm.p2role">オンライン専任講師 ／ ソウル在住</p>
             <p class="tcard__desc" data-i18n="tm.p2desc">日常会話・旅行・TOPIK対策を担当。旅の韓国語会話スタジオ、作文添削の共同著者。</p>
-            <a class="tcard__link" href="https://miae-design.github.io/levelupk/#profile-dong" target="_blank" rel="noopener"><span data-i18n="tm.p2link">プロフィールを見る</span> →</a>
+            <a class="tcard__link" href="#profile-dong"><span data-i18n="tm.p2link">プロフィールを見る</span> →</a>
           </div>
         </article>
       </div>
-      <div class="onlinebar" data-reveal>
+      <div class="onlinebar" id="online" data-reveal>
         <div class="onlinebar__left">
           <span class="onlinebar__icon" aria-hidden="true"><svg class="ic"><use href="#i-headphones"/></svg></span>
           <div class="onlinebar__text">
@@ -797,7 +818,7 @@
             <p class="onlinebar__desc" data-i18n="tm.onlineDesc">大人・中高生・キッズまで。オンライン専任のドン先生（李 銅錫）が担当します。</p>
           </div>
         </div>
-        <a class="btn btn--navy" href="https://miae-design.github.io/levelupk/#online" target="_blank" rel="noopener"><span data-i18n="tm.onlineCta">オンラインのコースを見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--navy" href="#online"><span data-i18n="tm.onlineCta">オンラインのコースを見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>

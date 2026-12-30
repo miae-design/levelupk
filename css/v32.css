@@ -528,6 +528,11 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 .soonrow__tag--soon { color: var(--muted); }
 .soonrow__name { margin: 0; font-family: var(--font-serif); font-size: 14.5px; font-weight: 600; color: var(--navy); line-height: 1.6; letter-spacing: .02em; }
 .soonrow__meta { margin: 0; flex-basis: 100%; font-size: 11px; line-height: 1.75; color: var(--slate); }
+.soonrow__thumb {
+  flex: none; width: 42px; height: 56px; object-fit: cover; object-position: 50% 32%;
+  border: 1px solid var(--line-gold); border-radius: 2px; background: #F8F5EF;
+  box-shadow: 0 6px 14px rgba(14, 29, 51, .08);
+}
 .soonrow__link {
   flex: none; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
   font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--navy);
@@ -660,6 +665,42 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 .feesnotes { margin: 0 0 4px; padding-left: 1.1em; font-size: 11.5px; line-height: 1.9; color: var(--slate); display: grid; gap: 4px; }
 
 /* =========================================================
+   Classroom — sakura × hanok editorial banner (quiet-luxury grade)
+   Clean photo, low-saturation navy grade, 1px champagne-gold hairline, 4px radius
+   ========================================================= */
+.cls-banner {
+  position: relative; isolation: isolate; margin: 0 0 46px; height: 320px; overflow: hidden;
+  border: 1px solid rgba(168, 135, 79, .46); border-radius: var(--r-card); background: #081326;
+  box-shadow: 0 1px 2px rgba(14, 29, 51, .04);
+}
+.cls-banner__media { position: absolute; inset: 0; }
+.cls-banner__media img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%;
+  filter: saturate(.52) contrast(1.05) brightness(.82) hue-rotate(-4deg);
+}
+.cls-banner__media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 19, 38, .94) 0%, rgba(8, 19, 38, .80) 26%, rgba(8, 19, 38, .40) 54%, rgba(8, 19, 38, .08) 82%, rgba(8, 19, 38, 0) 100%),
+    linear-gradient(180deg, rgba(8, 19, 38, .34) 0%, rgba(8, 19, 38, .04) 30%, rgba(8, 19, 38, .26) 64%, rgba(8, 19, 38, .84) 100%),
+    radial-gradient(90% 84% at 88% 22%, rgba(217, 195, 154, .16), transparent 58%);
+}
+.cls-banner__cap {
+  position: absolute; z-index: 2; left: clamp(22px, 3.4vw, 44px); right: 24px; bottom: clamp(20px, 2.8vw, 32px);
+  display: flex; flex-direction: column; align-items: flex-start; pointer-events: none;
+}
+.cls-banner__rule { width: 46px; height: 1px; background: var(--gold-light); opacity: .92; margin-bottom: 18px; }
+.cls-banner__kicker {
+  margin-bottom: 8px; font-size: 9.5px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase;
+  color: rgba(217, 195, 154, .92); line-height: 1.6;
+}
+.cls-banner__text {
+  font-family: var(--font-serif); font-weight: 400; font-size: clamp(18px, 1.75vw, 25px);
+  letter-spacing: .16em; line-height: 1.5; color: rgba(250, 249, 247, .97);
+  text-shadow: 0 1px 22px rgba(6, 14, 28, .5);
+}
+
+/* =========================================================
    Books shelf + filter + coming soon
    ========================================================= */
 .books__bar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
@@ -724,6 +765,11 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   padding: 22px 2px; border-bottom: 1px solid var(--line-gold);
 }
 .soon__main { min-width: 0; flex: 1 1 420px; }
+.soon__thumb {
+  flex: none; width: 44px; height: 58px; object-fit: cover; object-position: 50% 0%;
+  border: 1px solid var(--line-gold); border-radius: 2px; background: #F8F5EF;
+  box-shadow: 0 6px 14px rgba(14, 29, 51, .10);
+}
 .soon__name { margin: 0 0 4px; font-family: var(--font-d); font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.55; letter-spacing: .035em; }
 .soon__meta { margin: 0; font-size: 11.5px; line-height: 1.8; color: var(--slate); }
 .soon__link {
@@ -739,6 +785,26 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 /* =========================================================
    Teachers
    ========================================================= */
+/* Slim plum × hanok gallery band between the teachers heading and the two cards */
+.tm-band { margin: 0 0 30px; }
+.tm-band__frame {
+  position: relative; height: 172px; overflow: hidden; border: 1px solid rgba(168, 135, 79, .42);
+  border-radius: var(--r-card); background: #EFEAE0;
+}
+.tm-band__frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%;
+  filter: saturate(.70) contrast(1.03) brightness(.97) sepia(.05);
+}
+.tm-band__frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 19, 38, .10) 0%, rgba(8, 19, 38, 0) 34%, rgba(8, 19, 38, .14) 100%);
+}
+.tm-band figcaption {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 10px;
+  font-size: 10px; font-weight: 500; letter-spacing: .2em; color: var(--gold-deep); line-height: 1.7;
+}
+.tm-band figcaption::before { content: ""; width: 26px; height: 1px; background: var(--line-gold); }
+
 .team { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .tcard {
   display: flex; gap: 24px; align-items: stretch; background: var(--card); border: 1px solid var(--line);
@@ -1078,6 +1144,10 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   .bklist { grid-template-columns: 1fr; }
   .funnel { grid-template-columns: 1fr; gap: 14px; }
   .bookgrid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cls-banner { height: 250px; margin-bottom: 34px; }
+  .cls-banner__media img { object-position: 58% 66%; }
+  .tm-band { margin-bottom: 22px; }
+  .tm-band__frame { height: 140px; }
   .team { grid-template-columns: 1fr; }
   .onlinebar { flex-direction: column; align-items: flex-start; }
   .onlinebar__left { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -1127,12 +1197,23 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   .goal__text { font-size: 15.5px; }
   .soonrow { padding: 13px 0; }
   .soonrow__main { flex-basis: 100%; }
+  .soonrow { gap: 8px 14px; align-items: flex-start; }
+  .soonrow__thumb { width: 38px; height: 50px; }
+  .soonrow > .soonrow__main { flex: 1 1 calc(100% - 54px); }
   .fstep { padding: 24px 20px 22px; }
   .terms { padding: 22px 18px; }
   .resultmock { padding: 14px; }
   .resultmock__grid { grid-template-columns: 1fr; }
   .resultmock__card { padding: 16px 14px 14px; }
   .cls__info, .cls__fees { padding: 22px 18px; }
+  .cls-banner { height: 214px; margin-bottom: 26px; }
+  .cls-banner__media img { object-position: 70% 42%; }
+  .cls-banner__rule { width: 34px; margin-bottom: 12px; }
+  .cls-banner__kicker { font-size: 8.5px; letter-spacing: .26em; margin-bottom: 6px; }
+  .cls-banner__text { font-size: 15.5px; letter-spacing: .1em; }
+  .tm-band__frame { height: 112px; }
+  .tm-band figcaption { font-size: 9px; letter-spacing: .14em; gap: 8px; }
+  .tm-band figcaption::before { width: 18px; }
   .infolist > div { grid-template-columns: 88px 1fr; }
   .tt li { grid-template-columns: 1fr auto; }
   .tt__t { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
@@ -1146,6 +1227,7 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   .soon { margin-top: 36px; }
   .soon__row { padding: 16px 0; gap: 10px 16px; }
   .soon__main { flex-basis: 100%; }
+  .soon__row > .soon__main { flex: 1 1 calc(100% - 60px); }
   .soon__name { font-size: 16.5px; }
   .tcard { padding: 22px 18px; gap: 16px; }
   .tcard__photo { width: 68px; height: 68px; }
