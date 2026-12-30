@@ -477,6 +477,7 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 
 .bklist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bkmini {
+  position: relative;
   display: flex; gap: 14px; align-items: flex-start; background: var(--bg);
   border: 1px solid var(--line); border-radius: var(--r-inner); padding: 14px; min-width: 0;
   transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
@@ -697,6 +698,20 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 .bookcard__meta { margin: 0; font-size: 11.5px; line-height: 1.8; color: var(--slate); flex: 1; }
 .bookcard__note { margin: 0; font-size: 11px; line-height: 1.7; color: #6E5B3B; }
 .bookcard__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* Diary level label — one thin quiet-luxury tag pinned to the thumbnail frame corner.
+   Beginner: warm ivory + champagne-gold hairline + navy type.
+   Intermediate·Advanced: deep navy + white type + champagne-gold hairline. */
+.lvlabel {
+  position: absolute; z-index: 2; top: 12px; right: 12px; pointer-events: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 8px 3px 9px; border-radius: 2px; border: 1px solid #A8874F;
+  font-family: var(--font-b); font-size: 10.5px; font-weight: 600; line-height: 1;
+  letter-spacing: .12em; white-space: nowrap;
+}
+.lvlabel--beginner { background: #FDFCF9; color: #11223A; }
+.lvlabel--advanced { background: #11223A; color: #FFFFFF; }
+.bkmini > .lvlabel { top: 10px; right: 12px; }
 
 /* Coming soon — one quiet band of thin gold hairline rows */
 .soon { margin-top: 56px; }
@@ -1126,6 +1141,8 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   .feetable th, .feetable td { padding: 9px 5px; }
   .bookgrid { grid-template-columns: 1fr; }
   .bookcard__media { height: 210px; }
+  .lvlabel { top: 10px; right: 10px; }
+  .bkmini > .lvlabel { top: 10px; right: 10px; }
   .soon { margin-top: 36px; }
   .soon__row { padding: 16px 0; gap: 10px 16px; }
   .soon__main { flex-basis: 100%; }
