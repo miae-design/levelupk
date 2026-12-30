@@ -3612,3 +3612,114 @@ window.I18N = {
     });
   });
 })();
+
+/* =========================================================
+   2026-12-30 追記：ソウルさんぽ（12レッスン＋4場面AI動画ロールプレイ）
+   - books.sp*: 教材画面の #seoul-stroll カード（表紙・特徴・2つのSTORES購入ボタン・注意書き・プレビュー）
+   - learn.linkSeoul: 「毎日10分・3ステップ」の教材リンク
+   - pbonus.s1 / s1d: 「本編（販売中の教材）」の一覧
+   ========================================================= */
+(function () {
+  if (typeof window === "undefined" || !window.I18N) return;
+  var add = {
+    ja: {
+      learn: { linkSeoul: "ソウルさんぽ" },
+      pbonus: {
+        s1: "ソウルさんぽ",
+        s1d: "全12レッスン・単語120語・フレーズ62文・ミニゲーム7種・AI動画ロールプレイ4場面（デジタル）"
+      },
+      books: {
+        spBadge: "新発売・オンライン教材",
+        spTitle: "ソウルさんぽ",
+        spSub: "ソウルの旅を、12のレッスンで。ミニゲームとAI動画ロールプレイで楽しく。",
+        spLead: "韓国旅行で「本当に使うひとこと」を、ゲームとAI動画のロールプレイで楽しく身につけるWEBアクセス版のデジタル教材です。空港の到着から帰国まで、旅の場面ごとに今日のことば・使えるフレーズ・7種類のミニゲーム・現地ミッションを12のレッスンで練習します。ホテル・カフェ・広蔵市場・薬局の4場面は、AI動画と音声でいつでも開いてマイクロールプレイ。各場面3ターン、A・Bの2択で相手の反応が変わる会話練習です。ご購入後は、アクセスガイドPDFに記載の専用URLとパスコードをSafari／Chromeで開くと、すぐにレッスンをご利用いただけます（アプリのインストール不要・インターネット接続が必要です）。",
+        spChip1: "全12レッスン",
+        spChip2: "単語120語・フレーズ62文",
+        spChip3: "ミニゲーム7種",
+        spChip4: "AI動画ロールプレイ4場面",
+        spLaunch: "🎉 オープン記念特別価格 ¥980（税込・通常 ¥1,480・500円OFF／2027年1月31日まで）",
+        spBuyLabel: "ソウルさんぽ 単品 ／ WEBアクセス版",
+        spBuySub: "税込・2027年1月31日まで ／ 通常 ¥1,480",
+        spSetLabel: "お得セット ／ 旅の韓国語会話スタジオ全12課\n＋ ソウルさんぽ",
+        spSetSub: "税込・通常合計 ¥3,460 → ¥980 OFF",
+        spNote: "※ 表示価格は税込です。WEBアクセス版は、ご購入後STORESのダウンロード欄からアクセスガイドPDFを取得し、記載の専用URL＋パスコードでお使いください（アプリのインストール不要・インターネット接続が必要です）。Lesson 01と4場面のロールプレイはAI音声・AI動画、Lesson 02〜12の音声はお使いの端末の韓国語音声（TTS）で再生されます。デジタル商品のため、ご購入後の返品・キャンセルはお受けできません。",
+        spCoverAlt: "ソウルさんぽの表紙",
+        spCoverCap: "全12レッスン／単語120語・フレーズ62文／ミニゲーム7種／AI動画ロールプレイ4場面",
+        spShotAlt: "ソウルさんぽの学習画面（12レッスンと4場面のマイクロールプレイ）",
+        spShotCap: "実際の学習画面：4場面のマイクロールプレイと12のレッスン（好きなレッスンから始められます）"
+      }
+    },
+    en: {
+      learn: { linkSeoul: "Seoul Stroll" },
+      pbonus: {
+        s1: "Seoul Stroll",
+        s1d: "12 lessons · 120 words · 62 phrases · 7 mini-games · AI video role-play in 4 scenes (digital)"
+      },
+      books: {
+        spBadge: "New release · online study materials",
+        spTitle: "Seoul Stroll",
+        spSub: "A Seoul trip in 12 lessons — mini-games and AI video role-play make it fun.",
+        spLead: "A web-access digital study kit that teaches the Korean you will really use on a trip to Korea, through games and AI video role-play. From arrival at the airport to the flight home, the 12 lessons follow each travel scene: today's words, useful phrases, 7 kinds of mini-games and local missions. Hotel, café, Gwangjang Market and pharmacy — 4 scenes you can open any time for micro role-play with AI video and audio: 3 turns per scene, with A/B choices that change the other person's reply. After purchase, download the access guide PDF from STORES and open the private URL and passcode in Safari or Chrome to start right away (no app to install; internet connection required).",
+        spChip1: "12 lessons",
+        spChip2: "120 words · 62 phrases",
+        spChip3: "7 mini-games",
+        spChip4: "AI video role-play, 4 scenes",
+        spLaunch: "🎉 Open Special ¥980 (tax incl. · reg. ¥1,480 · ¥500 OFF, until Jan 31, 2027)",
+        spBuyLabel: "Seoul Stroll only · WEB access edition",
+        spBuySub: "incl. tax · until Jan 31, 2027 / reg. ¥1,480",
+        spSetLabel: "Value Set: Travel Korean Conversation Studio (12 lessons) ＋ Seoul Stroll",
+        spSetSub: "incl. tax · regular total ¥3,460 → ¥980 OFF",
+        spNote: "* Prices include tax. The WEB access edition is used after purchase by downloading the access guide PDF from STORES and opening the private URL and passcode (no app to install; internet connection required). Lesson 01 and the 4 role-play scenes use AI voice and video; Lessons 02–12 are played with your device's Korean text-to-speech voice. Digital goods cannot be returned or cancelled after purchase.",
+        spCoverAlt: "Cover of Seoul Stroll",
+        spCoverCap: "12 lessons / 120 words & 62 phrases / 7 mini-games / AI video role-play in 4 scenes",
+        spShotAlt: "Seoul Stroll study screen (12 lessons and 4 micro role-play scenes)",
+        spShotCap: "Actual study screen: 4 micro role-play scenes and 12 lessons (start from any lesson you like)"
+      }
+    },
+    ko: {
+      learn: { linkSeoul: "서울 둘러보기" },
+      pbonus: {
+        s1: "서울 둘러보기",
+        s1d: "전 12레슨·단어 120개·문장 62개·미니게임 7종·AI 영상 롤플레이 4장면 (디지털)"
+      },
+      books: {
+        spBadge: "신발매·온라인 교재",
+        spTitle: "서울 둘러보기",
+        spSub: "서울 여행을 12개의 레슨으로. 미니게임과 AI 영상 롤플레이로 재미있게.",
+        spLead: "한국 여행에서 정말 쓰게 되는 한마디를 게임과 AI 영상 롤플레이로 즐겁게 익히는 웹 접속형 디지털 교재입니다. 공항 도착부터 귀국까지, 여행의 장면마다 오늘의 단어·쓸 수 있는 문장·7가지 미니게임·현지 미션을 12개 레슨으로 연습합니다. 호텔·카페·광장시장·약국, 4개 장면은 AI 영상과 음성으로 언제든 열어서 마이크로 롤플레이를 할 수 있습니다. 장면당 3턴, A·B 두 가지 선택지에 따라 상대의 반응이 달라지는 회화 연습입니다. 구매 후에는 접속 안내 PDF에 적힌 전용 URL과 패스코드를 Safari/Chrome에서 열면 바로 레슨을 이용할 수 있습니다(앱 설치 불필요·인터넷 연결 필요).",
+        spChip1: "전 12레슨",
+        spChip2: "단어 120개·문장 62개",
+        spChip3: "미니게임 7종",
+        spChip4: "AI 영상 롤플레이 4장면",
+        spLaunch: "🎉 오픈 기념 특가 ¥980 (세금 포함·정가 ¥1,480·500엔 할인 / 2027년 1월 31일까지)",
+        spBuyLabel: "서울 둘러보기 단품·웹 접속판",
+        spBuySub: "세금 포함·2027년 1월 31일까지 / 정가 ¥1,480",
+        spSetLabel: "알뜰 세트·여행 한국어 회화 스튜디오 전 12과 ＋ 서울 둘러보기",
+        spSetSub: "세금 포함·정상 합계 ¥3,460 → ¥980 할인",
+        spNote: "※ 표시 가격은 세금 포함입니다. 웹 접속판은 구매 후 STORES 다운로드란에서 접속 안내 PDF를 받아 적힌 전용 URL과 패스코드로 이용합니다(앱 설치 불필요·인터넷 연결 필요). Lesson 01과 4개 장면 롤플레이는 AI 음성·AI 영상, Lesson 02~12의 음성은 기기의 한국어 음성(TTS)으로 재생됩니다. 디지털 상품이므로 구매 후 환불·취소는 불가합니다.",
+        spCoverAlt: "서울 둘러보기 표지",
+        spCoverCap: "전 12레슨 / 단어 120개·문장 62개 / 미니게임 7종 / AI 영상 롤플레이 4장면",
+        spShotAlt: "서울 둘러보기 학습 화면(12레슨과 4장면 마이크로 롤플레이)",
+        spShotCap: "실제 학습 화면: 4장면 마이크로 롤플레이와 12개 레슨(원하는 레슨부터 시작할 수 있습니다)"
+      }
+    }
+  };
+  function deepMerge(dst, src) {
+    var out = Object.assign({}, dst || {});
+    Object.keys(src || {}).forEach(function (key) {
+      var v = src[key];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        out[key] = deepMerge(out[key], v);
+      } else {
+        out[key] = v;
+      }
+    });
+    return out;
+  }
+  Object.keys(add).forEach(function (lang) {
+    var dst = window.I18N[lang] || (window.I18N[lang] = {});
+    Object.keys(add[lang]).forEach(function (sec) {
+      dst[sec] = deepMerge(dst[sec], add[lang][sec]);
+    });
+  });
+})();

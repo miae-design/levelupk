@@ -43,6 +43,7 @@
      そのカードまで移動する。 */
   var SECTION_VIEWS = {
     "travel-studio": "books",
+    "seoul-stroll": "books",
     "diary-adv1": "books",
     "diary-vol1": "books",
     "wordbook": "books",
