@@ -7471,3 +7471,24 @@ html[lang="ja"] .price-row__monthly {
     white-space: nowrap;
   }
 }
+
+/* =========================================================
+   2026-12-30 追加：ソウルさんぽ（表紙の紺×金に合わせた差し色）
+   ========================================================= */
+.diary--seoul::before {
+  background: linear-gradient(90deg, #1E3252 0%, #3E5C8A 58%, #E9C46A 100%);
+}
+.diary--seoul .diary__badge {
+  background: #E8EEF8;
+  border-color: #C3D4EA;
+  color: #1E3252;
+}
+.diary--seoul .diary__sub { color: #2E4E7E; }
+/* ソウルさんぽ：セットボタンの商品名が途中で切れないよう、日本語・韓国語は語単位で折り返す */
+html[lang="ja"] .diary--seoul .diary__btn-lang,
+html[lang="ko"] .diary--seoul .diary__btn-lang {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.diary--seoul .diary__btn-lang { white-space: pre-line; }

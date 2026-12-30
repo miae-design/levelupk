@@ -61,8 +61,11 @@ const VERSION = "1.0.38";
    デスクトップで1行に収まるよう、#sebome-fees のグループ列幅と #online（ホーム・PWA）の
    3列のグループ列幅を調整し、1行に収まらない幅の日本語は auto-phrase で「ん）」だけが
    次の行に落ちないようにしたので、古い index.html・css/style.css・app/index.html・
-   assets/app.css がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261228g";
+   assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
+   2026-12-30 (a): 教材画面の「旅の韓国語会話スタジオ」の直後に、新発売の「ソウルさんぽ」カード
+   （表紙画像 assets/seoul-stroll-cover.jpg・2つの STORES 購入ボタン）を app/index.html に追加したので、
+   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20261230a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -95,7 +98,8 @@ const CORE = [
   "./assets/wordbook-vol3-en.jpg",
   "./assets/wordbook-spread-ja.jpg",
   "./assets/wordbook-spread-en.jpg",
-  "./assets/hanok.jpg"
+  "./assets/hanok.jpg",
+  "./assets/seoul-stroll-cover.jpg"
 ];
 
 /* 音声（2MB 程度）。失敗してもインストールは止めない */
