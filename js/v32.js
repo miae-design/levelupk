@@ -13,6 +13,25 @@
   var SUPPORTED = ["ja", "en", "ko"];
   var current = "ja";
 
+  /* years of teaching experience = current year − 2011 (2026 → 15, 2027 → 16) */
+  var EXP_START_YEAR = 2011;
+  function fillYears(value) {
+    if (typeof value !== "string") return value;
+    return value
+      .replace(/\{years\}/g, String(Math.max(1, new Date().getFullYear() - EXP_START_YEAR)))
+      .replace(/\{year\}/g, String(new Date().getFullYear()));
+  }
+
+  /* per-page <title> / meta description keys */
+  var META_PREFIX = {
+    home: "meta.home",
+    overseas: "meta.ov",
+    profile: "meta.profile",
+    "profile-dong": "meta.profileDong",
+    online: "meta.online",
+    adult: "meta.adult"
+  };
+
   function qsParam(name) {
     try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
   }
@@ -56,7 +75,7 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-i18n");
       if (Object.prototype.hasOwnProperty.call(dict, key)) {
-        var val = dict[key];
+        var val = fillYears(dict[key]);
         if (val.indexOf("\n") !== -1) {
           /* editorial line break: "\n" becomes <br> (used for the hero headline) */
           var parts = val.split("\n");
@@ -77,9 +96,20 @@
         ariaNodes[a].setAttribute("aria-label", dict[akey]);
       }
     }
+    var altNodes = document.querySelectorAll("[data-i18n-alt]");
+    for (var al = 0; al < altNodes.length; al++) {
+      var alkey = altNodes[al].getAttribute("data-i18n-alt");
+      if (Object.prototype.hasOwnProperty.call(dict, alkey)) {
+        altNodes[al].setAttribute("alt", dict[alkey]);
+      }
+    }
+    var onlyNodes = document.querySelectorAll("[data-only-lang]");
+    for (var ol = 0; ol < onlyNodes.length; ol++) {
+      onlyNodes[ol].hidden = onlyNodes[ol].getAttribute("data-only-lang") !== lang;
+    }
 
     var page = document.body.getAttribute("data-page");
-    var prefix = page === "overseas" ? "meta.ov" : "meta.home";
+    var prefix = META_PREFIX[page] || "meta.home";
     if (dict[prefix + ".title"]) document.title = dict[prefix + ".title"];
     var desc = document.querySelector('meta[name="description"]');
     if (desc && dict[prefix + ".desc"]) desc.setAttribute("content", dict[prefix + ".desc"]);

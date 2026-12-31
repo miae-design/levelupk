@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://miae-design.github.io/levelupk/assets/img/mugunghwa-hanok.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png" type="image/png">
-<link rel="stylesheet" href="css/v32.css?v=20261231d">
+<link rel="stylesheet" href="css/v32.css?v=20261231e">
 </head>
 <body data-page="home">
 
@@ -82,6 +82,8 @@
       <a href="#start" data-i18n="nav.start">無料体験</a>
       <a href="#sebome" data-i18n="nav.class">教室</a>
       <a href="#books" data-i18n="nav.books">教材</a>
+      <a href="online.html" data-i18n="nav.online">オンライン</a>
+      <a href="adult.html" data-i18n="nav.adult">大人クラス</a>
       <a href="#team" data-i18n="nav.team">講師</a>
       <a class="mainnav__ov" href="overseas.html" data-i18n="nav.overseas">海外からのご注文</a>
     </nav>
@@ -551,7 +553,7 @@
       </header>
 
       <div class="cls">
-        <div class="cls__info" data-reveal>
+        <div class="cls__info" id="sebome-details" data-reveal>
           <img class="cls__photo" src="assets/img/venue-chapel.jpg" alt="" width="800" height="600" loading="lazy">
           <dl class="infolist">
             <div><dt data-i18n="cls.info1Label">開講</dt><dd data-i18n="cls.info1">2027年4月</dd></div>
@@ -567,6 +569,9 @@
             <li><span class="tt__n" data-i18n="cls.time4n">中高生（キウミ）</span><span class="tt__t">17:40–18:40</span><span class="tt__m" data-i18n="cls.time4m">60分</span></li>
             <li><span class="tt__n" data-i18n="cls.time5n">大人（対面）</span><span class="tt__t tt__t--note" data-i18n="cls.time5t">曜日・時間は相談のうえ</span><span class="tt__m" data-i18n="cls.time5m">75分</span></li>
           </ul>
+          <div class="btnrow">
+            <a class="btn btn--ghost" href="#sebome-fees"><span data-i18n="cls.btn2">受講料のご案内を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
 
         <div class="cls__fees" id="sebome-fees" data-reveal style="--d:.08s">
@@ -609,11 +614,24 @@
             <li data-i18n="cls.note4">グループレッスンのお月謝は月単位の前払いです。自己都合でお休みの場合の返金・振替はありません。</li>
           </ul>
           <div class="btnrow">
-            <a class="btn btn--navy" href="#sebome"><span data-i18n="cls.btn1">教室の詳細を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="#sebome-fees"><span data-i18n="cls.btn2">受講料のご案内を見る</span></a>
+            <a class="btn btn--navy" href="#sebome-details"><span data-i18n="cls.btn1">教室の詳細を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="adult.html"><span data-i18n="cls.btnAdult">大人クラスの受講料を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--ghost" href="https://line.me/R/ti/p/@155sxowo" target="_blank" rel="noopener"><span data-i18n="cls.btn3">教室LINEで相談（@155sxowo）</span></a>
           </div>
         </div>
+      </div>
+
+      <div class="parkcard" id="parking" data-reveal>
+        <div>
+          <p class="kicker" data-i18n="cls.parkKicker">アクセス ／ PARKING</p>
+          <h3 class="parkcard__title" data-i18n="cls.parkTitle">駐車場のご案内</h3>
+          <p class="parkcard__text" data-i18n="cls.parkingText">お車は ②旧小町寿司の駐車場、または ③砂利駐車場（②の道を奥へ）をご利用ください。教会の建物の横（①）には駐車しないでください。</p>
+          <p class="parkcard__note" data-i18n="cls.parkingNote">※ 駐車場内での事故・トラブル等については責任を負いかねます。</p>
+          <span class="parkcard__cap" data-i18n="cls.parkingMapCap">地図をタップすると拡大できます</span>
+        </div>
+        <a class="parkcard__map" href="assets/parking-map.png" target="_blank" rel="noopener">
+          <img src="assets/parking-map.png" width="1400" height="1280" loading="lazy" alt="駐車場のご案内図。国道49号から金山橋西を左折して約30m、右手が教室の教会です。駐車は道路の向かいの②旧小町寿司、またはその奥の③砂利駐車場をご利用ください。教会の建物の横（①）は駐車できません。" data-i18n-alt="cls.parkingMapAlt">
+        </a>
       </div>
     </div>
   </section>
@@ -788,7 +806,7 @@
       </div>
 
       <div class="btnrow btnrow--center">
-        <a class="btn btn--navy" href="#books"><span data-i18n="bk.all">教材一覧を公式サイトで見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--navy" href="https://www.amazon.co.jp/Level-Up-K-with-MiAe-Ssem/e/B0HT68H9H9/" target="_blank" rel="noopener"><span data-i18n="bk.all">Amazonで教材一覧を見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost" href="overseas.html"><span data-i18n="bk.overseas">海外からのご注文・お支払いについて</span></a>
       </div>
     </div>
@@ -815,7 +833,7 @@
             <h3 class="tcard__name notranslate" translate="no" data-i18n="tm.p1name">李 美愛</h3>
             <p class="tcard__role" data-i18n="tm.p1role">教室・教材担当 ／ 2011年から郡山で15年</p>
             <p class="tcard__desc" data-i18n="tm.p1desc">韓国語教員資格2級。ソウル出身、2008年来日。『韓国語学習ダイアリー』『ハングル ことば・ぬりえブック』などの著者。</p>
-            <a class="tcard__link" href="#profile"><span data-i18n="tm.p1link">プロフィールを見る</span> →</a>
+            <a class="tcard__link" href="profile.html"><span data-i18n="tm.p1link">プロフィールを見る</span> →</a>
           </div>
         </article>
         <article class="tcard" id="profile-dong" data-reveal style="--d:.08s">
@@ -824,7 +842,7 @@
             <h3 class="tcard__name notranslate" translate="no" data-i18n="tm.p2name">李 銅錫</h3>
             <p class="tcard__role" data-i18n="tm.p2role">オンライン専任講師 ／ ソウル在住</p>
             <p class="tcard__desc" data-i18n="tm.p2desc">日常会話・旅行・TOPIK対策を担当。旅の韓国語会話スタジオ、作文添削の共同著者。</p>
-            <a class="tcard__link" href="#profile-dong"><span data-i18n="tm.p2link">プロフィールを見る</span> →</a>
+            <a class="tcard__link" href="profile-dong.html"><span data-i18n="tm.p2link">プロフィールを見る</span> →</a>
           </div>
         </article>
       </div>
@@ -837,7 +855,7 @@
             <p class="onlinebar__desc" data-i18n="tm.onlineDesc">大人・中高生・キッズまで。オンライン専任のドン先生（李 銅錫）が担当します。</p>
           </div>
         </div>
-        <a class="btn btn--navy" href="#online"><span data-i18n="tm.onlineCta">オンラインのコースを見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--navy" href="online.html"><span data-i18n="tm.onlineCta">オンラインのコースを見る</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -877,6 +895,10 @@
       <a href="https://www.youtube.com/@levelupkssem" target="_blank" rel="noopener noreferrer" data-i18n="ft.yt">YouTube @levelupkssem（動画）</a>
     </div>
     <div class="site-footer__meta">
+      <a href="profile.html" data-i18n="ft.profile">李 美愛 プロフィール</a>
+      <a href="profile-dong.html" data-i18n="ft.profileDong">李 銅錫 プロフィール</a>
+      <a href="online.html" data-i18n="ft.online">オンラインクラス</a>
+      <a href="adult.html" data-i18n="ft.adult">大人クラス（対面・オンライン）</a>
       <a href="overseas.html" data-i18n="ft.overseas">海外からのご注文・お支払い</a>
       <a href="https://miae-design.github.io/levelupk/" target="_blank" rel="noopener" data-i18n="ft.live">公式サイト（公開中のページ）</a>
       <a href="https://levelupkwithmiaessem.stores.jp/tokushoho" target="_blank" rel="noopener" data-i18n="ft.tokushoho">特定商取引法に基づく表記</a>
@@ -995,7 +1017,7 @@
   </div>
 </div>
 
-<script src="js/i18n-v32.js"></script>
-<script src="js/v32.js"></script>
+<script src="js/i18n-v32.js?v=20261231e"></script>
+<script src="js/v32.js?v=20261231e"></script>
 </body>
 </html>
