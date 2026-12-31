@@ -662,7 +662,51 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
 .feetable tbody tr:last-child th, .feetable tbody tr:last-child td { border-bottom: 0; }
 .feetable th:last-child, .feetable td:last-child { text-align: right; }
 .feetable__price { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.feetable__disc { font-weight: 700; color: var(--gold-deep); white-space: nowrap; }
+.feetable thead th:last-child { color: var(--gold-deep); letter-spacing: .08em; white-space: nowrap; }
+.feetable tbody td:last-child { background: rgba(168, 135, 79, .06); }
 .feesnotes { margin: 0 0 4px; padding-left: 1.1em; font-size: 11.5px; line-height: 1.9; color: var(--slate); display: grid; gap: 4px; }
+
+/* —— discount breakdown card (right under the fee table) —— */
+.disccard {
+  margin: 0 0 14px; padding: 14px 16px 13px;
+  background: var(--gold-tint); border: 1px solid var(--line-gold-soft); border-radius: var(--r-inner);
+}
+.disccard__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 6px; }
+.disccard__title { margin: 0; font-family: var(--font-d); font-size: 13.5px; font-weight: 600; letter-spacing: .1em; color: var(--navy); line-height: 1.5; }
+.disccard__max { margin: 0; display: inline-flex; align-items: baseline; gap: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: .04em; color: var(--gold-deep); white-space: nowrap; }
+.disccard__max strong { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--gold-deep); }
+.disccard__list { list-style: none; margin: 0; padding: 0; counter-reset: disc; }
+.disccard__list li {
+  position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px;
+  padding: 6px 0 6px 22px; border-top: 1px solid var(--line-gold-soft); font-size: 11.5px; line-height: 1.65;
+  counter-increment: disc;
+}
+.disccard__list li::before {
+  content: counter(disc); position: absolute; left: 0; top: 9px;
+  width: 15px; height: 15px; border-radius: 50%; background: var(--gold); color: #fff;
+  font-size: 8.5px; font-weight: 700; line-height: 15px; text-align: center;
+}
+.disccard__tag { font-weight: 600; color: var(--navy); }
+.disccard__val { margin-left: auto; font-weight: 600; color: var(--gold-deep); white-space: nowrap; }
+.disccard__sub { flex-basis: 100%; font-size: 10px; color: var(--slate); line-height: 1.55; }
+.disccard__ex {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px;
+  margin: 6px 0 0; padding: 7px 10px; background: #fff; border: 1px solid var(--line-gold-soft); border-radius: var(--r-btn);
+  font-size: 10.5px; font-weight: 500; color: var(--slate); line-height: 1.6;
+}
+.disccard__ex strong { font-size: 12px; font-weight: 700; color: var(--navy); letter-spacing: .01em; }
+.disccard__scope { margin: 8px 0 0; font-size: 10.5px; line-height: 1.65; color: var(--body); }
+.disccard__scope-head { margin: 0; font-weight: 600; color: var(--navy); }
+.disccard__scope-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 2px; }
+.disccard__scope-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+.disccard__scope-list li span:first-child { flex: none; font-weight: 600; color: var(--navy); }
+.disccard__scope-list li span:last-child { color: var(--slate); }
+.disccard__welcome {
+  margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line-gold-soft);
+  font-size: 11.5px; font-weight: 600; letter-spacing: .02em; color: var(--gold-deep); text-align: center; line-height: 1.6;
+}
+.disccard__note { margin: 5px 0 0; font-size: 9.5px; line-height: 1.7; color: var(--muted); }
 
 /* =========================================================
    Classroom — sakura × hanok editorial banner (quiet-luxury grade)
@@ -1218,8 +1262,15 @@ html:not(.js) .seg__btn.is-active { background: var(--navy); color: #fff; }
   .tt li { grid-template-columns: 1fr auto; }
   .tt__t { grid-column: 1 / -1; grid-row: 2; font-size: 12px; }
   .tt__m { grid-row: 1; grid-column: 2; }
-  .feetable { font-size: 12px; }
-  .feetable th, .feetable td { padding: 9px 5px; }
+  .feetable { font-size: 11.5px; }
+  .feetable th, .feetable td { padding: 9px 4px; }
+  .feetable thead th { font-size: 8.5px; letter-spacing: .08em; }
+  .feetable thead th:last-child { letter-spacing: .04em; white-space: normal; }
+  .feetable__price { white-space: normal; }
+  .disccard { padding: 12px 12px 11px; }
+  .disccard__title { font-size: 13px; }
+  .disccard__max strong { font-size: 14px; }
+  .disccard__welcome { text-align: left; }
   .bookgrid { grid-template-columns: 1fr; }
   .bookcard__media { height: 210px; }
   .lvlabel { top: 10px; right: 10px; }

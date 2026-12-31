@@ -573,19 +573,38 @@
           <p class="cls__flabel"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="cls.feeLabel">クラス別 受講料（月3回・税込）</span></p>
           <table class="feetable">
             <thead>
-              <tr><th scope="col" data-i18n="cls.feeHead1">クラス</th><th scope="col" data-i18n="cls.feeHead2">時間</th><th scope="col" data-i18n="cls.feeHead3">通常月謝</th></tr>
+              <tr><th scope="col" data-i18n="cls.feeHead1">クラス</th><th scope="col" data-i18n="cls.feeHead2">時間</th><th scope="col" data-i18n="cls.feeHead3">通常月謝</th><th scope="col" data-i18n="cls.feeHead4">割引後（最大）</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row" data-i18n="cls.f1name">幼児クラス</th><td data-i18n="cls.f1time">30分</td><td class="feetable__price" data-i18n="cls.f1price">¥4,500</td></tr>
-              <tr><th scope="row" data-i18n="cls.f2name">小学校下学年</th><td data-i18n="cls.f2time">45分</td><td class="feetable__price" data-i18n="cls.f2price">¥5,500</td></tr>
-              <tr><th scope="row" data-i18n="cls.f3name">小学校上学年</th><td data-i18n="cls.f3time">50分</td><td class="feetable__price" data-i18n="cls.f3price">¥6,000</td></tr>
-              <tr><th scope="row" data-i18n="cls.f4name">中高生クラス（キウミ）</th><td data-i18n="cls.f4time">60分</td><td class="feetable__price" data-i18n="cls.f4price">¥7,000</td></tr>
-              <tr><th scope="row" data-i18n="cls.f5name">大人（対面）</th><td data-i18n="cls.f5time">75分</td><td class="feetable__price" data-i18n="cls.f5price">¥8,000〜（個別相談）</td></tr>
+              <tr><th scope="row" data-i18n="cls.f1name">幼児クラス</th><td data-i18n="cls.f1time">30分</td><td class="feetable__price" data-i18n="cls.f1price">¥4,500</td><td class="feetable__disc" data-i18n="cls.f1disc">¥1,500</td></tr>
+              <tr><th scope="row" data-i18n="cls.f2name">小学校下学年</th><td data-i18n="cls.f2time">45分</td><td class="feetable__price" data-i18n="cls.f2price">¥5,500</td><td class="feetable__disc" data-i18n="cls.f2disc">¥2,500</td></tr>
+              <tr><th scope="row" data-i18n="cls.f3name">小学校上学年</th><td data-i18n="cls.f3time">50分</td><td class="feetable__price" data-i18n="cls.f3price">¥6,000</td><td class="feetable__disc" data-i18n="cls.f3disc">¥3,000</td></tr>
+              <tr><th scope="row" data-i18n="cls.f4name">中高生クラス（キウミ）</th><td data-i18n="cls.f4time">60分</td><td class="feetable__price" data-i18n="cls.f4price">¥7,000</td><td class="feetable__disc" data-i18n="cls.f4disc">¥4,000</td></tr>
+              <tr><th scope="row" data-i18n="cls.f5name">大人（対面）</th><td data-i18n="cls.f5time">75分</td><td class="feetable__price" data-i18n="cls.f5price">¥8,000〜（個別相談）</td><td class="feetable__disc" data-i18n="cls.f5disc">¥5,000〜</td></tr>
             </tbody>
           </table>
+          <div class="disccard" aria-labelledby="disccard-title">
+            <div class="disccard__head">
+              <h3 class="disccard__title" id="disccard-title" data-i18n="cls.disc.title">割引制度</h3>
+              <p class="disccard__max"><span data-i18n="cls.disc.maxLabel">3つすべて重ねて最大</span><strong data-i18n="cls.disc.maxValue">−3,000円／月</strong></p>
+            </div>
+            <ul class="disccard__list">
+              <li><span class="disccard__tag" data-i18n="cls.disc.i1tag">イベント参加</span><span class="disccard__val" data-i18n="cls.disc.i1val">各 −500円・最大 −1,000円／月</span><span class="disccard__sub" data-i18n="cls.disc.i1sub">ドリームキッズパーティー・ドリパーサンデー</span></li>
+              <li><span class="disccard__tag" data-i18n="cls.disc.i2tag">教会メンバーのご家族</span><span class="disccard__val" data-i18n="cls.disc.i2val">−1,000円／月</span></li>
+              <li><span class="disccard__tag" data-i18n="cls.disc.i3tag">ご家族同時受講（2名以上）</span><span class="disccard__val" data-i18n="cls.disc.i3val">−1,000円／月</span></li>
+            </ul>
+            <p class="disccard__ex"><span data-i18n="cls.disc.exLabel">例：幼児クラス</span><strong data-i18n="cls.disc.exCalc">¥4,500 − ¥3,000 = ¥1,500／月</strong></p>
+            <div class="disccard__scope">
+              <p class="disccard__scope-head" data-i18n="cls.disc.scopeHead">2人ペア・1:1個人にも同じように適用されます</p>
+              <ul class="disccard__scope-list">
+                <li><span data-i18n="cls.disc.pairLabel">2人ペア</span><span data-i18n="cls.disc.pairVal">お一人あたり ¥6,000〜¥10,000 → ¥3,000〜¥7,000／月</span></li>
+                <li><span data-i18n="cls.disc.oneLabel">1:1個人</span><span data-i18n="cls.disc.oneVal">¥8,000〜¥14,000 → ¥5,000〜¥11,000／月</span></li>
+              </ul>
+            </div>
+            <p class="disccard__welcome" data-i18n="cls.disc.welcome">クリスチャンでない方もお気軽にご参加ください。</p>
+            <p class="disccard__note" data-i18n="cls.disc.note">※ 教会での対面クラスが対象です（オンラインクラスには割引はありません）。イベント参加の割引は、参加した月の翌月の月謝に適用されます。</p>
+          </div>
           <ul class="feesnotes">
-            <li data-i18n="cls.note1">2人ペア（お一人あたり ¥6,000〜¥10,000）・1:1 個人（月額 ¥8,000〜¥14,000）の料金もあります。</li>
-            <li data-i18n="cls.note2">割引制度（イベント参加・教会メンバー・ご家族同時受講）は重ねて適用でき、最大 −3,000円／月。</li>
             <li data-i18n="cls.note3">2027年4・5月ご入学の方は入会金0円（通常3,000円）、教材費は第1学期〔4〜6月〕のみ半額。3月の体験レッスン（1回）も無料です。</li>
             <li data-i18n="cls.note4">グループレッスンのお月謝は月単位の前払いです。自己都合でお休みの場合の返金・振替はありません。</li>
           </ul>
