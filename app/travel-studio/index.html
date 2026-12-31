@@ -12,7 +12,7 @@
 <!-- ===== 2026-12-14a 빌드（문구만 보완, 음성 all.m4a / trial-d746b170.m4a 무변경） =====
      12-14a 변경: ㆍ添削の担当を「ミエ先生 / ドン先生 / どちらでも」から選べることを明記
                    （4. 書くの案内 lineNote・体験版 trialEditNote・利用条件 bgT4・FAQ⑥ faqA6/faqA6Trial・コピーするLINE文面 lineMsgTeacher）
-                   ㆍJA/EN 両方。無料添削1回の3か月・添削チケット ¥1,480（通常 ¥1,980）・STORES 링크는 그대로.
+                   ㆍJA/EN 両方。無料添削1回の3か月・添削チケット（現在は正価 ¥1,980）・STORES 링크는 그대로.
      音声・문장・퀴즈 정답・가격 로직은 12-13c와 동일. -->
 <!-- ===== 2026-12-13c 빌드（음성만 교체: 2과 회화 남자역할 T02-2「네, 알겠습니다.」 동쌤 재녹음 반영） =====
      12-13c 변경: ㆍT02-2 테이크를 동쌤 2026-12-13 재녹음(takes/t04b.wav · 앞 0.250s/뒤 0.150s · −17.4 LUFS)으로 교체
@@ -136,7 +136,7 @@ gtag('config', 'G-DQSEK3SPGJ');
   .foot-authors { color: var(--navy); font-weight: 700; }
   .foot-credits { color: var(--muted); font-weight: 600; }
   .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  /* 12月31日までのリリース記念価格（体験版のみ） */
+  /* リリース記念価格バナー（2027-01-01 00:00 JST で終了・現在は非表示） */
   .launch-banner { margin-top: 12px; background: linear-gradient(135deg, #FFF3D6 0%, #FFE1B8 100%);
     border: 1.5px solid #E9B44C; border-radius: 14px; padding: 11px 13px; color: #7A4A05;
     font-size: 13px; font-weight: 800; line-height: 1.5; text-align: center; }
@@ -890,9 +890,9 @@ const I18N = {
     pillPaid: "3〜12課 有料版",
     pillAll: "全12課・音声つき",
     pillMember: "✅ 全12課 購入者版",
-    priceLine: "全12課 ¥1,480（税込）",
+    priceLine: "全12課 ¥1,980（税込）",
     priceLineFull: "全12課 ¥1,980（税込）",
-    launchBanner: "🎉 12月31日までリリース記念特別価格 ¥1,480（通常 ¥1,980・500円OFF）",
+    launchBanner: "",
     statStreak: "🔥 連続学習",
     statDone: "✅ 完了した課",
     statReview: "🔁 復習リスト",
@@ -1075,7 +1075,7 @@ const I18N = {
     lineBtn: "💬 LINEで先生に添削してもらう",
     lineNote: "作文をコピーして公式LINE（@256venqk）を開きます。貼り付けて送ってください。<br>※ 購入者特典として全12課を通じて1回無料添削（1〜2文・100文字以内）をご利用いただけます。添削は<b class='nb'>ミエ先生・ドン先生のどちらでも</b>、ご希望の先生をお選びいただけます（「どちらでも」もOK）。無料添削1回も添削チケット4回も、有効期限はご購入から3か月です。2回目以降は下の添削チケットをご利用ください。",
     ticketLink: "🎫 添削チケット（{p}）を見る",
-    ticketPriceSale: "4回 <b>¥1,480</b>（<s>¥1,980</s>・12月31日まで）",
+    ticketPriceSale: "4回 ¥1,980",
     ticketPriceFull: "4回 ¥1,980",
     trialEditTitle: "✍️ 添削は有料版（購入者）の特典です",
     trialEditNote: "有料版（全12課）をご購入いただくと、LINEでの1回無料添削（1〜2文・100文字以内・有効期限はご購入から3か月）をご利用いただけます。添削は<span class='nb'>ミエ先生・ドン先生のどちらでも</span>、ご希望の先生をお選びいただけます。",
@@ -1164,9 +1164,9 @@ const I18N = {
     pillPaid: "Lessons 3–12 · Paid lessons",
     pillAll: "All 12 lessons · with audio",
     pillMember: "✅ All 12 lessons · buyer edition",
-    priceLine: "All 12 lessons ¥1,480 (incl. tax)",
+    priceLine: "All 12 lessons ¥1,980 (incl. tax)",
     priceLineFull: "All 12 lessons ¥1,980 (incl. tax)",
-    launchBanner: "🎉 Launch Special until Dec 31: ¥1,480 (Reg. ¥1,980 · ¥500 OFF)",
+    launchBanner: "",
     statStreak: "🔥 Study streak",
     statDone: "✅ Lessons done",
     statReview: "🔁 Review list",
@@ -1348,7 +1348,7 @@ const I18N = {
     lineBtn: "💬 Ask the teacher for feedback on LINE",
     lineNote: "Your writing is copied and the official LINE (@256venqk) opens. Just paste and send.<br>※ Buyer benefit: one free correction (1–2 sentences, up to 100 characters) across all 12 lessons. You can choose your teacher — <b>MiAe Ssem or Dong Ssem</b> (“either” is fine too). Both the free correction and the 4-use correction ticket are valid for three months from purchase. From the second time, please use the correction ticket below.",
     ticketLink: "🎫 See the correction ticket ({p})",
-    ticketPriceSale: "4 uses <b>¥1,480</b> (<s>¥1,980</s>, through Dec 31)",
+    ticketPriceSale: "4 uses ¥1,980",
     ticketPriceFull: "4 uses ¥1,980",
     trialEditTitle: "✍️ Feedback is a buyer benefit of the paid edition",
     trialEditNote: "The full version (all 12 lessons) includes 1 free LINE writing correction (1–2 sentences, up to 100 characters, valid for three months from purchase). You can choose your teacher — MiAe Ssem or Dong Ssem.",
@@ -1467,7 +1467,7 @@ const urlLang = new URLSearchParams(location.search).get("lang");
 let currentLang = (urlLang === "en" || urlLang === "ja") ? urlLang : (LS.getItem(K.lang) === "en" ? "en" : "ja");
 function lang() { return currentLang; }
 /* 가격 문구는 언어별 i18n 키에서 읽는다（C-6: 영어 화면에 일본어 가격이 나오던 문제）
-   본편 가격도 출시 특가(2026-12-31 まで) → 2027-01-01 00:00 JST 정가로 자동 전환한다. */
+   본편 가격은 2027-01-01 00:00 JST에 정가(¥1,980)로 전환 완료. */
 const SALE_END = Date.parse("2027-01-01T00:00:00+09:00");
 function onSale() { return Date.now() < SALE_END; }
 function priceLine() {
@@ -1475,11 +1475,10 @@ function priceLine() {
   return typeof v === "string" ? v : "";
 }
 
-/* 添削チケット（4回）も 본편과 같은 출시 특가 기간(2026-12-31 まで)에 ¥1,480、
-   2027-01-01 00:00 JST 이후 자동으로 정가 ¥1,980 표시로 돌아간다。
-   STORES 쪽 특가를 내렸을 때만 TICKET_SALE_ON 을 true 로 둔다（특가 종료일은 TICKET_SALE_END）。 */
+/* 添削チケット（4回）は 2027-01-01 00:00 JST に 정가 ¥1,980 表示へ 전환 완료.
+   TICKET_SALE_ON = false (정가 기준). 특가를 다시 열 때만 true 로 두고 TICKET_SALE_END 를 확인한다. */
 const TICKET_SALE_END = Date.parse("2027-01-01T00:00:00+09:00");
-const TICKET_SALE_ON = true;
+const TICKET_SALE_ON = false;
 function ticketPriceHtml() {
   return t(TICKET_SALE_ON && Date.now() < TICKET_SALE_END ? "ticketPriceSale" : "ticketPriceFull");
 }

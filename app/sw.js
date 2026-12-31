@@ -64,8 +64,11 @@ const VERSION = "1.0.38";
    assets/app.css がキャッシュから使われないように CACHE_REV を更新する。
    2026-12-30 (a): 教材画面の「旅の韓国語会話スタジオ」の直後に、新発売の「ソウルさんぽ」カード
    （表紙画像 assets/seoul-stroll-cover.jpg・2つの STORES 購入ボタン）を app/index.html に追加したので、
-   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20261230a";
+   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2027-01-01 (a): 2027-01-01 定価移行（ダイアリー紙 ¥1,485・PDF ¥1,200・旅スタジオ／添削チケット ¥1,980 定価表示、
+   「価格は2027年1月時点」「ご注文は2027年1月中のお届け予定」等）と ことばカード450 英語版価格（¥2,200／$25.99）を
+   app/index.html に反映したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20270101a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 

@@ -2032,3 +2032,56 @@ window.PREVIEW_I18N ={
     Object.keys(extra[lang]).forEach(function (k) { dst[k] = extra[lang][k]; });
   });
 })();
+
+/* =========================================================
+   2027-01-01 — #books 外部ショップ案内 (bk.shop.*) と bk.all の文言更新
+   紙の本 → Amazon ／ デジタル教材 → STORES の2갈래案内と、外部サイト移動の明示。
+   ========================================================= */
+(function () {
+  var patch = {
+    ja: {
+      "bk.shop.kicker": "ご購入は外部サイトへ ／ WHERE TO BUY",
+      "bk.shop.amzLabel": "紙の本（ことばカード450・シリーズ教材 等）",
+      "bk.shop.amzDest": "Amazon",
+      "bk.shop.amzHost": "amazon.co.jp ／ 外部サイト",
+      "bk.shop.amzCta": "Amazonで紙の本を見る（外部サイト）",
+      "bk.shop.storesLabel": "デジタル教材・ダイアリーVol.1・添削チケット",
+      "bk.shop.storesDest": "STORES（Level Up K 公式ショップ）",
+      "bk.shop.storesHost": "levelupkwithmiaessem.stores.jp ／ 外部サイト",
+      "bk.shop.storesCta": "STORES公式ショップで見る（日本国内・外部サイト）",
+      "bk.shop.note": "Amazon（amazon.co.jp）と STORES（levelupkwithmiaessem.stores.jp）はいずれも外部サイトです。ご購入は各サイトへ移動します。価格・在庫は各販売ページでご確認ください。",
+      "bk.all": "Amazonで紙の本を見る（外部サイト）"
+    },
+    en: {
+      "bk.shop.kicker": "WHERE TO BUY ／ EXTERNAL SITES",
+      "bk.shop.amzLabel": "Paper books (450 Word Cards · series books, etc.)",
+      "bk.shop.amzDest": "Amazon",
+      "bk.shop.amzHost": "amazon.co.jp ／ external site",
+      "bk.shop.amzCta": "View paper books on Amazon (external site)",
+      "bk.shop.storesLabel": "Digital materials · Diary Vol.1 · correction tickets",
+      "bk.shop.storesDest": "STORES (Level Up K official shop)",
+      "bk.shop.storesHost": "levelupkwithmiaessem.stores.jp ／ external site",
+      "bk.shop.storesCta": "View the STORES official shop (in Japan · external site)",
+      "bk.shop.note": "Amazon (amazon.co.jp) and STORES (levelupkwithmiaessem.stores.jp) are both external sites. Purchases take place on each shop. Prices and stock are shown on each shop page.",
+      "bk.all": "View paper books on Amazon (external site)"
+    },
+    ko: {
+      "bk.shop.kicker": "어디서 구입하나요 ／ WHERE TO BUY",
+      "bk.shop.amzLabel": "종이책 (낱말 카드 450 · 시리즈 교재 등)",
+      "bk.shop.amzDest": "Amazon",
+      "bk.shop.amzHost": "amazon.co.jp ／ 외부 사이트",
+      "bk.shop.amzCta": "Amazon에서 종이책 보기 (외부 사이트)",
+      "bk.shop.storesLabel": "디지털 교재 · 다이어리 Vol.1 · 첨삭 티켓",
+      "bk.shop.storesDest": "STORES (Level Up K 공식 숍)",
+      "bk.shop.storesHost": "levelupkwithmiaessem.stores.jp ／ 외부 사이트",
+      "bk.shop.storesCta": "STORES 공식 숍 보기 (일본 국내 · 외부 사이트)",
+      "bk.shop.note": "Amazon(amazon.co.jp)과 STORES(levelupkwithmiaessem.stores.jp)은 모두 외부 사이트입니다. 구입하시면 해당 사이트로 이동합니다. 가격·재고는 각 판매 페이지에서 확인해 주세요.",
+      "bk.all": "Amazon에서 종이책 보기 (외부 사이트)"
+    }
+  };
+  if (!window.PREVIEW_I18N) return;
+  Object.keys(patch).forEach(function (lang) {
+    var dst = window.PREVIEW_I18N[lang] || (window.PREVIEW_I18N[lang] = {});
+    Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
+  });
+})();
