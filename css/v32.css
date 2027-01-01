@@ -1634,3 +1634,28 @@ a.teacher-call:hover { border-color: var(--line-gold); box-shadow: var(--shadow-
   html[lang="en"] .mainnav a::after { left: 10px; right: 10px; }
   html[lang="en"] .lang { margin-left: 6px; }
 }
+
+
+/* =========================================================
+   2027-01-01: #audio-help（音声のFAQ）—
+   cards.html / diary.html / verse.html の index.html#audio-help リンクの着地先。
+   FAQ の番号付き手順（.faq__steps）と、連絡先2列の .contact__grid--2。
+   ========================================================= */
+.faq__item .faq__steps {
+  list-style: none; counter-reset: ahstep; margin: 0 0 20px; padding: 16px 18px 16px 42px;
+  border-radius: var(--r-btn); background: var(--bg); border: 1px solid var(--line);
+  display: grid; gap: 8px; font-size: 12px; line-height: 1.95; color: var(--slate);
+  animation: fadeUp .32s var(--ease) both;
+}
+.faq__item .faq__steps li { position: relative; counter-increment: ahstep; }
+.faq__item .faq__steps li::before {
+  content: counter(ahstep); position: absolute; left: -28px; top: .32em; width: 19px; height: 19px;
+  border-radius: 50%; background: var(--gold); color: #fff; text-align: center;
+  font-family: var(--font-serif); font-size: 10.5px; font-weight: 600; line-height: 19px; letter-spacing: 0;
+}
+.contact__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 880px) {
+  .contact__grid--2 { grid-template-columns: 1fr; }
+  .faq__item .faq__steps { padding: 14px 14px 14px 38px; }
+  .faq__item .faq__steps li::before { left: -25px; }
+}

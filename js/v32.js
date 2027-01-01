@@ -333,6 +333,26 @@
   function afterSplashEntry() {
     if (qsParam("welcome") === "1" && wm) openModal(wm, document.querySelector("[data-open-welcome]"));
   }
+  /* 2027-01-01: スプラッシュ中は html.splash-open でスクロールが止まっているため、
+     index.html#audio-help などの #hash 着地がブラウザ任せでは効かない。
+     スプラッシュを閉じたあとに、あらためて同じ位置へ移動し直す。 */
+  function jumpToHash() {
+    var h = location.hash;
+    if (!h || h.length < 2) return;
+    var id = h.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var target = document.getElementById(id);
+    if (!target) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    try {
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({ block: "start" });
+    } catch (e) {
+      try { target.scrollIntoView(); } catch (e2) {}
+    }
+    root.style.scrollBehavior = prev;
+  }
   function finishSplash() {
     if (!splashActive || !splashEl) return;
     splashActive = false;
@@ -345,6 +365,7 @@
       splashEl.classList.remove("is-leaving");
     }, 860);
     afterSplashEntry();
+    jumpToHash();
   }
   function showSplash() {
     if (!splashEl) return;

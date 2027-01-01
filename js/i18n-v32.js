@@ -16,11 +16,11 @@ window.PREVIEW_I18N ={
   "nav.books": "教材",
   "nav.team": "講師",
   "nav.overseas": "海外からのご注文",
-  "hero.eyebrow": "SAEBOM KOREAN CLASS ・ 2011年から郡山で15年",
+  "hero.eyebrow": "SAEBOM KOREAN CLASS ・ 2011年から郡山で{years}年",
   "hero.title": "韓国語を、\nどこから始めますか。",
   "hero.sub": "まずは、あなたに合う扉をひとつ。",
   "hero.lead": "教室・オンライン・オリジナル教材。2011年から続けてきたレッスンはそのままに、2027年4月、郡山に新しい対面教室「セボメ韓国語教室」が開きます。",
-  "hero.trust1": "2011年から郡山で15年",
+  "hero.trust1": "2011年から郡山で{years}年",
   "hero.trust2": "韓国語教員資格2級",
   "hero.trust3": "著書『韓国語学習ダイアリー』Amazon販売中",
   "hero.photoCap": "梅の花と瓦屋根 — 韓国・春の風景",
@@ -272,7 +272,7 @@ window.PREVIEW_I18N ={
   "tm.kicker": "講師 ／ TEACHERS",
   "tm.title": "教室と教材は李 美愛、オンラインは李 銅錫。",
   "tm.p1name": "李 美愛",
-  "tm.p1role": "教室・教材担当 ／ 2011年から郡山で15年",
+  "tm.p1role": "教室・教材担当 ／ 2011年から郡山で{years}年",
   "tm.p1desc": "韓国語教員資格2級。ソウル出身、2008年来日。『韓国語学習ダイアリー』『ハングル ことば・ぬりえブック』などの著者。",
   "tm.p1link": "プロフィールを見る",
   "tm.p2name": "李 銅錫",
@@ -396,7 +396,7 @@ window.PREVIEW_I18N ={
   "fn.terms.modalKicker": "WHAT “FREE” MEANS",
   "fn.result.modalKicker": "RESULT SCREEN MOCK-UP",
   "hero.flag": "NEW",
-  "hero.trustLine": "2011年から郡山で15年 · 韓国語教員資格2級 · 著書Amazon販売中",
+  "hero.trustLine": "2011年から郡山で{years}年 · 韓国語教員資格2級 · 著書Amazon販売中",
   "splash.aria": "オープニング",
   "splash.sub": "韓国語を、美しく、ここから。",
   "splash.hint": "TAP TO ENTER",
@@ -423,7 +423,7 @@ window.PREVIEW_I18N ={
   "hero.title": "Where would you like to\nstart your Korean?",
   "hero.sub": "Choose the door that fits you.",
   "hero.lead": "Classes, online lessons and original materials. The lessons I have taught since 2011 carry on — and in April 2027, a new in-person classroom, Sebome Korean Class, opens in Koriyama.",
-  "hero.trust1": "Teaching in Koriyama since 2011 (15 years)",
+  "hero.trust1": "Teaching in Koriyama since 2011 ({years} years)",
   "hero.trust2": "Certified Korean teacher (Level 2)",
   "hero.trust3": "Author of the Korean Study Diary (on Amazon)",
   "hero.photoCap": "Plum blossoms and a tiled roof — spring in Korea",
@@ -675,7 +675,7 @@ window.PREVIEW_I18N ={
   "tm.kicker": "TEACHERS",
   "tm.title": "Miae Lee for the classroom and books; Dongseok Lee for online.",
   "tm.p1name": "Miae Lee",
-  "tm.p1role": "Classroom & materials / Teaching in Koriyama since 2011 (15 years)",
+  "tm.p1role": "Classroom & materials / Teaching in Koriyama since 2011 ({years} years)",
   "tm.p1desc": "Certified Korean teacher (Level 2). From Seoul; came to Japan in 2008. Author of the Korean Study Diary, the Hangul Word & Colouring Books, and more.",
   "tm.p1link": "See profile",
   "tm.p2name": "Dongseok Lee",
@@ -822,11 +822,11 @@ window.PREVIEW_I18N ={
   "nav.books": "교재",
   "nav.team": "선생님",
   "nav.overseas": "해외 주문",
-  "hero.eyebrow": "SAEBOM KOREAN CLASS · 2011년부터 고리야마에서 15년",
+  "hero.eyebrow": "SAEBOM KOREAN CLASS · 2011년부터 고리야마에서 {years}년",
   "hero.title": "한국어, 어디서부터\n시작할까요?",
   "hero.sub": "먼저, 나에게 맞는 문을 하나 골라 주세요.",
   "hero.lead": "교실·온라인·오리지널 교재. 2011년부터 이어 온 수업은 그대로, 2027년 4월 고리야마에 새로운 대면 교실 '새봄에 한국어 교실'이 문을 엽니다.",
-  "hero.trust1": "2011년부터 고리야마에서 15년",
+  "hero.trust1": "2011년부터 고리야마에서 {years}년",
   "hero.trust2": "한국어교원자격 2급",
   "hero.trust3": "저서 『한국어 학습 다이어리』 아마존 판매 중",
   "hero.photoCap": "매화와 기와지붕 — 한국의 봄 풍경",
@@ -1078,7 +1078,7 @@ window.PREVIEW_I18N ={
   "tm.kicker": "선생님 ／ TEACHERS",
   "tm.title": "교실과 교재는 이미애, 온라인은 이동석.",
   "tm.p1name": "이미애",
-  "tm.p1role": "교실·교재 담당 / 2011년부터 고리야마에서 15년",
+  "tm.p1role": "교실·교재 담당 / 2011년부터 고리야마에서 {years}년",
   "tm.p1desc": "한국어교원자격 2급. 서울 출신, 2008년 도일. 『한국어 학습 다이어리』『한글 낱말·색칠북』 등의 저자.",
   "tm.p1link": "프로필 보기",
   "tm.p2name": "이동석",
@@ -1202,7 +1202,7 @@ window.PREVIEW_I18N ={
   "fn.terms.modalKicker": "무료의 조건",
   "fn.result.modalKicker": "결과 화면 예시",
   "hero.flag": "NEW",
-  "hero.trustLine": "2011년부터 고리야마에서 15년 · 한국어교원자격 2급 · 저서 Amazon 판매 중",
+  "hero.trustLine": "2011년부터 고리야마에서 {years}년 · 한국어교원자격 2급 · 저서 Amazon 판매 중",
   "splash.aria": "오프닝",
   "splash.sub": "한국어를, 아름답게, 여기서부터.",
   "splash.hint": "TAP TO ENTER",
@@ -2077,6 +2077,71 @@ window.PREVIEW_I18N ={
       "bk.shop.storesCta": "STORES 공식 숍 보기 (일본 국내 · 외부 사이트)",
       "bk.shop.note": "Amazon(amazon.co.jp)과 STORES(levelupkwithmiaessem.stores.jp)은 모두 외부 사이트입니다. 구입하시면 해당 사이트로 이동합니다. 가격·재고는 각 판매 페이지에서 확인해 주세요.",
       "bk.all": "Amazon에서 종이책 보기 (외부 사이트)"
+    }
+  };
+  if (!window.PREVIEW_I18N) return;
+  Object.keys(patch).forEach(function (lang) {
+    var dst = window.PREVIEW_I18N[lang] || (window.PREVIEW_I18N[lang] = {});
+    Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
+  });
+})();
+
+
+/* =========================================================
+   2027-01-01 — #audio-help 復活（音声のFAQ・JA/EN/KO）
+   v3.2 トップで失われていた index.html#audio-help の着地先。
+   cards.html / diary.html / verse.html の「音声のFAQ ／ Audio FAQ」リンクが参照する。
+   文面は旧 v3.1 の audioHelp.* を継承し、v3.2 のトーンに整えた。
+   ========================================================= */
+(function () {
+  var patch = {
+    ja: {
+      "ah.kicker": "音声のヘルプ ／ AUDIO HELP",
+      "ah.title": "音声が鳴らないとき",
+      "ah.lead": "教材のQRコードから開いた音声が鳴らないときは、次の3つを順に確かめてください。それでも直らないときは、いちばん下の窓口へご連絡ください。",
+      "ah.q1": "音声が鳴らないときは？",
+      "ah.s1": "アプリ（LINE・Instagramなど）の中のブラウザではなく、Safari（iPhone・iPad）やChrome（Android・パソコン）など、端末の標準ブラウザで開き直してください。",
+      "ah.s2": "iPhoneは、側面の無音スイッチ（マナーモード）を解除し、音量ボタンでメディアの音量を上げてください。",
+      "ah.s3": "Wi-Fiかモバイル通信が届いていることを確かめて、ページを下に引っ張るなどして再読み込みしてください。",
+      "ah.q2": "「音声準備中」と表示されるときは？",
+      "ah.a2": "録音がまだ入っていないページです。順次アップロードしていますので、しばらくしてからもう一度お試しください。すでに公開している教材の音声が鳴らないときは、お手数ですがご連絡ください。",
+      "ah.contactTitle": "お問い合わせ窓口",
+      "ah.contactLead": "どちらでも構いません。お使いの国・地域に合うほうへお送りください。",
+      "ah.lineS": "日本・韓国のお客様は、LINEがいちばん早く届きます。",
+      "ah.mailS": "LINEをお使いでない国・地域の方（アメリカなど）は、メールでお送りください。",
+      "ah.note": "メールでお送りいただくときは、教材名（ダイアリー Vol.1・ことばカード・聖句など）と、ページ番号または単語を添えてください。"
+    },
+    en: {
+      "ah.kicker": "AUDIO HELP ／ FAQ",
+      "ah.title": "When the audio won't play",
+      "ah.lead": "If the audio you opened from a book's QR code won't play, please check these three points in order. Still stuck? Contact us using one of the two ways below.",
+      "ah.q1": "The audio won't play — what should I check?",
+      "ah.s1": "Open the page in your device's own browser — Safari on iPhone or iPad, Chrome on Android or a computer — rather than the browser inside an app such as LINE or Instagram.",
+      "ah.s2": "On iPhone, turn off the silent switch on the side of the phone, then raise the media volume with the volume buttons.",
+      "ah.s3": "Check that you have Wi-Fi or mobile data, then reload the page (for example, by pulling it down).",
+      "ah.q2": "What does “Audio coming soon” mean?",
+      "ah.a2": "The recording for that page is not in yet. We are uploading them one by one, so please try again later. If the audio for material that is already published won't play, please let us know.",
+      "ah.contactTitle": "Contact us",
+      "ah.contactLead": "Either way is fine — please use the one that suits your country or region.",
+      "ah.lineS": "For readers in Japan and Korea, LINE reaches us fastest.",
+      "ah.mailS": "Outside Japan and Korea (for example, in the U.S.)? Please email us.",
+      "ah.note": "When you email us, tell us the book (Level Up K Diary Vol.1, Word Cards, the monthly verses and so on) and the page number or the word."
+    },
+    ko: {
+      "ah.kicker": "음성 도움말 ／ AUDIO HELP",
+      "ah.title": "음성이 나오지 않을 때",
+      "ah.lead": "교재 QR 코드로 연 음성이 나오지 않으면 다음 세 가지를 차례로 확인해 주세요. 그래도 해결되지 않으면 아래 창구로 연락해 주세요.",
+      "ah.q1": "음성이 나오지 않을 때는?",
+      "ah.s1": "LINE·인스타그램 등 앱 안의 브라우저가 아니라 iPhone·iPad의 Safari, Android·PC의 Chrome 등 기기 기본 브라우저에서 다시 열어 주세요.",
+      "ah.s2": "iPhone은 옆면의 무음 스위치(매너 모드)를 해제하고, 음량 버튼으로 미디어 음량을 올려 주세요.",
+      "ah.s3": "Wi-Fi나 모바일 통신이 잡히는지 확인하고, 페이지를 아래로 당기는 등 다시 읽어 주세요.",
+      "ah.q2": "「음성 준비 중」으로 표시될 때는?",
+      "ah.a2": "아직 녹음이 들어 있지 않은 페이지입니다. 차례로 업로드하고 있으니 잠시 후 다시 열어 주세요. 이미 공개된 교재의 음성이 나오지 않을 때는 번거로우시더라도 알려 주세요.",
+      "ah.contactTitle": "문의 창구",
+      "ah.contactLead": "어느 쪽이든 괜찮습니다. 계신 나라·지역에 맞는 쪽으로 보내 주세요.",
+      "ah.lineS": "일본·한국 독자는 LINE이 가장 빠릅니다.",
+      "ah.mailS": "미국 등 LINE을 쓰지 않는 나라·지역에서는 이메일로 보내 주세요.",
+      "ah.note": "이메일로 보내실 때는 교재 이름(다이어리 Vol.1·낱말 카드·성구 등)과 페이지 번호 또는 단어를 적어 주세요."
     }
   };
   if (!window.PREVIEW_I18N) return;
