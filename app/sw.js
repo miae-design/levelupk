@@ -67,8 +67,12 @@ const VERSION = "1.0.38";
    古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。
    2027-01-01 (a): 2027-01-01 定価移行（ダイアリー紙 ¥1,485・PDF ¥1,200・旅スタジオ／添削チケット ¥1,980 定価表示、
    「価格は2027年1月時点」「ご注文は2027年1月中のお届け予定」等）と ことばカード450 英語版価格（¥2,200／$25.99）を
-   app/index.html に反映したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20270101a";
+   app/index.html に反映したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2027-01-01 (b): PWA 教材画面の「教材・書籍 音声ページ」カードのリンク先を、
+   v3.2 ホームで削除された旧 #audio から現行の #books（教材 ／ BOOKS & AUDIO）へ変更し、
+   ボタン文言を「教材・音声ページの一覧を開く」に合わせたので、
+   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20270101b";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
