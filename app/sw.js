@@ -71,8 +71,13 @@ const VERSION = "1.0.38";
    2027-01-01 (b): PWA 教材画面の「教材・書籍 音声ページ」カードのリンク先を、
    v3.2 ホームで削除された旧 #audio から現行の #books（教材 ／ BOOKS & AUDIO）へ変更し、
    ボタン文言を「教材・音声ページの一覧を開く」に合わせたので、
-   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20270101b";
+   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2027-01-01 (c): PWA 学習画面の「教材・書籍 音声ページ」カード（app/index.html）の
+   タイトル・サブ・本文・ボタン文言を、リンク先の #books（教材 ／ BOOKS & AUDIO）の
+   実際の内容（Amazon／STORES の購入案内と QR 音声つきの本の一覧）に合わせて
+   「教材・書籍のご案内」に書き直したので、古い app/index.html がキャッシュから
+   使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20270101c";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
