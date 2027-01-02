@@ -2265,3 +2265,44 @@ window.PREVIEW_I18N ={
     Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
   });
 })();
+
+/* =========================================================
+   2027-01-02 — 公式 KakaoTalk チャンネル（Level Up K）を ko 画面の 문의 창구에追加
+   ・チャット URL: https://pf.kakao.com/_DAxoeX/chat （target=_blank / rel=noopener noreferrer）
+   ・kakao.t / kakao.s / ft.kakao / mini.kakao は ko 画面だけに出す要素（data-only-lang="ko"）で使う。
+     ja / en の画面には絶対に出さない（辞書には予備として同じ意味の文だけ置く）。
+   ・ko の問い合わせ案内文だけ、Kakao チャンネルを窓口に加えた言い回しにそろえる（ja / en は不変）。
+   ========================================================= */
+(function () {
+  var patch = {
+    ja: {
+      "kakao.t": "KakaoTalk チャンネル",
+      "kakao.s": "Level Up K · 1:1 チャット相談",
+      "ft.kakao": "KakaoTalk チャンネル（韓国語の窓口）",
+      "mini.kakao": "KakaoTalk チャンネルで問い合わせる"
+    },
+    en: {
+      "kakao.t": "KakaoTalk channel",
+      "kakao.s": "Level Up K · 1:1 chat",
+      "ft.kakao": "KakaoTalk channel (in Korean)",
+      "mini.kakao": "Ask on the KakaoTalk channel"
+    },
+    ko: {
+      "kakao.t": "카카오톡 채널",
+      "kakao.s": "Level Up K · 1:1 채팅 상담",
+      "ft.kakao": "카카오톡 채널 (한국어 상담)",
+      "mini.kakao": "카카오톡 채널로 문의하기",
+      "ah.contactLead": "어느 창구로 보내셔도 괜찮습니다. 계신 나라·지역에 맞는 쪽으로 보내 주세요.",
+      "ah.lineS": "일본 독자는 LINE이 가장 빠릅니다.",
+      "ft.guide": "교실·체험 상담: LINE @155sxowo\n교재·온라인 문의: LINE @256venqk · 카카오톡 채널",
+      "pf.contactText": "온라인 수업이나 교재 문의는 이메일, LINE, 카카오톡 채널로 보내 주세요. (고리야마 교실은 '새봄에 한국어 교실' 페이지를 봐 주세요)",
+      "on.contactLead": "교재·온라인 상담은 LINE @256venqk, 카카오톡 채널 또는 이메일로, 교실·3월 무료 체험은 LINE @155sxowo로 연락해 주세요.",
+      "ov.step4.d": "교재·온라인은 LINE @256venqk, 카카오톡 채널 또는 이메일, 교실·체험은 LINE @155sxowo로."
+    }
+  };
+  if (!window.PREVIEW_I18N) return;
+  Object.keys(patch).forEach(function (lang) {
+    var dst = window.PREVIEW_I18N[lang] || (window.PREVIEW_I18N[lang] = {});
+    Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
+  });
+})();

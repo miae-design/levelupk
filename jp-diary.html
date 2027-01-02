@@ -333,6 +333,8 @@ p{margin:0;}
 .cbtn--line{background:#06C755;border-color:#06C755;color:#fff;}
 .cbtn--mail{color:var(--navy);border-color:var(--line-strong);}
 .cbtn--mail .cbtn__k{color:var(--gold-deep);}
+.cbtn--kakao{background:#FEE500;border-color:#FEE500;color:#3C1E1E;}
+.cbtn--kakao .cbtn__k{color:#5C4A00;}
 .cbtn:hover{filter:brightness(.97);}
 
 .footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;}
@@ -344,7 +346,7 @@ p{margin:0;}
 @media (min-width:560px){
   .track-card,.home-card{padding:26px 26px 28px;}
   .vtabs{grid-template-columns:1fr 1fr;}
-  .help__btns{grid-template-columns:1fr 1fr;}
+  .help__btns{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));}
   .jp-box{padding:20px 20px 18px;}
 }
 @media (max-width:359px){
@@ -544,6 +546,10 @@ p{margin:0;}
           <a class="cbtn cbtn--mail" href="mailto:levelupk.ssem@gmail.com">
             <span class="cbtn__k">이메일 문의</span>
             <span class="cbtn__v">levelupk.ssem@gmail.com</span>
+          </a>
+          <a class="cbtn cbtn--kakao" href="https://pf.kakao.com/_DAxoeX/chat" target="_blank" rel="noopener noreferrer">
+            <span class="cbtn__k">카카오톡 채널</span>
+            <span class="cbtn__v">Level Up K</span>
           </a>
         </div>
       </div>

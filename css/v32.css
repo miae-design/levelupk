@@ -1698,6 +1698,29 @@ a.teacher-call:hover { border-color: var(--line-gold); box-shadow: var(--shadow-
 .minicard__go .ext-mark { font-size: 12px; line-height: 1; }
 .minicard:hover .minicard__go { background: var(--navy); color: #fff; border-color: var(--navy); }
 .minicard:hover .minicard__go .ext-mark { color: #E9D9BC; opacity: .95; }
+/* 2027-01-02 — #miniapps 注記の下に置く ko 専用の KakaoTalk チャンネル案内（data-only-lang="ko"） */
+.miniapp__contact { margin: 16px 0 0; text-align: center; }
+.miniapp__contact a {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 17px; border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  font-size: 11px; font-weight: 600; letter-spacing: .07em; color: var(--navy); line-height: 1.5; text-decoration: none;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.miniapp__contact a:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.miniapp__contact .ext-mark { font-size: 12px; line-height: 1; }
+.miniapp__contact a:hover .ext-mark { color: #E9D9BC; opacity: .95; }
+/* 2027-01-02 — 公式 KakaoTalk チャンネル（Level Up K）の 문의 窓口（ko 画面のみ）
+   既存カード（LINE・メール）の並びはそのままに、ko 専用の KakaoTalk カードだけを
+   2段目の全幅・センター揃えで静かに置く（data-only-lang="ko" で ja / en には出さない）。
+   ※ profile / profile-dong は 3列に3枚で収まるため通常カードのまま。 */
+.contact__card--wide { grid-column: 1 / -1; justify-content: center; }
+.chan__btn--wide { grid-column: 1 / -1; justify-content: center; }
+@media (max-width: 880px) {
+  .contact__card--wide { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .chan__btn--wide { justify-content: flex-start; }
+}
 @media (max-width: 880px) {
   .miniapp { padding-top: 66px; padding-bottom: 72px; }
   .minicard { flex-basis: 100%; max-width: none; }
@@ -1707,4 +1730,5 @@ a.teacher-call:hover { border-color: var(--line-gold); box-shadow: var(--shadow-
   .minicard__name { font-size: 16.5px; }
   .minicard__go { width: 100%; justify-content: space-between; }
   .miniapp__note { text-align: left; }
+  .miniapp__contact { text-align: left; }
 }

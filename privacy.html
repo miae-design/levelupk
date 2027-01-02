@@ -103,6 +103,7 @@ gtag('config', 'G-DQSEK3SPGJ');
   html[lang="ko"] .privacy-card p,
   html[lang="ko"] .privacy-card li { word-break: keep-all; }
   html[lang="en"] .privacy-card { word-break: normal; }
+  [data-only-lang][hidden] { display: none !important; }
   @media (max-width: 480px) {
     .privacy-card { border-radius: 20px; padding: 18px 16px; }
     .privacy-lead { font-size: 14px; }
@@ -181,7 +182,7 @@ gtag('config', 'G-DQSEK3SPGJ');
       <section class="privacy-sec" aria-labelledby="ps6">
         <h2 id="ps6" data-i18n="privacy.s6t">6. お問い合わせ先</h2>
         <p data-i18n="privacy.s6b">Level Up K with MiAe Ssem（管理者：李 美愛）</p>
-        <p><span data-i18n="privacy.s6email">メール：</span><a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a><br><span data-i18n="privacy.s6line">公式LINE：</span><a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">@256venqk</a></p>
+        <p><span data-i18n="privacy.s6email">メール：</span><a href="mailto:levelupk.ssem@gmail.com">levelupk.ssem@gmail.com</a><br><span data-i18n="privacy.s6line">公式LINE：</span><a href="https://line.me/R/ti/p/@256venqk" target="_blank" rel="noopener">@256venqk</a><span data-only-lang="ko"><br>카카오톡 채널: <a href="https://pf.kakao.com/_DAxoeX/chat" target="_blank" rel="noopener noreferrer">Level Up K</a></span></p>
       </section>
 
       <p class="privacy-back"><a href="index.html" data-i18n="privacy.backTop">トップページへ戻る</a></p>
@@ -335,6 +336,12 @@ gtag('config', 'G-DQSEK3SPGJ');
       if (k === "privacy.googleLink") {
         links[j].setAttribute("href", "https://policies.google.com/privacy?hl=" + (lang === "ja" ? "ja" : lang));
       }
+    }
+    /* data-only-lang="ko" — KakaoTalk チャンネル行は韓国語画面だけに出す（2027-01-02） */
+    var onlyNodes = document.querySelectorAll("[data-only-lang]");
+    for (var o = 0; o < onlyNodes.length; o++) {
+      var onlyList = " " + onlyNodes[o].getAttribute("data-only-lang") + " ";
+      onlyNodes[o].hidden = onlyList.indexOf(" " + lang + " ") === -1;
     }
     var buttons = document.querySelectorAll(".lang__btn");
     for (var b = 0; b < buttons.length; b++) {

@@ -78,8 +78,11 @@ const VERSION = "1.0.38";
    「教材・書籍のご案内」に書き直したので、古い app/index.html がキャッシュから
    使われないように CACHE_REV を更新する。
    2027-01-02 (a): 30秒 韓国語タイプ診断（app/type-shindan.html）を新設し、PWA のキャッシュ対象
-   CORE に追加したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20270102a";
+   CORE に追加したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。
+   2027-01-02 (b): PWA お問い合わせ画面の KakaoTalk チャンネル追加ボタンを、チャット直結の
+   https://pf.kakao.com/_DAxoeX/chat（target=_blank / rel=noopener noreferrer）に差し替えたので、
+   古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20270102b";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
