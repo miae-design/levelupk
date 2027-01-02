@@ -2175,6 +2175,7 @@ window.PREVIEW_I18N ={
    カードの出し分けは index.html の data-only-lang（ja en／ko）で行う。
    注記 mini.note は指定の原文どおり（句読点・記号も変更しない）。
    2027-01-02 — ko の mini.note のみ、韓国向け（日本ストア基準のため Pickle アプリの「피클에서 열기」では開けない）の案内を追記して調整（ja / en は不変）。
+   2027-01-03 — 確定 1안: ko の韓国向け長文を「日本国外では上部の『피클에서 열기』が開かない場合がある／このブラウザ画面でそのまま利用」の確定文に置き換え、en の mini.note 末尾にも確定英文を追記（ja は不変、ja / en の既存文言は維持）。
    ========================================================= */
 (function () {
   var patch = {
@@ -2209,7 +2210,7 @@ window.PREVIEW_I18N ={
       "mini.kicker": "PICKLE MINI APPS ／ FREE TO TRY",
       "mini.title": "Small Korean apps for a spare minute.",
       "mini.lead": "A one-line-a-day Korean diary and a 30-second travel quiz. Small Pickle apps you can open in your phone's browser.",
-      "mini.note": "Try free without signing in (Japanese UI). Progress is not saved in the browser and resets on reload—to keep a daily log, download the Pickle app for free. Your entries stay on your device and are never sent to the creator. If you would like an invite link to skip the waitlist, feel free to contact us.",
+      "mini.note": "Try free without signing in (Japanese UI). Progress is not saved in the browser and resets on reload—to keep a daily log, download the Pickle app for free. Your entries stay on your device and are never sent to the creator. If you would like an invite link to skip the waitlist, feel free to contact us. Outside Japan, \"Open in Pickle\" at the top may not work—please use it directly in this browser.",
       "mini.jpOnly": "(JP only)",
       "mini.k1.tag": "A line a day ／ Diary",
       "mini.k1.name": "1日1行 韓国語ダイアリー",
@@ -2236,7 +2237,7 @@ window.PREVIEW_I18N ={
       "mini.kicker": "미니앱 ／ PICKLE MINI APPS",
       "mini.title": "틈틈이 꺼내 보는, 무료 일본어 미니앱.",
       "mini.lead": "1일 1줄 일본어 일기, 여행 일본어 30초 퀴즈, 헷갈리는 경어·한자 게임. 스마트폰 브라우저에서 무료로 체험할 수 있는 작은 앱 3종입니다.",
-      "mini.note": "※로그인 없이 무료로 체험할 수 있어요. 한국에서는 위 버튼(웹 바로 체험)으로 바로 이용해 주세요. 미니앱 화면 위쪽의 검은색 「피클에서 열기」 버튼은 현재 일본 스토어 기준이라 한국 피클 앱에서는 열리지 않아요(「지금은 볼 수 없는 미니앱이에요」라고 안내돼요). Pickle 앱은 무료로 받을 수 있지만, 한국 피클 앱 스토어에서는 이 미니앱들이 아직 보이지 않아요. 브라우저 체험 페이지는 저장이 되지 않아 새로고침하면 기록이 초기화되고, 입력한 내용은 내 기기에만 남고 작성자에게 전송되지 않습니다. 대기 없이 가입할 수 있는 초대 링크가 필요하시면 문의 창구로 편하게 연락해 주세요.",
+      "mini.note": "※로그인 없이 무료로 체험할 수 있어요. 일본 외 지역에서는 상단의 '피클에서 열기'가 안 열릴 수 있어요. 이 브라우저 화면에서 그대로 이용해 주세요. 브라우저 체험 페이지는 저장이 되지 않아 새로고침하면 기록이 초기화되고, 입력한 내용은 내 기기에만 남고 작성자에게 전송되지 않습니다. 대기 없이 가입할 수 있는 초대 링크가 필요하시면 문의 창구로 편하게 연락해 주세요.",
       "mini.jpOnly": "(JP only)",
       "mini.k1.tag": "매일 한 줄 ／ 일기",
       "mini.k1.name": "1日1行 韓国語ダイアリー",
