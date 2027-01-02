@@ -103,9 +103,12 @@
         altNodes[al].setAttribute("alt", dict[alkey]);
       }
     }
+    /* data-only-lang は 1 値（"ko"）のほか、空白区切りの複数値（"ja en"）にも対応する。
+       2027-01-02: #miniapps（Pickle ミニアプリ）で ja・en の2言語に同じカードを出すため。 */
     var onlyNodes = document.querySelectorAll("[data-only-lang]");
     for (var ol = 0; ol < onlyNodes.length; ol++) {
-      onlyNodes[ol].hidden = onlyNodes[ol].getAttribute("data-only-lang") !== lang;
+      var onlyList = " " + onlyNodes[ol].getAttribute("data-only-lang") + " ";
+      onlyNodes[ol].hidden = onlyList.indexOf(" " + lang + " ") === -1;
     }
 
     var page = document.body.getAttribute("data-page");

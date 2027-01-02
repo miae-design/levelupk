@@ -2167,3 +2167,101 @@ window.PREVIEW_I18N ={
     Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
   });
 })();
+
+/* =========================================================
+   2027-01-02 — #miniapps（Pickle ミニアプリ）補助セクション（JA / EN / KO）
+   ja・en は韓国語学習の2種（1日1行 韓国語ダイアリー／旅行韓国語 30秒クイズ＆サバイバル帳）、
+   ko は日本語学習の3種（1일 1줄 일본어 다이어리／여행 일본어 30초 퀴즈＆수첩／헷갈리는 일본어 존댓말·한자 게임）。
+   カードの出し分けは index.html の data-only-lang（ja en／ko）で行う。
+   注記 mini.note は指定の原文どおり（句読点・記号も変更しない）。
+   ========================================================= */
+(function () {
+  var patch = {
+    ja: {
+      "mini.kicker": "ミニアプリ ／ PICKLE MINI APPS",
+      "mini.title": "すきま時間に、無料の韓国語ミニアプリ。",
+      "mini.lead": "1日1行の韓国語日記と、旅先で使う30秒クイズ。スマートフォンのブラウザから、無料で試せる小さなアプリです。",
+      "mini.note": "※ログイン不要・無料で試せます。ブラウザ版は再読み込みで記録が消えるため、続けて記録したい方はPickleアプリから無料で保存してご利用ください。入力内容はご自身の端末にのみ残り、作成者には送信されません。",
+      "mini.jpOnly": "(JP only)",
+      "mini.k1.tag": "毎日つづく ／ 日記",
+      "mini.k1.name": "1日1行 韓国語ダイアリー",
+      "mini.k1.desc": "今日のテーマで、1日1行から。3段階の文型ヒントと単語チップ、7日間のスタンプと連続記録で、毎日つづく韓国語日記です。",
+      "mini.k1.cta": "Pickleで開く（外部サイト）",
+      "mini.k2.tag": "旅先で使う ／ 30秒クイズ",
+      "mini.k2.name": "旅行韓国語 30秒クイズ＆サバイバル帳",
+      "mini.k2.desc": "旅先で使える韓国語25文を、音声と30秒クイズでおぼえるサバイバル帳。空港・ホテル・カフェ・ショッピング・薬局の表現を、音声を聞いて3択で当てながら覚えます。",
+      "mini.k2.cta": "Pickleで開く（外部サイト）",
+      "mini.j1.tag": "毎日1行 ／ 日記",
+      "mini.j1.name": "1일 1줄 일본어 다이어리",
+      "mini.j1.desc": "今日のテーマでそのまま書ける日本語の1行日記。3段階の文型ヒントと単語チップ、7日間のスタンプと連続記録、音声つきミニフレーズ帳18文型がついています。",
+      "mini.j1.cta": "Pickleで開く（外部サイト）",
+      "mini.j2.tag": "旅先 ／ 30秒クイズ",
+      "mini.j2.name": "여행 일본어 30초 퀴즈＆수첩",
+      "mini.j2.desc": "空港・電車・タクシー・ホテル・コンビニ・カフェ・薬局の6場面36文。日本語の音声を聞いて韓国語の意味を3択で当てる30秒クイズと、ふりがな付きのサバイバル手帳。",
+      "mini.j2.cta": "Pickleで開く（外部サイト）",
+      "mini.j3.tag": "ゲーム ／ 敬語・漢字・ニュアンス",
+      "mini.j3.name": "헷갈리는 일본어 존댓말·한자 게임",
+      "mini.j3.desc": "敬語の組み合わせ、実用漢字の読み、一文字違いの○×。1回10問で学べる敬語・漢字・ニュアンスのミニゲーム（音声75問）。",
+      "mini.j3.cta": "Pickleで開く（外部サイト）"
+    },
+    en: {
+      "mini.kicker": "PICKLE MINI APPS ／ FREE TO TRY",
+      "mini.title": "Small Korean apps for a spare minute.",
+      "mini.lead": "A one-line-a-day Korean diary and a 30-second travel quiz. Small Pickle apps you can open in your phone's browser.",
+      "mini.note": "Try free without signing in (Japanese UI). Progress resets on reload in the browser—save it for free in the Pickle app to keep a continuous log. Your entries stay on your device and are never sent to the creator.",
+      "mini.jpOnly": "(JP only)",
+      "mini.k1.tag": "A line a day ／ Diary",
+      "mini.k1.name": "1日1行 韓国語ダイアリー",
+      "mini.k1.desc": "A Korean diary that starts with one line a day. Every day has its own theme, three levels of sentence hints and word chips, and a stamp with a streak count to keep you going.",
+      "mini.k1.cta": "Open in Pickle (external site)",
+      "mini.k2.tag": "On the road ／ 30-second quiz",
+      "mini.k2.name": "旅行韓国語 30秒クイズ＆サバイバル帳",
+      "mini.k2.desc": "A survival book for 25 Korean phrases you can use on a trip — at the airport, hotel, café, shops and pharmacy. Listen to the audio and pick the meaning from three choices in a 30-second quiz.",
+      "mini.k2.cta": "Open in Pickle (external site)",
+      "mini.j1.tag": "A line a day ／ Japanese diary",
+      "mini.j1.name": "1일 1줄 일본어 다이어리",
+      "mini.j1.desc": "A one-line-a-day Japanese diary with a new theme each day, three levels of sentence hints and word chips, a 7-day stamp streak, and an 18-pattern mini phrase book with audio.",
+      "mini.j1.cta": "Open in Pickle (external site)",
+      "mini.j2.tag": "Travel ／ 30-second quiz",
+      "mini.j2.name": "여행 일본어 30초 퀴즈＆수첩",
+      "mini.j2.desc": "36 Japanese phrases across six scenes — airport, train, taxi, hotel, convenience store, café and pharmacy. Listen and choose the Korean meaning in a 30-second quiz, and keep a furigana survival notebook.",
+      "mini.j2.cta": "Open in Pickle (external site)",
+      "mini.j3.tag": "Game ／ Keigo, kanji and nuance",
+      "mini.j3.name": "헷갈리는 일본어 존댓말·한자 게임",
+      "mini.j3.desc": "Three quick games — keigo matching, real-world kanji reading and one-character O/X. Ten questions a round, with 75 audio items, to practise polite Japanese, kanji and nuance.",
+      "mini.j3.cta": "Open in Pickle (external site)"
+    },
+    ko: {
+      "mini.kicker": "미니앱 ／ PICKLE MINI APPS",
+      "mini.title": "틈틈이 꺼내 보는, 무료 일본어 미니앱.",
+      "mini.lead": "1일 1줄 일본어 일기, 여행 일본어 30초 퀴즈, 헷갈리는 경어·한자 게임. 스마트폰 브라우저에서 무료로 체험할 수 있는 작은 앱 3종입니다.",
+      "mini.note": "※로그인 없이 무료로 체험할 수 있어요. 웹 체험은 새로고침하면 기록이 초기화되며, 꾸준히 기록하고 싶다면 Pickle 앱에서 무료로 저장해 이용해 보세요. 입력한 내용은 내 기기에만 남고 작성자에게 전송되지 않습니다.",
+      "mini.jpOnly": "(JP only)",
+      "mini.k1.tag": "매일 한 줄 ／ 일기",
+      "mini.k1.name": "1日1行 韓国語ダイアリー",
+      "mini.k1.desc": "오늘의 주제로 1일 1행부터 쓰는 한국어 일기. 3단계 문형 힌트와 단어 칩, 7일 스탬프와 연속 기록으로 매일 이어 갑니다.",
+      "mini.k1.cta": "Pickle에서 열기 (외부 사이트)",
+      "mini.k2.tag": "여행 ／ 30초 퀴즈",
+      "mini.k2.name": "旅行韓国語 30秒クイズ＆サバイバル帳",
+      "mini.k2.desc": "여행지에서 쓰는 한국어 25문을 음성과 30초 퀴즈로 익히는 서바이벌 수첩. 공항·호텔·카페·쇼핑·약국 표현을 음성으로 듣고 뜻을 3지선다로 고릅니다.",
+      "mini.k2.cta": "Pickle에서 열기 (외부 사이트)",
+      "mini.j1.tag": "매일 한 줄 ／ 일기",
+      "mini.j1.name": "1일 1줄 일본어 다이어리",
+      "mini.j1.desc": "오늘의 주제로 바로 쓰는 일본어 한 줄 일기. 3단계 문형 힌트와 단어 칩, 7일 스탬프와 연속 기록, 음성 지원 18문형 미니 프레이즈장이 함께 있어요.",
+      "mini.j1.cta": "Pickle에서 열기 (외부 사이트)",
+      "mini.j2.tag": "여행 ／ 30초 퀴즈",
+      "mini.j2.name": "여행 일본어 30초 퀴즈＆수첩",
+      "mini.j2.desc": "공항·전철·택시·호텔·편의점·카페·약국 6개 장면 36문장. 일본어 음성을 듣고 한국어 뜻을 3지선다로 고르는 30초 퀴즈와 후리가나를 단 서바이벌 수첩.",
+      "mini.j2.cta": "Pickle에서 열기 (외부 사이트)",
+      "mini.j3.tag": "게임 ／ 경어·한자·뉘앙스",
+      "mini.j3.name": "헷갈리는 일본어 존댓말·한자 게임",
+      "mini.j3.desc": "존댓말 짝맞추기, 실전 한자 읽기, 한 글자 차이 O/X. 한 판 10문제로 익히는 경어·한자·뉘앙스 미니게임(음성 75문항).",
+      "mini.j3.cta": "Pickle에서 열기 (외부 사이트)"
+    }
+  };
+  if (!window.PREVIEW_I18N) return;
+  Object.keys(patch).forEach(function (lang) {
+    var dst = window.PREVIEW_I18N[lang] || (window.PREVIEW_I18N[lang] = {});
+    Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
+  });
+})();
