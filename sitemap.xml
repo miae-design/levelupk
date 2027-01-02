@@ -49,6 +49,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://miae-design.github.io/levelupk/app/type-shindan.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://miae-design.github.io/levelupk/privacy.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>

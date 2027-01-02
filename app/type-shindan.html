@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) — GA4（サイト共通の測定ID。単体・?lang=/track= 付きの流入も、アプリ内 iframe 表示も記録する） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQSEK3SPGJ"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DQSEK3SPGJ');
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>30秒 韓国語タイプ診断｜あなたに合う、韓国語のつづけ方｜Level Up K with MiAe Ssem</title>
+<meta name="description" content="5つの質問に答えるだけ、約30秒・無料・登録なし。あなたに合う韓国語の学び方と「最初の一歩」を、その場ですぐご案内します。">
+<meta name="theme-color" content="#1F3864">
+<meta property="og:type" content="website">
+<meta property="og:title" content="30秒 韓国語タイプ診断｜Level Up K with MiAe Ssem">
+<meta property="og:description" content="5つの質問・約30秒・無料・登録なし。あなたに合う韓国語の学び方と「最初の一歩」がわかります。">
+<meta property="og:image" content="https://miae-design.github.io/levelupk/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Level Up K — 30秒 韓国語タイプ診断 (preview v2, 2027-01-02)
+   Warm cream + Navy #1F3864 + Coral-rose #CE3152 + Sprout green
+   ============================================================ */
+:root{
+  --cream:#FAF4E8;
+  --cream-2:#F3EAD7;
+  --paper:#FFFFFF;
+  --navy:#1F3864;
+  --navy-deep:#15294B;
+  --navy-soft:#E7EDF7;
+  --navy-line:#CBD7EA;
+  --coral:#CE3152;
+  --coral-deep:#AC2543;
+  --coral-soft:#FBE7EC;
+  --coral-line:#F3C3CE;
+  --sprout:#6FAF36;
+  --sprout-bright:#A6D45C;
+  --sprout-soft:#EEF6DC;
+  --sprout-ink:#3D6A1C;
+  --sprout-line:#CDE3A4;
+  --gold:#E3A233;
+  --gold-soft:#FCF0D6;
+  --ink:#1A2A42;
+  --body:#43536B;
+  --muted:#6B798D;
+  --line:#EAE0CB;
+  --line-strong:#DCCDB0;
+  --radius:24px;
+  --radius-sm:18px;
+  --shadow:0 10px 28px rgba(26,42,66,.08);
+  --shadow-lift:0 16px 38px rgba(26,42,66,.14);
+  --font:"Zen Maru Gothic","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",Meiryo,sans-serif;
+  --font-ko:"NanumBarunGothic","Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--body);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.75;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  background:
+    radial-gradient(560px 420px at 92% -6%, rgba(166,212,92,.24), transparent 62%),
+    radial-gradient(520px 420px at -12% 22%, rgba(206,49,82,.07), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(31,56,100,.07), transparent 60%),
+    var(--cream);
+  background-attachment:fixed;
+}
+button{font-family:inherit;color:inherit;line-height:inherit}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2E7DD1;outline-offset:3px;border-radius:8px}
+[lang="ko"]{font-family:var(--font-ko);word-break:keep-all}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-80px;z-index:200;background:var(--navy);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none;transition:top .2s ease}
+.skip-link:focus{top:0}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,244,232,.88);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(220,205,176,.55);
+}
+.topbar__inner{
+  max-width:1060px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;
+}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--navy)}
+.brand__mark{width:38px;height:38px;flex:none;border-radius:50%;box-shadow:0 3px 10px rgba(21,41,75,.22)}
+.brand__txt{display:flex;flex-direction:column;line-height:1.15}
+.brand__txt strong{font-size:16px;font-weight:900;letter-spacing:.02em;color:var(--navy)}
+.brand__txt em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.langs{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 8px rgba(26,42,66,.06)}
+.lang-btn{
+  border:0;background:transparent;cursor:pointer;
+  min-width:44px;height:34px;padding:0 12px;border-radius:999px;
+  font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--navy);
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+@media (hover:hover){ .lang-btn:hover{background:var(--navy-soft)} }
+.lang-btn.is-active{background:var(--navy);color:#fff;box-shadow:0 3px 8px rgba(21,41,75,.28)}
+
+/* ---------- App shell ---------- */
+.app{max-width:470px;margin:0 auto;padding:14px 16px 40px}
+
+.screen{display:none}
+.screen.is-active{display:block;animation:screenIn .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .screen.is-active{animation:none}
+  *{transition-duration:.01ms!important}
+}
+
+/* ---------- Shared pills ---------- */
+.pill-time{
+  display:inline-flex;align-items:center;gap:7px;margin:0;
+  padding:6px 15px 6px 11px;border-radius:999px;
+  background:var(--paper);border:1.5px solid var(--navy-line);
+  color:var(--navy);font-weight:900;font-size:13.5px;letter-spacing:.05em;
+  box-shadow:0 3px 10px rgba(26,42,66,.07);
+}
+.pill-time__ico{font-size:14px;line-height:1}
+
+/* ---------- S0 landing ---------- */
+.hero{display:flex;flex-direction:column;gap:16px}
+.hero__title{
+  margin:12px 0 0;color:var(--navy);
+  font-size:27px;line-height:1.42;font-weight:900;letter-spacing:.015em;
+  text-wrap:balance;word-break:auto-phrase;
+}
+.hero__lead{margin:9px 0 0;font-size:14.5px;line-height:1.85;color:var(--body);text-wrap:pretty}
+.choose-label{margin:0 0 2px;font-size:14px;font-weight:900;color:var(--navy);letter-spacing:.03em}
+.choices{display:flex;flex-direction:column;gap:11px}
+
+.choice{
+  position:relative;display:flex;align-items:center;gap:13px;width:100%;
+  text-align:left;cursor:pointer;
+  padding:14px 40px 14px 13px;border-radius:22px;
+  background:var(--paper);border:2px solid var(--line);
+  box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+}
+@media (hover:hover){ .choice:hover{border-color:var(--coral-line);box-shadow:var(--shadow-lift);transform:translateY(-1px)} }
+.choice:active{transform:scale(.985)}
+.choice__art{
+  flex:none;width:78px;height:78px;border-radius:50%;
+  display:grid;place-items:center;overflow:hidden;
+}
+.choice__art svg{width:78px;height:78px}
+.choice[data-branch="new"] .choice__art{background:var(--sprout-soft)}
+.choice[data-branch="stuck"] .choice__art{background:var(--coral-soft)}
+.choice__body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.choice__tag{
+  align-self:flex-start;
+  font-size:11px;font-weight:900;letter-spacing:.06em;line-height:1.5;
+  padding:2px 9px;border-radius:999px;
+}
+.choice[data-branch="new"] .choice__tag{background:var(--sprout-soft);color:var(--sprout-ink);border:1px solid var(--sprout-line)}
+.choice[data-branch="stuck"] .choice__tag{background:var(--coral-soft);color:var(--coral-deep);border:1px solid var(--coral-line)}
+.choice__title{font-size:16.5px;font-weight:900;color:var(--navy);line-height:1.45;letter-spacing:.01em;word-break:auto-phrase}
+.choice__sub{font-size:12.5px;color:var(--muted);line-height:1.55}
+.choice__go{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:var(--navy);color:#fff;font-size:13px;font-weight:900;
+  transition:transform .16s ease,background .18s ease;
+}
+@media (hover:hover){ .choice:hover .choice__go{transform:translateY(-50%) translateX(2px)} }
+@media (hover:hover){ .choice[data-branch="stuck"]:hover .choice__go{background:var(--coral)} }
+
+.kids-entry{
+  margin-top:2px;display:flex;align-items:center;gap:9px;
+  padding:11px 14px;border-radius:16px;text-decoration:none;
+  background:rgba(255,255,255,.62);border:1.5px dashed var(--navy-line);
+  font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.5;
+  transition:background .18s ease,border-color .18s ease;
+}
+@media (hover:hover){ .kids-entry:hover{background:#fff;border-color:var(--navy)} }
+.kids-entry__ico{font-size:17px;line-height:1}
+.kids-entry__go{margin-left:auto;font-weight:900;color:var(--coral)}
+
+.s0-foot{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.trust{
+  margin:0;padding:9px 10px;border-radius:12px;
+  background:rgba(31,56,100,.055);
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--navy);line-height:1.7;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+}
+.trust span{white-space:nowrap}
+.trust span:not(:last-child)::after{content:"・";margin:0 5px;color:var(--muted);opacity:.75}
+.fineprint{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.arm-link{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:underline;text-decoration-color:var(--navy-line);text-underline-offset:3px}
+@media (hover:hover){ .arm-link:hover{text-decoration-color:var(--navy)} }
+
+/* ---------- Question screen (S1–S5) ---------- */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 8px}
+.backbtn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  border:1.5px solid var(--line-strong);background:var(--paper);color:var(--navy);
+  height:40px;padding:0 14px 0 10px;border-radius:999px;
+  font-size:13px;font-weight:900;letter-spacing:.03em;
+  box-shadow:0 2px 8px rgba(26,42,66,.06);
+  transition:background .16s ease,border-color .16s ease;
+}
+@media (hover:hover){ .backbtn:hover{background:var(--navy-soft);border-color:var(--navy-line)} }
+.backbtn svg{width:16px;height:16px}
+.qcount{font-size:15px;font-weight:900;letter-spacing:.06em;color:var(--navy);font-variant-numeric:tabular-nums}
+.qcount b{font-size:21px;color:var(--coral)}
+
+.pbar{height:8px;border-radius:999px;background:var(--cream-2);overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.pbar__fill{
+  display:block;height:100%;width:20%;border-radius:999px;
+  background:linear-gradient(90deg,var(--navy) 0%,var(--coral) 100%);
+  transition:width .3s cubic-bezier(.2,.75,.25,1);
+}
+
+.qcard{
+  background:var(--paper);border-radius:var(--radius);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:20px 16px 16px;
+}
+.qkicker{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;
+  padding:3px 11px;border-radius:999px;
+  background:var(--coral-soft);color:var(--coral-deep);
+  font-size:11.5px;font-weight:900;letter-spacing:.08em;
+}
+.qtitle{margin:0;color:var(--navy);font-size:21.5px;line-height:1.5;font-weight:900;letter-spacing:.015em;text-wrap:balance;word-break:auto-phrase}
+.qtitle:focus{outline:none}
+.qsub{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{
+  position:relative;display:flex;align-items:center;gap:11px;width:100%;
+  text-align:left;cursor:pointer;
+  padding:11px 34px 11px 11px;min-height:62px;
+  border-radius:18px;background:#FFFDF8;border:2px solid var(--line);
+  transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+@media (hover:hover){ .opt:hover{border-color:var(--coral-line);background:#fff;box-shadow:0 6px 16px rgba(26,42,66,.08)} }
+.opt:active{transform:scale(.988)}
+.opt__ico{
+  flex:none;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;font-size:19px;line-height:1;
+  background:var(--cream);border:1px solid var(--line);
+}
+.opt__label{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.55;letter-spacing:.01em}
+.opt__arrow{
+  position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  color:var(--line-strong);font-size:15px;font-weight:900;
+  transition:color .16s ease,transform .16s ease;
+}
+@media (hover:hover){ .opt:hover .opt__arrow{color:var(--coral);transform:translateY(-50%) translateX(2px)} }
+.opt.is-selected{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 6px 16px rgba(206,49,82,.14)}
+.opt.is-selected .opt__arrow{color:var(--coral)}
+.opt.is-selected .opt__ico{background:#fff;border-color:var(--coral-line)}
+.opt.is-picked{animation:pick .26s ease both}
+@keyframes pick{0%{transform:scale(1)}45%{transform:scale(.975)}100%{transform:scale(1)}}
+
+/* Quote-style options (Q3: inner voice) */
+.opts--quote{gap:10px}
+.opt--quote{
+  display:block;padding:16px 16px 15px 18px;min-height:0;
+  border-radius:18px;border:2px solid var(--line);background:#FFFDF8;
+  cursor:pointer;width:100%;text-align:left;
+  transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.opt--quote::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;
+  background:var(--coral-line);transition:background .16s ease;
+}
+.opt--quote{position:relative}
+@media (hover:hover){ .opt--quote:hover{border-color:var(--coral-line);background:#fff;box-shadow:0 6px 16px rgba(26,42,66,.08)} }
+.opt--quote:active{transform:scale(.988)}
+@media (hover:hover){ .opt--quote:hover::before{background:var(--coral)} }
+.opt--quote.is-selected::before{background:var(--coral)}
+.opt--quote .opt__quote{
+  font-size:15.5px;font-weight:700;line-height:1.7;color:var(--ink);letter-spacing:.01em;
+}
+.opt--quote .opt__qm{
+  display:inline-block;margin-right:2px;color:var(--coral);font-weight:900;font-size:18px;line-height:1;
+  font-family:"Zen Maru Gothic",serif;
+}
+.opt--quote.is-selected{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 6px 16px rgba(206,49,82,.14)}
+
+.qnote{margin:14px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);text-align:center}
+
+/* ---------- Result screen (S6) ---------- */
+.res{display:flex;flex-direction:column;gap:16px}
+.res__head{display:flex;flex-direction:column;gap:14px}
+.res__lead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.res__kicker{
+  margin:0;display:inline-flex;align-items:center;gap:6px;
+  padding:4px 13px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:11.5px;font-weight:900;letter-spacing:.1em;
+}
+.res__art{
+  width:118px;height:118px;border-radius:50%;margin-top:6px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 26%, #fff 0%, var(--cream) 72%);
+  border:2px solid var(--line);box-shadow:var(--shadow);
+}
+.res__art svg{width:88px;height:88px}
+.res__name{margin:4px 0 0;color:var(--navy);font-size:24px;line-height:1.42;font-weight:900;letter-spacing:.015em;text-wrap:balance;word-break:auto-phrase}
+.res__name:focus{outline:none}
+.res__tag{margin:0;font-size:14px;line-height:1.8;color:var(--body);max-width:30em;word-break:auto-phrase;text-wrap:pretty}
+
+.trio{display:flex;flex-direction:column;gap:9px}
+.tcard{
+  position:relative;border-radius:18px;padding:12px 14px 12px 15px;
+  background:var(--paper);border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(26,42,66,.05);
+}
+.tcard__lbl{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:900;letter-spacing:.1em;margin-bottom:3px;
+}
+.tcard__lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tcard__txt{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink);font-weight:500;word-break:auto-phrase}
+.tcard--sprout{background:linear-gradient(180deg,#FBFDF5, #fff 70%)}
+.tcard--sprout .tcard__lbl{color:var(--sprout-ink)}
+.tcard--coral{background:linear-gradient(180deg,#FFF8F9, #fff 70%)}
+.tcard--coral .tcard__lbl{color:var(--coral-deep)}
+.tcard--navy{background:linear-gradient(180deg,#F6F9FE, #fff 70%)}
+.tcard--navy .tcard__lbl{color:var(--navy)}
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.chips__k{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+.chip{
+  font-size:11.5px;font-weight:700;color:var(--navy);
+  padding:3px 10px;border-radius:999px;background:var(--navy-soft);border:1px solid var(--navy-line);line-height:1.6;
+}
+
+.phrase{
+  position:relative;border-radius:22px;padding:16px 18px 15px;
+  background:linear-gradient(135deg,var(--navy) 0%, #2B4A80 100%);
+  color:#fff;box-shadow:var(--shadow);overflow:hidden;
+}
+.phrase::after{
+  content:"";position:absolute;right:-28px;top:-34px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle, rgba(166,212,92,.34) 0%, rgba(166,212,92,0) 70%);
+}
+.phrase__k{margin:0 0 4px;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#B9CCE8}
+.phrase__ko{margin:0;font-size:25px;font-weight:800;line-height:1.45;letter-spacing:.01em;color:#fff}
+.phrase__mean{margin:4px 0 0;font-size:13.5px;color:#E3EBF8;line-height:1.7}
+
+.sec-title{
+  margin:8px 0 -6px;display:flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:900;letter-spacing:.06em;color:var(--navy);
+}
+.sec-title::before{content:"";width:6px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--sprout-bright),var(--sprout))}
+
+.recs{display:flex;flex-direction:column;gap:11px}
+.rec{
+  display:flex;gap:11px;text-decoration:none;
+  padding:14px 14px 13px;border-radius:20px;
+  background:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .18s ease,border-color .18s ease;
+}
+@media (hover:hover){ .rec:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--coral-line)} }
+.rec:active{transform:scale(.99)}
+.rec--primary{border-color:var(--coral-line);background:linear-gradient(180deg,#FFFDF8 0%, #fff 60%)}
+.rec__rank{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:15px;font-weight:900;
+  background:var(--coral);color:#fff;margin-top:1px;
+  box-shadow:0 4px 10px rgba(206,49,82,.28);
+}
+.rec--secondary .rec__rank{background:var(--navy);box-shadow:0 4px 10px rgba(31,56,100,.24)}
+.rec__body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rec__row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rec__badge{
+  font-size:11px;font-weight:900;letter-spacing:.05em;line-height:1.6;
+  padding:1px 9px;border-radius:999px;
+  background:var(--sprout-soft);color:var(--sprout-ink);border:1px solid var(--sprout-line);
+}
+.rec__ranknote{font-size:11px;font-weight:900;color:var(--coral-deep);letter-spacing:.06em}
+.rec--secondary .rec__ranknote{color:var(--navy)}
+.rec__title{font-size:17.5px;font-weight:900;color:var(--navy);line-height:1.45;letter-spacing:.015em;word-break:auto-phrase}
+.rec__desc{font-size:13.5px;line-height:1.75;color:var(--body)}
+.rec__facts{font-size:12px;font-weight:700;line-height:1.6;color:var(--muted)}
+.rec__cta{
+  margin-top:4px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  color:var(--coral);font-size:14px;font-weight:900;letter-spacing:.02em;
+  border-bottom:2px solid var(--coral-line);padding-bottom:1px;
+}
+.rec__cta svg{width:15px;height:15px}
+@media (hover:hover){ .rec:hover .rec__cta{border-bottom-color:var(--coral)} }
+
+.mores{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.moreitem{
+  display:flex;align-items:center;gap:9px;text-decoration:none;
+  padding:10px 13px;border-radius:16px;background:rgba(255,255,255,.78);
+  border:1.5px solid var(--line);transition:border-color .16s ease,background .16s ease;
+}
+@media (hover:hover){ .moreitem:hover{background:#fff;border-color:var(--navy-line)} }
+.moreitem__body{display:flex;flex-direction:column;min-width:0}
+.moreitem__badge{font-size:10.5px;font-weight:900;letter-spacing:.05em;color:var(--muted)}
+.moreitem__title{font-size:14px;font-weight:900;color:var(--navy);line-height:1.5}
+.moreitem__cta{margin-left:auto;flex:none;font-size:12px;font-weight:900;color:var(--coral);white-space:nowrap}
+
+.kclass{
+  border-radius:22px;padding:16px 16px 14px;
+  background:linear-gradient(180deg,#FFF9EE, #fff 70%);
+  border:2px solid var(--line);box-shadow:var(--shadow);
+}
+.kclass__k{margin:0;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--coral-deep)}
+.kclass__t{margin:3px 0 8px;font-size:18px;font-weight:900;color:var(--navy);line-height:1.45;word-break:auto-phrase}
+.kclass__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.kclass__list li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.kclass__list li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--sprout)}
+.kclass__foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+
+.linecard{
+  display:flex;flex-direction:column;gap:3px;
+  border-radius:22px;padding:15px 16px 14px;
+  background:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow);
+}
+.linecard__row{display:flex;align-items:center;gap:10px}
+.linecard__ico{
+  flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:#06C755;color:#fff;font-size:12px;font-weight:900;letter-spacing:.02em;
+}
+.linecard__t{margin:0;font-size:15.5px;font-weight:900;color:var(--navy);line-height:1.45}
+.linecard__d{margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--body)}
+.linecard__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;
+  height:46px;border-radius:14px;text-decoration:none;
+  background:#06C755;color:#fff;font-size:14px;font-weight:900;letter-spacing:.03em;
+  box-shadow:0 6px 16px rgba(6,199,85,.26);
+  transition:filter .16s ease,transform .16s ease;
+}
+@media (hover:hover){ .linecard__btn:hover{filter:brightness(1.05);transform:translateY(-1px)} }
+.linecard__handle{font-size:12.5px;font-weight:800;opacity:.95}
+
+.armcard{
+  border-radius:20px;padding:14px 15px 13px;
+  background:rgba(231,237,247,.62);border:1.5px solid var(--navy-line);
+}
+.armcard__t{margin:0;font-size:14.5px;font-weight:900;color:var(--navy);line-height:1.5}
+.armcard__d{margin:3px 0 8px;font-size:12.5px;line-height:1.7;color:var(--body)}
+.armcard__a{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:900;color:var(--navy);text-decoration:none;
+  border-bottom:2px solid var(--navy-line);padding-bottom:1px;
+}
+@media (hover:hover){ .armcard__a:hover{border-bottom-color:var(--navy)} }
+
+.teacher{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 13px;border-radius:18px;background:rgba(255,255,255,.72);border:1.5px solid var(--line);
+}
+.teacher__mark{flex:none;width:36px;height:36px;border-radius:50%}
+.teacher__txt{display:flex;flex-direction:column;line-height:1.5}
+.teacher__txt strong{font-size:13px;font-weight:900;color:var(--navy)}
+.teacher__txt span{font-size:11.5px;color:var(--muted)}
+
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:0 18px;border-radius:16px;cursor:pointer;
+  font-size:15px;font-weight:900;letter-spacing:.03em;text-decoration:none;
+  transition:transform .16s ease,box-shadow .18s ease,background .18s ease,filter .18s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn--coral{background:var(--coral);color:#fff;border:0;box-shadow:0 8px 20px rgba(206,49,82,.28)}
+@media (hover:hover){ .btn--coral:hover{background:var(--coral-deep);box-shadow:0 10px 24px rgba(206,49,82,.34)} }
+.btn--outline{background:var(--paper);color:var(--navy);border:2px solid var(--navy)}
+@media (hover:hover){ .btn--outline:hover{background:var(--navy-soft)} }
+.btn--sm{min-height:42px;padding:0 14px;font-size:13px;border-radius:13px}
+.btn__ico{width:17px;height:17px}
+
+.res__notes{margin-top:2px;display:flex;flex-direction:column;gap:4px}
+
+/* ---------- Footer ---------- */
+.foot{
+  max-width:470px;margin:0 auto;padding:4px 16px 34px;
+  font-size:11px;color:var(--muted);line-height:1.8;text-align:center;
+}
+.foot p{margin:0}
+.foot a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--navy-line);text-underline-offset:2px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  z-index:300;pointer-events:none;
+  padding:10px 18px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:13px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 10px 26px rgba(21,41,75,.34);
+  opacity:0;transition:opacity .22s ease,transform .22s ease;
+  max-width:calc(100% - 32px);text-align:center;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   Tablet / Desktop
+   ============================================================ */
+@media (min-width:720px){
+  .app{max-width:720px;padding:26px 24px 50px}
+  .foot{max-width:720px;padding-bottom:44px}
+  .hero__title{font-size:36px}
+  .hero__lead{font-size:16px}
+  .qcard{padding:28px 28px 22px}
+  .qtitle{font-size:25px}
+  .opt{padding:13px 40px 13px 13px;min-height:68px}
+  .opt__label{font-size:16.5px}
+  .res__name{font-size:34px}
+  .recs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .rec{flex-direction:column}
+  .rec__cta{margin-top:auto}
+  .res__name{font-size:32px}
+  .rec__rank{width:32px;height:32px}
+  .actions{flex-direction:row}
+  .actions .btn{flex:1}
+}
+
+@media (min-width:1000px){
+  .topbar__inner{max-width:1060px;padding:12px 32px}
+  .app{max-width:1060px;padding:34px 32px 64px}
+  .foot{max-width:1060px;padding-bottom:48px}
+
+  /* S0: two columns (copy left / choices right) */
+  .hero{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;
+    min-height:calc(100vh - 250px);
+  }
+  .hero__title{font-size:44px;line-height:1.36;margin-top:16px}
+  .hero__lead{font-size:17px;margin-top:12px;max-width:30em}
+  .choose-label{font-size:15px;margin-bottom:4px}
+  .choice{padding:16px 46px 16px 15px}
+  .choice__art{width:86px;height:86px}
+  .choice__art svg{width:86px;height:86px}
+  .choice__title{font-size:18px}
+  .choice__sub{font-size:13px}
+  .s0-foot{max-width:640px;margin-left:2px}
+
+  /* Questions: centered card */
+  #screen-q{max-width:660px;margin:0 auto;padding-top:8px}
+  .qcard{padding:34px 36px 26px}
+  .qtitle{font-size:27px}
+  .qsub{font-size:15px}
+
+  /* Result: two-column head + wide layout */
+  #screen-r{max-width:960px;margin:0 auto}
+  .res__head{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:center}
+  .res__lead{align-items:flex-start;text-align:left;padding-left:6px}
+  .res__name{font-size:40px}
+  .res__tag{font-size:15.5px}
+  .res__art{width:132px;height:132px}
+  .res__art svg{width:98px;height:98px}
+  .trio{gap:11px}
+  .chips{justify-content:flex-start}
+  .phrase{padding:22px 26px 20px}
+  .phrase__ko{font-size:32px}
+  .recs{grid-template-columns:1.06fr .94fr;gap:16px}
+  .kclass,.linecard,.armcard,.teacher{max-width:960px}
+  .actions{max-width:520px}
+  .res__notes{padding:0 2px}
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main" data-i18n="skip">メインコンテンツへ</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="https://miae-design.github.io/levelupk/" aria-label="Level Up K with MiAe Ssem">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="24" fill="#1F3864"/>
+        <path d="M24 36V23" stroke="#FAF4E8" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M24 24.5c.4-6.8 4.6-11 12.2-11-.4 7-5 11-12.2 11z" fill="#A6D45C"/>
+        <path d="M24 27.4c-.4-5-3.6-8.1-9.5-8.1.4 5 3.9 8.1 9.5 8.1z" fill="#6FAF36"/>
+        <circle cx="24" cy="37.4" r="2.3" fill="#CE3152"/>
+      </svg>
+      <span class="brand__txt"><strong>Level Up K</strong><em>with MiAe Ssem</em></span>
+    </a>
+    <div class="langs" role="group" aria-label="Language / 言語 / 언어">
+      <button type="button" class="lang-btn is-active" data-lang="ja" aria-pressed="true">JP</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="app">
+
+  <!-- ================= S0 · Landing ================= -->
+  <section class="screen is-active" id="screen-s0" aria-labelledby="s0-title">
+    <div class="hero">
+      <div class="hero__copy">
+        <p class="pill-time"><span class="pill-time__ico" aria-hidden="true">⏱</span><span data-i18n="badgeTime">30秒・無料・登録なし</span></p>
+        <h1 class="hero__title" id="s0-title" data-i18n="s0.h1">あなたに合う、韓国語のつづけ方を見つけよう</h1>
+        <p class="hero__lead" data-i18n="s0.lead">5つの質問に答えるだけ。約30秒で、あなたに合う学び方と「最初の一歩」をご案内します。メールアドレスも、会員登録もいりません。</p>
+      </div>
+
+      <div class="hero__choose">
+        <h2 class="choose-label" data-i18n="s0.choose">いまのあなたは、どちらに近いですか？</h2>
+        <div class="choices">
+          <button type="button" class="choice" data-branch="new" id="choice-new">
+            <span class="choice__art" aria-hidden="true">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="46" fill="#EEF6DC"/>
+                <ellipse cx="48" cy="78" rx="24" ry="4.5" fill="#D9EAB9"/>
+                <path d="M48 73V42" stroke="#4E8A2A" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                <path d="M48 47c.8-12.4 8.6-20 22.4-20-.6 12.8-9.2 20-22.4 20z" fill="#8FC64A"/>
+                <path d="M48 53c-.6-8.6-6.2-14-16.4-14 .6 8.6 6.6 14 16.4 14z" fill="#6FAF36"/>
+                <circle cx="27" cy="30" r="3" fill="#CE3152"/>
+                <circle cx="70" cy="64" r="2.4" fill="#1F3864" opacity=".55"/>
+                <circle cx="26" cy="58" r="2.2" fill="#E3A233"/>
+              </svg>
+            </span>
+            <span class="choice__body">
+              <span class="choice__tag" data-i18n="s0.cardNewTag">はじめてさん</span>
+              <span class="choice__title" data-i18n="s0.cardNewTitle">これから始める・まだ自信がない</span>
+              <span class="choice__sub" data-i18n="s0.cardNewSub">ハングルから、やさしく一歩ずつ</span>
+            </span>
+            <span class="choice__go" aria-hidden="true">›</span>
+          </button>
+
+          <button type="button" class="choice" data-branch="stuck" id="choice-stuck">
+            <span class="choice__art" aria-hidden="true">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="46" fill="#FBE7EC"/>
+                <path d="M28 20h28a11 11 0 0 1 11 11v14a11 11 0 0 1-11 11H46l-14 11 2.6-11H28a11 11 0 0 1-11-11V31a11 11 0 0 1 11-11z" fill="#1F3864"/>
+                <circle cx="33" cy="38" r="3.4" fill="#FAF4E8"/>
+                <circle cx="44" cy="38" r="3.4" fill="#FAF4E8"/>
+                <circle cx="55" cy="38" r="3.4" fill="#FAF4E8"/>
+                <path d="M58 56h20a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8h-5l2 9-10-9H58a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8z" fill="#CE3152"/>
+                <circle cx="68" cy="66" r="2.6" fill="#fff"/>
+              </svg>
+            </span>
+            <span class="choice__body">
+              <span class="choice__tag" data-i18n="s0.cardStuckTag">勉強中さん</span>
+              <span class="choice__title" data-i18n="s0.cardStuckTitle">勉強したけど、話せない</span>
+              <span class="choice__sub" data-i18n="s0.cardStuckSub">単語は覚えたのに、口から出ない</span>
+            </span>
+            <span class="choice__go" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <a class="kids-entry" id="kids-entry" href="#kids">
+          <span class="kids-entry__ico" aria-hidden="true">🎒</span>
+          <span data-i18n="s0.kidsLink">お子さんの韓国語・教室を探している方（保護者の方）</span>
+          <span class="kids-entry__go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="s0-foot">
+      <p class="trust"><span data-i18n="s0.trust1">2011年から郡山で16年</span><span data-i18n="s0.trust2">韓国語教員資格2級</span><span data-i18n="s0.trust3">著書 Amazon販売中</span></p>
+      <p class="fineprint" data-i18n="s0.note1">※ この診断は学習のヒントです。医学的な診断・評価ではありません。</p>
+      <p class="fineprint" data-i18n="s0.note2">※ 回答はどこにも送信されません。判定はこの端末（ブラウザ）の中だけで行います。</p>
+      <p class="fineprint"><span data-i18n="s0.armPrefix">もっと腕試ししたい方：</span><a class="arm-link" id="s0-arm" href="https://miae-design.github.io/levelupk/app/level-test.html" target="_blank" rel="noopener" data-i18n="s0.armLink">1分レベルテスト（全8問）</a></p>
+    </div>
+  </section>
+
+  <!-- ================= S1–S5 · Questions (rendered by JS) ================= -->
+  <section class="screen" id="screen-q" aria-labelledby="q-title">
+    <div class="qbar">
+      <button type="button" class="backbtn" id="q-back" aria-label="戻る">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span data-i18n="back">戻る</span>
+      </button>
+      <span class="qcount" id="q-count" aria-hidden="true"><b>1</b> / 5</span>
+    </div>
+    <div class="pbar" id="q-pbar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-label="進み具合">
+      <span class="pbar__fill" id="q-pfill"></span>
+    </div>
+    <div class="qcard">
+      <p class="qkicker" id="q-kicker"></p>
+      <h2 class="qtitle" id="q-title" tabindex="-1"></h2>
+      <p class="qsub" id="q-sub"></p>
+      <div class="opts" id="q-opts"></div>
+      <p class="qnote" data-i18n="q.note">正解・まちがいはありません。直感でどうぞ。</p>
+    </div>
+  </section>
+
+  <!-- ================= S6 · Result (rendered by JS) ================= -->
+  <section class="screen" id="screen-r" aria-labelledby="r-name">
+    <div class="res" id="r-body"></div>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+
+<footer class="foot">
+  <p>© 2027 <a href="https://miae-design.github.io/levelupk/" target="_blank" rel="noopener">Level Up K with MiAe Ssem</a></p>
+  <p data-i18n="foot.brand">教室 ・ オンライン ・ オリジナル教材</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   Level Up K — 30秒 韓国語タイプ診断 (preview v2, 2027-01-02)
+   Standalone prototype. No data is sent anywhere.
+   The gtag() calls are no-ops until the live GA4 snippet exists.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* ---------- small helpers ---------- */
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* ---------- links (live URLs verified 2027-01-02) ---------- */
+  var BASE = "https://miae-design.github.io/levelupk/";
+  var PATH = {
+    classroom: BASE + "#sebome",
+    fees: BASE + "#sebome-fees",
+    books: BASE + "#books",
+    adult: BASE + "adult.html",
+    online: BASE + "online.html",
+    form: "https://docs.google.com/forms/d/e/1FAIpQLScqAeQlSSycJhCx8XOvnxUT_HX-j_1NeVnb2kRpy9vmnAo41A/viewform",
+    lineGeneral: "https://line.me/R/ti/p/@256venqk",
+    lineClass: "https://line.me/R/ti/p/@155sxowo",
+    travel: BASE + "app/travel-studio/",
+    cards: BASE + "cards.html",
+    nazotoki: BASE + "nazotoki.html",
+    diary: BASE + "diary.html",
+    seoul: BASE + "seoul-sannpo/",
+    leveltest: BASE + "app/level-test.html",
+    diaryApp: "https://pickle.com/s/ylc4wdLhJBkUgpM5i5fY3Q/run",
+    quizApp: "https://pickle.com/s/HEyoNwhGmQFxB9I0kHsh3g/run"
+  };
+  var SHARE_BASE = BASE + "app/type-shindan.html";   /* live URL of this page (2027-01-02) */
+  var LINE_HANDLE = { lineGeneral: "@256venqk", lineClass: "@155sxowo" };
+
+  /* ---------- incoming UTM (passed through to our own pages) ---------- */
+  var urlParams = new URLSearchParams(window.location.search);
+  var UTM = {
+    source: urlParams.get("utm_source") || "",
+    medium: urlParams.get("utm_medium") || "",
+    campaign: urlParams.get("utm_campaign") || "",
+    term: urlParams.get("utm_term") || ""
+  };
+
+  /* ---------- UI strings ---------- */
+  var U = {
+    ja: {
+      docTitle: "30秒 韓国語タイプ診断｜あなたに合う、韓国語のつづけ方｜Level Up K with MiAe Ssem",
+      skip: "メインコンテンツへ",
+      badgeTime: "30秒・無料・登録なし",
+      "s0.h1": "あなたに合う、韓国語のつづけ方を見つけよう",
+      "s0.lead": "5つの質問に答えるだけ。約30秒で、あなたに合う学び方と「最初の一歩」をご案内します。メールアドレスも、会員登録もいりません。",
+      "s0.choose": "いまのあなたは、どちらに近いですか？",
+      "s0.cardNewTag": "はじめてさん",
+      "s0.cardNewTitle": "これから始める・まだ自信がない",
+      "s0.cardNewSub": "ハングルから、やさしく一歩ずつ",
+      "s0.cardStuckTag": "勉強中さん",
+      "s0.cardStuckTitle": "勉強したけど、話せない",
+      "s0.cardStuckSub": "単語は覚えたのに、口から出ない",
+      "s0.kidsLink": "お子さんの韓国語・教室を探している方（保護者の方）",
+      "s0.trust1": "2011年から郡山で16年",
+      "s0.trust2": "韓国語教員資格2級",
+      "s0.trust3": "著書 Amazon販売中",
+      "s0.note1": "※ この診断は学習のヒントです。医学的な診断・評価ではありません。",
+      "s0.note2": "※ 回答はどこにも送信されません。判定はこの端末（ブラウザ）の中だけで行います。",
+      "s0.armPrefix": "もっと腕試ししたい方：",
+      "s0.armLink": "1分レベルテスト（全8問）",
+      back: "戻る",
+      backAria: "ひとつ前の画面へ戻る",
+      "q.note": "正解・まちがいはありません。直感でどうぞ。",
+      "q.progress": "進み具合",
+      "r.kicker": "診断結果 ・ あなたのタイプ",
+      "r.lbl.strength": "強み",
+      "r.lbl.blocker": "つまずきの正体",
+      "r.lbl.step": "あなたに合う一歩",
+      "r.lbl.strengthKids": "強み",
+      "r.lbl.blockerKids": "気になるところ",
+      "r.lbl.stepKids": "合う始め方",
+      "r.phraseTitle": "今日のひとこと",
+      "r.phraseTitleKids": "きょうのことば",
+      "r.answersTitle": "あなたの答え",
+      "r.recsTitle": "あなたに合う一歩",
+      "r.rec1": "まずはこれ",
+      "r.rec2": "もうひとつの一歩",
+      "r.moreOpen": "見る",
+      "r.lineTitleGeneral": "LINEで質問・相談をする",
+      "r.lineDescGeneral": "教材やオンラインのことを、気軽に聞けます。友だち追加は無料です。",
+      "r.lineTitleClass": "LINEで教室の案内を受け取る",
+      "r.lineDescClass": "体験レッスンの日程や教室見学のご案内をお送りします。友だち追加は無料です。",
+      "r.lineBtn": "LINEで友だち追加",
+      "r.armTitle": "もっと腕試し：1分レベルテスト（全8問）",
+      "r.armDesc": "全8問・約1分で、いまのレベルを4段階でチェックできます。大人向け・キッズ／小中学生向けの2コース。",
+      "r.armCta": "1分レベルテストをはじめる",
+      "r.teacherName": "みえ先生（MiAe Ssem）",
+      "r.teacherFacts": "韓国語教員資格2級 ・ 2011年から郡山でレッスン ・ ソウル出身",
+      "r.share": "結果を共有・コピー",
+      "r.retry": "もう一度やる",
+      "r.copied": "結果をコピーしました",
+      "r.shareText": "【30秒 韓国語タイプ診断】\n私のタイプは「{name}」でした。\n{tagline}\n{url}",
+      "r.note": "※ この診断は学習のヒントです。医学的な診断・評価ではありません。",
+      "r.savedNote": "※ 回答は保存・送信されません。",
+      "r.parentsKicker": "保護者の方へ",
+      "r.kidsInfoTitle": "セボメ韓国語教室（2027年4月開校）",
+      "r.kidsInfo1": "会場：郡山グレースガーデンチャペル（福島県郡山市）",
+      "r.kidsInfo2": "月3回 ・ 1クラス3〜6名",
+      "r.kidsInfo3": "幼児30分 ／ 小学校下学年45分 ／ 小学校上学年50分 ／ 中高生60分",
+      "r.feesLink": "受講料・時間割を見る",
+      "r.sebomeLink": "教室の案内を見る",
+      "foot.brand": "教室 ・ オンライン ・ オリジナル教材"
+    },
+    en: {
+      docTitle: "30-Second Korean Learning Type Check｜Level Up K with MiAe Ssem",
+      skip: "Skip to main content",
+      badgeTime: "30 seconds · Free · No sign-up",
+      "s0.h1": "Find the Korean-learning way that fits you",
+      "s0.lead": "Just five questions — about 30 seconds. We will show the way of learning that fits you and a first small step. No email, no sign-up.",
+      "s0.choose": "Which feels closer to you right now?",
+      "s0.cardNewTag": "Just starting",
+      "s0.cardNewTitle": "Starting from zero — not confident yet",
+      "s0.cardNewSub": "From Hangul, one gentle step at a time",
+      "s0.cardStuckTag": "Studied, but stuck",
+      "s0.cardStuckTitle": "I have studied, but I cannot speak",
+      "s0.cardStuckSub": "I know the words, but they will not come out",
+      "s0.kidsLink": "Looking for Korean for your child, or a class (for parents)",
+      "s0.trust1": "In Koriyama since 2011 (16 yrs)",
+      "s0.trust2": "Korean language teacher, Grade 2",
+      "s0.trust3": "Books on Amazon",
+      "s0.note1": "※ This check is a hint for learning. It is not a medical diagnosis or assessment.",
+      "s0.note2": "※ Your answers are never sent anywhere. The result is worked out only in this browser.",
+      "s0.armPrefix": "Want a longer check? ",
+      "s0.armLink": "1-minute level test (8 questions)",
+      back: "Back",
+      backAria: "Go back one screen",
+      "q.note": "There are no right or wrong answers — go with your first feeling.",
+      "q.progress": "Progress",
+      "r.kicker": "YOUR RESULT · YOUR TYPE",
+      "r.lbl.strength": "Strength",
+      "r.lbl.blocker": "The real blocker",
+      "r.lbl.step": "Your next small step",
+      "r.lbl.strengthKids": "Strength",
+      "r.lbl.blockerKids": "What is on your mind",
+      "r.lbl.stepKids": "A good way to start",
+      "r.phraseTitle": "Phrase of the day",
+      "r.phraseTitleKids": "Word of the day",
+      "r.answersTitle": "Your answers",
+      "r.recsTitle": "A step that fits you",
+      "r.rec1": "Start here",
+      "r.rec2": "One more step",
+      "r.moreOpen": "Open",
+      "r.lineTitleGeneral": "Ask a question on LINE",
+      "r.lineDescGeneral": "Ask anything about the books or online lessons. Adding as a friend is free.",
+      "r.lineTitleClass": "Get class news on LINE",
+      "r.lineDescClass": "We will send the trial lesson dates and class visit information. Adding as a friend is free.",
+      "r.lineBtn": "Add on LINE",
+      "r.armTitle": "More practice: 1-minute level test (8 questions)",
+      "r.armDesc": "8 questions, about 1 minute. Check your level in four stages — two courses: for adults, and for kids and students.",
+      "r.armCta": "Start the 1-minute level test",
+      "r.teacherName": "MiAe Ssem",
+      "r.teacherFacts": "Korean language teacher, Grade 2 · Teaching in Koriyama since 2011 · From Seoul",
+      "r.share": "Share or copy result",
+      "r.retry": "Try again",
+      "r.copied": "Result copied",
+      "r.shareText": "[30-Second Korean Learning Type Check]\nMy type: {name}\n{tagline}\n{url}",
+      "r.note": "※ This check is a hint for learning. It is not a medical diagnosis or assessment.",
+      "r.savedNote": "※ Answers are not saved or sent.",
+      "r.parentsKicker": "FOR PARENTS",
+      "r.kidsInfoTitle": "Sebome Korean Class (opens April 2027)",
+      "r.kidsInfo1": "Venue: Koriyama Grace Garden Chapel (Koriyama, Fukushima)",
+      "r.kidsInfo2": "3 lessons a month · 3–6 children per class",
+      "r.kidsInfo3": "Preschool 30 min / Lower primary 45 min / Upper primary 50 min / Junior & senior high 60 min",
+      "r.feesLink": "See fees and timetable",
+      "r.sebomeLink": "See the class page",
+      "foot.brand": "Class · Online · Original materials"
+    },
+    ko: {
+      docTitle: "30초 한국어 학습 유형 진단｜Level Up K with MiAe Ssem",
+      skip: "본문으로 건너뛰기",
+      badgeTime: "30초 · 무료 · 가입 없음",
+      "s0.h1": "나에게 맞는 한국어 공부법을 찾아보세요",
+      "s0.lead": "질문 5개에 답하면 끝. 약 30초 만에 나에게 맞는 공부법과 「첫걸음」을 안내해 드려요. 이메일도, 회원가입도 필요 없어요.",
+      "s0.choose": "지금의 나에게 더 가까운 쪽은?",
+      "s0.cardNewTag": "시작하는 분",
+      "s0.cardNewTitle": "이제 시작해요 · 아직 자신이 없어요",
+      "s0.cardNewSub": "한글부터 차근차근",
+      "s0.cardStuckTag": "공부 중인 분",
+      "s0.cardStuckTitle": "공부는 했는데 말이 안 나와요",
+      "s0.cardStuckSub": "단어는 아는데 입에서 안 나와요",
+      "s0.kidsLink": "아이의 한국어·교실을 찾는 보호자이신가요?",
+      "s0.trust1": "2011년부터 고리야마에서 16년",
+      "s0.trust2": "한국어교원 2급",
+      "s0.trust3": "저서 Amazon 판매 중",
+      "s0.note1": "※ 이 진단은 학습의 힌트예요. 의학적 진단·평가는 아닙니다.",
+      "s0.note2": "※ 답은 어디에도 전송되지 않아요. 판정은 이 기기(브라우저) 안에서만 이뤄져요.",
+      "s0.armPrefix": "더 실력을 확인하고 싶다면: ",
+      "s0.armLink": "1분 레벨 테스트 (전 8문항)",
+      back: "뒤로",
+      backAria: "한 화면 뒤로 가기",
+      "q.note": "정답·오답은 없어요. 직감대로 골라 보세요.",
+      "q.progress": "진행률",
+      "r.kicker": "진단 결과 · 내 유형",
+      "r.lbl.strength": "강점",
+      "r.lbl.blocker": "막힘의 정체",
+      "r.lbl.step": "나에게 맞는 첫걸음",
+      "r.lbl.strengthKids": "강점",
+      "r.lbl.blockerKids": "걱정되는 점",
+      "r.lbl.stepKids": "맞는 시작 방법",
+      "r.phraseTitle": "오늘의 한마디",
+      "r.phraseTitleKids": "오늘의 낱말",
+      "r.answersTitle": "내 답",
+      "r.recsTitle": "나에게 맞는 한 걸음",
+      "r.rec1": "먼저 이것부터",
+      "r.rec2": "또 하나의 걸음",
+      "r.moreOpen": "보기",
+      "r.lineTitleGeneral": "LINE으로 질문·상담하기",
+      "r.lineDescGeneral": "교재나 온라인 수업에 대해 편하게 물어보세요. 친구 추가는 무료예요.",
+      "r.lineTitleClass": "LINE으로 교실 안내 받기",
+      "r.lineDescClass": "체험 레슨 일정과 교실 견학 안내를 보내 드려요. 친구 추가는 무료예요.",
+      "r.lineBtn": "LINE 친구 추가",
+      "r.armTitle": "한 번 더: 1분 레벨 테스트 (전 8문항)",
+      "r.armDesc": "전 8문항·약 1분으로 지금 레벨을 4단계로 확인할 수 있어요. 성인용·어린이/초중등용 2코스.",
+      "r.armCta": "1분 레벨 테스트 시작하기",
+      "r.teacherName": "미애 쌤(MiAe Ssem)",
+      "r.teacherFacts": "한국어교원 2급 · 2011년부터 고리야마에서 레슨 · 서울 출신",
+      "r.share": "결과 공유·복사",
+      "r.retry": "다시 하기",
+      "r.copied": "결과를 복사했어요",
+      "r.shareText": "[30초 한국어 학습 유형 진단]\n내 유형은 「{name}」\n{tagline}\n{url}",
+      "r.note": "※ 이 진단은 학습의 힌트예요. 의학적 진단·평가는 아닙니다.",
+      "r.savedNote": "※ 답은 저장·전송되지 않아요.",
+      "r.parentsKicker": "보호자분께",
+      "r.kidsInfoTitle": "새봄에 한국어 교실 (2027년 4월 개교)",
+      "r.kidsInfo1": "장소: 郡山グレースガーデンチャペル (후쿠시마현 고리야마시)",
+      "r.kidsInfo2": "월 3회 · 1클래스 3~6명",
+      "r.kidsInfo3": "유아 30분 / 초등 저학년 45분 / 초등 고학년 50분 / 중·고등 60분",
+      "r.feesLink": "수업료·시간표 보기",
+      "r.sebomeLink": "교실 안내 보기",
+      "foot.brand": "교실 · 온라인 · 자체 교재"
+    }
+  };
+
+  /* ---------- questions (5 per route, one per screen) ---------- */
+  var QUESTIONS = {
+    self: [
+      {
+        topic: { ja: "いまのあなた", en: "Where you are now", ko: "지금의 나" },
+        style: "list",
+        title: {
+          ja: "いまの韓国語は、どのあたり？",
+          en: "Where is your Korean right now?",
+          ko: "지금 내 한국어는 어디쯤인가요?"
+        },
+        sub: {
+          ja: "いちばん近いものを、ひとつ。",
+          en: "Pick the one closest to you.",
+          ko: "가장 가까운 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "🌱",
+            label: { ja: "まったくの初めて（ハングルから）", en: "A complete beginner (starting from Hangul)", ko: "완전 처음 (한글부터)" },
+            chip: { ja: "初めて", en: "Beginner", ko: "처음" }
+          },
+          {
+            icon: "🔤",
+            label: { ja: "あいさつや単語を少し知っている", en: "I know some greetings and words", ko: "인사나 단어는 조금 알아요" },
+            chip: { ja: "少し知っている", en: "Some basics", ko: "조금 알아요" }
+          },
+          {
+            icon: "🎧",
+            label: { ja: "読める・聞こえるけど、話すのは苦手", en: "I can read and listen, but speaking is hard", ko: "읽고 듣기는 되는데 말은 어려워요" },
+            chip: { ja: "読める・話せない", en: "Reading, not speaking", ko: "읽기만 돼요" }
+          },
+          {
+            icon: "🪜",
+            label: { ja: "中級へ進みたい・試験も見据えたい", en: "I want to move up to intermediate or aim for a test", ko: "중급으로 가고 싶어요 · 시험도 염두에 둬요" },
+            chip: { ja: "中級・試験", en: "Intermediate / test", ko: "중급·시험" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "目的", en: "Your goal", ko: "목적" },
+        style: "list",
+        title: {
+          ja: "韓国語で、したいことは？",
+          en: "What would you like to do in Korean?",
+          ko: "한국어로 하고 싶은 일은?"
+        },
+        sub: {
+          ja: "いちばん近いものを、ひとつ。",
+          en: "Pick the one closest to you.",
+          ko: "가장 가까운 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "✈️",
+            label: { ja: "旅行先で、そのまま使いたい（注文・道案内）", en: "Use it on a trip (ordering, asking the way)", ko: "여행지에서 바로 쓰고 싶어요 (주문·길 안내)" },
+            chip: { ja: "旅行で使う", en: "Travel", ko: "여행에서 쓰기" }
+          },
+          {
+            icon: "🎵",
+            label: { ja: "ドラマや歌・趣味を、そのまま楽しみたい", en: "Enjoy dramas, songs and hobbies as they are", ko: "드라마·노래·취미를 그대로 즐기고 싶어요" },
+            chip: { ja: "ドラマ・歌・趣味", en: "Dramas, songs, hobbies", ko: "드라마·노래·취미" }
+          },
+          {
+            icon: "📚",
+            label: { ja: "基礎を整え直したい・試験に備えたい", en: "Rebuild the basics / prepare for a test", ko: "기초를 다시 다지고 싶어요 · 시험을 준비하고 싶어요" },
+            chip: { ja: "基礎・試験", en: "Basics / test", ko: "기초·시험" }
+          },
+          {
+            icon: "🤝",
+            label: { ja: "仕事やあいさつで使いたい", en: "Use it at work and for greetings", ko: "일이나 인사에 쓰고 싶어요" },
+            chip: { ja: "仕事・あいさつ", en: "Work / greetings", ko: "일·인사" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "心の声", en: "Inner voice", ko: "마음의 소리" },
+        style: "quote",
+        title: {
+          ja: "いまの自分に、いちばん近いことばは？",
+          en: "Which line sounds most like you right now?",
+          ko: "지금의 나에게 가장 가까운 말은?"
+        },
+        sub: {
+          ja: "心の声を、そのまま選んでみてください。",
+          en: "Pick the voice in your head, just as it is.",
+          ko: "마음속 목소리를 그대로 골라 보세요."
+        },
+        options: [
+          {
+            quote: { ja: "単語は覚えたのに、いざとなると口から出ない", en: "I know the words, but when the moment comes, they will not come out", ko: "단어는 외웠는데 막상 때가 되면 입에서 안 나와요" },
+            chip: { ja: "口から出ない", en: "Words will not come out", ko: "입에서 안 나와요" }
+          },
+          {
+            quote: { ja: "何から始めればいいか分からないまま、ここまで来た", en: "I never knew where to start — and here I am", ko: "뭐부터 해야 할지 모른 채 여기까지 왔어요" },
+            chip: { ja: "何から始める？", en: "Where to start?", ko: "뭐부터 시작하지?" }
+          },
+          {
+            quote: { ja: "忙しくて、気づくと何日も空いてしまう", en: "Life gets busy, and days slip by without practice", ko: "바빠서 정신을 차리면 며칠째 쉬고 있어요" },
+            chip: { ja: "忙しくて続かない", en: "Busy, cannot keep going", ko: "바빠서 못 이어 가요" }
+          },
+          {
+            quote: { ja: "読めるのに、意味がつながってこない", en: "I can read it, but the meaning does not click together", ko: "읽히기는 하는데 뜻이 이어지지 않아요" },
+            chip: { ja: "意味がつながらない", en: "Meaning will not connect", ko: "뜻이 안 이어져요" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "時間", en: "Time", ko: "시간" },
+        style: "list",
+        title: {
+          ja: "1日に使える時間は？",
+          en: "How much time can you give each day?",
+          ko: "하루에 낼 수 있는 시간은?"
+        },
+        sub: {
+          ja: "無理なく続けられる量で、かまいません。",
+          en: "Choose what you can keep up without strain.",
+          ko: "무리 없이 이어 갈 수 있는 만큼이면 돼요."
+        },
+        options: [
+          {
+            icon: "⏱️",
+            label: { ja: "5分だけ（すきま時間に）", en: "Just 5 minutes (in spare moments)", ko: "5분만 (자투리 시간에)" },
+            chip: { ja: "1日5分", en: "5 min a day", ko: "하루 5분" }
+          },
+          {
+            icon: "🕒",
+            label: { ja: "15分くらい", en: "About 15 minutes", ko: "15분 정도" },
+            chip: { ja: "1日15分", en: "15 min a day", ko: "하루 15분" }
+          },
+          {
+            icon: "📅",
+            label: { ja: "まとめて週に1回（30分〜）", en: "Once a week in one go (30 min or so)", ko: "한꺼번에 주 1회 (30분~)" },
+            chip: { ja: "週1回まとめて", en: "Once a week", ko: "주 1회 몰아서" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "学び方", en: "Learning style", ko: "배우는 방식" },
+        style: "list",
+        title: {
+          ja: "学び方の好みは？",
+          en: "How do you like to learn?",
+          ko: "어떤 방식으로 배우고 싶나요?"
+        },
+        sub: {
+          ja: "しっくりくるものを、ひとつ。",
+          en: "Pick the one that feels right.",
+          ko: "끌리는 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "🗣️",
+            label: { ja: "音で聞いて、声に出す（聞く・話す）", en: "Listen and say it aloud (listening & speaking)", ko: "소리로 듣고 따라 말하기 (듣기·말하기)" },
+            chip: { ja: "聞く・話す", en: "Listen & speak", ko: "듣기·말하기" }
+          },
+          {
+            icon: "🧩",
+            label: { ja: "物語やパズルで考える（ストーリー・推理）", en: "Think through stories and puzzles", ko: "이야기·퍼즐로 추리하기" },
+            chip: { ja: "物語・推理", en: "Story & mystery", ko: "이야기·추리" }
+          },
+          {
+            icon: "✍️",
+            label: { ja: "書いて記録する（書く・記録）", en: "Write it down and keep a record", ko: "쓰고 기록하기" },
+            chip: { ja: "書く・記録", en: "Write & record", ko: "쓰기·기록" }
+          }
+        ]
+      }
+    ],
+
+    kids: [
+      {
+        topic: { ja: "学年", en: "School year", ko: "학년" },
+        style: "list",
+        title: {
+          ja: "お子さんの学年は？",
+          en: "Which school year is your child in?",
+          ko: "아이는 몇 학년인가요?"
+        },
+        sub: {
+          ja: "いちばん近いものを、ひとつ。",
+          en: "Pick the one closest to your child.",
+          ko: "가장 가까운 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "🧸",
+            label: { ja: "未就学（幼児・年少〜年長）", en: "Preschool (before elementary school)", ko: "미취학 (유아)" },
+            chip: { ja: "未就学", en: "Preschool", ko: "미취학" }
+          },
+          {
+            icon: "🎒",
+            label: { ja: "小学校 下学年（1〜3年生）", en: "Primary, lower grades (1–3)", ko: "초등 저학년 (1~3학년)" },
+            chip: { ja: "小学校下学年", en: "Grades 1–3", ko: "초등 저학년" }
+          },
+          {
+            icon: "📖",
+            label: { ja: "小学校 上学年（4〜6年生）", en: "Primary, upper grades (4–6)", ko: "초등 고학년 (4~6학년)" },
+            chip: { ja: "小学校上学年", en: "Grades 4–6", ko: "초등 고학년" }
+          },
+          {
+            icon: "🎓",
+            label: { ja: "中学生・高校生", en: "Junior high / high school", ko: "중·고등학생" },
+            chip: { ja: "中高生", en: "Junior/senior high", ko: "중·고등" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "経験", en: "Experience", ko: "경험" },
+        style: "list",
+        title: {
+          ja: "韓国語を、これまでに？",
+          en: "Has your child tried Korean before?",
+          ko: "한국어를 해 본 적이 있나요?"
+        },
+        sub: {
+          ja: "いちばん近いものを、ひとつ。",
+          en: "Pick the one closest to your child.",
+          ko: "가장 가까운 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "🌱",
+            label: { ja: "はじめて（これから）", en: "First time (just starting)", ko: "처음 (이제 시작해요)" },
+            chip: { ja: "はじめて", en: "First time", ko: "처음" }
+          },
+          {
+            icon: "🎵",
+            label: { ja: "少しある（あいさつ・歌・テレビなど）", en: "A little (greetings, songs, TV and so on)", ko: "조금 있어요 (인사·노래·TV 등)" },
+            chip: { ja: "少しある", en: "A little", ko: "조금 있어요" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "気がかり", en: "On your mind", ko: "걱정되는 것" },
+        style: "list",
+        title: {
+          ja: "いま、いちばん気になっていることは？",
+          en: "What is on your mind the most right now?",
+          ko: "지금 가장 신경 쓰이는 것은?"
+        },
+        sub: {
+          ja: "ひとつだけ選ぶとしたら。",
+          en: "If you had to pick just one.",
+          ko: "하나만 고른다면."
+        },
+        options: [
+          {
+            icon: "😊",
+            label: { ja: "楽しく続けられるか心配", en: "Whether it will stay fun and keep going", ko: "즐겁게 계속할 수 있을지 걱정돼요" },
+            chip: { ja: "楽しく続くか", en: "Keeping it fun", ko: "즐겁게 이어 가기" }
+          },
+          {
+            icon: "✏️",
+            label: { ja: "読み書きの土台を作りたい", en: "I want a solid base for reading and writing", ko: "읽고 쓰기의 토대를 만들고 싶어요" },
+            chip: { ja: "読み書きの土台", en: "Reading & writing base", ko: "읽기·쓰기 토대" }
+          },
+          {
+            icon: "👂",
+            label: { ja: "発音や聞き取りが気になる", en: "Pronunciation and listening", ko: "발음과 듣기가 신경 쓰여요" },
+            chip: { ja: "発音・聞き取り", en: "Pronunciation & listening", ko: "발음·듣기" }
+          },
+          {
+            icon: "🔤",
+            label: { ja: "学校の英語と混ざらないか心配", en: "Whether it will mix with English at school", ko: "학교 영어와 섞이지 않을지 걱정돼요" },
+            chip: { ja: "英語と混ざる？", en: "Mixing with English?", ko: "영어와 섞일까?" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "ペース", en: "Pace", ko: "페이스" },
+        style: "list",
+        title: {
+          ja: "通えそうなペースは？",
+          en: "What pace feels doable?",
+          ko: "다닐 수 있을 것 같은 페이스는?"
+        },
+        sub: {
+          ja: "むりなく続けられそうなもので。",
+          en: "Something that can fit into your week.",
+          ko: "무리 없이 이어 갈 수 있는 만큼이면 돼요."
+        },
+        options: [
+          {
+            icon: "📅",
+            label: { ja: "月3回なら通えそう", en: "Three times a month sounds doable", ko: "월 3회면 다닐 수 있을 것 같아요" },
+            chip: { ja: "月3回", en: "3 times a month", ko: "월 3회" }
+          },
+          {
+            icon: "🎫",
+            label: { ja: "まずは体験1回から考えたい", en: "I would like to start with one trial lesson", ko: "먼저 체험 1회부터 생각하고 싶어요" },
+            chip: { ja: "まず体験から", en: "Trial first", ko: "먼저 체험부터" }
+          },
+          {
+            icon: "🗓️",
+            label: { ja: "学校や習い事と両立できるか不安", en: "Not sure it fits with school and other lessons", ko: "학교·학원과 병행할 수 있을지 걱정돼요" },
+            chip: { ja: "両立できるか", en: "Fitting it in", ko: "병행할 수 있을까" }
+          }
+        ]
+      },
+      {
+        topic: { ja: "通い方", en: "How to join", ko: "다니는 방식" },
+        style: "list",
+        title: {
+          ja: "学び方の希望は？",
+          en: "How would you like your child to learn?",
+          ko: "어떤 방식으로 배우고 싶으세요?"
+        },
+        sub: {
+          ja: "いまの気持ちにいちばん近いものを。",
+          en: "Pick what feels closest right now.",
+          ko: "지금 마음에 가장 가까운 것 하나를 골라 주세요."
+        },
+        options: [
+          {
+            icon: "🏫",
+            label: { ja: "郡山の教室（対面）がいい", en: "In-person class in Koriyama", ko: "고리야마 교실(대면)이 좋아요" },
+            chip: { ja: "教室（対面）", en: "Class in person", ko: "교실(대면)" }
+          },
+          {
+            icon: "💻",
+            label: { ja: "オンラインも選べるといい", en: "Online would be nice too", ko: "온라인도 선택할 수 있으면 좋아요" },
+            chip: { ja: "オンラインも", en: "Online too", ko: "온라인도" }
+          },
+          {
+            icon: "👀",
+            label: { ja: "まずは教室の様子を見てみたい", en: "I would like to see the class first", ko: "먼저 교실 분위기를 보고 싶어요" },
+            chip: { ja: "まず見学", en: "Visit first", ko: "먼저 견학" }
+          }
+        ]
+      }
+    ]
+  };
+
+  /* ---------- types (5 for the self route, 3 for the kids route) ---------- */
+  var TYPES = {
+    travel: {
+      art: "travel",
+      name: { ja: "旅のサバイバル型", en: "Travel Survivor", ko: "여행 서바이벌형" },
+      tagline: { ja: "旅の当日に、そのまま使えることばから。", en: "Start with the words you will use on the day of your trip.", ko: "여행 당일에 바로 쓰는 말부터." },
+      strength: { ja: "行きたい場所や使う場面がはっきりしているので、覚えたことばがすぐに力になります。", en: "You know the places and moments you will be in, so every phrase you learn turns into real power right away.", ko: "가고 싶은 곳과 쓸 장면이 분명해서, 외운 말이 곧바로 힘이 됩니다." },
+      blocker: { ja: "「ちゃんと覚えてから」と思いがち。でも旅で使うのは、決まったひとことだけ。", en: "You may feel you should learn it properly first — but on a trip you only need a few set phrases.", ko: "「제대로 외운 다음에」라고 생각하기 쉬워요. 하지만 여행에서 쓰는 건 정해진 몇 마디뿐이에요." },
+      step: { ja: "旅の場面ごとに、音を聞いて声に出す。1課5〜10分から。", en: "For each travel scene, listen and say it aloud — from 5–10 minutes per lesson.", ko: "여행 장면별로 듣고 따라 말하기. 1과 5~10분부터." },
+      phrase: { ko: "이거 얼마예요?", meaning: { ja: "これ、いくらですか？", en: "How much is this?", ko: "가격을 물을 때 쓰는 말" } }
+    },
+    diary: {
+      art: "diary",
+      name: { ja: "1日1行コツコツ型", en: "One Line a Day", ko: "하루 한 줄 꾸준형" },
+      tagline: { ja: "1日1行から。続ける力が、いちばんの近道。", en: "One line a day. Sticking with it is the shortest way.", ko: "하루 한 줄부터. 꾸준함이 가장 빠른 길이에요." },
+      strength: { ja: "短い時間を毎日に変えられる人。記録が残るほど、やる気も残ります。", en: "You can turn a little time into a daily habit. The more you record, the more motivation you keep.", ko: "짧은 시간을 매일로 바꿀 수 있는 분. 기록이 남을수록 의욕도 남아요." },
+      blocker: { ja: "「今日は時間がない」が重なると、まとめてやろうとして、かえって続かなくなりがち。", en: "When “no time today” piles up, you may try to catch up all at once — and that is when the streak breaks.", ko: "「오늘은 시간이 없어」가 겹치면 한꺼번에 하려다 오히려 못 이어 가기 쉬워요." },
+      step: { ja: "1日1行の韓国語ダイアリーと、5分の音読から。", en: "A one-line Korean diary plus five minutes of reading aloud.", ko: "하루 한 줄 한국어 일기와 5분 소리 내어 읽기부터." },
+      phrase: { ko: "천천히 해요.", meaning: { ja: "ゆっくりでいいですよ。", en: "Take your time.", ko: "서두르지 않아도 괜찮아요" } }
+    },
+    story: {
+      art: "story",
+      name: { ja: "ストーリー・推理で学ぶ型", en: "Story & Mystery Learner", ko: "스토리·추리로 배우는 형" },
+      tagline: { ja: "物語を読み解くうちに、ことばが残る。", en: "Solve a story, and the words stay with you.", ko: "이야기를 풀어내는 사이, 말이 남습니다." },
+      strength: { ja: "「なんで？」「どうして？」と思う気持ちが、理解をぐっと深くします。", en: "Your sense of “why?” and “how come?” makes understanding sink in much deeper.", ko: "「왜?」「어째서?」 하고 궁금해하는 마음이 이해를 훨씬 깊게 해요." },
+      blocker: { ja: "単語帳の一問一答だと、すぐに飽きてしまいがち。", en: "Flashcards and one-word quizzes tend to get boring quickly.", ko: "단어장 일문일답은 금방 질리기 쉬워요." },
+      step: { ja: "昔話の推理パズルで、証言を読み解く。音声もいっしょに。", en: "Read the clues in a folktale mystery puzzle, with the audio alongside.", ko: "옛이야기 추리 퍼즐로 증언을 읽어 내고, 음성도 함께." },
+      phrase: { ko: "범인은 누구일까요?", meaning: { ja: "犯人は だれでしょう？", en: "Who could be the culprit?", ko: "추리할 때 해 보는 말" } }
+    },
+    "class": {
+      art: "class",
+      name: { ja: "基礎から教室サポート型", en: "Basics with Support", ko: "기초부터 교실 서포트형" },
+      tagline: { ja: "はじめの一歩を、いっしょに整える。", en: "Let us set up your first step together.", ko: "첫걸음을 함께 정리해요." },
+      strength: { ja: "丁寧に確かめたい人。読み方の土台ができると、その先がぐっと楽になります。", en: "You like to check things properly. Once the basics of reading are solid, everything after gets easier.", ko: "꼼꼼하게 확인하고 싶은 분. 읽기의 토대가 잡히면 그다음이 훨씬 수월해져요." },
+      blocker: { ja: "ひとりだと、どこから始めて、どこまで合っているか確かめられない。", en: "Alone, it is hard to know where to begin — or whether you are on the right track.", ko: "혼자서는 어디서 시작해 어디까지 맞는지 확인하기 어려워요." },
+      step: { ja: "先生といっしょに基礎を整えて、家では声に出して復習。", en: "Tidy up the basics with a teacher, and review aloud at home.", ko: "선생님과 기초를 다지고, 집에서는 소리 내어 복습." },
+      phrase: { ko: "안녕하세요.", meaning: { ja: "こんにちは。", en: "Hello.", ko: "만날 때 하는 인사" } }
+    },
+    speak: {
+      art: "speak",
+      name: { ja: "聞き上手・はなしかた練習型", en: "Good Listener, Ready to Speak", ko: "듣기 잘하는 말하기 연습형" },
+      tagline: { ja: "耳はもう育っています。あとは、口に出す回数。", en: "Your ears are trained already. What is left is speaking out loud.", ko: "귀는 이미 자랐어요. 남은 건 입으로 꺼내는 횟수." },
+      strength: { ja: "たくさんの韓国語を聞いてきたので、音の貯金があります。", en: "You have heard a lot of Korean — you have a savings account of sounds.", ko: "한국어를 많이 들어 왔기에, 소리라는 저축이 있어요." },
+      blocker: { ja: "「間違えたらどうしよう」が、口をふさぎがち。", en: "“What if I get it wrong?” tends to keep your mouth shut.", ko: "「틀리면 어떡하지」가 입을 막기 쉬워요." },
+      step: { ja: "短い会話を、声に出して言い直す練習から。", en: "Start by saying short conversations aloud, again and again.", ko: "짧은 대화를 소리 내어 다시 말하는 연습부터." },
+      phrase: { ko: "천천히 말해 주세요.", meaning: { ja: "ゆっくり話してください。", en: "Please speak slowly.", ko: "천천히 말해 달라고 부탁할 때" } }
+    },
+
+    /* kids route */
+    kfirst: {
+      art: "kfirst",
+      name: { ja: "はじめてを丁寧に型", en: "A Gentle First Step", ko: "처음부터 차근차근형" },
+      tagline: { ja: "はじめての「たのしい」を、いちばん大切に。", en: "The first “this is fun!” matters most.", ko: "첫 「재미있다!」를 가장 소중히." },
+      strength: { ja: "これから始めるお子さん。うたや絵カードから、無理なくことばに親しめます。", en: "Your child is just starting. Songs and picture cards help words feel friendly, without pressure.", ko: "이제 시작하는 아이. 노래와 그림 카드로 무리 없이 말과 친해져요." },
+      blocker: { ja: "「ちゃんと通えるかな」「続くかな」という不安が出やすい時期。", en: "This is the stage when “will they keep going?” worries come up easily.", ko: "「잘 다닐까, 계속할까」 하는 걱정이 나오기 쉬운 때예요." },
+      step: { ja: "まずは3月の無料体験レッスン（1回）で、教室の雰囲気を見てみる。", en: "Start with the free trial lesson in March (one time) and see how the class feels.", ko: "먼저 3월 무료 체험 레슨(1회)으로 교실 분위기를 봐요." },
+      phrase: { ko: "안녕하세요!", meaning: { ja: "こんにちは！", en: "Hello!", ko: "만날 때 하는 인사" } }
+    },
+    kfun: {
+      art: "kfun",
+      name: { ja: "ことばと音を楽しむ型", en: "Words & Sounds, Playfully", ko: "낱말과 소리를 즐기는 형" },
+      tagline: { ja: "好きなことばを、あそびながら増やそう。", en: "Grow the words you like, through play.", ko: "좋아하는 말을 놀이처럼 늘려요." },
+      strength: { ja: "歌やゲーム、絵カードが好きなお子さん。声に出すことが楽しい時期です。", en: "Your child enjoys songs, games and picture cards — a great time to enjoy speaking out loud.", ko: "노래·게임·그림 카드를 좋아하는 아이. 소리 내는 게 즐거운 시기예요." },
+      blocker: { ja: "読む・書くはまだこれから。机に向かうだけだと、飽きてしまいがち。", en: "Reading and writing are still ahead. Desk work alone gets boring easily.", ko: "읽기·쓰기는 아직. 책상에만 앉아 있으면 금방 지루해해요." },
+      step: { ja: "教室で歌やゲーム、家ではことばカードの音声をいっしょに。", en: "Songs and games in class; word-card audio together at home.", ko: "교실에서는 노래·게임, 집에서는 낱말 카드 음성을 함께." },
+      phrase: { ko: "좋아요!", meaning: { ja: "いいね！", en: "Nice!", ko: "칭찬할 때 하는 말" } }
+    },
+    kstep: {
+      art: "kstep",
+      name: { ja: "ぐんぐん伸ばす型", en: "Growing, Step by Step", ko: "쑥쑥 키우는 형" },
+      tagline: { ja: "わかる楽しさを、もっと先へ。", en: "Take the joy of understanding further.", ko: "알아가는 즐거움을 더 앞으로." },
+      strength: { ja: "少し経験があるお子さん。文のしくみを理解する力が育ってきています。", en: "Your child has a little experience already, and is building the power to understand how sentences work.", ko: "조금 경험이 있는 아이. 문장의 구조를 이해하는 힘이 자라고 있어요." },
+      blocker: { ja: "発音や聞き取り、学校の英語との混ざりが気になりやすい時期。", en: "Pronunciation, listening — or mixing with English at school — can become a concern.", ko: "발음·듣기, 학교 영어와 섞이는 게 신경 쓰이기 쉬운 때예요." },
+      step: { ja: "教室（中・高60分）で文法と会話を。オンラインも組み合わせながら。", en: "Grammar and conversation in class (60 min for junior and senior high), with online as an option.", ko: "교실(중·고 60분)에서 문법과 회화, 온라인도 함께." },
+      phrase: { ko: "잘했어요!", meaning: { ja: "よくできました！", en: "Well done!", ko: "칭찬할 때 하는 말" } }
+    }
+  };
+
+  /* ---------- recommendation assets (live, verified 2027-01-02) ---------- */
+  var RECS = {
+    travelStudio: {
+      href: "travel",
+      badge: { ja: "1〜2課 無料体験", en: "Lessons 1–2 free", ko: "1~2과 무료 체험" },
+      title: { ja: "旅の韓国語会話スタジオ", en: "Travel Korean Conversation Studio", ko: "여행 한국어 회화 스튜디오" },
+      desc: { ja: "旅の場面ごとに、音を聞いて声に出す全12課。1・2課は無料でお試しできます（登録・カード不要）。", en: "Twelve lessons: for each travel scene, listen and say it aloud. Lessons 1–2 are free to try (no sign-up, no card).", ko: "여행 장면별로 듣고 따라 말하는 전 12과. 1·2과는 무료로 체험할 수 있어요(등록·카드 불필요)." },
+      facts: { ja: "全12課 ¥1,980（税込） ／ 1課 約5〜10分", en: "All 12 lessons ¥1,980 (tax incl.) / about 5–10 min per lesson", ko: "전 12과 ¥1,980(세금 포함) / 1과 약 5~10분" },
+      cta: { ja: "1〜2課を無料でためす", en: "Try lessons 1–2 free", ko: "1~2과 무료로 체험하기" }
+    },
+    quizApp: {
+      href: "quizApp",
+      badge: { ja: "無料", en: "Free", ko: "무료" },
+      title: { ja: "旅行韓国語 30秒クイズ＆サバイバル帳", en: "Travel Korean 30-Second Quiz & Survival Book", ko: "여행 한국어 30초 퀴즈 & 서바이벌 노트" },
+      desc: { ja: "旅先で使える韓国語25文を、音声と30秒クイズでおぼえるミニアプリ。", en: "A mini app to learn 25 travel phrases with audio and 30-second quizzes.", ko: "여행지에서 쓰는 한국어 25문을 음성과 30초 퀴즈로 익히는 미니앱." },
+      cta: { ja: "30秒クイズをためす", en: "Try the 30-second quiz", ko: "30초 퀴즈 해 보기" }
+    },
+    diaryApp: {
+      href: "diaryApp",
+      badge: { ja: "無料", en: "Free", ko: "무료" },
+      title: { ja: "1日1行 韓国語ダイアリー", en: "One Line a Day Korean Diary", ko: "하루 한 줄 한국어 다이어리" },
+      desc: { ja: "今日のテーマで、1日1行から続く韓国語日記（万年型）。文型ヒントと単語チップつき。", en: "A Korean diary that starts with one line a day, on a new theme each day (undated). Sentence hints and word chips included.", ko: "오늘의 주제로 하루 한 줄부터 이어 가는 한국어 일기(만년형). 문장 힌트와 단어 칩 포함." },
+      cta: { ja: "ウェブですぐ試す", en: "Try it in the browser", ko: "웹에서 바로 해 보기" }
+    },
+    diaryBook: {
+      href: "diary",
+      badge: { ja: "音声ページ", en: "Audio page", ko: "음성 페이지" },
+      title: { ja: "韓国語学習ダイアリー Vol.1（初級）", en: "Korean Learning Diary Vol.1 (Beginner)", ko: "한국어 학습 다이어리 Vol.1 (초급)" },
+      desc: { ja: "A5・96ページ・QR音声36本の万年型ダイアリー。音声ページを無料で開けます。", en: "An undated A5 diary, 96 pages, with 36 QR audio tracks. The audio page is free to open.", ko: "A5·96쪽·QR 음성 36개 만년형 다이어리. 음성 페이지는 무료로 열 수 있어요." },
+      cta: { ja: "音声ページを見る", en: "Open the audio page", ko: "음성 페이지 보기" }
+    },
+    nazotoki: {
+      href: "nazotoki",
+      badge: { ja: "QR音声 1〜12話", en: "QR audio, Ep. 1–12", ko: "QR 음성 1~12화" },
+      title: { ja: "韓国昔話の謎解き帖", en: "Korean Folktale Mystery Files", ko: "한국 옛이야기 수수께끼 추리북" },
+      desc: { ja: "昔話を舞台にした推理パズルのQR音声ページ（1〜12話）。証言とことばを、音で確かめられます。", en: "The QR audio page (Ep. 1–12) for a mystery puzzle series set in Korean folktales. Check the clues and words by ear.", ko: "옛이야기를 무대로 한 추리 퍼즐의 QR 음성 페이지(1~12화). 증언과 말을 소리로 확인할 수 있어요." },
+      cta: { ja: "QR音声ページをひらく", en: "Open the QR audio page", ko: "QR 음성 페이지 열기" }
+    },
+    wordcards: {
+      href: "cards",
+      badge: { ja: "音声つき", en: "With audio", ko: "음성 포함" },
+      title: { ja: "ことばカード", en: "Word Cards", ko: "낱말 카드" },
+      desc: { ja: "絵カードといっしょに、ことばを音で聞いてまねできるページ。全450語。", en: "A page of picture cards: listen to each word and copy it aloud. 450 words in all.", ko: "그림 카드와 함께 말을 소리로 듣고 따라 하는 페이지. 전 450단어." },
+      cta: { ja: "ことばカードを見る", en: "See the word cards", ko: "낱말 카드 보기" }
+    },
+    adultClass: {
+      href: "adult",
+      badge: { ja: "個別相談", en: "Individual consultation", ko: "개별 상담" },
+      title: { ja: "大人クラス（教会・オンライン）", en: "Adult Class (church & online)", ko: "성인 클래스(교회·온라인)" },
+      desc: { ja: "大人の対面クラス（75分・月3回）とオンラインの、受講料と受け方のページ。", en: "Fees and how it works for the adult in-person class (75 min, 3 times a month) and online.", ko: "성인 대면 클래스(75분·월 3회)와 온라인의 수강료·수강 안내 페이지." },
+      cta: { ja: "大人クラスを見る", en: "See the adult class", ko: "성인 클래스 보기" }
+    },
+    online: {
+      href: "online",
+      badge: { ja: "月3回", en: "3 times a month", ko: "월 3회" },
+      title: { ja: "オンラインクラス", en: "Online Class", ko: "온라인 클래스" },
+      desc: { ja: "オンライン専任のドン先生が担当。大人・中高生・小学生・幼児、月3回。", en: "Taught by Dong-sensei, who leads online lessons. For adults, junior/senior high, primary and preschool — 3 times a month.", ko: "온라인 전담 동 쌤이 맡아요. 성인·중고생·초등·유아, 월 3회." },
+      cta: { ja: "オンラインクラスを見る", en: "See the online class", ko: "온라인 클래스 보기" }
+    },
+    trialForm: {
+      href: "form",
+      badge: { ja: "無料・1回・要予約", en: "Free · one time · booking needed", ko: "무료·1회·예약제" },
+      title: { ja: "3月の無料体験レッスン", en: "Free trial lesson in March", ko: "3월 무료 체험 레슨" },
+      desc: { ja: "2027年3月・1回限り。日程は教室LINE（@155sxowo）でご案内します。", en: "March 2027, one time only. Dates are announced on the class LINE (@155sxowo).", ko: "2027년 3월·1회 한정. 일정은 교실 LINE(@155sxowo)으로 안내해 드려요." },
+      cta: { ja: "体験レッスンを申し込む", en: "Apply for the trial lesson", ko: "체험 레슨 신청하기" }
+    },
+    fees: {
+      href: "fees",
+      badge: { ja: "料金・時間割", en: "Fees & timetable", ko: "수업료·시간표" },
+      title: { ja: "受講料と時間割", en: "Fees and timetable", ko: "수업료와 시간표" },
+      desc: { ja: "月謝は月単位の前払い。クラスごとの時間割と受講料を掲載しています。", en: "Monthly fees are paid in advance each month. Timetable and fees for each class.", ko: "월 수업료는 월 단위 선불. 반별 시간표와 수업료를 확인할 수 있어요." },
+      cta: { ja: "受講料・時間割を見る", en: "See fees and timetable", ko: "수업료·시간표 보기" }
+    },
+    sebomePage: {
+      href: "classroom",
+      badge: { ja: "教室", en: "Class", ko: "교실" },
+      title: { ja: "セボメ韓国語教室の案内", en: "Sebome Korean Class", ko: "새봄에 한국어 교실 안내" },
+      desc: { ja: "2027年4月、郡山に開く小さな対面教室。月3回・1クラス3〜6名。", en: "A small in-person class opening in Koriyama in April 2027. 3 times a month, 3–6 per class.", ko: "2027년 4월 고리야마에 여는 작은 대면 교실. 월 3회·1클래스 3~6명." },
+      cta: { ja: "教室を見る", en: "See the class", ko: "교실 보기" }
+    },
+    seoul: {
+      href: "seoul",
+      badge: { ja: "有料・購入者さま専用", en: "Paid · buyers only", ko: "유료·구매자 전용" },
+      title: { ja: "ソウルさんぽ", en: "Seoul Sannpo", ko: "서울 산책" },
+      desc: { ja: "旅の当日に使う、12話のソウル散策ガイド（有料）。購入者さま専用ページです。", en: "A 12-episode Seoul walking guide for the day of your trip (paid). Buyers only.", ko: "여행 당일에 쓰는 12화 서울 산책 가이드(유료). 구매자 전용 페이지예요." },
+      cta: { ja: "ソウルさんぽを見る", en: "See Seoul Sannpo", ko: "서울 산책 보기" }
+    }
+  };
+
+  /* ---------- which assets each type leads to ---------- */
+  var EXTRA = {
+    travel: { recs: ["travelStudio", "quizApp"], more: ["seoul"], line: "lineGeneral", chips: [1, 3, 4] },
+    diary: { recs: ["diaryApp", "diaryBook"], more: ["wordcards"], line: "lineGeneral", chips: [1, 3, 4] },
+    story: { recs: ["nazotoki", "wordcards"], more: ["diaryBook"], line: "lineGeneral", chips: [1, 3, 4] },
+    "class": { recs: ["adultClass", "online"], more: ["sebomePage", "wordcards"], line: "lineGeneral", chips: [1, 3, 4] },
+    speak: { recs: ["travelStudio", "diaryApp"], more: ["online"], line: "lineGeneral", chips: [1, 3, 4] },
+
+    kfirst: { recs: ["trialForm", "wordcards"], more: ["fees"], line: "lineClass", chips: [0, 1, 2] },
+    kfun: { recs: ["trialForm", "wordcards"], more: ["fees"], line: "lineClass", chips: [0, 1, 2] },
+    kstep: { recs: ["trialForm", "online"], more: ["fees"], line: "lineClass", chips: [0, 1, 2] }
+  };
+
+  /* ---------- scoring: option weights + tie-break order ---------- */
+  var SCORE = {
+    self: [
+      [{ "class": 3, diary: 1 }, { diary: 1, travel: 1 }, { speak: 2, story: 1 }, { speak: 1, "class": 1, story: 1 }],
+      [{ travel: 5 }, { story: 2, diary: 1, speak: 1 }, { "class": 4, story: 1 }, { speak: 2, diary: 1 }],
+      [{ speak: 3, travel: 1 }, { "class": 4, diary: 1 }, { diary: 3, travel: 1 }, { story: 2, "class": 1, speak: 1 }],
+      [{ diary: 2, travel: 1 }, { speak: 1, "class": 1, story: 1, travel: 1, diary: 1 }, { travel: 2, "class": 1, speak: 1 }],
+      [{ speak: 3, travel: 2 }, { story: 5 }, { diary: 4 }]
+    ],
+    kids: [
+      [{ kfirst: 4 }, { kfirst: 2, kfun: 1 }, { kfun: 3, kstep: 1 }, { kstep: 5 }],
+      [{ kfirst: 3 }, { kfun: 1, kstep: 1 }],
+      [{ kfun: 2 }, { kfirst: 2, kstep: 1 }, { kstep: 2, kfun: 1 }, { kfirst: 1, kstep: 1 }],
+      [{ kfun: 1, kstep: 1 }, { kfirst: 1 }, { kfirst: 1, kfun: 1 }],
+      [{ kfirst: 1 }, { kstep: 1 }, { kfun: 1 }]
+    ]
+  };
+  var ORDER = {
+    self: ["story", "travel", "diary", "class", "speak"],
+    kids: ["kfirst", "kfun", "kstep"]
+  };
+
+  /* ---------- type illustrations (inline SVG) ---------- */
+  var ART = {
+    travel: '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="74" cy="22" r="8" fill="#FCF0D6" stroke="#E3A233" stroke-width="2.4"/><path d="M10 78c10-4 18-12 24-26" stroke="#CBD7EA" stroke-width="3.4" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/><path d="M86 18L14 46l30 10z" fill="#CE3152"/><path d="M86 18L44 56l12 24z" fill="#AC2543"/><path d="M86 18L44 56" stroke="#fff" stroke-width="2.2" opacity=".65" stroke-linecap="round"/><path d="M16 84h30" stroke="#A6D45C" stroke-width="4" stroke-linecap="round"/></svg>',
+    diary: '<svg viewBox="0 0 96 96" aria-hidden="true"><rect x="16" y="14" width="42" height="68" rx="8" fill="#6FAF36"/><rect x="24" y="22" width="34" height="52" rx="5" fill="#FFFDF6"/><path d="M32 34h18M32 44h18M32 54h12" stroke="#CBD7EA" stroke-width="3.4" stroke-linecap="round"/><g transform="rotate(38 62 58)"><rect x="42" y="52" width="46" height="11" rx="5.5" fill="#CE3152"/><path d="M42 52l-11 5.5L42 63z" fill="#1F3864"/><rect x="78" y="52" width="6" height="11" rx="3" fill="#FCF0D6"/></g><circle cx="22" cy="26" r="2.4" fill="#A6D45C"/><circle cx="22" cy="40" r="2.4" fill="#A6D45C"/><circle cx="22" cy="54" r="2.4" fill="#A6D45C"/><circle cx="22" cy="68" r="2.4" fill="#A6D45C"/></svg>',
+    story: '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="41" cy="42" r="21" fill="#E7EDF7" stroke="#1F3864" stroke-width="5"/><path d="M56 58l20 20" stroke="#1F3864" stroke-width="7" stroke-linecap="round"/><path d="M31 38h20M31 48h13" stroke="#CE3152" stroke-width="3.4" stroke-linecap="round"/><path d="M70 12l2.8 6.4 6.4 2.8-6.4 2.8-2.8 6.4-2.8-6.4-6.4-2.8 6.4-2.8z" fill="#E3A233"/><circle cx="20" cy="18" r="3" fill="#A6D45C"/></svg>',
+    "class": '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M48 12L12 40h72z" fill="#CE3152"/><rect x="20" y="40" width="56" height="40" fill="#1F3864"/><rect x="40" y="58" width="16" height="22" rx="2" fill="#FAF4E8"/><rect x="27" y="49" width="10" height="10" rx="2" fill="#A6D45C"/><rect x="59" y="49" width="10" height="10" rx="2" fill="#A6D45C"/><rect x="12" y="80" width="72" height="6" rx="3" fill="#CBD7EA"/><path d="M48 12V4" stroke="#1F3864" stroke-width="3" stroke-linecap="round"/><path d="M48 4h13l-3.5 4 3.5 4H48z" fill="#E3A233"/></svg>',
+    speak: '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M13 20h44a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10H36l-13 11 2.4-11H13A10 10 0 0 1 3 46V30a10 10 0 0 1 10-10z" fill="#1F3864"/><circle cx="24" cy="38" r="3.2" fill="#FAF4E8"/><circle cx="36" cy="38" r="3.2" fill="#FAF4E8"/><circle cx="48" cy="38" r="3.2" fill="#FAF4E8"/><path d="M52 50h30a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H72l2 11-12-11H52a8 8 0 0 1-8-8V58a8 8 0 0 1 8-8z" fill="#CE3152"/><circle cx="61" cy="63" r="2.8" fill="#fff"/><circle cx="72" cy="63" r="2.8" fill="#fff"/></svg>',
+    kfirst: '<svg viewBox="0 0 96 96" aria-hidden="true"><ellipse cx="48" cy="82" rx="24" ry="4.5" fill="#D9EAB9"/><path d="M48 78V46" stroke="#4E8A2A" stroke-width="4.4" stroke-linecap="round" fill="none"/><path d="M48 50c.8-11.4 7.8-18 20.4-18-.6 11.8-8.2 18-20.4 18z" fill="#8FC64A"/><path d="M48 57c-.6-8.2-5.8-13.2-15.4-13.2.6 8.2 6.2 13.2 15.4 13.2z" fill="#6FAF36"/><circle cx="72" cy="24" r="5.4" fill="#FCF0D6" stroke="#E3A233" stroke-width="2.2"/><circle cx="22" cy="34" r="3" fill="#CE3152"/></svg>',
+    kfun: '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M50 26v38" stroke="#CE3152" stroke-width="5.4" stroke-linecap="round"/><path d="M50 26l24-7v11l-24 7z" fill="#CE3152"/><ellipse cx="40" cy="66" rx="13" ry="9.4" fill="#CE3152"/><path d="M67 50l3 7 7.6 1.1-5.5 5.4 1.3 7.6L67 67.5 60.6 71l1.3-7.6-5.5-5.4 7.6-1.1z" fill="#E3A233"/><circle cx="22" cy="32" r="4.4" fill="#A6D45C"/><circle cx="80" cy="38" r="3" fill="#1F3864"/></svg>',
+    kstep: '<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M10 84V68h18V54h18V40h18V26h22v58z" fill="#A6D45C"/><path d="M10 84V68h18V54h18V40h18V26h22v58z" fill="none" stroke="#6FAF36" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 44L58 20" stroke="#CE3152" stroke-width="5" stroke-linecap="round"/><path d="M42 18h18v18" fill="none" stroke="#CE3152" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="14" r="5" fill="#FCF0D6" stroke="#E3A233" stroke-width="2.2"/></svg>'
+  };
+
+  var ARROW = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+  var SHARE_ICO = '<svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var LOGO_SMALL = '<svg class="teacher__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1F3864"/><path d="M24 36V23" stroke="#FAF4E8" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M24 24.5c.4-6.8 4.6-11 12.2-11-.4 7-5 11-12.2 11z" fill="#A6D45C"/><path d="M24 27.4c-.4-5-3.6-8.1-9.5-8.1.4 5 3.9 8.1 9.5 8.1z" fill="#6FAF36"/><circle cx="24" cy="37.4" r="2.3" fill="#CE3152"/></svg>';
+
+  /* ============================================================
+     State + runtime
+     ============================================================ */
+  var state = { lang: "ja", route: "self", branch: null, qi: 0, answers: [], screen: "s0", type: null, busy: false };
+
+  function t(key) {
+    var d = U[state.lang] || U.ja;
+    if (d[key] != null) return d[key];
+    if (U.ja[key] != null) return U.ja[key];
+    return key;
+  }
+  function pk(o) {
+    if (o == null) return "";
+    if (typeof o === "string") return o;
+    return o[state.lang] || o.ja || "";
+  }
+
+  /* GA4 events — fire only when the live gtag() snippet is present (absent in this preview). */
+  function track(name, params) {
+    try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
+  }
+
+  /* Build an outbound URL. Our own pages get the incoming utm_* plus utm_content=<cta id>;
+     external services (LINE, Google Form, Pickle) are left untouched. */
+  function buildUrl(key, ctaId, opts) {
+    var href = PATH[key];
+    if (!href) return "#";
+    if (href.indexOf(BASE) !== 0) return href;
+    var u;
+    try { u = new URL(href); } catch (e) { return href; }
+    var sp = u.searchParams;
+    var lang = state.lang;
+    if (key === "travel") sp.set("lang", lang === "en" ? "en" : "ja");
+    else if (key === "leveltest") {
+      sp.set("lang", lang);
+      sp.set("track", (opts && opts.track) || (state.route === "kids" ? "kids" : "adult"));
+    }
+    else if ((key === "cards" || key === "diary" || key === "nazotoki") && lang === "en") sp.set("lang", "en");
+    sp.set("utm_source", UTM.source || "type_shindan");
+    sp.set("utm_medium", UTM.medium || "referral");
+    sp.set("utm_campaign", UTM.campaign || "type_shindan_2027");
+    if (UTM.term) sp.set("utm_term", UTM.term);
+    if (ctaId) sp.set("utm_content", ctaId);
+    return u.toString();
+  }
+
+  function toTop() {
+    var h = document.documentElement;
+    var prev = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    h.style.scrollBehavior = prev;
+  }
+  function focusEl(el) {
+    if (!el || !el.focus) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+  }
+  function go(name) {
+    state.screen = name;
+    ["s0", "q", "r"].forEach(function (k) {
+      var el = document.getElementById("screen-" + k);
+      if (el) el.classList.toggle("is-active", k === name);
+    });
+    document.body.setAttribute("data-screen", name);
+    toTop();
+  }
+
+  /* ---------- questions ---------- */
+  function renderQuestion() {
+    var qs = QUESTIONS[state.route];
+    var q = qs[state.qi];
+    var n = state.qi + 1;
+    var total = qs.length;
+
+    $("#q-kicker").textContent = "Q" + n + " · " + pk(q.topic);
+    $("#q-title").textContent = pk(q.title);
+    var subEl = $("#q-sub");
+    subEl.textContent = pk(q.sub || "");
+    subEl.hidden = !pk(q.sub || "");
+
+    $("#q-count").innerHTML = "<b>" + n + "</b> / " + total;
+    var pbar = $("#q-pbar");
+    pbar.setAttribute("aria-valuemax", String(total));
+    pbar.setAttribute("aria-valuenow", String(n));
+    pbar.setAttribute("aria-label", t("q.progress"));
+    $("#q-pfill").style.width = Math.round((n / total) * 100) + "%";
+
+    var box = $("#q-opts");
+    box.innerHTML = "";
+    var isQuote = q.style === "quote";
+    box.className = "opts" + (isQuote ? " opts--quote" : "");
+    q.options.forEach(function (o, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-idx", String(i));
+      if (isQuote) {
+        btn.className = "opt opt--quote";
+        btn.innerHTML = '<span class="opt__quote"><span class="opt__qm" aria-hidden="true">「</span><span class="qtext"></span><span class="opt__qm" aria-hidden="true">」</span></span>';
+        btn.querySelector(".qtext").textContent = pk(o.quote);
+      } else {
+        btn.className = "opt";
+        btn.innerHTML = '<span class="opt__ico" aria-hidden="true">' + esc(o.icon || "") + '</span><span class="opt__label"></span><span class="opt__arrow" aria-hidden="true">›</span>';
+        btn.querySelector(".opt__label").textContent = pk(o.label);
+      }
+      if (state.answers[state.qi] === i) { btn.classList.add("is-selected"); btn.setAttribute("aria-pressed", "true"); }
+      btn.addEventListener("click", function () { pickOption(i); });
+      box.appendChild(btn);
+    });
+
+    $("#q-back").setAttribute("aria-label", t("backAria"));
+    $("#screen-q").setAttribute("lang", state.lang);
+    var live = $("#live");
+    if (live) live.textContent = "Q" + n + "/" + total + " " + pk(q.title);
+  }
+
+  function pickOption(i) {
+    if (state.busy) return;
+    state.busy = true;
+    var cur = state.qi;
+    var prev = state.answers[cur];
+    state.answers[cur] = i;
+    $$("#q-opts .opt").forEach(function (b) {
+      var idx = Number(b.getAttribute("data-idx"));
+      b.classList.toggle("is-selected", idx === i);
+      if (idx === i) { b.classList.add("is-picked"); b.setAttribute("aria-pressed", "true"); }
+      else b.removeAttribute("aria-pressed");
+    });
+    track("shindan_answer", { route: state.route, q: cur + 1, choice: i });
+    window.setTimeout(function () {
+      state.busy = false;
+      if (cur < QUESTIONS[state.route].length - 1) {
+        state.qi = cur + 1;
+        renderQuestion();
+        toTop();
+        focusEl($("#q-title"));
+      } else {
+        finish();
+      }
+    }, 190);
+  }
+
+  /* ---------- scoring (pure function, exposed for exhaustive tests) ---------- */
+  function scoreOf(route, branch, answers) {
+    var order = ORDER[route];
+    var sc = {};
+    order.forEach(function (k) { sc[k] = 0; });
+    SCORE[route].forEach(function (row, qi) {
+      var oi = answers[qi];
+      if (oi == null) return;
+      var w = row[oi] || {};
+      Object.keys(w).forEach(function (k) { sc[k] += w[k]; });
+    });
+    if (route === "self" && branch === "new") sc["class"] += 2;
+    if (route === "self" && branch === "stuck") sc.speak += 1;
+    var best = order[0];
+    order.forEach(function (k) { if (sc[k] > sc[best]) best = k; });
+    return { type: best, scores: sc };
+  }
+
+  function finish() {
+    var res = scoreOf(state.route, state.branch, state.answers);
+    state.type = res.type;
+    track("shindan_complete", { route: state.route, type: state.type });
+    renderResult();
+    go("r");
+    focusEl($("#r-name"));
+    var live = $("#live");
+    if (live) live.textContent = t("r.kicker") + ": " + pk(TYPES[state.type].name);
+  }
+
+  /* ---------- result ---------- */
+  function tcardHtml(tone, label, text) {
+    return '<div class="tcard tcard--' + tone + '"><span class="tcard__lbl">' + esc(label) + '</span><p class="tcard__txt">' + esc(text) + '</p></div>';
+  }
+
+  function recCardHtml(id, rank, rankNote) {
+    var r = RECS[id];
+    if (!r) return "";
+    var ctaId = "cta_" + rank + "_" + id;
+    var href = buildUrl(r.href, ctaId, {});
+    return '<a class="rec rec--' + (rank === "a" ? "primary" : "secondary") + '" href="' + esc(href) + '" target="_blank" rel="noopener" data-cta="' + esc(ctaId) + '">'
+      + '<span class="rec__rank" aria-hidden="true">' + (rank === "a" ? "1" : "2") + '</span>'
+      + '<span class="rec__body">'
+      + '<span class="rec__row"><span class="rec__ranknote">' + esc(rankNote) + '</span>' + (r.badge ? '<span class="rec__badge">' + esc(pk(r.badge)) + '</span>' : '') + '</span>'
+      + '<span class="rec__title">' + esc(pk(r.title)) + '</span>'
+      + '<span class="rec__desc">' + esc(pk(r.desc)) + '</span>'
+      + (r.facts ? '<span class="rec__facts">' + esc(pk(r.facts)) + '</span>' : '')
+      + '<span class="rec__cta">' + esc(pk(r.cta)) + ' ' + ARROW + '</span>'
+      + '</span></a>';
+  }
+
+  function moreItemHtml(id) {
+    var r = RECS[id];
+    if (!r) return "";
+    var ctaId = "more_" + id;
+    return '<li><a class="moreitem" href="' + esc(buildUrl(r.href, ctaId, {})) + '" target="_blank" rel="noopener" data-cta="' + esc(ctaId) + '">'
+      + '<span class="moreitem__body"><span class="moreitem__badge">' + esc(pk(r.badge) || "") + '</span><span class="moreitem__title">' + esc(pk(r.title)) + '</span></span>'
+      + '<span class="moreitem__cta">' + esc(t("r.moreOpen")) + ' ›</span></a></li>';
+  }
+
+  function kclassHtml() {
+    return '<div class="kclass">'
+      + '<p class="kclass__k">' + esc(t("r.parentsKicker")) + '</p>'
+      + '<h3 class="kclass__t">' + esc(t("r.kidsInfoTitle")) + '</h3>'
+      + '<ul class="kclass__list"><li>' + esc(t("r.kidsInfo1")) + '</li><li>' + esc(t("r.kidsInfo2")) + '</li><li>' + esc(t("r.kidsInfo3")) + '</li></ul>'
+      + '<div class="kclass__foot">'
+      + '<a class="btn btn--outline btn--sm" href="' + esc(buildUrl("fees", "cta_class_fees", {})) + '" target="_blank" rel="noopener" data-cta="cta_class_fees">' + esc(t("r.feesLink")) + '</a>'
+      + '<a class="btn btn--outline btn--sm" href="' + esc(buildUrl("classroom", "cta_class_page", {})) + '" target="_blank" rel="noopener" data-cta="cta_class_page">' + esc(t("r.sebomeLink")) + '</a>'
+      + '</div></div>';
+  }
+
+  function lineCardHtml(lineKey) {
+    var isClass = lineKey === "lineClass";
+    var handle = LINE_HANDLE[lineKey] || "";
+    return '<div class="linecard">'
+      + '<div class="linecard__row"><span class="linecard__ico" aria-hidden="true">LINE</span><h3 class="linecard__t">' + esc(t(isClass ? "r.lineTitleClass" : "r.lineTitleGeneral")) + '</h3></div>'
+      + '<p class="linecard__d">' + esc(t(isClass ? "r.lineDescClass" : "r.lineDescGeneral")) + '</p>'
+      + '<a class="linecard__btn" href="' + esc(PATH[lineKey]) + '" target="_blank" rel="noopener" data-cta="line_' + esc(handle) + '"><span>' + esc(t("r.lineBtn")) + '</span><span class="linecard__handle">' + esc(handle) + '</span></a>'
+      + '</div>';
+  }
+
+  function renderResult() {
+    var T = TYPES[state.type];
+    var E = EXTRA[state.type];
+    var kids = state.route === "kids";
+    var qs = QUESTIONS[state.route];
+    var h = "";
+
+    h += '<div class="res__head">';
+    h += '<div class="res__lead">';
+    h += '<p class="res__kicker">' + esc(t("r.kicker")) + '</p>';
+    h += '<div class="res__art" aria-hidden="true">' + (ART[T.art] || "") + '</div>';
+    h += '<h2 class="res__name" id="r-name" tabindex="-1">' + esc(pk(T.name)) + '</h2>';
+    h += '<p class="res__tag">' + esc(pk(T.tagline)) + '</p>';
+    h += '</div>';
+    h += '<div class="trio">';
+    h += tcardHtml("sprout", t(kids ? "r.lbl.strengthKids" : "r.lbl.strength"), pk(T.strength));
+    h += tcardHtml("coral", t(kids ? "r.lbl.blockerKids" : "r.lbl.blocker"), pk(T.blocker));
+    h += tcardHtml("navy", t(kids ? "r.lbl.stepKids" : "r.lbl.step"), pk(T.step));
+    h += '</div>';
+    h += '</div>';
+
+    /* answer chips */
+    h += '<div class="chips"><span class="chips__k">' + esc(t("r.answersTitle")) + '</span>';
+    E.chips.forEach(function (qi) {
+      var oi = state.answers[qi];
+      if (oi == null) return;
+      var o = qs[qi].options[oi];
+      if (o && o.chip) h += '<span class="chip">' + esc(pk(o.chip)) + '</span>';
+    });
+    h += '</div>';
+
+    /* phrase of the day */
+    h += '<div class="phrase"><p class="phrase__k">' + esc(t(kids ? "r.phraseTitleKids" : "r.phraseTitle")) + '</p>';
+    h += '<p class="phrase__ko" lang="ko">' + esc(T.phrase.ko) + '</p>';
+    h += '<p class="phrase__mean">' + esc(pk(T.phrase.meaning)) + '</p></div>';
+
+    /* recommendations */
+    h += '<h3 class="sec-title">' + esc(t("r.recsTitle")) + '</h3><div class="recs">';
+    h += recCardHtml(E.recs[0], "a", t("r.rec1"));
+    h += recCardHtml(E.recs[1], "b", t("r.rec2"));
+    h += '</div>';
+
+    /* more links */
+    if (E.more && E.more.length) {
+      h += '<ul class="mores">' + E.more.map(function (id) { return moreItemHtml(id); }).join("") + '</ul>';
+    }
+
+    if (kids) h += kclassHtml();
+
+    /* optional: the existing 1-minute level test (腕試しミニチェック) */
+    h += '<div class="armcard"><p class="armcard__t">' + esc(t("r.armTitle")) + '</p>'
+      + '<p class="armcard__d">' + esc(t("r.armDesc")) + '</p>'
+      + '<a class="armcard__a" href="' + esc(buildUrl("leveltest", "cta_arm_leveltest", { track: kids ? "kids" : "adult" })) + '" target="_blank" rel="noopener" data-cta="cta_arm_leveltest"><span>' + esc(t("r.armCta")) + '</span>' + ARROW + '</a></div>';
+
+    h += lineCardHtml(E.line);
+
+    h += '<div class="teacher">' + LOGO_SMALL + '<p class="teacher__txt"><strong>' + esc(t("r.teacherName")) + '</strong><span>' + esc(t("r.teacherFacts")) + '</span></p></div>';
+
+    h += '<div class="actions">'
+      + '<button type="button" class="btn btn--coral" id="r-share">' + SHARE_ICO + '<span>' + esc(t("r.share")) + '</span></button>'
+      + '<button type="button" class="btn btn--outline" id="r-retry">' + esc(t("r.retry")) + '</button>'
+      + '</div>';
+
+    h += '<div class="res__notes"><p class="fineprint">' + esc(t("r.note")) + '</p><p class="fineprint">' + esc(t("r.savedNote")) + '</p></div>';
+
+    $("#screen-r").setAttribute("lang", state.lang);
+    $("#r-body").innerHTML = h;
+    $("#r-share").addEventListener("click", shareResult);
+    $("#r-retry").addEventListener("click", restart);
+    $$('#r-body [data-cta]').forEach(function (a) {
+      a.addEventListener("click", function () { track("cta_click", { cta: a.getAttribute("data-cta"), type: state.type }); }, { passive: true });
+    });
+    track("result_view", { type: state.type, route: state.route });
+  }
+
+  /* ---------- share / copy ---------- */
+  function buildShareText() {
+    var T = TYPES[state.type];
+    var url = SHARE_BASE + "?lang=" + state.lang;
+    return t("r.shareText")
+      .replace("{name}", pk(T.name))
+      .replace("{tagline}", pk(T.tagline))
+      .replace("{url}", url);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+      resolve();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.classList.remove("is-on"); }, 2200);
+  }
+  function shareResult() {
+    var text = buildShareText();
+    track("share_click", { type: state.type });
+    function doCopy() { copyText(text).then(function () { toast(t("r.copied")); }); }
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text }).then(function () {}, function (err) {
+        if (err && err.name === "AbortError") return;
+        doCopy();
+      });
+    } else {
+      doCopy();
+    }
+  }
+
+  /* ---------- flow control ---------- */
+  function startRoute(route, branch) {
+    state.route = route;
+    state.branch = branch || null;
+    state.qi = 0;
+    state.answers = [];
+    state.type = null;
+    state.busy = false;
+    document.body.setAttribute("data-route", route);
+    track("shindan_start", { route: route, branch: branch || "-" });
+    renderQuestion();
+    go("q");
+    focusEl($("#q-title"));
+  }
+  function restart() {
+    state.route = "self";
+    state.branch = null;
+    state.qi = 0;
+    state.answers = [];
+    state.type = null;
+    state.busy = false;
+    document.body.removeAttribute("data-route");
+    track("shindan_restart", {});
+    go("s0");
+    focusEl($("#s0-title"));
+  }
+
+  /* ---------- language ---------- */
+  function applyStatic() {
+    $$("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+  }
+  function updateLangButtons() {
+    $$(".lang-btn").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === state.lang;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function syncUrl() {
+    try {
+      var u = new URL(window.location.href);
+      if (state.lang === "ja") u.searchParams.delete("lang");
+      else u.searchParams.set("lang", state.lang);
+      window.history.replaceState(null, "", u.toString());
+    } catch (e) {}
+  }
+  function setLang(lang) {
+    if (!U[lang]) return;
+    if (lang === state.lang) { updateLangButtons(); return; }
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    applyStatic();
+    updateLangButtons();
+    $("#s0-arm").setAttribute("href", buildUrl("leveltest", "s0_arm_check", { track: "adult" }));
+    if (state.screen === "q") renderQuestion();
+    else if (state.screen === "r") renderResult();
+    syncUrl();
+  }
+
+  /* ---------- wiring + init ---------- */
+  function wire() {
+    $$(".lang-btn").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+    $$(".choice").forEach(function (b) {
+      b.addEventListener("click", function () { startRoute("self", b.getAttribute("data-branch")); });
+    });
+    $("#kids-entry").addEventListener("click", function (e) {
+      e.preventDefault();
+      startRoute("kids", null);
+    });
+    $("#q-back").addEventListener("click", function () {
+      if (state.qi > 0) {
+        state.qi -= 1;
+        renderQuestion();
+        toTop();
+        focusEl($("#q-title"));
+      } else {
+        go("s0");
+      }
+    });
+  }
+
+  function init() {
+    var qp = urlParams.get("lang");
+    state.lang = (qp && U[qp]) ? qp : "ja";
+    document.documentElement.lang = state.lang;
+    document.title = t("docTitle");
+    applyStatic();
+    updateLangButtons();
+    $("#s0-arm").setAttribute("href", buildUrl("leveltest", "s0_arm_check", { track: "adult" }));
+    wire();
+    /* old deep link: ?track=kids starts the kids route directly ( ?track=adult lands on S0 ) */
+    if (urlParams.get("track") === "kids") startRoute("kids", null);
+    else go("s0");
+  }
+
+  /* test hook (used by verify.py; harmless in the browser) */
+  window.__shindan = {
+    scoreOf: scoreOf,
+    SCORE: SCORE,
+    ORDER: ORDER,
+    EXTRA: EXTRA,
+    TYPES: TYPES,
+    QUESTIONS: QUESTIONS,
+    RECS: RECS,
+    state: state
+  };
+
+  init();
+
+  /* ===== Level Up K PWA: in-app (iframe) presentation, same contract as the current level-test ===== */
+  (function () {
+    if (!window.parent || window.parent === window) return;
+    var css = document.createElement("style");
+    css.textContent = ".topbar,.foot,.skip-link{display:none!important}";
+    document.head.appendChild(css);
+    window.addEventListener("message", function (e) {
+      var d = e.data || {};
+      if (d.type !== "luk-setlang") return;
+      var btn = document.querySelector('.lang-btn[data-lang="' + d.lang + '"]');
+      if (btn) btn.click();
+    });
+    function ready() {
+      try { window.parent.postMessage({ type: "luk-ready", tool: "level-test" }, "*"); } catch (err) {}
+    }
+    ready();
+    window.addEventListener("load", ready);
+  })();
+})();
+
+</script>
+</body>
+</html>

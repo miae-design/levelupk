@@ -76,8 +76,10 @@ const VERSION = "1.0.38";
    タイトル・サブ・本文・ボタン文言を、リンク先の #books（教材 ／ BOOKS & AUDIO）の
    実際の内容（Amazon／STORES の購入案内と QR 音声つきの本の一覧）に合わせて
    「教材・書籍のご案内」に書き直したので、古い app/index.html がキャッシュから
-   使われないように CACHE_REV を更新する。 */
-const CACHE_REV = "20270101c";
+   使われないように CACHE_REV を更新する。
+   2027-01-02 (a): 30秒 韓国語タイプ診断（app/type-shindan.html）を新設し、PWA のキャッシュ対象
+   CORE に追加したので、古い app/index.html がキャッシュから使われないように CACHE_REV を更新する。 */
+const CACHE_REV = "20270102a";
 const CACHE = "luk-app-v" + VERSION + "-" + CACHE_REV;
 const AUDIO_CACHE = "luk-audio-v" + VERSION;
 
@@ -89,6 +91,7 @@ const CORE = [
   "./assets/app.js?v=20261228g",
   "./manifest.webmanifest",
   "./level-test.html",
+  "./type-shindan.html",
   "./travel-studio/index.html",
   "./assets/icon-192.png",
   "./assets/icon-512.png",

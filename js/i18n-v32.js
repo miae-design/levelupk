@@ -2150,3 +2150,20 @@ window.PREVIEW_I18N ={
     Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
   });
 })();
+
+/* =========================================================
+   2027-01-02 — #start 01 に「30秒 韓国語タイプ診断」ボタン（fn.s1.ctaType）を追加
+   app/type-shindan.html への入口（JA / EN / KO）。
+   ========================================================= */
+(function () {
+  var patch = {
+    ja: { "fn.s1.ctaType": "30秒 韓国語タイプ診断（5問）" },
+    en: { "fn.s1.ctaType": "30-second learning type check" },
+    ko: { "fn.s1.ctaType": "30초 한국어 학습 유형 진단 (5문항)" }
+  };
+  if (!window.PREVIEW_I18N) return;
+  Object.keys(patch).forEach(function (lang) {
+    var dst = window.PREVIEW_I18N[lang] || (window.PREVIEW_I18N[lang] = {});
+    Object.keys(patch[lang]).forEach(function (k) { dst[k] = patch[lang][k]; });
+  });
+})();
